@@ -2670,4 +2670,4 @@ html[lang^="en"] .termin.is-cancelled .termin-date::after { content: " · cancel
 .termin.is-cancelled { opacity: 1; }
 .termin.is-cancelled > :not(.termin-date):not(.termin-kind) { text-decoration: line-through; opacity: .6; }
 .termin.is-cancelled .termin-date::after { content: none; }
-.termin.is-cancelled .termin-kind { background: #D70015; border-color: #D70015; color: #fff; text-decoration: none; }
+:root .termin.termin.is-cancelled .termin-kind, :root.theme-dark .termin.is-cancelled .termin-kind { background: #D70015; border-color: #D70015; color: #fff; text-decoration: none; }
