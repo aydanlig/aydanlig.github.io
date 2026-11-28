@@ -2659,3 +2659,15 @@ body.scrolled .to-top{opacity:1;visibility:visible;transform:none}
 .termine--compact .termine-list li, .termine--compact .termine-list li.termine-weekly { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 7px 0; font-size: .88rem; color: inherit; }
 .termine--compact .termine-list li.termine-weekly .t-date { color: var(--accent); }
 .termine--compact .hint { margin-top: .8em; font-size: .85rem; }
+.termin.is-cancelled { opacity: .6; }
+.termin.is-cancelled > :not(.termin-date) { text-decoration: line-through; }
+.termin.is-cancelled .termin-date::after { content: " · abgesagt"; font-weight: 400; }
+html[lang^="en"] .termin.is-cancelled .termin-date::after { content: " · cancelled"; }
+.termin--festival .termin-kind { background: #FFE9C7; border-color: #F5C77E; color: #7A4A00; }
+.termin--event .termin-kind { background: #E3ECFA; border-color: #BBCDEE; color: #1F4380; }
+:root.theme-dark .termin--festival .termin-kind { background: #3A2A10; border-color: #7A4A00; color: #FFD08A; }
+:root.theme-dark .termin--event .termin-kind { background: #172640; border-color: #1F4380; color: #A9C4F0; }
+.termin.is-cancelled { opacity: 1; }
+.termin.is-cancelled > :not(.termin-date):not(.termin-kind) { text-decoration: line-through; opacity: .6; }
+.termin.is-cancelled .termin-date::after { content: none; }
+.termin.is-cancelled .termin-kind { background: #D70015; border-color: #D70015; color: #fff; text-decoration: none; }
