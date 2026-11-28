@@ -16,7 +16,7 @@
    info / info_en: extra line after the place, e.g. "ich zeichne Konzert-Skizzen" (optional)
    links: band pages, e.g. [["Bandcamp", "https://…"], ["Instagram", "https://…"]] (optional) – promote the bands who invite me
    img:   past dates only – drawings from that night, e.g. ["band-41", "band-42"] (files img/musik/NAME.jpg + NAME-klein.jpg)
-   Done dates move to "Vergangene Termine" (folded, under the list on Wo & wann) by themselves.
+   Done dates move to "Vergangene Events" (folded, under the list on Wo & wann) by themselves.
    ========================================================= */
 window.TERMINE = [
 	{ date: "2026-10-02", time: "Fr bis So, 3 Tage", time_en: "Fri to Sun, 3 days", kind: "festival", title: "Live-Porträts auf dem Saunasplash-Festival", title_en: "Live portraits at the Saunasplash festival", place: "Saunasplash-Festival, Berlin", info: "50+ Aquarell- und Tusche-Porträts", info_en: "50+ watercolour and ink portraits", links: [["Mehr dazu", "/referenzen/#saunasplash"]] },

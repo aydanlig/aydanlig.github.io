@@ -120,7 +120,7 @@
 	list.forEach(function (t, i) { t._id = "termin-" + t.date + "-" + i; });   // anchor for links straight to one date
 	var byDate = function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; };
 	var upcoming = list.filter(function (t) { return t.date >= today; }).sort(byDate);
-	// done dates move to "Vergangene Termine" by themselves (newest first)
+	// done dates move to "Vergangene Events" by themselves (newest first)
 	var past = list.filter(function (t) { return t.date < today; }).sort(byDate).reverse();
 
 	var DAYS = EN ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -150,7 +150,7 @@
 			var p = parts(t), place = pick(t, "place").split(",")[0];
 			return '<span class="tk-item"><b>' + esc(p.day + " " + p.short) + "</b> " + esc(pick(t, "title").replace(/\s*\([^)]*\)/g, "").replace(/^Live-Porträts?\s+(beim|auf dem|auf der|im|in der|bei)\s+/i, "").replace(/\s+live gezeichnet$/i, "")) + (place ? ' <span class="tk-place">· ' + esc(place) + "</span>" : "") + "</span>";
 		}).join('<span class="tk-sep" aria-hidden="true">•</span>');
-		el.innerHTML = "<strong>" + (EN ? "Next dates:" : "Nächste Termine:") + '</strong><span class="tk"><span class="tk-run">' + items + '<span class="tk-sep" aria-hidden="true">•</span><span aria-hidden="true">' + items + '<span class="tk-sep">•</span></span></span></span>';
+		el.innerHTML = "<strong>" + (EN ? "Next dates:" : "Nächste Events:") + '</strong><span class="tk"><span class="tk-run">' + items + '<span class="tk-sep" aria-hidden="true">•</span><span aria-hidden="true">' + items + '<span class="tk-sep">•</span></span></span></span>';
 		var run = el.querySelector(".tk-run");
 		requestAnimationFrame(function () { run.style.animationDuration = Math.max(20, run.scrollWidth / 2 / 35) + "s"; });
 		var a = el.closest("a");
@@ -199,12 +199,12 @@
 		var html = upcoming.length ? sortBar() + '<ol class="termin-rows">' + upcoming.slice(0, limit).map(row).join("") + "</ol>" : "";
 		// full list only: past dates folded away underneath
 		if (!limited && past.length) {
-			html += '<details class="termine-past" id="vergangene"' + (location.hash === "#vergangene" ? " open" : "") + '><summary>' + (EN ? "Previous dates" : "Vergangene Termine") + " (" + past.length + ")</summary>" +
+			html += '<details class="termine-past" id="vergangene"' + (location.hash === "#vergangene" ? " open" : "") + '><summary>' + (EN ? "Previous dates" : "Vergangene Events") + " (" + past.length + ")</summary>" +
 				'<ol class="termin-rows">' + past.map(row).join("") + "</ol></details>";
 		}
 		if (upcoming.length > limit) {
 			html += '<p class="hint"><a href="' + (EN ? "/en/where-i-draw/#termine" : "/where-i-draw/#termine") + '">' +
-				(EN ? "All " + upcoming.length + " dates →" : "Alle " + upcoming.length + " Termine →") + "</a></p>";
+				(EN ? "All " + upcoming.length + " dates →" : "Alle " + upcoming.length + " Events →") + "</a></p>";
 		}
 		box.innerHTML = html;
 	});

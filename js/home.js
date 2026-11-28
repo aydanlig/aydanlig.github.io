@@ -32,7 +32,7 @@
 		});
 	});
 
-	/* ---------- 2. "Nächste Termine": two rolling lists (concerts + live markets) from js/termine.js ---------- */
+	/* ---------- 2. "Nächste Events": two rolling lists (concerts + live markets) from js/termine.js ---------- */
 	var rolls = document.querySelectorAll('.next-dates ul[data-kind]');
 	if (rolls.length && window.TERMINE) {
 		var today = new Date(); today.setHours(0, 0, 0, 0);
