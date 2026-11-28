@@ -2670,4 +2670,42 @@ html[lang^="en"] .termin.is-cancelled .termin-date::after { content: " · cancel
 .termin.is-cancelled { opacity: 1; }
 .termin.is-cancelled > :not(.termin-date):not(.termin-kind) { text-decoration: line-through; opacity: .6; }
 .termin.is-cancelled .termin-date::after { content: none; }
-.termin.is-cancelled .termin-kind { background: #D70015; border-color: #D70015; color: #fff; text-decoration: none; }
+:root .termin.termin.is-cancelled .termin-kind, :root.theme-dark .termin.is-cancelled .termin-kind { background: #D70015; border-color: #D70015; color: #fff; text-decoration: none; }
+
+/* ===== Unified image arrows + zoom (29.11.2026) =====
+   One look for every image arrow on the site: lightbox (.lb-prev/.lb-next), homepage stand
+   carousel (.sc-btn), offer slider (.sg-prev/.sg-next). Glass circle, one SVG chevron. */
+:root { --arrow-bg: rgba(23, 19, 26, .62); --arrow-fg: #fff; --arrow-ring: rgba(255, 255, 255, .28); --arrow-size: 44px;
+	--chev-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E");
+	--chev-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); }
+:root:root:root .lightbox .lb-prev, :root:root:root .lightbox .lb-next, :root:root:root .lightbox .lb-close, :root:root:root .lightbox .lb-zoom,
+:root:root:root .stand-carousel .sc-btn, :root:root:root .stand-gallery .sg-prev, :root:root:root .stand-gallery .sg-next {
+	width: var(--arrow-size) !important; height: var(--arrow-size) !important; padding: 0 !important; margin-top: 0;
+	display: grid !important; place-items: center; border-radius: 50% !important; border: 0 !important;
+	background: var(--arrow-bg) !important; color: var(--arrow-fg) !important;
+	box-shadow: 0 0 0 1px var(--arrow-ring), 0 2px 10px rgba(0, 0, 0, .35) !important;
+	-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+	font-size: 0 !important; line-height: 0 !important; filter: none !important; cursor: pointer;
+	transition: background-color .15s ease, color .15s ease, transform .15s ease !important; }
+:root:root:root .stand-carousel .sc-btn { margin-top: calc(var(--arrow-size) / -2); }
+:root:root:root .stand-carousel .sc-btn > *, :root:root:root .stand-gallery .sg-prev > *, :root:root:root .stand-gallery .sg-next > * { display: none; }
+:root:root:root .stand-carousel .sc-btn::before, :root:root:root .stand-gallery .sg-prev::before, :root:root:root .stand-gallery .sg-next::before {
+	content: ""; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--chev-r) center / contain no-repeat; mask: var(--chev-r) center / contain no-repeat; }
+:root:root:root .stand-carousel .sc-prev::before, :root:root:root .stand-gallery .sg-prev::before { -webkit-mask-image: var(--chev-l); mask-image: var(--chev-l); }
+.lightbox button svg { width: 22px; height: 22px; display: block; }
+@media (hover: hover) {
+	:root:root:root .lightbox button:hover, :root:root:root .stand-carousel .sc-btn:hover, :root:root:root .stand-gallery .sg-prev:hover, :root:root:root .stand-gallery .sg-next:hover {
+		background: var(--fox) !important; color: var(--night) !important; } }
+:root:root:root .lightbox button:active, :root:root:root .stand-carousel .sc-btn:active, :root:root:root .stand-gallery .sg-prev:active, :root:root:root .stand-gallery .sg-next:active { transform: scale(.92); }
+:root:root:root .lightbox .lb-prev:active, :root:root:root .lightbox .lb-next:active { transform: translateY(-50%) scale(.92); }
+.lightbox button:focus-visible, .sc-btn:focus-visible, .sg-prev:focus-visible, .sg-next:focus-visible, img.lb-auto:focus-visible {
+	outline: 3px solid var(--fox); outline-offset: 3px; transition: none; }
+.lightbox .lb-back { width: auto !important; border-radius: 999px !important; padding: 0 16px 0 14px !important; font-size: .95rem !important; line-height: 1 !important; }
+.lightbox .lb-back::before { content: ""; width: 16px; height: 16px; margin-right: 6px; display: inline-block; vertical-align: -3px; background: currentColor; -webkit-mask: var(--chev-l) center / contain no-repeat; mask: var(--chev-l) center / contain no-repeat; }
+:root:root:root .lightbox .lb-back { display: inline-flex !important; align-items: center; }
+/* auto-zoom photos: show they open big */
+img.lb-auto { cursor: zoom-in; }
+@media (hover: hover) { img.lb-auto { transition: filter .2s ease; } img.lb-auto:hover { filter: brightness(1.05); } }
+.lightbox figcaption { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { :root { --arrow-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { img.lb-auto, .lightbox button, .sc-btn, .sg-prev, .sg-next { transition: none !important; } }

@@ -25,20 +25,42 @@
 		});
 
 		var galleries = document.querySelectorAll('[data-lightbox]');
-		if (!galleries.length) return;
+		// Auto-zoom: every real photo inside <main> opens big too, grouped per section (= one set).
+		// Skipped: images in links/buttons/labels, decorative alt="" copies, SVG placeholders,
+		// small images, anything in a gallery/carousel already, and [data-nozoom] areas.
+		var SKIP = 'a, button, label, summary, [data-lightbox], [data-set], [data-nozoom], .stand-gallery, .stand-carousel, nav, header, footer';
+		var autoSets = new Map();
+		document.querySelectorAll('main img').forEach(function (im) {
+			var src = im.getAttribute('data-full') || im.getAttribute('src') || '';
+			if (!im.alt || /\.svg(\?|$)/i.test(src) || im.closest(SKIP)) return;
+			var w = +im.getAttribute('width') || im.naturalWidth || 999;
+			if (w < 240) return;
+			var key = im.closest('section, article') || im.closest('main');
+			if (!autoSets.has(key)) autoSets.set(key, []);
+			var list = autoSets.get(key), a = list.filter(function (l) { return l.getAttribute('href') === src; })[0];
+			if (!a) {   // same picture twice in one section = one slide, both open it
+				a = document.createElement('a');
+				a.href = src; a.setAttribute('data-alt', im.alt); a._thumb = im; a._imgs = [];
+				list.push(a);
+			}
+			a._imgs.push(im);
+			im.classList.add('lb-auto'); im.tabIndex = 0; im.setAttribute('role', 'button');
+		});
+		if (!galleries.length && !autoSets.size) return;
 
+		var EN = /^\/en\//.test(location.pathname);
 		var box = document.createElement('div');
 		box.className = 'lightbox';
 		box.setAttribute('role', 'dialog');
 		box.setAttribute('aria-modal', 'true');
 		box.hidden = true;
 		box.innerHTML =
-			'<button type="button" class="lb-back">' + (/^\/en\//.test(location.pathname) ? '← Back' : '← Zurück') + '</button>' +
-			'<button type="button" class="lb-close" aria-label="Schließen">✕</button>' +
-			'<button type="button" class="lb-zoom" aria-label="' + (/^\/en\//.test(location.pathname) ? 'Zoom' : 'Vergrößern') + '">🔍</button>' +
-			'<button type="button" class="lb-prev" aria-label="Vorheriges Bild">‹</button>' +
+			'<button type="button" class="lb-back">' + (EN ? 'Back' : 'Zurück') + '</button>' +
+			'<button type="button" class="lb-close" aria-label="' + (EN ? 'Close' : 'Schließen') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+			'<button type="button" class="lb-zoom" aria-label="' + (EN ? 'Zoom' : 'Vergrößern') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 8v5M8 10.5h5"/></svg></button>' +
+			'<button type="button" class="lb-prev arrow-btn" aria-label="' + (EN ? 'Previous image' : 'Vorheriges Bild') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
 			'<figure><img alt=""><figcaption></figcaption></figure>' +
-			'<button type="button" class="lb-next" aria-label="Nächstes Bild">›</button>';
+			'<button type="button" class="lb-next arrow-btn" aria-label="' + (EN ? 'Next image' : 'Nächstes Bild') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 		document.body.appendChild(box);
 
 		var img = box.querySelector('img'), cap = box.querySelector('figcaption');
@@ -47,7 +69,7 @@
 
 		function show(i) {
 			index = (i + links.length) % links.length;
-			var a = links[index], thumb = a.querySelector('img');
+			var a = links[index], thumb = a._thumb || a.querySelector('img');
 			var alt = a.getAttribute('data-alt') || (thumb ? thumb.alt : '');
 			img.src = a.getAttribute('href');
 			img.alt = alt;
@@ -92,7 +114,7 @@
 		var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 		var ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 		function fromThumb() {
-			var t = links[index] && (links[index].querySelector('img') || links[index]);
+			var t = links[index] && (links[index]._thumb || links[index].querySelector('img') || links[index]);
 			var r = t && t.getBoundingClientRect();
 			if (!r || !r.width || r.bottom < 0 || r.top > innerHeight) return 'scale(0.92)';
 			return 'translate(' + (r.left + r.width / 2 - innerWidth / 2) + 'px,' + (r.top + r.height / 2 - innerHeight / 2) + 'px) scale(0.25)';
@@ -141,6 +163,15 @@
 			bind(all.filter(function (a) { return !a.closest('[data-set]'); }));
 			g.querySelectorAll('[data-set]').forEach(function (set) {
 				bind(Array.prototype.slice.call(set.querySelectorAll('a[href]')));
+			});
+		});
+
+		autoSets.forEach(function (list) {
+			list.forEach(function (a, i) {
+				a._imgs.forEach(function (im) {
+					im.addEventListener('click', function (e) { e.preventDefault(); a._thumb = im; open(list, i); });
+					im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a._thumb = im; open(list, i); } });
+				});
 			});
 		});
 
