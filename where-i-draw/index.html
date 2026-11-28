@@ -9,11 +9,12 @@
 	<script src="/js/consent.js?v=ga1" defer></script>
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js" defer></script>
-	<script src="/js/termine.js?v=20261124b" defer></script>
-	<script src="/js/nav.js?v=20261124b" defer></script>
+	<script src="/js/mini-cal.js?v=20261124" defer></script>
+	<script src="/js/termine.js?v=20261124c" defer></script>
+	<script src="/js/nav.js?v=20261124c" defer></script>
 	<script src="/js/ears.js" defer></script>
 
-	<title>Wo & wann ich zeichne – Mauerpark Berlin | SmileyFoxyPortraits</title>
+	<title>Eventkalender – Live-Porträts in Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
 		content="Live-Porträts in Tusche & Aquarell: samstags im Mauerpark (dann auch die 1-€-Schnellskizze), oft auch sonntags, ab und zu am Brandenburger Tor. Ob ich draußen bin, steht in meiner Instagram-Story.">
 	<meta name="author" content="Aydan Lig'on">
@@ -46,7 +47,7 @@
 	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
 	<div class="live-bar">
 		<div class="wrap">
-			<a href="/where-i-draw/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Weihnachtsmärkte &amp; Konzerte</span><span class="live-bar-more">Wo &amp; wann →</span></a>
+			<a href="/where-i-draw/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Weihnachtsmärkte &amp; Konzerte</span><span class="live-bar-more">Eventkalender →</span></a>
 		</div>
 	</div>
 	<header class="site-header">
@@ -56,7 +57,7 @@
 				<a href="/events.html#live-events"><span class="nav-long">Live-</span>Events</a>
 				<a href="/events.html#kleckerkasten">Kleckerkasten</a>
 				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
-				<a href="/where-i-draw/" class="nav-when">Termine &amp; Orte</a>
+				<a href="/where-i-draw/" class="nav-when">Eventkalender</a>
 				<div class="nav-more">
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Termine, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
@@ -81,10 +82,25 @@
 	<main>
 
 		<!-- ================= INTRO + SCHEDULE AT A GLANCE ================= -->
-		<section class="section" style="padding-bottom:16px">
+		<!-- ================= NÄCHSTE TERMINE – edit the list in js/termine.js ================= -->
+		<section class="section" id="termine" style="padding-block:32px 16px">
 			<div class="wrap">
-				<span class="eyebrow">Live draußen</span>
-				<h1>Wo &amp; wann ich zeichne</h1>
+				<span class="eyebrow">Live in Berlin</span>
+				<h1>Eventkalender</h1>
+				<p class="lead nudge"><strong>Jeden Samstag 14–22 Uhr im Mauerpark</strong> – 1-€-Schnellskizzen. <a href="#jeden-samstag">Zeiten, Orte &amp; Preise ↓</a> · <a href="#kalender">Kalender ↓</a></p>
+				<h2>Nächste Termine</h2>
+				<p>Märkte, Weihnachtsmärkte und Bands, die ich live zeichne – vergangene Termine verschwinden von allein.</p>
+				<div data-termine>
+					<p class="hint">Die aktuellen Termine stehen in meiner <a href="https://www.instagram.com/smileyfoxyportraits">Instagram-Story</a>.</p>
+				</div>
+				<h2 id="kalender" style="margin-top:1.5em">Kalender</h2>
+				<div data-mini-cal></div>
+			</div>
+		</section>
+		<section class="section" id="jeden-samstag" style="padding-block:24px 16px">
+			<div class="wrap">
+				<span class="eyebrow">Fester Termin</span>
+				<h2>Jeden Samstag &amp; feste Orte</h2>
 				<p class="lead">Live-Porträts: A6/A7 5 €, A5 ab 15 €, A4 ab 28 €. Nur samstags im Mauerpark: die A6/A7-Schnellskizze für 1 € – Kunst für alle. Bei gutem Wetter, bezahlt wird bar, mit Karte oder PayPal.</p>
 
 				<!-- SCHEDULE: one row per time slot – edit here -->
@@ -110,8 +126,8 @@
 					<div class="st-row" role="row">
 						<span class="st-day" role="cell">Advent</span>
 						<span class="st-time" role="cell">ab 17 Uhr</span>
-						<span class="st-place" role="cell"><a href="#weihnachtsmarkt">Weihnachtsmarkt am Schloss Charlottenburg</a> &amp; ZK/U Gütermarkt · <a href="#termine">Termine</a></span>
-						<a class="st-map" role="cell" href="https://maps.google.com/?q=Weihnachtsmarkt+Schloss+Charlottenburg" target="_blank" rel="noopener">Karte ↗</a>
+						<span class="st-place" role="cell"><a href="#weihnachtsmarkt">ZK/U Gütermarkt</a> · <a href="#termine">Termine</a></span>
+						<a class="st-map" role="cell" href="https://maps.google.com/?q=ZK%2FU+Siemensstra%C3%9Fe+27+Berlin" target="_blank" rel="noopener">Karte ↗</a>
 					</div>
 					<div class="st-row" role="row">
 						<span class="st-day" role="cell">Konzertabende</span>
@@ -131,16 +147,6 @@
 			</div>
 		</section>
 
-		<!-- ================= NÄCHSTE TERMINE – edit the list in js/termine.js ================= -->
-		<section class="section" id="termine" style="padding-block:8px 32px">
-			<div class="wrap">
-				<h2>Nächste Termine</h2>
-				<p>Märkte, Weihnachtsmärkte und Bands, die ich live zeichne – vergangene Termine verschwinden von allein.</p>
-				<div data-termine>
-					<p class="hint">Die aktuellen Termine stehen in meiner <a href="https://www.instagram.com/smileyfoxyportraits">Instagram-Story</a>.</p>
-				</div>
-			</div>
-		</section>
 
 		<!-- ================= PLACES – to add one: copy an <article class="place"> block ================= -->
 		<div class="wrap places">
@@ -208,7 +214,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 				<div>
 					<h2>Weihnachtsmärkte</h2>
 					<ul class="place-facts">
-						<li><strong>Schloss Charlottenburg:</strong> im Pagodenzelt, an ausgewählten Abenden ab 17 Uhr – <a href="#termine">Termine</a></li>
+						<!-- pending Schloss: <li><strong>Schloss Charlottenburg:</strong> im Pagodenzelt, an ausgewählten Abenden ab 17 Uhr – <a href="#termine">Termine</a></li> -->
 						<li><strong>ZK/U Gütermarkt:</strong> Winterweihnachtsedition am So 13.12., Siemensstr. 27 (Moabit)</li>
 					</ul>
 					<p>Ein Porträt als Weihnachtsgeschenk, live gezeichnet, während du Glühwein trinkst.</p>
@@ -335,7 +341,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 					<p><a href="/projects/index.html">Projekte</a></p>
 					<p><a href="/thankyou/index.html">Dankbarkeitswand &amp; Bewertungen</a></p>
 					<p><a href="/where-i-draw/#termine">Nächste Termine</a></p>
-					<p><a href="/where-i-draw/">Wo &amp; wann ich zeichne</a></p>
+					<p><a href="/where-i-draw/">Eventkalender</a></p>
 					<p><a href="/referenzen/">Referenzen</a></p>
 					<p><a href="/about/#faq">Fragen &amp; Antworten (FAQ)</a></p>
 				</div>

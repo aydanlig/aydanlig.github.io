@@ -21,7 +21,7 @@
     var f=document.querySelectorAll('[data-count="followers"]');
     if(f.length){followers(f);setInterval(function(){followers(f)},120000)}
     var ev=document.querySelectorAll('[data-count="events"]');
-    if(ev.length&&window.TERMINE){var td=new Date().toISOString().slice(0,10);var n=window.TERMINE.filter(function(e){return e.date<td}).length;ev.forEach(function(el){set(el,n)})}
+    if(ev.length&&window.TERMINE){var td=new Date().toISOString().slice(0,10);var n=window.TERMINE.filter(function(e){return e.date<td&&!e.cancelled}).length;ev.forEach(function(el){set(el,n)})}
   }
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#sechs-jahre .ib'))e.preventDefault()});
   var box=document.querySelector('.live-counters');

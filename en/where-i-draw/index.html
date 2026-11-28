@@ -9,11 +9,12 @@
 	<script src="/js/consent.js?v=ga1" defer></script>
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js" defer></script>
-	<script src="/js/termine.js?v=20261124b" defer></script>
-	<script src="/js/nav.js?v=20261124b" defer></script>
+	<script src="/js/mini-cal.js?v=20261124" defer></script>
+	<script src="/js/termine.js?v=20261124c" defer></script>
+	<script src="/js/nav.js?v=20261124c" defer></script>
 	<script src="/js/ears.js" defer></script>
 
-	<title>Where & when I draw – Mauerpark Berlin | SmileyFoxyPortraits</title>
+	<title>Event calendar – live portraits in Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
 		content="Live portraits in ink & watercolour: every Saturday 2–10 pm at Mauerpark Berlin next to the photo booth, often on Sundays too. The €1 quick sketch is Saturdays only. Times, places and directions.">
 	<meta name="author" content="Aydan Lig'on">
@@ -47,7 +48,7 @@
 	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
 	<div class="live-bar">
 		<div class="wrap">
-			<a href="/en/where-i-draw/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sat 2–10 pm Mauerpark · Thu Kollwitzplatz market · Christmas markets &amp; gigs</span><span class="live-bar-more">Where &amp; when →</span></a>
+			<a href="/en/where-i-draw/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sat 2–10 pm Mauerpark · Thu Kollwitzplatz market · Christmas markets &amp; gigs</span><span class="live-bar-more">Event calendar →</span></a>
 		</div>
 	</div>
 	<header class="site-header">
@@ -57,7 +58,7 @@
 				<a href="/en/events.html#live-events"><span class="nav-long">Live </span>Events</a>
 				<a href="/en/events.html#kleckerkasten">Kleckerkasten</a>
 				<a href="/en/commission.html"><span class="nav-long">Commission a </span>Portrait</a>
-				<a href="/en/where-i-draw/" class="nav-when">Dates &amp; places</a>
+				<a href="/en/where-i-draw/" class="nav-when">Event calendar</a>
 				<div class="nav-more">
 					<a href="/en/about/">About me</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Show more: dates, references, blog and more"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
@@ -79,10 +80,24 @@
 	<main>
 
 		<!-- ================= INTRO + SCHEDULE AT A GLANCE ================= -->
-		<section class="section" style="padding-bottom:16px">
+		<section class="section" id="termine" style="padding-block:32px 16px">
 			<div class="wrap">
-				<span class="eyebrow">Live outdoors</span>
-				<h1>Where &amp; when I draw</h1>
+				<span class="eyebrow">Live in Berlin</span>
+				<h1>Event calendar</h1>
+				<p class="lead nudge"><strong>Every Saturday 2–10 pm at Mauerpark</strong> – €1 quick sketches. <a href="#jeden-samstag">Times, places &amp; prices ↓</a> · <a href="#kalender">Calendar ↓</a></p>
+				<h2>Upcoming dates</h2>
+				<p>Markets, Christmas markets and bands I draw live – past dates disappear by themselves.</p>
+				<div data-termine>
+					<p class="hint">Current dates are in my <a href="https://www.instagram.com/smileyfoxyportraits">Instagram story</a>.</p>
+				</div>
+				<h2 id="kalender" style="margin-top:1.5em">Calendar</h2>
+				<div data-mini-cal></div>
+			</div>
+		</section>
+		<section class="section" id="jeden-samstag" style="padding-block:24px 16px">
+			<div class="wrap">
+				<span class="eyebrow">Regular spots</span>
+				<h2>Every Saturday &amp; regular spots</h2>
 				<p class="lead">Live portraits: A6/A7 €5, A5 from €15, A4 from €28. Saturdays only at Mauerpark: the A6/A7 quick sketch for €1 – art for everyone. In good weather; pay in cash, by card or with PayPal.</p>
 
 				<div class="schedule-table" role="table" aria-label="Times and places">
@@ -107,8 +122,8 @@
 					<div class="st-row" role="row">
 						<span class="st-day" role="cell">Advent</span>
 						<span class="st-time" role="cell">from 5 pm</span>
-						<span class="st-place" role="cell"><a href="#weihnachtsmarkt">Christmas market at Charlottenburg Palace</a> &amp; ZK/U Gütermarkt · <a href="#termine">dates</a></span>
-						<a class="st-map" role="cell" href="https://maps.google.com/?q=Weihnachtsmarkt+Schloss+Charlottenburg" target="_blank" rel="noopener">Map ↗</a>
+						<span class="st-place" role="cell"><a href="#weihnachtsmarkt">ZK/U Gütermarkt</a> · <a href="#termine">dates</a></span>
+						<a class="st-map" role="cell" href="https://maps.google.com/?q=ZK%2FU+Siemensstra%C3%9Fe+27+Berlin" target="_blank" rel="noopener">Map ↗</a>
 					</div>
 					<div class="st-row" role="row">
 						<span class="st-day" role="cell">Gig nights</span>
@@ -129,15 +144,6 @@
 		</section>
 
 		<!-- ================= UPCOMING DATES – edit the list in js/termine.js ================= -->
-		<section class="section" id="termine" style="padding-block:8px 32px">
-			<div class="wrap">
-				<h2>Upcoming dates</h2>
-				<p>Markets, Christmas markets and bands I draw live – past dates disappear by themselves.</p>
-				<div data-termine>
-					<p class="hint">Current dates are in my <a href="https://www.instagram.com/smileyfoxyportraits">Instagram story</a>.</p>
-				</div>
-			</div>
-		</section>
 
 		<!-- ================= PLACES ================= -->
 		<div class="wrap places">
@@ -205,7 +211,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 				<div>
 					<h2>Christmas markets</h2>
 					<ul class="place-facts">
-						<li><strong>Charlottenburg Palace:</strong> in the pagoda tent, on selected evenings from 5 pm – <a href="#termine">dates</a></li>
+						<!-- pending Schloss: <li><strong>Charlottenburg Palace:</strong> in the pagoda tent, on selected evenings from 5 pm – <a href="#termine">dates</a></li> -->
 						<li><strong>ZK/U Gütermarkt:</strong> winter Christmas edition on Sun 13 Dec, Siemensstr. 27 (Moabit)</li>
 					</ul>
 					<p>A portrait as a Christmas present, drawn live while you sip your mulled wine.</p>
@@ -320,7 +326,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 					<p><a href="/projects/index.html">Projects</a></p>
 					<p><a href="/thankyou/index.html">Gratitude wall &amp; reviews</a></p>
 					<p><a href="/en/where-i-draw/#termine">Upcoming dates</a></p>
-					<p><a href="/en/where-i-draw/">Where &amp; when I draw</a></p>
+					<p><a href="/en/where-i-draw/">Event calendar</a></p>
 					<p><a href="/en/referenzen/">References</a></p>
 					<p><a href="/en/about/#faq">Questions &amp; answers (FAQ)</a></p>
 				</div>

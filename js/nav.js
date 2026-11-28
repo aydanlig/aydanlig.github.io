@@ -126,8 +126,8 @@
 	var DAYS = EN ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 	var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 	var KIND = EN
-		? { markt: "Market", konzert: "Band live", event: "Event" }
-		: { markt: "Markt", konzert: "Band live", event: "Event" };
+		? { markt: "Market", festival: "Festival", konzert: "Band live", event: "Event" }
+		: { markt: "Markt", festival: "Festival", konzert: "Band live", event: "Event" };
 
 	function parts(t) {
 		var p = t.date.split("-");
@@ -162,14 +162,14 @@
 		var info = pick(t, "info");
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + " ↗</a>";
-		return '<li class="termin termin--' + esc(t.kind || "event") + '" id="' + t._id + '">' +
+		return '<li class="termin termin--' + esc(t.kind || "event") + (t.cancelled ? " is-cancelled" : "") + '" id="' + t._id + '">' +
 			'<span class="termin-date"><span class="termin-day">' + esc(p.day) + "</span> " + esc(p.short) +
 			(p.year !== now.getFullYear() ? " " + p.year : "") + "</span>" +
 			'<span class="termin-what"><strong>' + esc(pick(t, "title")) + "</strong>" +
 			'<span class="termin-where">' + (time ? esc(time) + " · " : "") + place + (info ? " · " + esc(info) : "") + (t.links || []).map(function (l) { return ' · <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + " ↗</a>"; }).join("") + "</span>" +
 			(t.date < today && t.img ? '<span class="termin-pics">' + t.img.map(function (n) { return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(EN ? "Drawing from this night" : "Zeichnung von diesem Abend") + '" width="64" height="64" loading="lazy" decoding="async"></a>'; }).join("") + "</span>" : "") +
 			"</span>" +
-			'<span class="termin-kind">' + esc(KIND[t.kind] || KIND.event) + "</span></li>";
+			'<span class="termin-kind">' + esc(t.cancelled ? (EN ? "Cancelled" : "Abgesagt") : (KIND[t.kind] || KIND.event)) + "</span></li>";
 	}
 
 	// sort buttons above the list (date / event / type); a second click flips the order
