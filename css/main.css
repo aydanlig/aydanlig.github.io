@@ -2723,3 +2723,8 @@ img.lb-auto { cursor: zoom-in; }
 	.hero--jd .jd-art { padding-bottom: 84px; }
 	.hero--jd .art-credit { bottom: 70px; }
 }
+
+/* Concert sketches: one subtitled section per concert, all sketches visible (js/concert-sections.js) */
+.concert-more .band-grid { display: block; }
+.concert-more .band-set.cs-section { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 0 0 1.6em; }
+.concert-more .cs-title { grid-column: 1 / -1; margin: 0 0 .1em; font-size: 1.05rem; font-weight: 700; }
