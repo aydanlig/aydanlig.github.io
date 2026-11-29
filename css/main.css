@@ -2709,3 +2709,17 @@ img.lb-auto { cursor: zoom-in; }
 .lightbox figcaption { font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) { :root { --arrow-size: 40px; } }
 @media (prefers-reduced-motion: reduce) { img.lb-auto, .lightbox button, .sc-btn, .sg-prev, .sg-next { transition: none !important; } }
+
+/* Offer gallery arrows: centre on the photo (photo is 8:5 → middle = 31.25% of width), not on photo+caption+tabs */
+.stand-gallery { container-type: inline-size; }
+:root:root:root .stand-gallery .sg-prev, :root:root:root .stand-gallery .sg-next { top: 31.25cqw !important; transform: translateY(-50%) !important; }
+:root:root:root .stand-gallery .sg-prev:active, :root:root:root .stand-gallery .sg-next:active { transform: translateY(-50%) scale(.92) !important; }
+
+/* "Weiter unten" bar: on desktop sit at the bottom of the left art column instead of floating over the offers on the right */
+@media (min-width: 901px) {
+	.hero--jd { position: relative; }
+	:root .hero--jd .page-peek { position: absolute !important; left: clamp(20px, 4vw, 60px); right: auto; bottom: 18px; margin: 0 !important;
+		max-width: calc(50% - clamp(40px, 8vw, 120px)) !important; background: rgba(15, 12, 17, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+	.hero--jd .jd-art { padding-bottom: 84px; }
+	.hero--jd .art-credit { bottom: 70px; }
+}
