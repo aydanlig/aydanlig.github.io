@@ -69,9 +69,9 @@
 
 		function show(i) {
 			index = (i + links.length) % links.length;
-			var a = links[index], thumb = a._thumb || a.querySelector('img');
-			var alt = a.getAttribute('data-alt') || (thumb ? thumb.alt : '');
-			img.src = a.getAttribute('href');
+			var a = links[index], on = a.querySelector('.fade-stack img.on'), thumb = on || a._thumb || a.querySelector('img');
+			var alt = (on ? on.alt : a.getAttribute('data-alt')) || (thumb ? thumb.alt : '');
+			img.src = on ? on.getAttribute('src') : a.getAttribute('href');   // fading tile: open the picture that is showing
 			img.alt = alt;
 			cap.textContent = (a.getAttribute('data-caption') || alt) + (links.length > 1 ? '  (' + (index + 1) + ' / ' + links.length + ')' : '');
 			box.classList.toggle('lb-single', links.length < 2);
