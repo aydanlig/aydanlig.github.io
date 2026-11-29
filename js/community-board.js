@@ -270,8 +270,9 @@
 			message = message.slice(0, 600);
 			status.textContent = "Wird gesendet …";
 
-			try {
-				if (hasDatabase) {
+			var saved = false;
+			if (hasDatabase) {
+				try {
 					await fetchOk(dbUrl + "/rest/v1/board_posts", {
 						method: "POST",
 						headers: Object.assign(supabaseHeaders(dbKey), { "Prefer": "return=minimal" }),
@@ -282,6 +283,11 @@
 							image_data: imageResult.imageData || null
 						})
 					});
+					saved = true;
+				} catch (err) { /* database down: fall back to email below so the post isn't lost */ }
+			}
+			try {
+				if (saved) {
 					// The email is just a heads-up; the post is already saved if this fails
 					notifyByEmail(notifyEmail, boardKey, alias, message, Boolean(imageResult.imageData)).catch(function () { });
 					status.textContent = "Danke! Dein Beitrag erscheint hier, sobald Aydan ihn freigegeben hat.";
