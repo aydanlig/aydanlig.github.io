@@ -152,7 +152,10 @@
 			{
 				input.addEventListener('input', function (e) {
 					if (e.inputType && e.inputType.indexOf('delete') === 0) return;   // let backspace work normally
-					var d = input.value.replace(/\D/g, '').slice(0, 8);
+					// "3.12.2026": a 1-digit day/month the visitor ended with a dot gets a leading 0
+					var p = input.value.split(/\D/);
+					var d = p.map(function (s, i) { return i < 2 && i < p.length - 1 && s.length === 1 ? '0' + s : s; })
+						.join('').slice(0, 8);
 					var out = d.slice(0, 2) + (d.length > 2 ? '.' + d.slice(2, 4) : '') + (d.length > 4 ? '.' + d.slice(4) : '');
 					if (d.length === 2 || d.length === 4) out += '.';
 					input.value = out;
