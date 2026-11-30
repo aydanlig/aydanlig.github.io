@@ -18,7 +18,7 @@
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261130" defer></script>
 	<script src="/js/commission.js" defer></script>
-	<script src="/js/order.js" defer></script>
+	<script src="/js/order.js?v=20261130" defer></script>
 
 	<title>Porträt nach Foto malen lassen – Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
@@ -380,21 +380,21 @@
 								<p class="order-label">Größe</p>
 								<div class="order-choices order-choices--2 order-choices--sizes">
 									<label class="order-card">
-										<input type="radio" name="Größe" value="A5" required>
+										<input type="radio" name="Groesse" value="A5" required>
 										<span class="order-card-body">
 											<strong>A5</strong>
 											<span class="hint">14,8 × 21 cm · 25 €</span>
 										</span>
 									</label>
 									<label class="order-card">
-										<input type="radio" name="Größe" value="A4" checked>
+										<input type="radio" name="Groesse" value="A4" checked>
 										<span class="order-card-body">
 											<strong>A4</strong>
 											<span class="hint">21 × 29,7 cm · 28–50 €</span>
 										</span>
 									</label>
-									<label class="order-card"><input type="radio" name="Größe" value="A3"><span class="order-card-body"><strong>A3</strong><span class="hint">29,7 × 42 cm · 56–100 €</span></span></label>
-									<label class="order-card"><input type="radio" name="Größe" value="A2"><span class="order-card-body"><strong>A2</strong><span class="hint">42 × 59,4 cm · 84–150 €</span></span></label>
+									<label class="order-card"><input type="radio" name="Groesse" value="A3"><span class="order-card-body"><strong>A3</strong><span class="hint">29,7 × 42 cm · 56–100 €</span></span></label>
+									<label class="order-card"><input type="radio" name="Groesse" value="A2"><span class="order-card-body"><strong>A2</strong><span class="hint">42 × 59,4 cm · 84–150 €</span></span></label>
 								</div>
 								<p class="hint">Größer als A2? <a href="#preise">Großformat anfragen →</a></p>
 
@@ -437,7 +437,7 @@
 								<!-- Feeling: free text + quick-pick words (a click adds the word, see /js/commission.js) -->
 								<div class="field order-feel">
 									<label for="o-feel">Welches Gefühl soll dein Bild ausstrahlen? <span class="info" tabindex="0" data-tip="Unsicher beim Stil? Nimm einen und schreib das Gefühl hier rein – passt ein anderer Stil besser, melde ich mich.">?</span></label>
-									<input id="o-feel" name="Gefühl" placeholder="Dein eigenes Gefühl – oder tippe unten eins an">
+									<input id="o-feel" name="Gefuehl" placeholder="Dein eigenes Gefühl – oder tippe unten eins an">
 									<div class="feel-chips" data-feel-chips="o-feel">
 										<button type="button">fröhlich</button>
 										<button type="button">ruhig</button>
@@ -468,7 +468,7 @@
 								</div>
 								<div class="field" data-frame-wish hidden>
 									<label for="o-frame-wish">Deine Wünsche für den Rahmen</label>
-									<textarea id="o-frame-wish" name="Rahmen-Wünsche" rows="2" placeholder="z. B. helles Eichenholz, schmal, mit kleiner Kerbe oben"></textarea>
+									<textarea id="o-frame-wish" name="Rahmen-Wuensche" rows="2" placeholder="z. B. helles Eichenholz, schmal, mit kleiner Kerbe oben"></textarea>
 								</div>
 								<div class="order-pills" data-frame-colours hidden>
 									<span class="order-label">Rahmenfarbe (inklusive):</span>
@@ -484,7 +484,7 @@
 									<label><input type="checkbox" name="Gold" value="Ja (+30 €)" data-extra data-price="30" data-label="Goldtinte / Blattgold"><span><strong>Goldtinte / Blattgold</strong> +30 €</span></label>
 									<label><input type="checkbox" name="Geschenkverpackung" value="Ja (+5 €)" data-extra data-price="5" data-label="Geschenkverpackung"><span><strong>Geschenkverpackung</strong> +5 €</span></label>
 									<label><input type="checkbox" name="Express" value="Ja (+20 €)" data-extra data-price="20" data-label="Expresslieferung (fertig in 3 Tagen)"><span><strong>Expresslieferung</strong> +20 € <span class="hint">fertig in 3 Tagen</span></span></label>
-									<label><input type="checkbox" name="Überarbeitung" value="Ja (+25 €, zurück wenn nicht nötig)" data-extra data-price="25" data-label="+1 Überarbeitung"><span><strong>+1 Überarbeitung</strong> +25 € <span class="info" tabindex="0" data-tip="Du kannst eine Änderung am fertigen Bild wünschen. Brauchst du sie nicht, bekommst du die 25 € zurück.">?</span></span></label>
+									<label><input type="checkbox" name="Ueberarbeitung" value="Ja (+25 €, zurück wenn nicht nötig)" data-extra data-price="25" data-label="+1 Überarbeitung"><span><strong>+1 Überarbeitung</strong> +25 € <span class="info" tabindex="0" data-tip="Du kannst eine Änderung am fertigen Bild wünschen. Brauchst du sie nicht, bekommst du die 25 € zurück.">?</span></span></label>
 									<!-- not in the price: printed on demand, the price depends on the size, so a quote follows by e-mail -->
 									<label><input type="checkbox" name="Leinwand / Druck" value="Ja – bitte Angebot (Größe + Adresse in die Notizen)"><span><strong>Zusätzlich als Leinwand / Druck</strong> <span class="info" tabindex="0" data-tip="Das Angebot kommt separat. Ideal für Fernbeziehungen: Der Druck geht direkt an deinen Lieblingsmenschen.">?</span></span></label>
 									<label class="extra-soon"><input type="checkbox" disabled><span><strong>Schmuck mit deinem Porträt</strong> <span class="hint">– bald</span> <span class="info" tabindex="0" data-tip="Bald kannst du hier aus 6 Schmuckstücken von Partner-Schmuckläden wählen, passend zu deinem Porträt.">?</span><br><span class="hint">Du hast einen Schmuckladen oder kennst einen? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Schmuck-Partnerschaft">Schreib mir →</a></span></span></label>
@@ -585,7 +585,7 @@
 								<div class="form-grid" data-address-fields>
 									<div class="field full">
 										<label for="o-street">Lieferadresse: Straße &amp; Hausnummer *</label>
-										<input id="o-street" name="Straße" autocomplete="street-address" data-needed>
+										<input id="o-street" name="Strasse" autocomplete="street-address" data-needed>
 									</div>
 									<div class="field">
 										<label for="o-zip">PLZ *</label>
@@ -597,7 +597,7 @@
 									</div>
 									<div class="field full">
 										<label for="o-recipient">Empfänger:in, falls nicht du <span class="hint">(z. B. direkt ans Geburtstagskind)</span></label>
-										<input id="o-recipient" name="Empfänger" autocomplete="off">
+										<input id="o-recipient" name="Empfaenger" autocomplete="off">
 									</div>
 								</div>
 
@@ -669,7 +669,7 @@
 								<label><input type="checkbox" data-mirror="Gold"> Goldtinte +30 €</label>
 								<label><input type="checkbox" data-mirror="Geschenkverpackung"> Geschenkverpackung +5 €</label>
 								<label><input type="checkbox" data-mirror="Express"> Express +20 €</label>
-								<label><input type="checkbox" data-mirror="Überarbeitung"> +1 Überarbeitung +25 €</label>
+								<label><input type="checkbox" data-mirror="Ueberarbeitung"> +1 Überarbeitung +25 €</label>
 							</div>
 						</aside>
 					</div>
@@ -721,7 +721,7 @@
 							</div>
 							<div class="field">
 								<label for="l-size">Größe &amp; Stil</label>
-								<select id="l-size" name="Größe und Stil">
+								<select id="l-size" name="Groesse und Stil">
 									<option>A5 – 25 €, jeder Stil</option>
 									<option selected>A4 Tusche – 28 €</option>
 									<option>A4 Aquarell – 40 €</option>

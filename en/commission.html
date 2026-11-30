@@ -17,7 +17,7 @@
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/forms.js?v=20261130" defer></script>
 	<script src="/js/commission.js" defer></script>
-	<script src="/js/order.js" defer></script>
+	<script src="/js/order.js?v=20261130" defer></script>
 
 	<title>Commission a Portrait from Your Photo – Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
@@ -361,21 +361,21 @@
 								<p class="order-label">Size</p>
 								<div class="order-choices order-choices--2 order-choices--sizes">
 									<label class="order-card">
-										<input type="radio" name="Größe" value="A5" required>
+										<input type="radio" name="Groesse" value="A5" required>
 										<span class="order-card-body">
 											<strong>A5</strong>
 											<span class="hint">14.8 × 21 cm · €25</span>
 										</span>
 									</label>
 									<label class="order-card">
-										<input type="radio" name="Größe" value="A4" checked>
+										<input type="radio" name="Groesse" value="A4" checked>
 										<span class="order-card-body">
 											<strong>A4</strong>
 											<span class="hint">21 × 29.7 cm · €28–50</span>
 										</span>
 									</label>
-									<label class="order-card"><input type="radio" name="Größe" value="A3"><span class="order-card-body"><strong>A3</strong><span class="hint">29.7 × 42 cm · €56–100</span></span></label>
-									<label class="order-card"><input type="radio" name="Größe" value="A2"><span class="order-card-body"><strong>A2</strong><span class="hint">42 × 59.4 cm · €84–150</span></span></label>
+									<label class="order-card"><input type="radio" name="Groesse" value="A3"><span class="order-card-body"><strong>A3</strong><span class="hint">29.7 × 42 cm · €56–100</span></span></label>
+									<label class="order-card"><input type="radio" name="Groesse" value="A2"><span class="order-card-body"><strong>A2</strong><span class="hint">42 × 59.4 cm · €84–150</span></span></label>
 								</div>
 								<p class="hint">Bigger than A2? <a href="#preise">Ask for a large format →</a></p>
 
@@ -417,7 +417,7 @@
 
 								<div class="field order-feel">
 									<label for="o-feel">What feeling should your picture have? <span class="info" tabindex="0" data-tip="Unsure about the style? Pick one and write the feeling here – if another style fits better, I'll get in touch.">?</span></label>
-									<input id="o-feel" name="Gefühl" placeholder="Your own feeling – or tap one below">
+									<input id="o-feel" name="Gefuehl" placeholder="Your own feeling – or tap one below">
 									<div class="feel-chips" data-feel-chips="o-feel">
 										<button type="button">cheerful</button>
 										<button type="button">calm</button>
@@ -448,7 +448,7 @@
 								</div>
 								<div class="field" data-frame-wish hidden>
 									<label for="o-frame-wish">Your wishes for the frame</label>
-									<textarea id="o-frame-wish" name="Rahmen-Wünsche" rows="2" placeholder="e.g. light oak, slim, with a small notch at the top"></textarea>
+									<textarea id="o-frame-wish" name="Rahmen-Wuensche" rows="2" placeholder="e.g. light oak, slim, with a small notch at the top"></textarea>
 								</div>
 								<div class="order-pills" data-frame-colours hidden>
 									<span class="order-label">Frame colour (included):</span>
@@ -464,7 +464,7 @@
 									<label><input type="checkbox" name="Gold" value="Ja (+30 €)" data-extra data-price="30" data-label="Gold ink / gold leaf"><span><strong>Gold ink / gold leaf</strong> +€30</span></label>
 									<label><input type="checkbox" name="Geschenkverpackung" value="Ja (+5 €)" data-extra data-price="5" data-label="Gift wrapping"><span><strong>Gift wrapping</strong> +€5</span></label>
 									<label><input type="checkbox" name="Express" value="Ja (+20 €)" data-extra data-price="20" data-label="Express delivery (ready in 3 days)"><span><strong>Express delivery</strong> +€20 <span class="hint">ready in 3 days</span></span></label>
-									<label><input type="checkbox" name="Überarbeitung" value="Ja (+25 €, zurück wenn nicht nötig)" data-extra data-price="25" data-label="+1 revision"><span><strong>+1 revision</strong> +€25 <span class="info" tabindex="0" data-tip="You can ask for one change to the finished picture. If you don't need it, you get the €25 back.">?</span></span></label>
+									<label><input type="checkbox" name="Ueberarbeitung" value="Ja (+25 €, zurück wenn nicht nötig)" data-extra data-price="25" data-label="+1 revision"><span><strong>+1 revision</strong> +€25 <span class="info" tabindex="0" data-tip="You can ask for one change to the finished picture. If you don't need it, you get the €25 back.">?</span></span></label>
 									<!-- not in the price: printed on demand, the price depends on the size, so a quote follows by e-mail -->
 									<label><input type="checkbox" name="Leinwand / Druck" value="Ja – bitte Angebot (Größe + Adresse in die Notizen)"><span><strong>Also as a canvas / print</strong> <span class="info" tabindex="0" data-tip="The quote comes separately. Great for long-distance love: the print goes straight to your favourite person.">?</span></span></label>
 									<label class="extra-soon"><input type="checkbox" disabled><span><strong>Jewellery with your portrait</strong> <span class="hint">– coming soon</span> <span class="info" tabindex="0" data-tip="Soon you can pick from 6 pieces by partner jewellery shops to go with your portrait.">?</span><br><span class="hint">Own a jewellery shop or know one? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Jewellery%20partnership">Email me →</a></span></span></label>
@@ -563,7 +563,7 @@
 								<div class="form-grid" data-address-fields>
 									<div class="field full">
 										<label for="o-street">Delivery address: street &amp; number *</label>
-										<input id="o-street" name="Straße" autocomplete="street-address" data-needed>
+										<input id="o-street" name="Strasse" autocomplete="street-address" data-needed>
 									</div>
 									<div class="field">
 										<label for="o-zip">Postcode *</label>
@@ -575,7 +575,7 @@
 									</div>
 									<div class="field full">
 										<label for="o-recipient">Recipient, if not you <span class="hint">(e.g. straight to the birthday person)</span></label>
-										<input id="o-recipient" name="Empfänger" autocomplete="off">
+										<input id="o-recipient" name="Empfaenger" autocomplete="off">
 									</div>
 								</div>
 
@@ -646,7 +646,7 @@
 								<label><input type="checkbox" data-mirror="Gold"> Gold ink +€30</label>
 								<label><input type="checkbox" data-mirror="Geschenkverpackung"> Gift wrapping +€5</label>
 								<label><input type="checkbox" data-mirror="Express"> Express +€20</label>
-								<label><input type="checkbox" data-mirror="Überarbeitung"> +1 revision +€25</label>
+								<label><input type="checkbox" data-mirror="Ueberarbeitung"> +1 revision +€25</label>
 							</div>
 						</aside>
 					</div>
@@ -699,7 +699,7 @@
 							</div>
 							<div class="field">
 								<label for="l-size">Size &amp; style</label>
-								<select id="l-size" name="Größe und Stil">
+								<select id="l-size" name="Groesse und Stil">
 									<option>A5 – €25, any style</option>
 									<option selected>A4 ink – €28</option>
 									<option>A4 watercolour – €40</option>

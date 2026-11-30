@@ -77,7 +77,7 @@
 
 	/* ---------------- price ---------------- */
 	function state() {
-		var size = (($('[name="Größe"]:checked') || {}).value || '').toLowerCase() || null;   // a5 / a4 / a3 / a2
+		var size = (($('[name="Groesse"]:checked') || {}).value || '').toLowerCase() || null;   // a5 / a4 / a3 / a2
 		var style = $('[name="Stil"]:checked');
 		var lines = [], total = 0;
 		if (!size) return { size: size, ready: false, lines: [], total: 0 };
@@ -254,7 +254,7 @@
 	// "Bestellen" buttons on the price cards pre-pick the size: <a href="#bestellen" data-order-size="A5">
 	$$('[data-order-size]', document).forEach(function (a) {
 		a.addEventListener('click', function () {
-			var r = $('[name="Größe"][value="' + a.getAttribute('data-order-size') + '"]');
+			var r = $('[name="Groesse"][value="' + a.getAttribute('data-order-size') + '"]');
 			if (r) { r.checked = true; go(0); render(); }
 		});
 	});
