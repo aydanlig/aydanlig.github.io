@@ -87,17 +87,32 @@
 		e.preventDefault();
 		var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/').replace('/ajax/ajax/', '/ajax/');
 		var next = data.get('_next');
-		var done = false;
-		var timer = setTimeout(function () { if (!done) { done = true; showFailPopup(); } }, 25000);
-		fetch(url, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-			.then(function (r) { return r.ok ? r.json() : { success: 'false' }; })
-			.then(function (j) {
-				if (done) return; done = true; clearTimeout(timer);
-				if (String(j.success) !== 'true') return showFailPopup();
-				if (next) location.href = next;
-				else { hideWaitPopup(); form.reset(); alert(EN ? 'Thank you – your message has been sent!' : 'Danke – deine Nachricht ist angekommen!'); }
-			})
-			.catch(function () { if (!done) { done = true; clearTimeout(timer); showFailPopup(); } });
+		// formsubmit sometimes answers "Server Error" (e.g. on umlauts): try 1 = as is, try 2 = same data as plain ASCII,
+		// try 3 = the normal (non-AJAX) form post. Only if all fail: the popup with the e-mail address.
+		function ascii(s) {
+			return String(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe')
+				.replace(/Ü/g, 'Ue').replace(/ß/g, 'ss').replace(/[–—]/g, '-').replace(/€/g, 'EUR').replace(/[^\x00-\x7F]/g, '');
+		}
+		function cleaned() {
+			var p = new URLSearchParams();
+			data.forEach(function (v, k) { p.append(ascii(k), ascii(v)); });
+			return p;
+		}
+		function success() {
+			if (next) location.href = next;
+			else { hideWaitPopup(); form.reset(); alert(EN ? 'Thank you – your message has been sent!' : 'Danke – deine Nachricht ist angekommen!'); }
+		}
+		function attempt(n) {
+			if (n === 3) { setTimeout(function () { if (document.getElementById('wait-popup')) showFailPopup(); }, 45000); return HTMLFormElement.prototype.submit.call(form); }
+			var done = false;
+			var fail = function () { if (done) return; done = true; clearTimeout(timer); setTimeout(function () { attempt(n + 1); }, 1500); };
+			var timer = setTimeout(fail, 20000);
+			fetch(url, { method: 'POST', body: n === 1 ? data : cleaned(), headers: { 'Accept': 'application/json' } })
+				.then(function (r) { return r.ok ? r.json() : { success: 'false' }; })
+				.then(function (j) { if (done) return; if (String(j.success) !== 'true') return fail(); done = true; clearTimeout(timer); success(); })
+				.catch(fail);
+		}
+		attempt(1);
 	});
 	// Coming back with the browser's back button: remove the popup again
 	window.addEventListener('pageshow', hideWaitPopup);
