@@ -106,7 +106,7 @@
 			if (n === 3) { setTimeout(function () { if (document.getElementById('wait-popup')) showFailPopup(); }, 45000); return HTMLFormElement.prototype.submit.call(form); }
 			var done = false;
 			var fail = function () { if (done) return; done = true; clearTimeout(timer); setTimeout(function () { attempt(n + 1); }, 1500); };
-			var timer = setTimeout(fail, 20000);
+			var timer = setTimeout(fail, 60000);   // formsubmit can take ~30-60 s; shorter = duplicate sends
 			fetch(url, { method: 'POST', body: n === 1 ? data : cleaned(), headers: { 'Accept': 'application/json' } })
 				.then(function (r) { return r.ok ? r.json() : { success: 'false' }; })
 				.then(function (j) { if (done) return; if (String(j.success) !== 'true') return fail(); done = true; clearTimeout(timer); success(); })
