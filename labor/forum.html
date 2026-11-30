@@ -36,7 +36,6 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261129c">
 	<script src="/js/forms.js?v=20261108" defer></script>
-	<script src="/js/forum.js" defer></script>
 </head>
 
 <body>
@@ -94,33 +93,40 @@
 						<li>Keine Werbung und kein Spam.</li>
 						<li>Keine persönlichen Daten anderer Menschen posten.</li>
 						<li>Tipps zu Genehmigungen sind Erfahrungswerte, keine Rechtsberatung.</li>
-						<li>Jeder Beitrag kann gemeldet werden. Nach 3 Meldungen wird er automatisch ausgeblendet und von mir geprüft.</li>
+						<li>Ich lese jeden Beitrag, bevor ich ihn teile.</li>
 					</ul>
 					<p class="hint">Rechtswidrige Inhalte bitte zusätzlich an <a href="mailto:aydan@smileyfoxyportraits.com?subject=Forum%20Meldung">aydan@smileyfoxyportraits.com</a> melden.</p>
 				</details>
 			</div>
 		</section>
 
-		<!-- FORUM: loaded from Supabase (see setup/supabase-labor.md) -->
-		<section class="section" style="padding-top:0" data-forum
-			data-supabase-url="https://qhvjvalycyqxxyxgecal.supabase.co"
-			data-supabase-key="sb_publishable_F1hnVQPC4g68vXrEsCyBUA_rxOxfZow">
+		<!-- FORUM: topics are emailed to Aydan via formsubmit.co (no database to go offline) -->
+		<section class="section" style="padding-top:0">
 			<div class="wrap prose">
 				<div class="community-board">
 					<h2 style="margin-top:0">Neues Thema starten</h2>
-					<form class="thread-form" data-new-thread>
-						<!-- invisible spam trap: humans leave it empty, bots fill it -->
-						<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-						<select name="category" aria-label="Kategorie"></select>
-						<input name="title" required minlength="3" maxlength="120" placeholder="Titel" aria-label="Titel">
-						<textarea name="body" required maxlength="4000" placeholder="Worum geht's?" aria-label="Text"></textarea>
-						<input name="author" required maxlength="40" placeholder="Name oder Künstlername" aria-label="Name oder Künstlername">
-						<button class="btn" type="submit">Veröffentlichen</button>
-						<p class="community-status" data-forum-status aria-live="polite"></p>
+					<p class="community-hint">Dein Thema kommt direkt bei mir an. Ich sammle die Beiträge und teile die besten mit der Community.</p>
+					<form class="thread-form" action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+						<input type="hidden" name="_subject" value="Neues Forum-Thema">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/danke.html">
+						<input type="hidden" name="_captcha" value="false">
+						<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+						<select name="Kategorie" aria-label="Kategorie">
+							<option>Spots &amp; Genehmigungen</option>
+							<option>Material &amp; Technik</option>
+							<option>Kooperationen</option>
+							<option>Events &amp; Märkte</option>
+							<option>Feedback zu Arbeiten</option>
+							<option>Off-Topic</option>
+						</select>
+						<input name="Titel" required minlength="3" maxlength="120" placeholder="Titel" aria-label="Titel">
+						<textarea name="Text" required maxlength="4000" placeholder="Worum geht's?" aria-label="Text"></textarea>
+						<input name="Name" required maxlength="40" placeholder="Name oder Künstlername" aria-label="Name oder Künstlername">
+						<input name="email" type="email" placeholder="E-Mail (optional, für Antworten)" aria-label="E-Mail (optional)">
+						<button class="btn" type="submit">Absenden</button>
 					</form>
 				</div>
-				<div class="forum-bar" data-categories></div>
-				<div class="threads" data-threads><p class="community-empty">Forum wird geladen …</p></div>
 			</div>
 		</section>
 
