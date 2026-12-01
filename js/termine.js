@@ -46,6 +46,20 @@ window.TERMINE = [
 	{ date: "2027-03-11", kind: "konzert", title: "Death By Horse live gezeichnet", title_en: "Drawing Death By Horse live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", links: [["Bandcamp", "https://deathbyhorse.bandcamp.com/"]], map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" }
 ];
 
+/* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead. */
+(function () {
+	var booked = {};
+	window.TERMINE.forEach(function (t) { if (!t.cancelled) booked[t.date] = 1; });
+	var d = new Date(); d.setHours(12, 0, 0, 0);
+	d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+	for (var i = 0; i < 53; i++, d.setDate(d.getDate() + 7)) {
+		var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+		if (booked[iso]) continue;
+		window.TERMINE.push({ date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
+	}
+	window.TERMINE.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+})();
+
 /* TODAY BANNER – slim rainbow strip at the top of the page when a date above is today (Berlin time). Never blocks the page; × hides it for this visit. */
 (function () {
 	var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
