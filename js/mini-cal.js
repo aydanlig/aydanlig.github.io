@@ -2,7 +2,7 @@
    mini-cal.js – small month calendar on the homepage (#termine)
    Starts blurred; a button unfolds it. Days with a date from js/termine.js
    are marked; hovering or clicking a day shows a short snippet.
-   Saturdays = Mauerpark (weekly). HTML: <div data-mini-cal></div>
+   Saturdays (Mauerpark) are not marked – too many. HTML: <div data-mini-cal></div>
    ========================================================= */
 (function () {
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
@@ -49,8 +49,7 @@
 				if (past) cls += ' is-past';
 				if (+d === +today) cls += ' is-today';
 				if (byDay[k]) cls += past ? ' is-done' + (byDay[k].some(function (t) { return t.img && t.img.length; }) ? ' has-img' : '') : ' has-event';
-				else if (!past && d.getDay() === 6) cls += ' is-sat';
-				var hit = byDay[k] || (!past && d.getDay() === 6);
+				var hit = byDay[k];
 				html += hit ? '<button type="button" class="' + cls + '" data-day="' + k + '">' + d.getDate() + '</button>'
 					: '<span class="' + cls + '">' + d.getDate() + '</span>';
 				d.setDate(d.getDate() + 1);
@@ -73,7 +72,7 @@
 				return '<li>' + (pics ? '<span class="mc-pics">' + pics + '</span>' : '') + '<strong>' + esc(title) + '</strong><br>' + esc(place) + (time ? ' · ' + esc(time) : '') +
 					(t.map ? ' · <a href="' + esc(t.map) + '" target="_blank" rel="noopener">Map ↗</a>' : '') + '</li>';
 			});
-			if (!items.length || (d.getDay() === 6 && d >= today)) items.push('<li>' + esc(T.sat) + '</li>');
+			if (!items.length) items.push('<li>' + esc(T.sat) + '</li>');
 			snip.innerHTML = '<span class="mc-snip-date">' + head + '</span><ul>' + items.join('') + '</ul>';
 			box.querySelectorAll('.mc-day.is-active').forEach(function (b) { b.classList.remove('is-active'); });
 			var b = box.querySelector('[data-day="' + k + '"]'); if (b) b.classList.add('is-active');
