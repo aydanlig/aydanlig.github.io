@@ -14,7 +14,7 @@
    nav.js – header extras on every page
    1. "Über mich ▾" dropdown: opens on hover (desktop) and on tap of the arrow (phone)
    2. Thin bar above the header: fills in the next appearance from js/termine.js
-   3. Lists with data-termine: renders the upcoming appearances (about + where-i-draw)
+   3. Lists with data-termine: renders the upcoming appearances (about + eventkalender)
    ========================================================= */
 (function () {
 	var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
@@ -154,7 +154,7 @@
 		var run = el.querySelector(".tk-run");
 		requestAnimationFrame(function () { run.style.animationDuration = Math.max(20, run.scrollWidth / 2 / 35) + "s"; });
 		var a = el.closest("a");
-		if (a) a.setAttribute("href", (EN ? "/en/where-i-draw/#" : "/where-i-draw/#") + next._id);
+		if (a) a.setAttribute("href", (EN ? "/en/event-calendar/#" : "/eventkalender/#") + next._id);
 	});
 	function row(t) {
 		var p = parts(t);
@@ -203,7 +203,7 @@
 				'<ol class="termin-rows">' + past.map(row).join("") + "</ol></details>";
 		}
 		if (upcoming.length > limit) {
-			html += '<p class="hint"><a href="' + (EN ? "/en/where-i-draw/#termine" : "/where-i-draw/#termine") + '">' +
+			html += '<p class="hint"><a href="' + (EN ? "/en/event-calendar/#termine" : "/eventkalender/#termine") + '">' +
 				(EN ? "All " + upcoming.length + " dates →" : "Alle " + upcoming.length + " Events →") + "</a></p>";
 		}
 		box.innerHTML = html;

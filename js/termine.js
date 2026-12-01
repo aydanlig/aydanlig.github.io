@@ -4,7 +4,7 @@
 
    Shown automatically on:
    - the thin bar above the header on every page ("Nächster Termin")
-   - /about/#termine and /where-i-draw/#termine (+ the English pages)
+   - /about/#termine and /eventkalender/#termine (+ the English pages)
    Past dates leave the upcoming list by themselves the day after – no need to delete them.
 
    TO ADD ONE: copy a line { … }, change it, keep the comma at the end.

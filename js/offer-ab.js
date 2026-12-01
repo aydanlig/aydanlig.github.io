@@ -1,4 +1,4 @@
-/* A/B test of the offer carousel buttons (homepage + where-i-draw, DE/EN).
+/* A/B test of the offer carousel buttons (homepage + eventkalender, DE/EN).
    A = thumbnail grid on desktop, B = small chips everywhere. Phones always see chips.
    Variant is random, kept per visitor (localStorage). GA events (only after consent):
      offer_ab_view   {variant}           carousel shown

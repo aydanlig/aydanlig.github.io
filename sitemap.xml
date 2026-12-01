@@ -55,19 +55,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://smileyfoxyportraits.com/where-i-draw/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/where-i-draw/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/where-i-draw/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/where-i-draw/"/>
+    <loc>https://smileyfoxyportraits.com/eventkalender/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/eventkalender/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/event-calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/eventkalender/"/>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://smileyfoxyportraits.com/en/where-i-draw/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/where-i-draw/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/where-i-draw/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/where-i-draw/"/>
+    <loc>https://smileyfoxyportraits.com/en/event-calendar/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/eventkalender/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/event-calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/eventkalender/"/>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

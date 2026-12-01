@@ -237,7 +237,7 @@ p { margin: 0 0 1em; }
 }
 .quote p { font-family: var(--font-head); font-size: 1.1rem; }
 .quote cite { font-style: normal; font-size: 0.9rem; color: var(--ink-soft); }
-/* Two testimonial cards with a photo on top (homepage + where-i-draw) */
+/* Two testimonial cards with a photo on top (homepage + eventkalender) */
 .quote-grid--2 { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin: 0 auto; text-align: left; }
 .quote .ph, .quote .ph-img { margin-bottom: 16px; }
 
@@ -385,7 +385,7 @@ body.silly-spinning { transform: rotate(360deg); }
 .spinning-smiley { display: inline-block; cursor: pointer; transform-origin: 50% 50%; line-height: 1; }
 .spinning-smiley::before { content: ":D"; font-weight: 800; color: var(--fox); }
 
-/* ---------- "Wo & wann" page (where-i-draw) ----------
+/* ---------- "Wo & wann" page (eventkalender) ----------
    Layout idea from akzynth.com/events: list of places -> each place gets
    text, 3 photos and an opening-times box. */
 .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.2em; }
@@ -1704,7 +1704,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 	.main-nav .nav-more-menu a { font-size: 0.95rem; padding: 10px 12px; }
 }
 
-/* Upcoming dates list (about + where-i-draw) */
+/* Upcoming dates list (about + eventkalender) */
 .termin-rows { list-style: none; margin: 1em 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
 .termin { display: grid; grid-template-columns: 96px 1fr auto; gap: 4px 16px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
 .termin:first-child { border-top: 0; background: var(--tint, #FFF1EA); }

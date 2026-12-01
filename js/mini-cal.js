@@ -10,12 +10,12 @@
 		open: 'Show calendar', close: 'Hide calendar', hint: 'Hover over or tap a marked day',
 		days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
 		months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-		sat: 'Mauerpark · 2–10 pm, next to the photo booth · €1 sketches', more: 'All dates & places →', link: '/en/where-i-draw/'
+		sat: 'Mauerpark · 2–10 pm, next to the photo booth · €1 sketches', more: 'All dates & places →', link: '/en/event-calendar/'
 	} : {
 		open: 'Kalender ausklappen', close: 'Kalender einklappen', hint: 'Fahr über einen markierten Tag oder tipp ihn an',
 		days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
 		months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-		sat: 'Mauerpark · 14–22 Uhr, neben dem Photoautomaten · 1-€-Skizzen', more: 'Alle Orte & Zeiten →', link: '/where-i-draw/'
+		sat: 'Mauerpark · 14–22 Uhr, neben dem Photoautomaten · 1-€-Skizzen', more: 'Alle Orte & Zeiten →', link: '/eventkalender/'
 	};
 	function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 	function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
