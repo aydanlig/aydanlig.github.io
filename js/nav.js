@@ -119,7 +119,8 @@
 	var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
 	list.forEach(function (t, i) { t._id = "termin-" + t.date + "-" + i; });   // anchor for links straight to one date
 	var byDate = function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; };
-	var upcoming = list.filter(function (t) { return t.date >= today; }).sort(byDate);
+	var mauerSeen = false; // Mauerpark repeats every Saturday – show only the next one
+	var upcoming = list.filter(function (t) { if (t.date < today) return false; if (!t.mauer) return true; if (mauerSeen) return false; return (mauerSeen = true); }).sort(byDate);
 	// done dates move to "Vergangene Events" by themselves (newest first)
 	var past = list.filter(function (t) { return t.date < today; }).sort(byDate).reverse();
 

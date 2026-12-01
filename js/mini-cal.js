@@ -26,6 +26,7 @@
 		var today = new Date(); today.setHours(0, 0, 0, 0);
 		var byDay = {}, last = today;
 		(window.TERMINE || []).forEach(function (t) {
+			if (t.mauer) return; // weekly Saturdays: light tint below, not a full mark
 			var d = new Date(t.date + 'T00:00:00');
 			(byDay[t.date] = byDay[t.date] || []).push(t);
 			if (d > last) last = d;
