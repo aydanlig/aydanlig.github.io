@@ -87,7 +87,7 @@
 		e.preventDefault();
 		var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/').replace('/ajax/ajax/', '/ajax/');
 		var next = data.get('_next');
-		// formsubmit sometimes answers "Server Error" (e.g. on umlauts): try 1 = as is, try 2 = same data as plain ASCII,
+		// formsubmit sometimes answers "Server Error" (e.g. on umlauts): try 1 = as JSON, try 2 = same data as plain ASCII,
 		// try 3 = the normal (non-AJAX) form post. Only if all fail: the popup with the e-mail address.
 		function ascii(s) {
 			return String(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe')
@@ -98,6 +98,12 @@
 			data.forEach(function (v, k) { p.append(ascii(k), ascii(v)); });
 			return p;
 		}
+		// formsubmit answers "Server Error" on multipart data with umlauts/€ in the values, but takes the same data fine as JSON
+		function json() {
+			var o = {};
+			data.forEach(function (v, k) { o[k] = k in o ? o[k] + ', ' + v : v; });
+			return JSON.stringify(o);
+		}
 		function success() {
 			if (next) location.href = next;
 			else { hideWaitPopup(); form.reset(); alert(EN ? 'Thank you – your message has been sent!' : 'Danke – deine Nachricht ist angekommen!'); }
@@ -107,7 +113,9 @@
 			var done = false;
 			var fail = function () { if (done) return; done = true; clearTimeout(timer); setTimeout(function () { attempt(n + 1); }, 1500); };
 			var timer = setTimeout(fail, 60000);   // formsubmit can take ~30-60 s; shorter = duplicate sends
-			fetch(url, { method: 'POST', body: n === 1 ? data : cleaned(), headers: { 'Accept': 'application/json' } })
+			fetch(url, n === 1
+				? { method: 'POST', body: json(), headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' } }
+				: { method: 'POST', body: cleaned(), headers: { 'Accept': 'application/json' } })
 				.then(function (r) { return r.ok ? r.json() : { success: 'false' }; })
 				.then(function (j) { if (done) return; if (String(j.success) !== 'true') return fail(); done = true; clearTimeout(timer); success(); })
 				.catch(fail);
