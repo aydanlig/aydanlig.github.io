@@ -1,3 +1,11 @@
 .DS_STORE
 # Outreach PDFs contain private contact info (phone) - never publish
 outreach/
+
+# local, not for the website
+.claude/
+Marktanfrage_Wilhelmsmarkt_SmileyFoxyPortraits.pdf
+wilhelmsmarkt/
+dl/Anmeldung.pdf
+photos/stand-smileyfoxyportraits.jpg
+photos/stand-mauerpark.jpg

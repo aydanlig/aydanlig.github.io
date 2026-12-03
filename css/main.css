@@ -343,7 +343,7 @@ p { margin: 0 0 1em; }
 /* Small line under the price cards */
 .price-note { text-align: center; font-size: 0.9rem; color: var(--ink-soft); margin-top: 1.5em; }
 
-/* Crossed-out regular price, e.g. <s>1.500 €</s> */
+/* Crossed-out regular price, e.g. <s>1500 €</s> */
 .price s { color: var(--ink-soft); font-size: 0.7em; margin-right: 6px; }
 
 /* Payment page (bezahlen.html) */
@@ -2671,6 +2671,13 @@ html[lang^="en"] .termin.is-cancelled .termin-date::after { content: " · cancel
 .termin.is-cancelled > :not(.termin-date):not(.termin-kind) { text-decoration: line-through; opacity: .6; }
 .termin.is-cancelled .termin-date::after { content: none; }
 :root .termin.termin.is-cancelled .termin-kind, :root.theme-dark .termin.is-cancelled .termin-kind { background: #D70015; border-color: #D70015; color: #fff; text-decoration: none; }
+
+/* Pending dates (applied/asked, not confirmed yet): set pending: true in js/termine.js */
+.termin.is-pending > :not(.termin-kind) { opacity: .75; }
+:root .termin.termin.is-pending .termin-kind, :root.theme-dark .termin.is-pending .termin-kind { background: transparent; border: 1px dashed #B26A00; color: #B26A00; }
+:root.theme-dark .termin.is-pending .termin-kind { border-color: #FFB340; color: #FFB340; }
+.t-pending { font-style: normal; font-size: .78em; padding: 1px 6px; border: 1px dashed #B26A00; border-radius: 999px; color: #B26A00; white-space: nowrap; }
+:root.theme-dark .t-pending { border-color: #FFB340; color: #FFB340; }
 
 /* ===== Unified image arrows + zoom (29.11.2026) =====
    One look for every image arrow on the site: lightbox (.lb-prev/.lb-next), homepage stand
