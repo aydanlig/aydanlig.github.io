@@ -11,12 +11,12 @@
 	var sum = parseFloat(q.get('sum'));
 	if (!(sum > 0 && sum < 5000)) sum = null;
 
-	var money = function (n) { return EN ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €'; };
+	var money = function (n) { return EN ? '€' + (n % 1 ? n.toFixed(2) : String(n)) : (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)) + ' €'; };
 	document.querySelectorAll('[data-order-nr]').forEach(function (el) { if (nr) el.textContent = nr; });
 	document.querySelectorAll('[data-order-nr-plain]').forEach(function (el) { el.textContent = nr ? '(' + nr + ')' : ''; });
 	document.querySelectorAll('[data-order-sum]').forEach(function (el) { if (sum) el.textContent = money(sum); });
 
-	// payment plan (20 % / 50 % upfront): ?part=2&of=3&total=40.00 → "Teil 2 von 3 · Gesamtpreis 40,00 €"
+	// payment plan (20 % / 50 % upfront): ?part=2&of=3&total=40.00 → "Teil 2 von 3 · Gesamtpreis 40 €"
 	var part = parseInt(q.get('part'), 10), of = parseInt(q.get('of'), 10), total = parseFloat(q.get('total'));
 	var hasPart = part > 0 && of > 1 && part <= of && of <= 3;
 	if (hasPart) {

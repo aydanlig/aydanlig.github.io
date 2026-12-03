@@ -173,7 +173,7 @@
 				? { copied: ' € kopiert – im nächsten Fenster einfach ins Betragsfeld einfügen.', a6: 'A6/A7\u00a0·\u00a0' }
 				: { copied: ' copied – just paste it into the amount field on the next screen.', a6: 'A6/A7\u00a0·\u00a0' };
 			function eur(n) {
-				var v = n.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+				var v = n.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: false });
 				return LANG === 'de' ? v + '\u00a0€' : '€' + v;
 			}
 			var sum = document.getElementById('pay-sum'), hint = document.getElementById('pay-sum-hint');

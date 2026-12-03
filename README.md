@@ -15,3 +15,11 @@ Statische Seite, gehostet über GitHub Pages.
   (z. B. flatpickr in `js/vendor/` und `css/vendor/`: MIT-Lizenz).
 
 Anfragen: [aydan@smileyfoxyportraits.com](mailto:aydan@smileyfoxyportraits.com)
+
+## Preis-Regel: kurze Preise verkaufen besser
+
+Längere Preise wirken teurer und verkaufen weniger. Deshalb überall auf der Seite:
+
+- **Kein Tausenderpunkt:** `1000 €`, nicht `1.000 €` (englisch: `€1000`, nicht `€1,000`).
+- **Kein `,00`:** `40 €`, nicht `40,00 €`. Nachkommastellen nur, wenn es wirklich Cent gibt (z. B. Versand `4,90 €`).
+- Die Preis-Skripte (`js/order.js`, `js/bestellt.js`, `js/pay-summary.js`, `js/auction.js`, `bezahlen.html`, `labor/edition.html`, `labor/berlin-prints.html`) halten sich automatisch daran.

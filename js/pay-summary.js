@@ -7,7 +7,7 @@
 (function () {
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
 	function eur(n) {
-		var v = n.toLocaleString(EN ? 'en-GB' : 'de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+		var v = n.toLocaleString(EN ? 'en-GB' : 'de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: false });
 		return EN ? '€' + v : v + ' €';
 	}
 	function num(s) { return parseFloat(String(s).replace(',', '.')) || 0; }

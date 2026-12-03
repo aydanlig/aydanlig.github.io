@@ -28,7 +28,7 @@
 	}
 
 	function euro(value) {
-		return Number(value).toLocaleString(LOC, { style: 'currency', currency: 'EUR' });
+		return Number(value).toLocaleString(LOC, { style: 'currency', currency: 'EUR', minimumFractionDigits: Number(value) % 1 ? 2 : 0, useGrouping: false });
 	}
 
 	function shortTime(ts) {

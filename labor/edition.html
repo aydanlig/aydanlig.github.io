@@ -231,7 +231,7 @@
 				var qty = Math.max(1, parseInt(form.querySelector('#e-qty').value, 10) || 1);
 				var ship = parseFloat(form.querySelector('#e-delivery').selectedOptions[0].getAttribute('data-price')) || 0;
 				var sum = qty * parseFloat(ed.getAttribute('data-price')) + ship;
-				out.textContent = sum.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+				out.textContent = sum.toLocaleString('de-DE', { minimumFractionDigits: sum % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: false }) + ' €';
 				form.querySelector('[data-sum-field]').value = out.textContent;
 			}
 			form.addEventListener('change', update);

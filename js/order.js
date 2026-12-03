@@ -44,7 +44,7 @@
 				'and before I send the portrait, a photo of the finished piece. ' +
 				'Questions? Just reply to this e-mail.\n\nAydan · SmileyFoxyPortraits';
 		},
-		thanks: '/en/bestellt.html', money: function (n) { return '€' + n.toFixed(2); }
+		thanks: '/en/bestellt.html', money: function (n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
 	} : {
 		next: 'Weiter', back: 'Zurück', step: 'Schritt', of: 'von',
 		finishQ: 'Erst fertig bestellen?', finishText: 'Du hast schon angefangen, dein Porträt zu bestellen. Deine Angaben bleiben hier auf der Seite stehen.', finishYes: 'Ja, zurück zur Bestellung', finishLater: 'Später',
@@ -68,7 +68,7 @@
 				'Fragen? Antworte einfach auf diese E-Mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/bestellt.html',
-		money: function (n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+		money: function (n) { return (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)) + ' €'; }
 	};
 
 	var $ = function (sel, root) { return (root || form).querySelector(sel); };

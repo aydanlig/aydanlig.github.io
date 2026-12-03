@@ -274,7 +274,7 @@
 					var price = parseFloat(art.getAttribute('data-prices').split(',')[form.querySelector('#p-size').selectedIndex]);
 					var qty = Math.max(1, parseInt(form.querySelector('#p-qty').value, 10) || 1);
 					var ship = parseFloat(form.querySelector('#p-delivery').selectedOptions[0].getAttribute('data-price')) || 0;
-					out.textContent = (qty * price + ship).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+					out.textContent = (qty * price + ship).toLocaleString('de-DE', { minimumFractionDigits: (qty * price + ship) % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: false }) + ' €';
 					form.querySelector('[data-sum-field]').value = out.textContent;
 				}
 				form.addEventListener('change', update);
