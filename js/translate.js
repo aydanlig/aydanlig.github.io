@@ -20,6 +20,10 @@
 		'/bezahlen.html', '/referenzen/', '/hallo/', '/danke.html', '/spenden/'];
 
 	function clean(path) { return path.replace(/index\.html$/, ''); }
+	// Pages whose German and English paths differ (German path → English path, without /en)
+	var RENAMED = { '/eventkalender/': '/event-calendar/' };
+	function toEN(p) { return RENAMED[p] || p; }
+	function toDE(p) { for (var k in RENAMED) if (RENAMED[k] === p) return k; return p; }
 
 	document.addEventListener('DOMContentLoaded', function () {
 		var onTranslatedPage = location.hostname.indexOf('translate.goog') !== -1;
@@ -29,7 +33,7 @@
 		document.querySelectorAll('[data-translate]').forEach(function (link) {
 			if (onEnglishPage) {
 				// English page -> the same page in German
-				link.href = clean(path.replace(/^\/en/, '') || '/');
+				link.href = toDE(clean(path.replace(/^\/en/, '') || '/'));
 				link.textContent = 'DE';
 				link.title = 'Deutsche Version dieser Seite';
 				link.setAttribute('lang', 'de');
@@ -41,7 +45,7 @@
 				link.setAttribute('lang', 'de');
 			} else if (EN_PAGES.indexOf(path) !== -1) {
 				// German page with a real English version: forms work there too
-				link.href = '/en' + path;
+				link.href = '/en' + toEN(path);
 				link.title = 'English version of this page';
 			} else {
 				// No English version yet: Google Translate – without the #section (e.g. #kleckerkasten from the menu), so it opens at the top

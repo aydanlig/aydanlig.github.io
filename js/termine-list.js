@@ -17,7 +17,7 @@
 		var time = en ? t.time_en : t.time;
 		var li = document.createElement('li');
 		li.innerHTML = '<span class="t-date">' + day + '</span><span class="t-what"><strong>' + esc(place) + '</strong> · ' +
-			esc(en ? (t.title_en || t.title) : t.title) + (time ? ', ' + esc(time) : '') + '</span>';
+			esc(en ? (t.title_en || t.title) : t.title) + (time ? ', ' + esc(time) : '') + (t.pending ? ' <em class="t-pending">' + (en ? 'pending' : 'angefragt') + '</em>' : '') + '</span>';
 		if (i >= 10) li.className = 't-extra';
 		else if (i >= 8) li.className = 't-fade';
 		ul.appendChild(li);
