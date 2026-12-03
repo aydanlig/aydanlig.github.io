@@ -638,7 +638,28 @@
 									<label class="order-card"><input type="radio" name="Zahlungsweise" value="50 % vorab, Rest nach der Linework" data-share="50"><span class="order-card-body"><strong>50 % vorab</strong><span class="hint">Du siehst die fertige Linework (Tusche-Linien) und zahlst dann den Rest.</span><span class="order-plan-amount" data-plan-amount></span></span></label>
 									<label class="order-card"><input type="radio" name="Zahlungsweise" value="20 % vorab, 30 % nach der Skizze, Rest nach der Linework" data-share="20"><span class="order-card-body"><strong>20 % vorab</strong><span class="hint">Du siehst erst die Skizze, dann die Linework, und zahlst jeweils den nächsten Teil.</span><span class="order-plan-amount" data-plan-amount></span></span></label>
 								</div>
-								<ol class="order-after">
+								<!-- WHERE DID YOU FIND ME (optional) – shows up as "Quelle" in the e-mail -->
+							<div class="field opt full">
+								<label for="o-source">Wie hast du von mir erfahren? <small>(optional)</small></label>
+								<select id="o-source" name="Quelle">
+									<option value="">Bitte wählen</option>
+										<option>Mauerpark / an meinem Stand</option>
+										<option>Kunst- oder Weihnachtsmarkt</option>
+										<option>Konzert (Live-Skizze)</option>
+										<option>Event oder Firmenfeier, bei dem ich gezeichnet habe</option>
+										<option>Persönlich getroffen (z. B. in der Bahn)</option>
+										<option>Visitenkarte / Gutscheinkarte</option>
+										<option>Empfehlung von Freund:in oder Familie</option>
+										<option>Instagram</option>
+										<option>YouTube</option>
+										<option>Google Maps</option>
+										<option>Google-Suche</option>
+										<option>Substack / Newsletter</option>
+										<option>Sonstiges</option>
+								</select>
+								<input type="text" name="Quelle-Details" aria-label="Wer oder wo genau? z. B. Empfehlung von Anna, Name des Markts" placeholder="Wer oder wo genau? z. B. Empfehlung von Anna, Name des Markts" style="margin-top:6px">
+							</div>
+							<ol class="order-after">
 									<li><strong>Bestellen</strong> – du bekommst sofort eine Bestätigung per E-Mail.</li>
 									<li><strong>Bezahlen</strong> – deine (erste) Zahlung direkt im nächsten Schritt mit PayPal oder Karte.</li>
 									<li><strong>Ich male</strong> – bei 20 % / 50 % bekommst du ein Foto von Skizze bzw. Linework mit dem Link für den nächsten Teil, und vor dem Versand ein Foto vom fertigen Bild.</li>
@@ -732,6 +753,27 @@
 							<div class="field">
 								<label for="l-people">Wie viele Personen?</label>
 								<input id="l-people" type="number" name="Personen" min="1" value="1">
+							</div>
+							<!-- WHERE DID YOU FIND ME (optional) – shows up as "Quelle" in the e-mail -->
+							<div class="field opt full">
+								<label for="l-source">Wie hast du von mir erfahren? <small>(optional)</small></label>
+								<select id="l-source" name="Quelle">
+									<option value="">Bitte wählen</option>
+										<option>Mauerpark / an meinem Stand</option>
+										<option>Kunst- oder Weihnachtsmarkt</option>
+										<option>Konzert (Live-Skizze)</option>
+										<option>Event oder Firmenfeier, bei dem ich gezeichnet habe</option>
+										<option>Persönlich getroffen (z. B. in der Bahn)</option>
+										<option>Visitenkarte / Gutscheinkarte</option>
+										<option>Empfehlung von Freund:in oder Familie</option>
+										<option>Instagram</option>
+										<option>YouTube</option>
+										<option>Google Maps</option>
+										<option>Google-Suche</option>
+										<option>Substack / Newsletter</option>
+										<option>Sonstiges</option>
+								</select>
+								<input type="text" name="Quelle-Details" aria-label="Wer oder wo genau? z. B. Empfehlung von Anna, Name des Markts" placeholder="Wer oder wo genau? z. B. Empfehlung von Anna, Name des Markts" style="margin-top:6px">
 							</div>
 							<div class="field full">
 								<label for="l-notes">Anlass, Gefühl fürs Bild <span class="hint">(optional)</span></label>

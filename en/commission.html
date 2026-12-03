@@ -616,7 +616,28 @@
 									<label class="order-card"><input type="radio" name="Zahlungsweise" value="50 % vorab, Rest nach der Linework" data-share="50"><span class="order-card-body"><strong>50 % upfront</strong><span class="hint">You see the finished linework (ink lines), then pay the rest.</span><span class="order-plan-amount" data-plan-amount></span></span></label>
 									<label class="order-card"><input type="radio" name="Zahlungsweise" value="20 % vorab, 30 % nach der Skizze, Rest nach der Linework" data-share="20"><span class="order-card-body"><strong>20 % upfront</strong><span class="hint">You see the sketch first, then the linework, and pay the next part each time.</span><span class="order-plan-amount" data-plan-amount></span></span></label>
 								</div>
-								<ol class="order-after">
+								<!-- WHERE DID YOU FIND ME (optional) – shows up as "Quelle" in the e-mail -->
+							<div class="field opt full">
+								<label for="o-source">How did you hear about me? <small>(optional)</small></label>
+								<select id="o-source" name="Quelle">
+									<option value="">Please choose</option>
+										<option>Mauerpark / at my stand</option>
+										<option>Art or Christmas market</option>
+										<option>Concert (live sketch)</option>
+										<option>An event or company party where I drew</option>
+										<option>Met me in person (e.g. on the train)</option>
+										<option>Business card / voucher card</option>
+										<option>Recommended by a friend or family</option>
+										<option>Instagram</option>
+										<option>YouTube</option>
+										<option>Google Maps</option>
+										<option>Google search</option>
+										<option>Substack / newsletter</option>
+										<option>Other</option>
+								</select>
+								<input type="text" name="Quelle-Details" aria-label="Who or where exactly? e.g. recommended by Anna, market name" placeholder="Who or where exactly? e.g. recommended by Anna, market name" style="margin-top:6px">
+							</div>
+							<ol class="order-after">
 									<li><strong>Order</strong> – you get a confirmation e-mail straight away.</li>
 									<li><strong>Pay</strong> – your (first) payment right in the next step with PayPal or card.</li>
 									<li><strong>I paint</strong> – with 20 % / 50 % you get a photo of the sketch or linework with the link for the next part, and a photo of the finished piece before it's sent.</li>
@@ -710,6 +731,27 @@
 							<div class="field">
 								<label for="l-people">How many people?</label>
 								<input id="l-people" type="number" name="Personen" min="1" value="1">
+							</div>
+							<!-- WHERE DID YOU FIND ME (optional) – shows up as "Quelle" in the e-mail -->
+							<div class="field opt full">
+								<label for="l-source">How did you hear about me? <small>(optional)</small></label>
+								<select id="l-source" name="Quelle">
+									<option value="">Please choose</option>
+									<option>Mauerpark / at my stand</option>
+									<option>Art or Christmas market</option>
+									<option>Concert (live sketch)</option>
+									<option>An event or company party where I drew</option>
+									<option>Met me in person (e.g. on the train)</option>
+									<option>Business card / voucher card</option>
+									<option>Recommended by a friend or family</option>
+									<option>Instagram</option>
+									<option>YouTube</option>
+									<option>Google Maps</option>
+									<option>Google search</option>
+									<option>Substack / newsletter</option>
+									<option>Other</option>
+								</select>
+								<input type="text" name="Quelle-Details" aria-label="Who or where exactly? e.g. recommended by Anna, market name" placeholder="Who or where exactly? e.g. recommended by Anna, market name" style="margin-top:6px">
 							</div>
 							<div class="field full">
 								<label for="l-notes">Occasion, feeling for the picture <span class="hint">(optional)</span></label>
