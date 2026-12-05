@@ -195,3 +195,8 @@
 #finish-pop .finish-box { max-width: 420px; width: 100%; background: var(--paper); border: 2px solid var(--fox); border-radius: 18px; padding: 22px 22px 18px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .5); }
 #finish-pop p { margin: 0 0 0.7em; }
 #finish-pop .finish-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1em; }
+
+/* Rush dates in the "bis wann" picker (earlier than the normal minimum, +38 €) – logic: /js/forms.js */
+.flatpickr-day.is-rush:not(.selected) { color: #a4541a; background: #fff1e3; }
+.flatpickr-day.is-rush.selected { background: #d9762b; border-color: #d9762b; }
+.rush-note { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #fff1e3; color: #6b3d12; }

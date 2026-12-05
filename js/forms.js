@@ -11,6 +11,8 @@
    Earlier dates are greyed out and can't be picked.
 
    Optional: data-express-min-days="3" + a checkbox name="Express"
+   Optional: data-rush-days="1" + a hidden checkbox [data-rush-fee] + <p data-rush-note hidden>:
+     earlier dates (from today + rush days) stay pickable, are shown orange and add the rush fee
    in the same form -> with Express ticked the earliest date is today + 3.
    ========================================================= */
 (function () {
@@ -133,6 +135,27 @@
 			var expressDays = input.getAttribute('data-express-min-days');
 			var form = input.form;
 			var express = form ? form.querySelector('input[name="Express"]') : null;
+			var rushAttr = input.getAttribute('data-rush-days');
+			var rushFee = rushAttr !== null && form ? form.querySelector('[data-rush-fee]') : null;
+			var rushNote = form ? form.querySelector('[data-rush-note]') : null;
+			function normalMin() {
+				return daysFromToday((express && express.checked && expressDays !== null) ? parseInt(expressDays, 10) : normalDays);
+			}
+			function isRush(d) { return !!(rushFee && d && d < normalMin()); }
+			function updateRush() {
+				if (!rushFee) return;
+				var rush = isRush(picker.selectedDates[0]);
+				if (rushNote) {
+					rushNote.hidden = !rush;
+					rushNote.innerHTML = EN
+						? '<strong>Rush date!</strong> This is earlier than my normal lead time – a rush fee of €38 is added to your total.'
+						: '<strong>Eiltermin!</strong> Das ist früher als meine normale Vorlaufzeit – dafür kommt ein Eilzuschlag von 38 € zum Preis dazu.';
+				}
+				if (rushFee.checked !== rush) {
+					rushFee.checked = rush;
+					rushFee.dispatchEvent(new Event('change', { bubbles: true }));   // order.js recalculates the total
+				}
+			}
 
 			var booked = null, note = null;
 			if (input.hasAttribute('data-booked') && window.TERMINE) {
@@ -155,7 +178,7 @@
 			var picker = window.flatpickr(input, {
 				locale: EN ? 'default' : 'de',   // 'default' = flatpickr's built-in English
 				dateFormat: 'd.m.Y',      // what the visitor sees AND what arrives in your email
-				minDate: daysFromToday(normalDays),
+				minDate: daysFromToday(rushFee ? parseInt(rushAttr, 10) || 0 : normalDays),
 				disableMobile: true,      // same German calendar on phones
 				allowInput: true,   // every date can be picked OR typed (TT.MM.JJJJ, digits only is enough)
 				// Event forms (data-booked): days that already have a Termin (js/termine.js) look greyed out
@@ -165,8 +188,12 @@
 						day.classList.add('is-booked');
 						day.title = EN ? 'I already have a date here' : 'Hier habe ich schon einen Termin';
 					}
+					if (isRush(day.dateObj)) {
+						day.classList.add('is-rush');
+						day.title = EN ? 'Rush date: +€38' : 'Eiltermin: +38 €';
+					}
 				},
-				onChange: function (sel) { if (booked) showBookedNote(sel[0]); }
+				onChange: function (sel) { if (booked) showBookedNote(sel[0]); updateRush(); }
 			});
 
 			// Typing a date: phone number pads often have no "." key, so only digits are needed –
@@ -187,6 +214,7 @@
 			}
 
 			function updateMinDate() {
+				if (rushFee) { picker.redraw(); updateRush(); return; }   // rush dates stay allowed, only the colouring/fee changes
 				var days = (express && express.checked && expressDays !== null)
 					? parseInt(expressDays, 10)
 					: normalDays;
