@@ -227,7 +227,8 @@
 	document.addEventListener('click', function (e) {
 		var t = e.target.closest && e.target.closest('.info, .info-tip');
 		var act = document.activeElement;
-		if (t) { if (open === t) t.blur(); else t.focus(); return; }
+		/* "?" inside a <label>: stop the label from toggling its checkbox / focusing its input (which stole focus and closed the bubble) */
+		if (t) { e.preventDefault(); if (open === t) t.blur(); else t.focus(); return; }
 		if (act && act.matches && act.matches('.info, .info-tip')) act.blur();
 	});
 })();
