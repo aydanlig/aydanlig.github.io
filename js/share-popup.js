@@ -48,7 +48,7 @@
 		'.sfp-share__x{position:absolute;top:.4em;right:.6em;background:none;border:0;font-size:1.4rem;cursor:pointer;color:inherit}' +
 		'.sfp-share__foot{display:flex;justify-content:space-between;margin-top:.7em;font-size:.8rem}' +
 		'.sfp-share__foot button{background:none;border:0;padding:0;color:var(--ink-soft,#6B5560);text-decoration:underline;cursor:pointer}' +
-		'@media (max-width:480px){.sfp-share{inset:auto 16px 16px 16px;max-width:none}}';
+		'@media (max-width:480px){.sfp-share{inset:16px 16px auto 16px;max-width:none}}';
 
 	setTimeout(function () {
 		var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
