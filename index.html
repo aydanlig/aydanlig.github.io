@@ -162,6 +162,11 @@
 		.m-quick-card--main span{opacity:.9}
 		.m-quick-more{font-size:.82rem;text-align:center;padding:4px 0}
 		/* declutter: no sticky scroll prompt, no big event box, no roles list on phones */
+		/* "Heute live" banner (from js/termine.js): one compact line instead of ~100px */
+		:root body #tb{flex-wrap:nowrap;justify-content:flex-start;padding:6px 44px 6px 12px;font-size:.8rem;text-align:left}
+		:root body #tb b{display:none}
+		:root body #tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+		:root body #tb .x{width:26px;height:26px;font-size:1rem}
 		:root:root .hero--jd .page-peek,:root:root .hero--jd .next-dates,:root:root .hero--jd .jd-roles,:root:root .hero--jd .hero-hi{display:none!important}
 		}
 		</style>
