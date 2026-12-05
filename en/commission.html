@@ -236,7 +236,7 @@
 				</div>
 
 				<p class="price-note">
-					Final prices, no VAT (§ 19 UStG) · Shipping €4.90 (with frame €6.90) · Made to order: no right of withdrawal.
+					Final prices, no VAT (§ 19 UStG) · Shipping from €6.90 · Made to order: no right of withdrawal.
 				</p>
 
 				<!-- EXTRAS (add-ons), grouped – change the prices here AND in the form below (and on /commission.html) -->
@@ -308,7 +308,7 @@
 					<summary>Discount card, shipping &amp; terms</summary>
 					<p><strong>Discount card:</strong> Did you get a card from me in person? Then you get €5 off every portrait
 						(one card per order, no cash payout). For an <a href="/en/events.html#live-events">event booking</a> or the <a href="/en/events.html#kleckerkasten">Kleckerkasten workshop</a> the card even counts as €50 off!</p>
-					<p><strong>Shipping within Germany:</strong> €4.90, with frame €6.90 (safely packed). Pick-up in Berlin is free.
+					<p><strong>Shipping within Germany:</strong> A5/A4 €6.90, with frame €8.90 · A3 €8.90 / €11.90 · A2 €12.90 / €17.90 (safely packed, tracked, with a handwritten note). Shipping to the EU: A5/A4 €12.90 / €16.90 · A3 €16.90 / €22.90 · A2 €22.90 / €29.90; outside the EU on request. Pick-up in Berlin is free.
 						Shipping abroad on request.</p>
 					<p><strong>Revisions:</strong> Every portrait is a hand-painted one-off. Without the "+1 revision" extra (€25), no changes are possible
 						once it's finished. If you don't need the revision, you get the €25 back.</p>
@@ -489,14 +489,15 @@
 
 								<div class="form-grid">
 									<div class="field">
-										<label for="o-delivery">Delivery</label>
+										<label for="o-delivery">Delivery <span class="info" tabindex="0" data-tip="Included: sturdy box or tube, protective sleeve and corner guards, “do not bend” marking, tracked postage – plus a handwritten note from me as a bonus.">?</span></label>
 										<select id="o-delivery" name="Lieferung" required>
 											<option value="" selected disabled>Please choose</option>
-											<option value="Versand in Deutschland" data-price="4.90" data-price-framed="6.90" data-price-a3="6.90" data-price-a3-framed="9.90" data-price-a2="9.90" data-price-a2-framed="14.90" data-label="Shipping within Germany" data-address>Shipping within Germany – from €4.90 (depends on size &amp; frame)</option>
+											<option value="Versand in Deutschland" data-price="6.90" data-price-framed="8.90" data-price-a3="8.90" data-price-a3-framed="11.90" data-price-a2="12.90" data-price-a2-framed="17.90" data-label="Shipping within Germany" data-address>Shipping within Germany – from €6.90 (depends on size &amp; frame)</option>
+											<option value="Versand ins Ausland (EU)" data-price="12.90" data-price-framed="16.90" data-price-a3="16.90" data-price-a3-framed="22.90" data-price-a2="22.90" data-price-a2-framed="29.90" data-label="Shipping abroad (EU)" data-address>Shipping abroad (EU) – from €12.90 (depends on size &amp; frame)</option>
 											<option value="Abholung in Berlin" data-price="0" data-label="Pick-up in Berlin">Pick-up in Berlin or Saturdays at Mauerpark – free</option>
 											<option value="Nur digital (Scan)" data-price="0" data-label="Digital only (scan by e-mail)">Digital only: scan by e-mail – free</option>
 										</select>
-										<p class="hint">Outside Germany? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Portrait%20shipping%20abroad">Drop me a line</a></p>
+										<p class="hint">Outside the EU? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Portrait%20shipping%20abroad">Drop me a line</a></p>
 										<div class="scan-frame" data-scan-frame hidden>
 											<p>Scan only, but a frame in your order – keep the frame?</p>
 											<button type="button" class="btn btn--small" data-keep-frame>Keep it</button>
