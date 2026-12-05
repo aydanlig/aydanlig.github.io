@@ -188,7 +188,7 @@
 						day.classList.add('is-booked');
 						day.title = EN ? 'I already have a date here' : 'Hier habe ich schon einen Termin';
 					}
-					if (isRush(day.dateObj)) {
+					if (isRush(day.dateObj) && !/prevMonthDay|nextMonthDay|flatpickr-disabled/.test(day.className)) {
 						day.classList.add('is-rush');
 						day.title = EN ? 'Rush date: +€38' : 'Eiltermin: +38 €';
 					}
