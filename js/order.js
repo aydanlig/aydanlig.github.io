@@ -244,13 +244,6 @@
 		}
 	});
 
-	// "Extras überspringen" jumps to delivery
-	var skip = $('[data-skip-extras]');
-	if (skip) skip.addEventListener('click', function () {
-		var d = document.getElementById('o-delivery') || $('[name="Lieferung"]');
-		if (d) d.scrollIntoView({ behavior: 'smooth', block: 'center' });
-	});
-
 	// "Bestellen" buttons on the price cards pre-pick the size: <a href="#bestellen" data-order-size="A5">
 	$$('[data-order-size]', document).forEach(function (a) {
 		a.addEventListener('click', function () {
