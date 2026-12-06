@@ -89,7 +89,7 @@ window.TERMINE = [
 	window.TERMINE.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
 })();
 
-/* TODAY BANNER – slim rainbow strip at the top of the page when a date above is today (Berlin time). Never blocks the page; × hides it for this visit. */
+/* TODAY POPUP – small shiny card in the bottom corner when a date above is today (Berlin time). Never blocks the page; × hides it for this visit. */
 (function () {
 	var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 	var hits = window.TERMINE.filter(function (t) { return t.date === today; });
@@ -102,18 +102,22 @@ window.TERMINE = [
 		var where = t.map ? '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + esc(place) + "</a>" : esc(place);
 		return "<span><strong>" + esc(en ? (t.title_en || t.title) : t.title) + "</strong> · " + (time ? esc(time) + " · " : "") + where + "</span>";
 	}).join("");
-	var css = "#tb{position:relative;z-index:50;display:flex;align-items:center;justify-content:center;gap:4px 14px;flex-wrap:wrap;padding:8px 44px;color:#fff;font:inherit;font-size:.95rem;line-height:1.35;text-align:center;" +
-		"background:linear-gradient(90deg,#ff2d75,#ff9f0a,#e6b800,#30d158,#0a84ff,#bf5af2,#ff2d75);background-size:300% 100%;animation:tbBg 18s linear infinite;text-shadow:0 1px 3px rgba(0,0,0,.45)}" +
-		"#tb b{font-weight:800}#tb span{white-space:normal}#tb a{color:#fff;text-decoration:underline;text-underline-offset:2px}" +
-		"#tb .x{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.18);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer}" +
-		"#tb .x:hover{background:rgba(0,0,0,.32)}@keyframes tbBg{to{background-position:300% 0}}" +
-		"@media (prefers-reduced-motion:reduce){#tb{animation:none}}";
+	/* Popup card (bottom corner): small, with a soft shine sweeping across now and then. × hides it for today. */
+	var css = "#tb{position:fixed;z-index:900;right:16px;bottom:16px;left:auto;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:14px 44px 14px 16px;border-radius:16px;overflow:hidden;" +
+		"background:#1d1a1f;color:#f2eae4;font:inherit;font-size:.9rem;line-height:1.4;border:1px solid rgba(255,159,10,.55);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 18px rgba(255,107,53,.25);animation:tbIn .5s ease-out both}" +
+		"#tb::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:tbShine 6s ease-in-out 1s infinite}" +
+		"#tb b{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#ff2d75,#ff9f0a,#e6b800);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}" +
+		"#tb span{display:block}#tb span+span{margin-top:6px}#tb strong{color:#fff}#tb a{color:#ffb38a;text-decoration:underline;text-underline-offset:2px}" +
+		"#tb .x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#f2eae4;font-size:1.1rem;line-height:1;cursor:pointer;z-index:1}" +
+		"#tb .x:hover{background:rgba(255,255,255,.18)}" +
+		"@keyframes tbIn{from{opacity:0;transform:translateY(16px)}}@keyframes tbShine{0%,70%{background-position:150% 0}100%{background-position:-50% 0}}" +
+		"@media (prefers-reduced-motion:reduce){#tb,#tb::after{animation:none}}";
 	function show() {
 		var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
-		var d = document.createElement("div"); d.id = "tb"; d.setAttribute("role", "region"); d.setAttribute("aria-label", en ? "Live today" : "Heute live");
-		d.innerHTML = "<b>" + (en ? "🎨 Drawing live today:" : "🎨 Heute zeichne ich live:") + "</b>" + items +
+		var d = document.createElement("div"); d.id = "tb"; d.setAttribute("role", "status"); d.setAttribute("aria-label", en ? "Live today" : "Heute live");
+		d.innerHTML = "<b>" + (en ? "🎨 Drawing live today" : "🎨 Heute zeichne ich live") + "</b>" + items +
 			'<button class="x" aria-label="' + (en ? "Hide" : "Ausblenden") + '">×</button>';
-		document.body.insertBefore(d, document.body.firstChild);
+		document.body.appendChild(d);
 		d.querySelector(".x").addEventListener("click", function () {
 			d.remove(); try { sessionStorage.setItem("todayBannerHidden", today); } catch (e) {}
 		});

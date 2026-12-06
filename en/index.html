@@ -90,6 +90,32 @@
 
 	<main>
 
+		<!-- ================= MOBILE QUICK START (phones only): Shop / Buchen / FAQ first =================
+		     Hidden on desktop. Same as the German home page. -->
+		<nav class="m-quick" aria-label="Quick start">
+			<p class="m-quick-hi">Live portraits in ink &amp; watercolour · Berlin</p>
+			<a class="m-quick-card m-quick-card--main" href="/en/commission.html"><b>🛒 Buy a portrait</b><span>From your photo, framed as a gift</span></a>
+			<a class="m-quick-card" href="/en/events.html#anfrage-event"><b>📅 Book me for an event</b><span>Party, company, wedding, team workshop</span></a>
+			<a class="m-quick-card" href="/en/about/#faq"><b>❓ Questions &amp; answers</b><span>Prices, timing, shipping, how it works</span></a>
+			<a class="m-quick-more" href="/en/event-calendar/">See me live: Sat 2–10 pm Mauerpark · all dates →</a>
+		</nav>
+		<style>
+		.m-quick{display:none}
+		@media(max-width:700px){
+		.m-quick{display:grid;gap:10px;padding:18px 16px 8px}
+		.m-quick-hi{margin:0 0 2px;font-size:.85rem;opacity:.75}
+		.m-quick-card{display:block;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,127,127,.3);text-decoration:none;color:inherit}
+		.m-quick-card b{display:block;font-size:1.05rem}
+		.m-quick-card span{display:block;font-size:.82rem;opacity:.75;margin-top:2px}
+		.m-quick-card--main{background:var(--fox,#FF6B35);border-color:transparent;color:#fff}
+		.m-quick-card--main span{opacity:.9}
+		.m-quick-more{font-size:.82rem;text-align:center;padding:4px 0}
+		/* declutter: no sticky scroll prompt, no big event box, no roles list on phones */
+		/* declutter: no sticky scroll prompt, no big event box, no roles list on phones */
+		:root:root .hero--jd .page-peek,:root:root .hero--jd .next-dates,:root:root .hero--jd .jd-roles,:root:root .hero--jd .hero-hi{display:none!important}
+		}
+		</style>
+
 		<!-- ================= HERO (from the redesign, idea: jackiedroujko.com) =================
 		     LEFT: one big artwork with my name on top + animated "Portfolio ansehen" button.
 		     RIGHT: what I offer + the two main buttons.
