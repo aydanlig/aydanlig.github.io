@@ -305,7 +305,7 @@ window.SFP_CROPS = {
 			"y": 56.744,
 			"z": 1.587
 		},
-		"/referenzen/|exhibition%20WIP.jpeg": {
+		"/referenzen/|portrait-ausstellung-spaghetteria-berlin-aufbau.jpg": {
 			"x": 50,
 			"y": 50,
 			"z": 1
