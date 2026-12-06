@@ -44,16 +44,23 @@
 
 	function showBanner() {
 		var css = document.createElement('style');
-		css.textContent = '.cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;padding:16px 18px;border-radius:16px;background:#1d1a1f;color:#f2eae4;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.95rem;line-height:1.45}'
-			+ '.cookie-banner a{color:#ffb38a}.cookie-banner .cb-row{display:flex;gap:10px;margin-top:12px}'
-			+ '.cookie-banner button{flex:1;padding:.6em 1em;border-radius:999px;border:2px solid #f2eae4;background:transparent;color:#f2eae4;font:inherit;font-weight:700;cursor:pointer}'
-			+ '.cookie-banner button:hover{background:#f2eae4;color:#1d1a1f}';
+		css.textContent = '.cookie-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,11,16,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+			+ '.cookie-banner{max-width:440px;width:100%;box-sizing:border-box;padding:28px 24px;border-radius:20px;background:#1d1a1f;color:#f2eae4;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:1rem;line-height:1.5;text-align:center}'
+			+ '.cookie-banner h2{margin:0 0 .5em;font-size:1.25rem;color:#fff}'
+			+ '.cookie-banner a{color:#ffb38a}.cookie-banner .cb-row{display:flex;gap:10px;margin-top:20px}'
+			+ '.cookie-banner button{flex:1;padding:.7em 1em;border-radius:999px;border:2px solid #f2eae4;background:transparent;color:#f2eae4;font:inherit;font-weight:700;cursor:pointer}'
+			+ '.cookie-banner button:hover{background:#f2eae4;color:#1d1a1f}'
+			+ 'html.cookie-open{overflow:hidden}';
 		document.head.appendChild(css);
+		var scr = document.createElement('div');
+		scr.className = 'cookie-screen';
 		var b = document.createElement('div');
 		b.className = 'cookie-banner';
+		scr.appendChild(b);
 		b.setAttribute('role', 'dialog');
+		b.setAttribute('aria-modal', 'true');
 		b.setAttribute('aria-label', EN ? 'Cookie settings' : 'Cookie-Einstellungen');
-		b.innerHTML = (EN
+		b.innerHTML = '<h2>' + (EN ? 'Hi! One quick question' : 'Hi! Kurze Frage') + '</h2>' + (EN
 			? 'May I count visits with Google Analytics? It helps me see which pages people like. Only with your OK. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">Privacy</a>'
 			: 'Darf ich Besuche mit Google Analytics zählen? So sehe ich, welche Seiten gut ankommen. Nur mit deinem OK. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">Datenschutz</a>')
 			+ '<div class="cb-row"><button type="button" data-cb="no">' + (EN ? 'Decline' : 'Ablehnen') + '</button>'
@@ -63,9 +70,12 @@
 			if (!v) return;
 			setChoice(v);
 			if (v === 'yes') loadAnalytics();
-			b.remove();
+			scr.remove();
+			document.documentElement.classList.remove('cookie-open');
 		});
-		document.body.appendChild(b);
+		document.body.appendChild(scr);
+		document.documentElement.classList.add('cookie-open');
+		var first = b.querySelector('button'); if (first) first.focus();
 	}
 
 	if (getChoice() === 'yes') loadAnalytics();
