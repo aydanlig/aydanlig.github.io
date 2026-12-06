@@ -640,6 +640,21 @@
 								</select>
 								<input type="text" name="Quelle-Details" aria-label="Who or where exactly? e.g. recommended by Anna, market name" placeholder="Who or where exactly? e.g. recommended by Anna, market name" style="margin-top:6px">
 							</div>
+							<!-- VOUCHER / DISCOUNT (optional): code from konto.html sign-up or a gift card. Check it by hand; the price shown is not reduced automatically -->
+							<details class="field opt full order-voucher">
+								<summary>I have a voucher / discount</summary>
+								<div class="form-grid" style="margin-top:8px">
+									<div class="field">
+										<label for="o-voucher">Voucher code</label>
+										<input id="o-voucher" name="Gutscheincode" placeholder="e.g. SFP-30-ANNA" autocomplete="off">
+									</div>
+									<div class="field">
+										<label for="o-voucher-sum">Amount in €</label>
+										<input id="o-voucher-sum" name="Gutschein-Betrag" type="number" min="0" max="500" step="0.5" inputmode="decimal" placeholder="e.g. 30">
+									</div>
+								</div>
+								<p class="hint">I check the code and take the amount off your payment – you get the new amount by e-mail. No code yet? <a href="/konto.html">Get 30 € starting credit</a> (German page)</p>
+							</details>
 							<ol class="order-after">
 									<li><strong>Order</strong> – you get a confirmation e-mail straight away.</li>
 									<li><strong>Pay</strong> – your (first) payment right in the next step with PayPal or card.</li>

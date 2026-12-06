@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see /js/consent.js -->
+	<script src="/js/consent.js?v=ga1" defer></script>
+	<script src="/js/smiley.js" defer></script>
+
+	<!-- KUNDENKONTO / STARTGUTHABEN: there is no real login. The form sends the sign-up to your
+	     inbox via formsubmit.co. You (or the Gmail -> Notion agent) add the person to the contact list
+	     and send them a personal voucher code worth 30 €. They enter it in the order form
+	     ("Ich habe einen Gutschein / Rabatt" on commission.html). -->
+	<title>Kundenkonto mit 30 € Startguthaben | SmileyFoxyPortraits</title>
+	<meta name="description" content="Melde dich als Stammkund:in an: 30 € Startguthaben für dein nächstes Porträt und Treue-Boni bei jeder weiteren Buchung.">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+	<link rel="stylesheet" href="/css/main.css?v=20261203">
+</head>
+
+<body>
+
+	<header class="site-header">
+		<div class="wrap">
+			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
+		</div>
+	</header>
+
+	<main>
+		<section class="section">
+			<div class="wrap" style="max-width:640px">
+				<span class="eyebrow">Stammkund:innen</span>
+				<h1>30 € Startguthaben</h1>
+				<p class="lead">
+					Melde dich an und du bekommst einen persönlichen Gutscheincode über 30 € für dein nächstes Porträt oder deinen nächsten Workshop.
+					Bei jeder weiteren Buchung sammelst du Treue-Boni.
+				</p>
+				<ol>
+					<li><strong>Anmelden</strong> – Formular unten ausfüllen.</li>
+					<li><strong>Code bekommen</strong> – ich schicke dir deinen persönlichen Gutscheincode per E-Mail (meist innerhalb von 48 Stunden).</li>
+					<li><strong>Einlösen</strong> – beim Bestellen unter „Ich habe einen Gutschein / Rabatt“ den Code und Betrag eintragen.</li>
+				</ol>
+
+				<div class="form-card">
+					<form action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+						<input type="hidden" name="_subject" value="Neue Kundenkonto-Anmeldung (30 € Startguthaben)">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/danke.html">
+						<input type="text" name="_honey" style="display:none">
+						<input type="hidden" name="_captcha" value="false">
+						<input type="hidden" name="Art" value="Kundenkonto / Startguthaben 30 €">
+
+						<div class="form-grid">
+							<div class="field">
+								<label for="k-name">Name *</label>
+								<input id="k-name" name="Name" required autocomplete="name">
+							</div>
+							<div class="field">
+								<label for="k-email">E-Mail *</label>
+								<input id="k-email" type="email" name="email" required autocomplete="email">
+							</div>
+							<div class="field full">
+								<label for="k-order">Schon einmal bei mir gebucht? <small>(optional)</small></label>
+								<input id="k-order" name="Bisherige Buchung" placeholder="z. B. Bestellnummer SFP-…, Workshop im Mai, Mauerpark">
+							</div>
+							<div class="field full">
+								<label class="order-check">
+									<input type="checkbox" name="Einwilligung" value="Ja" required>
+									<span>Ich bin einverstanden, dass meine Angaben für das Kundenkonto, den Gutscheincode und Treue-Boni gespeichert werden
+										und ich dazu E-Mails bekomme. Abmelden geht jederzeit per Antwort-Mail
+										(<a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutz</a>). *</span>
+								</label>
+							</div>
+						</div>
+						<button class="btn btn--fox" type="submit">Anmelden &amp; 30 € sichern</button>
+					</form>
+				</div>
+				<p class="hint">Das Startguthaben gibt es einmal pro Person und gilt für Porträts und Workshops. Keine Barauszahlung.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap footer-bottom" style="margin-top:0;border-top:0">
+			<span>© SmileyFoxyPortraits · Aydan Lig'on · Berlin</span>
+			<span>
+				<a href="/ImpressumUndDatenschutz/Impressum.html">Impressum</a> ·
+				<a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutz</a>
+			</span>
+		</div>
+	</footer>
+
+</body>
+
+</html>

@@ -662,6 +662,21 @@
 								</select>
 								<input type="text" name="Quelle-Details" aria-label="Wer oder wo genau? z. B. Empfehlung von Anna, Name des Markts" placeholder="Wer oder wo genau? z. B. Empfehlung von Anna, Name des Markts" style="margin-top:6px">
 							</div>
+							<!-- VOUCHER / DISCOUNT (optional): code from konto.html sign-up or a gift card. Check it by hand; the price shown is not reduced automatically -->
+							<details class="field opt full order-voucher">
+								<summary>Ich habe einen Gutschein / Rabatt</summary>
+								<div class="form-grid" style="margin-top:8px">
+									<div class="field">
+										<label for="o-voucher">Gutscheincode</label>
+										<input id="o-voucher" name="Gutscheincode" placeholder="z. B. SFP-30-ANNA" autocomplete="off">
+									</div>
+									<div class="field">
+										<label for="o-voucher-sum">Betrag in €</label>
+										<input id="o-voucher-sum" name="Gutschein-Betrag" type="number" min="0" max="500" step="0.5" inputmode="decimal" placeholder="z. B. 30">
+									</div>
+								</div>
+								<p class="hint">Ich prüfe den Code und ziehe den Betrag von deiner Zahlung ab – du bekommst den neuen Betrag per E-Mail. Noch kein Code? <a href="/konto.html">30 € Startguthaben sichern</a></p>
+							</details>
 							<ol class="order-after">
 									<li><strong>Bestellen</strong> – du bekommst sofort eine Bestätigung per E-Mail.</li>
 									<li><strong>Bezahlen</strong> – deine (erste) Zahlung direkt im nächsten Schritt mit PayPal oder Karte.</li>
