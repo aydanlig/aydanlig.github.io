@@ -506,8 +506,10 @@
 									</div>
 									<div class="field">
 										<!-- Earliest date: in 2 weeks (with Express: in 3 days) – set by /js/forms.js -->
-										<label for="o-wish-date">Ready by? <span class="info" tabindex="0" data-tip="Optional. In 2 weeks at the earliest, with Express in 3 days. Type the date (DD.MM.YYYY) or pick it.">?</span></label>
-										<input id="o-wish-date" type="text" name="Wunschtermin" placeholder="DD.MM.YYYY" autocomplete="off" inputmode="numeric" data-date-field data-date-typeable data-min-days="14" data-express-min-days="3">
+										<label for="o-wish-date">Ready by? <span class="info" tabindex="0" data-tip="Optional. Normally from 2 weeks, with Express from 3 days. Earlier dates (orange) are rush dates: +€38 rush fee. Type the date (DD.MM.YYYY) or pick it.">?</span></label>
+										<input id="o-wish-date" type="text" name="Wunschtermin" placeholder="DD.MM.YYYY" autocomplete="off" inputmode="numeric" data-date-field data-date-typeable data-min-days="14" data-express-min-days="3" data-rush-days="1">
+										<input type="checkbox" name="Eilzuschlag" value="Ja (+38 €)" data-extra data-rush-fee data-price="38" data-label="Rush date (rush fee)" hidden tabindex="-1" aria-hidden="true">
+										<p class="rush-note" data-rush-note role="status" hidden></p>
 										<p class="express-phone" data-express-phone hidden></p>
 									</div>
 								</div>
