@@ -252,7 +252,7 @@
 				     The short line stays visible (incl. the no-withdrawal note, which must be clearly shown before ordering);
 				     the details are in a box that opens on click. -->
 				<p class="price-note">
-					Endpreise ohne Umsatzsteuer (§ 19 UStG) · Versand ab 4,90 € · Einzelanfertigung: kein Widerrufsrecht.
+					Endpreise ohne Umsatzsteuer (§ 19 UStG) · Versand ab 6,90 € · Einzelanfertigung: kein Widerrufsrecht.
 				</p>
 
 				<!-- EXTRAS (add-ons), grouped so they are quick to scan.
@@ -327,8 +327,8 @@
 					<p><strong>Rabattkarte:</strong> Du hast persönlich eine Karte von mir bekommen? Dann erhältst du 5 € Rabatt auf jedes Porträt
 						(eine Karte pro Auftrag, keine Barauszahlung). Für eine <a href="/events.html#live-events">Event-Buchung</a> oder den <a href="/events.html#kleckerkasten">Kleckerkasten-Workshop</a> zählt die Karte sogar als 50 € Rabatt!</p>
 					<!-- SHIPPING COSTS – change the amounts here AND in the "Lieferung" field of the form below -->
-					<p><strong>Versand innerhalb Deutschlands:</strong> A5/A4 4,90 €, mit Rahmen 6,90 € · A3 6,90 € / 9,90 € · A2 9,90 € / 14,90 € (stabil verpackt). Abholung in Berlin kostenlos.
-						Versand ins Ausland auf Anfrage.</p>
+					<p><strong>Versand innerhalb Deutschlands:</strong> A5/A4 6,90 €, mit Rahmen 8,90 € · A3 8,90 € / 11,90 € · A2 12,90 € / 17,90 € (stabil verpackt, mit Sendungsnummer, inkl. handgeschriebener Karte). Abholung in Berlin kostenlos.
+						Versand in die EU: A5/A4 12,90 € / 16,90 € · A3 16,90 € / 22,90 € · A2 22,90 € / 29,90 €. Außerhalb der EU auf Anfrage.</p>
 					<p><strong>Überarbeitungen:</strong> Jedes Porträt ist ein handgemaltes Unikat. Ohne das Extra „+1 Überarbeitung“ (25 €) sind nach Fertigstellung
 						keine Änderungen möglich. Brauchst du die Überarbeitung nicht, bekommst du die 25 € zurück.</p>
 					<p><strong>Kein Widerrufsrecht:</strong> Auftrags-Porträts werden individuell nach deinen Wünschen angefertigt.
@@ -510,14 +510,15 @@
 
 								<div class="form-grid">
 									<div class="field">
-										<label for="o-delivery">Lieferung</label>
+										<label for="o-delivery">Lieferung <span class="info" tabindex="0" data-tip="Inklusive: stabiler Karton bzw. Versandrohr, Schutzfolie und Eckenschutz, Markierung „Nicht knicken“, Porto mit Sendungsnummer – und als Bonus eine handgeschriebene Karte von mir.">?</span></label>
 										<select id="o-delivery" name="Lieferung" required>
 											<option value="" selected disabled>Bitte wählen</option>
-											<option value="Versand in Deutschland" data-price="4.90" data-price-framed="6.90" data-price-a3="6.90" data-price-a3-framed="9.90" data-price-a2="9.90" data-price-a2-framed="14.90" data-label="Versand in Deutschland" data-address>Versand in Deutschland – ab 4,90 € (je nach Größe &amp; Rahmen)</option>
+											<option value="Versand in Deutschland" data-price="6.90" data-price-framed="8.90" data-price-a3="8.90" data-price-a3-framed="11.90" data-price-a2="12.90" data-price-a2-framed="17.90" data-label="Versand in Deutschland" data-address>Versand in Deutschland – ab 6,90 € (je nach Größe &amp; Rahmen)</option>
+											<option value="Versand ins Ausland (EU)" data-price="12.90" data-price-framed="16.90" data-price-a3="16.90" data-price-a3-framed="22.90" data-price-a2="22.90" data-price-a2-framed="29.90" data-label="Versand ins Ausland (EU)" data-address>Versand ins Ausland (EU) – ab 12,90 € (je nach Größe &amp; Rahmen)</option>
 											<option value="Abholung in Berlin" data-price="0" data-label="Abholung in Berlin">Abholung in Berlin oder samstags im Mauerpark – kostenlos</option>
 											<option value="Nur digital (Scan)" data-price="0" data-label="Nur digital (Scan per E-Mail)">Nur digital: Scan per E-Mail – kostenlos</option>
 										</select>
-										<p class="hint">Ins Ausland? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Porträt%20mit%20Versand%20ins%20Ausland">Kurz schreiben</a></p>
+										<p class="hint">Außerhalb der EU? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Porträt%20mit%20Versand%20ins%20Ausland">Kurz schreiben</a></p>
 										<!-- Scan only + a frame in the cart: ask whether the frame should stay (see /js/order.js) -->
 										<div class="scan-frame" data-scan-frame hidden>
 											<p>Nur der Scan, aber ein Rahmen im Warenkorb – Rahmen behalten?</p>
