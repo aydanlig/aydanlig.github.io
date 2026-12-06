@@ -141,3 +141,15 @@ details.extras-box[open] > .extras-live { order: 1; }
 @media (hover: none) {
 	.info:hover:not(:focus)::after, .info:hover:not(:focus) .info-pop { opacity: 0; visibility: hidden; }
 }
+
+/* phones: extras price rows stay tidy – label left, price right on the same line, never split across lines */
+@media (max-width: 720px) {
+	.extras-box .price-list li { flex-wrap: nowrap; align-items: baseline; }
+	.extras-box .price-list li > span { flex: 1 1 auto; min-width: 0; }
+	.extras-box .price-list li > strong { flex: 0 0 auto; white-space: nowrap; max-width: none; min-width: 0; overflow-wrap: normal; text-align: right; }
+	/* the per-size row is too long for one line: price goes on its own line below the label */
+	.extras-box .price-list li.li-stack { flex-wrap: wrap; }
+	.extras-box .price-list li.li-stack > span { flex-basis: 100%; }
+	.extras-box .price-list li.li-stack > strong { flex: 1 1 100%; white-space: normal; text-align: left; }
+	.extras-pill { text-align: center; }
+}
