@@ -44,7 +44,7 @@
 
 	function showBanner() {
 		var css = document.createElement('style');
-		css.textContent = '.cookie-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,11,16,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+		css.textContent = '.cookie-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,11,16,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}'
 			+ '.cookie-banner{max-width:440px;width:100%;box-sizing:border-box;padding:28px 24px;border-radius:20px;background:#1d1a1f;color:#f2eae4;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:1rem;line-height:1.5;text-align:center}'
 			+ '.cookie-banner h2{margin:0 0 .5em;font-size:1.25rem;color:#fff}'
 			+ '.cookie-banner a{color:#ffb38a}.cookie-banner .cb-row{display:flex;gap:10px;margin-top:20px}'

@@ -100,7 +100,7 @@ window.TERMINE = [
 		return "<span><strong>" + esc(en ? (t.title_en || t.title) : t.title) + "</strong> · " + (time ? esc(time) + " · " : "") + where + "</span>";
 	}).join("");
 	/* Popup card (bottom corner): small, with a soft shine sweeping across now and then. × hides it for today. */
-	var css = "#tb{position:fixed;z-index:900;right:16px;bottom:16px;left:auto;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:14px 44px 14px 16px;border-radius:16px;overflow:hidden;" +
+	var css = "#tb{position:fixed;z-index:10000;right:16px;bottom:16px;left:auto;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:14px 44px 14px 16px;border-radius:16px;overflow:hidden;" +
 		"background:#1d1a1f;color:#f2eae4;font:inherit;font-size:.9rem;line-height:1.4;border:1px solid rgba(255,159,10,.55);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 18px rgba(255,107,53,.25);animation:tbIn .5s ease-out both}" +
 		"#tb::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:tbShine 6s ease-in-out 1s infinite}" +
 		"#tb b{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,#ff2d75,#ff9f0a,#e6b800);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}" +
