@@ -50,7 +50,7 @@
 			+ '.cookie-banner a{color:#1a73e8}.cookie-banner .cb-row{display:flex;gap:8px;margin-left:auto}'
 			+ '.cookie-banner button{padding:8px 18px;border-radius:4px;border:1px solid #dadce0;background:#fff;color:#1a73e8;font:inherit;font-weight:600;cursor:pointer}'
 			+ '.cookie-banner button[data-cb=yes]{background:#1a73e8;border-color:#1a73e8;color:#fff}'
-			+ '@media(max-width:600px){.cookie-banner .cb-row{width:100%}.cookie-banner button{flex:1}}';
+			+ 'html.cookie-open #tb{bottom:96px!important}@media(max-width:600px){html.cookie-open #tb{bottom:150px!important}.cookie-banner .cb-row{width:100%}.cookie-banner button{flex:1}}';
 		document.head.appendChild(css);
 		var scr = document.createElement('div');
 		scr.className = 'cookie-screen';
