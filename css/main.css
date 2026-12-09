@@ -2845,8 +2845,30 @@ html body main section:not([class*="hero"]):not(:has(h1)) > .wrap,
 html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,p,h2,h3,.price-note,.faq-link,.pilot-banner,.proof-logos){text-align:left!important}
 html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,.proof-logos){justify-content:flex-start!important}
 html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > div.center > *{margin-left:0!important}
-/* Very wide screens / zoomed out (Apple-style): full-bleed areas stop growing at 1600px and centre */
-html body :is(.jd-grid,.in-trust){max-width:1600px;margin-inline:auto}
-@media (min-width:1700px){html body .hero--jd{display:flex;flex-direction:column;align-items:center}html body .hero--jd>.jd-grid{width:100%}}
-@media (min-width:1700px){html body .hero--jd>.page-peek{left:calc(50% - 800px + 60px)!important}}
 html body main section:not([class*="hero"]) > .wrap > details{max-width:none!important;width:100%}
+/* Trust section (logos + testimonial): centred heading/logos; testimonial = text left, photos right */
+html body main section:has(.proof-logos) > .wrap > :is(h2,.eyebrow,p,div.center){text-align:center!important}
+html body main section:has(.proof-logos) > .wrap > .eyebrow{display:block}
+html body main section:has(.proof-logos) > .wrap > :is(h2,p){margin-inline:auto!important}
+html body main section:has(.proof-logos) .proof-logos{justify-content:center!important}
+@media (min-width:760px){
+html body .quote-grid--1 .quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"desc photos" "q photos" "cite photos";column-gap:40px;align-items:center;text-align:left}
+html body .quote-grid--1 .quote .quote-photos{grid-area:photos;margin:0}
+html body .quote-grid--1 .quote .photo-desc{grid-area:desc;align-self:end;margin:0 0 12px}
+html body .quote-grid--1 .quote > p:not(.photo-desc){grid-area:q;margin:0 0 10px;font-size:1.5rem;align-self:center}
+html body .quote-grid--1 .quote cite{grid-area:cite;align-self:start}
+}
+html body main section:not([class*="hero"]):not(:has(h1)):has(.proof-logos) > .wrap > .proof-logos{justify-content:center!important}
+html body main section:not([class*="hero"]):has(.proof-logos) > .wrap > .quote-grid--1{max-width:none!important;width:100%}
+/* Comparison table: calmer, readable – one text size, light text, our column marked by an orange frame, not a fill */
+html body .compare{font-size:.98rem;line-height:1.55;color:var(--ink,#f3ece8)}
+html body .compare thead th{background:transparent!important;color:var(--ink,#f3ece8)!important;font-size:1.05rem;padding:18px 18px 14px;vertical-align:bottom;border-bottom:2px solid rgba(255,255,255,.14)}
+html body .compare thead th small{display:block;margin-top:4px;font:400 .82rem/1.4 var(--font-body);color:var(--ink-soft,#bfb2b9)}
+html body .compare th,html body .compare td{padding:16px 18px}
+html body .compare tbody th{color:var(--ink-soft,#bfb2b9);font-weight:600;width:16%}
+html body .compare td:not(.highlight){color:var(--ink-soft,#cdbfc6)}
+html body .compare .highlight{background:rgba(255,107,53,.08)!important;color:var(--ink,#fff)!important;font-weight:500;border-inline:2px solid var(--fox,#ff6b35)}
+html body .compare thead .highlight{color:var(--fox,#ff6b35)!important;border-top:2px solid var(--fox,#ff6b35);border-radius:12px 12px 0 0;font-size:1.15rem}
+html body .compare tbody tr:last-child .highlight{border-bottom:2px solid var(--fox,#ff6b35)}
+html body .compare .highlight small{display:block;color:var(--ink-soft,#cdbfc6);font-size:.85rem;margin-top:6px}
+html body .compare .highlight s{color:var(--ink-soft,#9d8f96)}
