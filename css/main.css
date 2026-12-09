@@ -2791,3 +2791,18 @@ html body .jd-side .jd-photo{background:var(--fox,#FF6B35)!important;animation:n
 /* offer tiles without emoji icons: title above subline */
 html body .more-offers>a{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;grid-template-columns:none}
 html body .more-offers>a>strong,html body .more-offers>a>small{grid-column:auto;grid-row:auto;margin:0}
+/* Contact page 2026-12-09: one left edge, equal cards, buttons on one line */
+.ct-head .lead{max-width:62ch}
+.ct-cards .ct-card{display:flex;flex-direction:column;align-items:flex-start}
+.ct-cards .ct-card>p{margin-bottom:0}
+.ct-actions{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}
+.ct-actions .btn{margin:0}
+.ct-actions .hint{margin:0;min-height:1.5em;font-size:.9rem}
+.card-share{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.card-share .card-pair{margin:0}
+.share-me{padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#241D24}
+.share-me h3{margin:0 0 .4em}
+.share-me .share-text{margin:0 0 16px;font-size:.95rem;line-height:1.55;color:var(--ink-soft,#cdbfc6)}
+.share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.share-actions .btn{margin:0}
+@media (max-width:980px){.card-share{grid-template-columns:1fr}}

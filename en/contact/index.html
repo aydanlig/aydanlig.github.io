@@ -38,7 +38,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261209j">
+	<link rel="stylesheet" href="/css/main.css?v=20261209k">
 </head>
 
 <body>
@@ -79,7 +79,7 @@
 	<main>
 
 		<section class="section" style="padding-bottom:24px">
-			<div class="wrap prose">
+			<div class="wrap ct-head">
 				<span class="eyebrow">Contact</span>
 				<h1>Write to me</h1>
 				<p class="lead">
@@ -91,34 +91,33 @@
 
 		<section class="section" style="padding-top:0">
 			<div class="wrap">
-				<div class="cards" style="margin-top:0">
-					<article class="card">
+				<div class="cards ct-cards" style="margin-top:0">
+					<article class="card ct-card">
 						<span class="tag">For companies &amp; event planners</span>
 						<h3>Event or team workshop</h3>
 						<p>Live portraits for your event or the Kleckerkasten for your team – with the date, place and number of guests you'll get a quote quickly.</p>
-						<a class="btn" href="/en/events.html#anfrage-event">Enquire about an event</a>
-						<p style="margin-top:10px"><a href="/en/events.html#anfrage-kleckerkasten">Enquire about the Kleckerkasten →</a></p>
+						<div class="ct-actions"><a class="btn btn--fox" href="/en/events.html#anfrage-event">Enquire about an event</a><p class="hint"><a href="/en/events.html#anfrage-kleckerkasten">or enquire about the Kleckerkasten</a></p></div>
 					</article>
-					<article class="card">
+					<article class="card ct-card">
 						<span class="tag">For you personally</span>
 						<h3>Portrait from a photo</h3>
 						<p>Upload a photo, choose a style, give a preferred date – I'll get back to you with a price and timeline.</p>
-						<a class="btn btn--fox" href="/en/commission.html#bestellen">Request a portrait</a>
+						<div class="ct-actions"><a class="btn btn--fox" href="/en/commission.html#bestellen">Request a portrait</a><p class="hint"><a href="/en/commission.html#preise">See prices</a></p></div>
 					</article>
-					<article class="card">
+					<article class="card ct-card">
 						<span class="tag">Everything else</span>
 						<h3>Ideas, collaborations, press</h3>
 						<p>Project ideas, interviews, collaborations or just saying hi – e-mail is best.</p>
-						<a class="btn btn--ghost" href="mailto:aydan@smileyfoxyportraits.com">Write an e-mail</a>
-						<p class="hint" style="margin-top:10px">aydan@smileyfoxyportraits.com</p>
+						<div class="ct-actions"><a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com">Write an e-mail</a><p class="hint">aydan@smileyfoxyportraits.com</p></div>
 					</article>
 				</div>
 			</div>
 		</section>
 
 		<section class="section" style="padding-top:0">
-			<div class="wrap prose">
+			<div class="wrap">
 				<h2>My business card</h2>
+				<div class="card-share">
 				<div class="card-pair">
 					<figure>
 						<img src="/img/fotos/visitenkarte-vorne.jpg" alt="SmileyFoxyPortraits business card, front" width="1000" height="647" loading="lazy" decoding="async">
@@ -128,6 +127,17 @@
 						<img src="/img/fotos/visitenkarte-hinten.jpg" alt="SmileyFoxyPortraits business card, back with QR code" width="973" height="587" loading="lazy" decoding="async">
 						<figcaption>Back – the QR code leads to <a href="https://linktr.ee/SmileyFoxyPortraits">all my links (Linktree) →</a></figcaption>
 					</figure>
+				</div>
+				<div class="share-me" data-share-me data-url="https://smileyfoxyportraits.com/en/" data-subj="Portraits by SmileyFoxyPortraits">
+					<h3>Tell someone about me</h3>
+					<p class="share-text" data-share-text>SmileyFoxyPortraits from Berlin: Aydan draws live portraits in ink &amp; watercolour at events and concerts, runs the Kleckerkasten painting workshop for teams, paints portraits from photos and is at Mauerpark on Saturdays (€1 sketches).</p>
+					<div class="share-actions">
+						<button type="button" class="btn btn--fox" data-share-native>Share</button>
+						<a class="btn btn--ghost" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+						<a class="btn btn--ghost" data-share-mail href="#">E-mail</a>
+						<button type="button" class="btn btn--ghost" data-share-copy data-done="Copied!">Copy text</button>
+					</div>
+				</div>
 				</div>
 			</div>
 		</section>
@@ -232,6 +242,7 @@
 	</footer>
 
 	<script src="/js/gallery.js?v=20261129b" defer></script>
+	<script src="/js/share-me.js?v=1" defer></script>
 </body>
 
 </html>
