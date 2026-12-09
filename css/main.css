@@ -2849,3 +2849,4 @@ html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > div.center >
 html body :is(.jd-grid,.in-trust){max-width:1600px;margin-inline:auto}
 @media (min-width:1700px){html body .hero--jd{display:flex;flex-direction:column;align-items:center}html body .hero--jd>.jd-grid{width:100%}}
 @media (min-width:1700px){html body .hero--jd>.page-peek{left:calc(50% - 800px + 60px)!important}}
+html body main section:not([class*="hero"]) > .wrap > details{max-width:none!important;width:100%}
