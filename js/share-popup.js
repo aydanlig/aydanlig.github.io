@@ -30,13 +30,13 @@
 		title: 'Know someone who would love this?',
 		text: 'If you enjoyed booking, sharing my page helps me more than anything. Thank you!',
 		msg: 'Look, SmileyFoxyPortraits from Berlin draws portraits and runs workshops: ',
-		share: 'Share', wa: 'WhatsApp', mail: 'E-mail', copy: 'Copy link', copied: 'Link copied!',
+		share: 'Share', wa: 'Send via WhatsApp', mail: 'Send by e-mail', copy: 'Copy link', copied: 'Link copied!',
 		later: 'Not now', never: "Don't show again", subj: 'Portraits by SmileyFoxyPortraits'
 	} : {
 		title: 'Kennst du jemanden, dem das gefallen würde?',
 		text: 'Wenn dir die Buchung Freude gemacht hat: Meine Seite weiterzuerzählen hilft mir am meisten. Danke!',
 		msg: 'Schau mal, SmileyFoxyPortraits aus Berlin zeichnet Porträts und gibt Workshops: ',
-		share: 'Teilen', wa: 'WhatsApp', mail: 'E-Mail', copy: 'Link kopieren', copied: 'Link kopiert!',
+		share: 'Teilen', wa: 'Per WhatsApp senden', mail: 'Per E-Mail senden', copy: 'Link kopieren', copied: 'Link kopiert!',
 		later: 'Später', never: 'Nicht mehr zeigen', subj: 'Porträts von SmileyFoxyPortraits'
 	};
 
@@ -58,10 +58,10 @@
 		box.innerHTML = '<button class="sfp-share__x" type="button" aria-label="' + T.later + '">×</button>' +
 			'<h2>' + T.title + '</h2><p>' + T.text + '</p><div class="btn-row">' +
 			(navigator.share ? '<button class="btn btn--fox" type="button" data-s="native">' + T.share + '</button>' : '') +
-			'<a class="btn btn--ghost" target="_blank" rel="noopener" href="https://wa.me/?text=' + body + '">' + T.wa + '</a>' +
+			'<a class="btn ' + (navigator.share ? 'btn--ghost' : 'btn--fox') + '" target="_blank" rel="noopener" href="https://wa.me/?text=' + body + '">' + T.wa + '</a>' +
 			'<a class="btn btn--ghost" href="mailto:?subject=' + encodeURIComponent(T.subj) + '&body=' + body + '">' + T.mail + '</a>' +
 			'<button class="btn btn--ghost" type="button" data-s="copy">' + T.copy + '</button></div>' +
-			'<div class="sfp-share__foot"><button type="button" data-s="later">' + T.later + '</button><button type="button" data-s="never">' + T.never + '</button></div>';
+			'<div class="sfp-share__foot"><button type="button" data-s="never">' + T.never + '</button></div>';
 		document.body.appendChild(box);
 		var close = function () { box.remove(); };
 		box.querySelector('.sfp-share__x').onclick = close;
