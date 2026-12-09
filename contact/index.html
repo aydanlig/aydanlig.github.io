@@ -37,7 +37,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261209i">
+	<link rel="stylesheet" href="/css/main.css?v=20261210d">
 </head>
 
 <body>
@@ -64,7 +64,7 @@
 						<a href="/about/#bands">Bands, live gezeichnet</a>
 						<a href="/about/#blog">Blog</a>
 						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
-						<a href="/about/#faq">Fragen &amp; Antworten</a>
+						<a href="/faq/">Fragen &amp; Antworten</a>
 						<a href="/jobs/">Jobs: Mach mit</a>
 					</div>
 				</div>
@@ -79,7 +79,7 @@
 
 		<!-- ================= KONTAKT ================= -->
 		<section class="section" style="padding-bottom:24px">
-			<div class="wrap prose">
+			<div class="wrap ct-head">
 				<span class="eyebrow">Kontakt</span>
 				<h1>Schreib mir</h1>
 				<p class="lead">
@@ -92,26 +92,24 @@
 		<!-- The right way for each kind of request -->
 		<section class="section" style="padding-top:0">
 			<div class="wrap">
-				<div class="cards" style="margin-top:0">
-					<article class="card">
+				<div class="cards ct-cards" style="margin-top:0">
+					<article class="card ct-card">
 						<span class="tag">Für Firmen &amp; Eventplaner</span>
 						<h3>Event oder Teamworkshop</h3>
 						<p>Live-Porträts für Ihr Event oder der Kleckerkasten für Ihr Team – mit Datum, Ort und Gästezahl bekommen Sie schnell ein Angebot.</p>
-						<a class="btn" href="/events.html#anfrage-event">Event anfragen</a>
-						<p style="margin-top:10px"><a href="/events.html#anfrage-kleckerkasten">Kleckerkasten anfragen →</a></p>
+						<div class="ct-actions"><a class="btn btn--fox" href="/events.html#anfrage-event">Event anfragen</a><p class="hint"><a href="/events.html#anfrage-kleckerkasten">oder den Kleckerkasten anfragen</a></p></div>
 					</article>
-					<article class="card">
+					<article class="card ct-card">
 						<span class="tag">Für dich privat</span>
 						<h3>Porträt nach Foto</h3>
 						<p>Foto hochladen, Stil wählen, Wunschtermin angeben – ich melde mich mit Preis und Zeitplan.</p>
-						<a class="btn btn--fox" href="/commission.html#bestellen">Porträt anfragen</a>
+						<div class="ct-actions"><a class="btn btn--fox" href="/commission.html#bestellen">Porträt anfragen</a><p class="hint"><a href="/commission.html#preise">Preise ansehen</a></p></div>
 					</article>
-					<article class="card">
+					<article class="card ct-card">
 						<span class="tag">Alles andere</span>
 						<h3>Ideen, Kooperationen, Presse</h3>
 						<p>Projektideen, Interviews, Kooperationen oder einfach Hallo sagen – am besten per E-Mail.</p>
-						<a class="btn btn--ghost" href="mailto:aydan@smileyfoxyportraits.com">E-Mail schreiben</a>
-						<p class="hint" style="margin-top:10px">aydan@smileyfoxyportraits.com</p>
+						<div class="ct-actions"><a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com">E-Mail schreiben</a><p class="hint">aydan@smileyfoxyportraits.com</p></div>
 					</article>
 				</div>
 			</div>
@@ -119,9 +117,10 @@
 
 		<!-- Business card (front + back) -->
 		<section class="section" style="padding-top:0">
-			<div class="wrap prose">
+			<div class="wrap">
 				<h2>Meine Visitenkarte</h2>
 				<!-- Front and back side by side (stacked on phones) -->
+				<div class="card-share card-share--stack">
 				<div class="card-pair">
 					<figure>
 						<img src="/img/fotos/visitenkarte-vorne.jpg" alt="Visitenkarte von SmileyFoxyPortraits, Vorderseite" width="1000" height="647" loading="lazy" decoding="async">
@@ -131,6 +130,17 @@
 						<img src="/img/fotos/visitenkarte-hinten.jpg" alt="Visitenkarte von SmileyFoxyPortraits, Rückseite mit QR-Code" width="973" height="587" loading="lazy" decoding="async">
 						<figcaption>Rückseite – der QR-Code führt zu <a href="https://linktr.ee/SmileyFoxyPortraits">allen meinen Links (Linktree) →</a></figcaption>
 					</figure>
+				</div>
+				<div class="share-me" data-share-me data-url="https://smileyfoxyportraits.com/hallo/" data-subj="Porträts von SmileyFoxyPortraits">
+					<h3>Erzähl jemandem von mir</h3>
+					<p class="share-text" data-share-text>SmileyFoxyPortraits aus Berlin: Aydan zeichnet Live-Porträts in Tusche &amp; Aquarell auf Events und Konzerten, gibt den Kleckerkasten-Malworkshop für Teams, malt Porträts nach Foto und steht samstags im Mauerpark (1-€-Skizzen).</p>
+					<div class="share-actions">
+						<button type="button" class="btn btn--fox btn--small" data-share-native>Teilen</button>
+						<a class="btn btn--ghost btn--small" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+						<a class="btn btn--ghost btn--small" data-share-mail href="#">E-Mail</a>
+						<button type="button" class="btn btn--ghost btn--small" data-share-copy data-done="Kopiert!">Text kopieren</button>
+					</div>
+				</div>
 				</div>
 			</div>
 		</section>
@@ -143,7 +153,7 @@
 					<li><strong>Bild entfernen lassen:</strong> Du bist auf einem Foto auf meiner Website oder auf Instagram und möchtest das nicht mehr? Schreib mir, ich entferne es.</li>
 					<li><strong>Fotos von dir erlauben:</strong> Über das <a href="/einwilligung.html">Einwilligungsformular</a> (online oder als PDF).</li>
 					<li><strong>Feedback:</strong> Über eine <a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Bewertung</a> freue ich mich sehr.</li>
-					<li><strong>Häufige Fragen</strong> (Remixen, Pronomen, Kooperationen) beantworte ich unter <a href="/about/#faq">Fragen und Antworten auf meiner Über-mich-Seite</a>.</li>
+					<li><strong>Häufige Fragen</strong> (Remixen, Pronomen, Kooperationen) beantworte ich unter <a href="/faq/">Fragen und Antworten auf meiner Über-mich-Seite</a>.</li>
 				</ul>
 				<p>Mehr von mir: <a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a> ·
 					<a href="https://discord.gg/pQaBQjBv4U">Discord: Aydan's Fox Den</a> ·
@@ -196,7 +206,7 @@
 					<p><a href="/eventkalender/#termine">Nächste Events</a></p>
 					<p><a href="/eventkalender/">Eventkalender</a></p>
 					<p><a href="/referenzen/">Referenzen</a></p>
-					<p><a href="/about/#faq">Fragen &amp; Antworten (FAQ)</a></p>
+					<p><a href="/faq/">Fragen &amp; Antworten (FAQ)</a></p>
 				</div>
 
 				<div>
@@ -237,7 +247,8 @@
 	</footer>
 
 
-	<script src="/js/gallery.js?v=20261129b" defer></script>
+	<script src="/js/gallery.js?v=20261209" defer></script>
+	<script src="/js/share-me.js?v=1" defer></script>
 </body>
 
 </html>

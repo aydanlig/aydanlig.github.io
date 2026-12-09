@@ -2788,3 +2788,87 @@ html body .nego{background:var(--tint,#FFF1EA)}
 html body .btn-shine::after,html body .btn-portfolio::after{content:none!important;animation:none!important}
 /* Hero photo: steady fox-coloured frame instead of a spinning gradient */
 html body .jd-side .jd-photo{background:var(--fox,#FF6B35)!important;animation:none!important}
+/* offer tiles without emoji icons: title above subline */
+html body .more-offers>a{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;grid-template-columns:none}
+html body .more-offers>a>strong,html body .more-offers>a>small{grid-column:auto;grid-row:auto;margin:0}
+/* Contact page 2026-12-09: one left edge, equal cards, buttons on one line */
+.ct-head .lead{max-width:62ch}
+.ct-cards .ct-card{display:flex;flex-direction:column;align-items:flex-start}
+.ct-cards .ct-card>p{margin-bottom:0}
+.ct-actions{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}
+.ct-actions .btn{margin:0}
+.ct-actions .hint{margin:0;min-height:1.5em;font-size:.9rem}
+.card-share{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.card-share .card-pair{margin:0}
+.share-me{padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#241D24}
+.share-me h3{margin:0 0 .4em}
+.share-me .share-text{margin:0 0 16px;font-size:.95rem;line-height:1.55;color:var(--ink-soft,#cdbfc6)}
+.share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.share-actions .btn{margin:0}
+@media (max-width:980px){.card-share{grid-template-columns:1fr}}
+/* Referenzen: client named in text instead of a logo box stacked on the photo */
+.ref-client{margin:-.2em 0 1em;font-size:.95rem;color:var(--ink-soft,#cdbfc6)}
+.ref-client a{font-weight:700}
+html body #mitarbeiter-portraets .ref-side .ref-frame img{width:100%!important;height:auto;max-height:520px;object-fit:cover;object-position:50% 30%;display:block}
+/* Lightbox: back button sits centred below the picture */
+html body .lightbox .lb-back{top:auto!important;left:50%!important;bottom:18px!important;transform:translateX(-50%)}
+/* About page: text uses the full content width so it is quicker to scroll through */
+html body .wrap.prose.prose--full{max-width:var(--max)}
+/* Contact share box: below the business card, one calm row (text left, actions right) */
+html body .card-share.card-share--stack{display:flex;flex-direction:column;gap:24px}
+html body .card-share--stack .share-me{display:grid;grid-template-columns:minmax(0,1.6fr) auto;grid-template-areas:"h a" "t a";column-gap:40px;align-items:center;padding:24px 28px}
+html body .card-share--stack .share-me h3{grid-area:h;margin:0 0 6px}
+html body .card-share--stack .share-me .share-text{grid-area:t;margin:0;max-width:70ch}
+html body .card-share--stack .share-actions{grid-area:a;justify-content:flex-end;max-width:260px}
+html body .card-share--stack .share-actions .btn{box-shadow:none!important;transform:none!important}
+@media (max-width:760px){html body .card-share--stack .share-me{grid-template-columns:1fr;grid-template-areas:"h" "t" "a";row-gap:14px}html body .card-share--stack .share-actions{justify-content:flex-start;max-width:none}}
+/* FAQ page */
+html body .faq-wrap{max-width:820px}
+html body .faq-jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+html body .faq-group{padding-top:28px;scroll-margin-top:90px}
+html body .faq-group h2{margin:0 0 10px}
+html body .faq-group details{border-bottom:1px solid rgba(255,255,255,.12);padding:4px 0}
+html body .faq-group summary{padding:12px 0;font-weight:700;cursor:pointer}
+html body .faq-group details p{margin:0 0 14px;color:var(--ink-soft,#cdbfc6);line-height:1.6}
+html body .faq-link{text-align:center;margin:32px 0 0}
+/* Sitewide rhythm 2026-12-09: below the hero everything shares ONE left edge.
+   Text keeps a readable measure (~70ch) but is anchored left; boxes/lists use the full column. */
+html body main section:not([class*="hero"]):not(.faq-page) > .wrap > :is(h2,h3,p,.lead,.hint).center,
+html body main section:not([class*="hero"]) > .wrap > :is(h2,h3).live-subtitle{text-align:left!important}
+html body main section:not([class*="hero"]) > .wrap > *{margin-left:0!important}
+html body main section:not([class*="hero"]) > .wrap > :is(p,.lead){max-width:70ch}
+html body main section:not([class*="hero"]) > .wrap > :is(.pw-visited,.pw-facts,.price-facts,.price-facts-cta,.pakete-cta){max-width:none!important}
+html body main section:not([class*="hero"]) > .wrap > .pakete-cta{text-align:left!important;justify-content:flex-start!important}
+html body main section:not([class*="hero"]) > .wrap > .pakete-cta > *{margin-left:0!important}
+html body main section:not([class*="hero"]) > .wrap > :is(ul,ol,.btn-row,.cta-row){justify-content:flex-start!important;text-align:left!important}
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap,
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,p,h2,h3,.price-note,.faq-link,.pilot-banner,.proof-logos){text-align:left!important}
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,.proof-logos){justify-content:flex-start!important}
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > div.center > *{margin-left:0!important}
+html body main section:not([class*="hero"]) > .wrap > details{max-width:none!important;width:100%}
+/* Trust section (logos + testimonial): centred heading/logos; testimonial = text left, photos right */
+html body main section:has(.proof-logos) > .wrap > :is(h2,.eyebrow,p,div.center){text-align:center!important}
+html body main section:has(.proof-logos) > .wrap > .eyebrow{display:block}
+html body main section:has(.proof-logos) > .wrap > :is(h2,p){margin-inline:auto!important}
+html body main section:has(.proof-logos) .proof-logos{justify-content:center!important}
+@media (min-width:760px){
+html body .quote-grid--1 .quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"desc photos" "q photos" "cite photos";column-gap:40px;align-items:center;text-align:left}
+html body .quote-grid--1 .quote .quote-photos{grid-area:photos;margin:0}
+html body .quote-grid--1 .quote .photo-desc{grid-area:desc;align-self:end;margin:0 0 12px}
+html body .quote-grid--1 .quote > p:not(.photo-desc){grid-area:q;margin:0 0 10px;font-size:1.5rem;align-self:center}
+html body .quote-grid--1 .quote cite{grid-area:cite;align-self:start}
+}
+html body main section:not([class*="hero"]):not(:has(h1)):has(.proof-logos) > .wrap > .proof-logos{justify-content:center!important}
+html body main section:not([class*="hero"]):has(.proof-logos) > .wrap > .quote-grid--1{max-width:none!important;width:100%}
+/* Comparison table: calmer, readable – one text size, light text, our column marked by an orange frame, not a fill */
+html body .compare{font-size:.98rem;line-height:1.55;color:var(--ink,#f3ece8)}
+html body .compare thead th{background:transparent!important;color:var(--ink,#f3ece8)!important;font-size:1.05rem;padding:18px 18px 14px;vertical-align:bottom;border-bottom:2px solid rgba(255,255,255,.14)}
+html body .compare thead th small{display:block;margin-top:4px;font:400 .82rem/1.4 var(--font-body);color:var(--ink-soft,#bfb2b9)}
+html body .compare th,html body .compare td{padding:16px 18px}
+html body .compare tbody th{color:var(--ink-soft,#bfb2b9);font-weight:600;width:16%}
+html body .compare td:not(.highlight){color:var(--ink-soft,#cdbfc6)}
+html body .compare .highlight{background:rgba(255,107,53,.08)!important;color:var(--ink,#fff)!important;font-weight:500;border-inline:2px solid var(--fox,#ff6b35)}
+html body .compare thead .highlight{color:var(--fox,#ff6b35)!important;border-top:2px solid var(--fox,#ff6b35);border-radius:12px 12px 0 0;font-size:1.15rem}
+html body .compare tbody tr:last-child .highlight{border-bottom:2px solid var(--fox,#ff6b35)}
+html body .compare .highlight small{display:block;color:var(--ink-soft,#cdbfc6);font-size:.85rem;margin-top:6px}
+html body .compare .highlight s{color:var(--ink-soft,#9d8f96)}
