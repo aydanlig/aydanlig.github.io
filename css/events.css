@@ -188,3 +188,12 @@ h3.kk-title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
 .pw-visited p{margin:0 0 .5em;color:var(--ink-soft)}
 .pw-visited ul{margin:0;padding-left:1.1em}
 .pw-visited li{margin-bottom:.35em}
+/* All styles 2026-12-09: one aligned list, fastest to slowest (name | time | description) */
+html body .style-pick.style-pick--all{display:block!important;max-width:none;margin:1.2em 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+html body .style-pick--all>div{display:grid!important;grid-template-columns:minmax(0,15em) 8em minmax(0,1fr);grid-template-areas:"n t d";align-items:baseline;column-gap:28px;padding:16px 4px;margin:0;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;background:none!important;box-shadow:none!important;border-radius:0!important;text-align:left}
+html body .style-pick--all>div::before,html body .style-pick--all>div::after{content:none!important}
+html body .style-pick--all h4{grid-area:n;margin:0;font-size:1.05rem}
+html body .style-pick--all .style-time{grid-area:t;background:none!important;padding:0!important;border-radius:0;color:var(--fox,#ff6b35);font-weight:700;font-size:.92rem;white-space:nowrap}
+html body .style-pick--all p{grid-area:d;margin:0;color:var(--ink-soft,#cdbfc6);line-height:1.5}
+html body .style-pick--all + .hint{margin-top:14px}
+@media (max-width:700px){html body .style-pick--all>div{grid-template-columns:1fr auto;grid-template-areas:"n t" "d d";row-gap:4px}}
