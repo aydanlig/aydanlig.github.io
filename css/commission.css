@@ -165,3 +165,7 @@ html body .extras-box .extras-groups .price-list li>span small{margin-top:2px;li
 html body .extras-box .extras-groups .price-list li>strong{justify-self:end;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3.2em;margin:0;padding:0}
 html body .extras-box .extras-groups .price-list li>strong:not([data-sz]):not(:is(:has(+*)))::before{content:none}
 @media (max-width:420px){html body .extras-box .extras-groups .price-list li{column-gap:10px}html body .extras-box .extras-groups .price-list li>strong{font-size:.95rem}}
+/* Payment step spacing 2026-12-09: same 24px gap between groups, 8px from a question to its answers */
+.order-step .order-plan{margin-bottom:24px}
+.order-step .order-plan + .field{margin-top:0}
+.order-step .field.order-voucher{margin-top:12px}
