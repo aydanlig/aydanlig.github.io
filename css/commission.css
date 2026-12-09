@@ -169,3 +169,8 @@ html body .extras-box .extras-groups .price-list li>strong:not([data-sz]):not(:i
 .order-step .order-plan{margin-bottom:24px}
 .order-step .order-plan + .field{margin-top:0}
 .order-step .field.order-voucher{margin-top:12px}
+/* Price summary: name left, price in one right-aligned column even when the name wraps */
+html body [data-order-summary] li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:14px;flex-wrap:initial}
+html body [data-order-summary] li>span{min-width:0}
+html body [data-order-summary] li>strong{justify-self:end;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;margin:0;max-width:none;flex:none}
+html body [data-order-summary] li.hint{display:block}
