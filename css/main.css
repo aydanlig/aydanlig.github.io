@@ -2757,3 +2757,17 @@ html body .site-footer .footer-newsletter.nl-sub>.nl-note{grid-area:n;align-self
 @media (max-width:760px){html body .site-footer .footer-newsletter.nl-sub{grid-template-columns:1fr;grid-template-areas:"t" "p" "f" "n";row-gap:10px}html body .site-footer .footer-newsletter.nl-sub>.nl-note{padding-left:0}}
 /* Event calendar page 2026-12-09: calendar spans the text column and starts on the same left edge as the headings */
 html body h2#kalender + .mini-cal[data-mini-cal]{max-width:none;width:100%;box-sizing:border-box;margin:16px 0 0}
+/* Offer cards on the event calendar page (replaces the slider) 2026-12-09 */
+.offer-lead{max-width:62ch;margin:.2em 0 1.2em}
+.offer-grid{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.offer-grid li{margin:0;padding:0}
+.offer-grid li::before{content:none!important}
+.offer-card{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:inherit;text-decoration:none}
+.offer-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#2a2228}
+.oc-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.oc-body strong{font-size:1.05rem;color:var(--fox,#ff6b35)}
+.oc-body span{font-size:.92rem;line-height:1.45;color:var(--ink-soft,#cdbfc6)}
+.offer-card:hover{border-color:var(--fox,#ff6b35)}
+.offer-card:hover strong{text-decoration:underline;text-underline-offset:3px}
+.offer-card:focus-visible{outline:3px solid var(--fox,#ff6b35);outline-offset:3px}
+@media (max-width:520px){.offer-grid{grid-template-columns:1fr 1fr;gap:12px}.oc-body{padding:10px 11px 12px}.oc-body strong{font-size:.95rem}.oc-body span{font-size:.82rem}}
