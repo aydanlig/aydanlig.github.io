@@ -46,6 +46,7 @@ window.TERMINE = [
 	{ date: "2026-11-02", time: "ab 19 Uhr", time_en: "from 7 pm", kind: "konzert", title: "Robber Robber & studio20 live gezeichnet", title_en: "Drawing Robber Robber & studio20 live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2026-11-22", time: "12–20 Uhr", time_en: "12–8 pm", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
 	{ date: "2026-12-10", kind: "konzert", title: "Hey Erection live gezeichnet", title_en: "Drawing Hey Erection live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
+	{ date: "2026-12-15", time: "14–17 Uhr", time_en: "2–5 pm", kind: "event", title: "Live-Porträts bei Herrlich Männergeschenke", title_en: "Live portraits at Herrlich Männergeschenke", place: "Herrlich, Bergmannstr. 2, Kreuzberg", map: "https://maps.google.com/?q=Bergmannstra%C3%9Fe+2+10961+Berlin" },
 	/* --- added 03.12.2026: confirmed dates that were missing --- */
 	{ date: "2026-12-04", time: "ab 14 Uhr", time_en: "from 2 pm", kind: "event", title: "Live-Porträts im Café Mokka Milch", title_en: "Live portraits at Café Mokka Milch", place: "Mokka Milch, Karl-Marx-Allee 35, Friedrichshain", map: "https://maps.google.com/?q=Karl-Marx-Allee+35+Berlin", img: ["band-64"] },
 	{ date: "2026-12-11", time: "14–18:30 Uhr", time_en: "2–6:30 pm", kind: "event", title: "Live-Porträts beim Weihnachtstag im Musicland", title_en: "Live portraits at Musicland's Christmas day", place: "Musicland Spandau, Klosterstr. 12", map: "https://maps.google.com/?q=Klosterstra%C3%9Fe+12+13581+Berlin" },
@@ -115,6 +116,7 @@ window.TERMINE = [
 		d.innerHTML = "<b>" + (en ? "🎨 Drawing live today" : "🎨 Heute zeichne ich live") + "</b>" + items +
 			'<button class="x" aria-label="' + (en ? "Hide" : "Ausblenden") + '">×</button>';
 		document.body.appendChild(d);
+		try { sessionStorage.setItem("todayBannerHidden", today); } catch (e) {}
 		d.querySelector(".x").addEventListener("click", function () {
 			d.remove(); try { sessionStorage.setItem("todayBannerHidden", today); } catch (e) {}
 		});

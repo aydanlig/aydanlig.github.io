@@ -63,8 +63,8 @@
 		b.innerHTML = '<h2>' + (EN ? 'Hi! One quick question' : 'Hi! Kurze Frage') + '</h2><p class="cb-text">' + (EN
 			? 'May I count visits with Google Analytics? It helps me see which pages people like. Only with your OK. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">Privacy</a>'
 			: 'Darf ich Besuche mit Google Analytics zählen? So sehe ich, welche Seiten gut ankommen. Nur mit deinem OK. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">Datenschutz</a>')
-			+ '</p><div class="cb-row"><button type="button" data-cb="no">' + (EN ? 'Decline' : 'Ablehnen') + '</button>'
-			+ '<button type="button" data-cb="yes">' + (EN ? 'Accept' : 'Akzeptieren') + '</button></div>';
+			+ '</p><div class="cb-row"><button type="button" data-cb="no">' + (EN ? 'Reject all' : 'Alle ablehnen') + '</button>'
+			+ '<button type="button" data-cb="yes">' + (EN ? 'Accept all' : 'Alle akzeptieren') + '</button></div>';
 		b.addEventListener('click', function (e) {
 			var v = e.target.getAttribute && e.target.getAttribute('data-cb');
 			if (!v) return;
