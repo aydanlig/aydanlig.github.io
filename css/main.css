@@ -2748,3 +2748,10 @@ img.lb-auto { cursor: zoom-in; }
 .nl-sub .newsletter-form{box-sizing:border-box;width:100%}
 .nl-sub .newsletter-form input{width:0}
 @media (max-width:400px){.nl-sub .newsletter-form .btn{padding:10px 14px}}
+/* Newsletter band 2026-12-09: spans the footer columns, text left / form right, left-aligned with the links below */
+html body .site-footer .footer-newsletter.nl-sub{max-width:none;width:100%;box-sizing:border-box;margin-left:0;margin-right:0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"t f" "p n";column-gap:clamp(24px,5vw,64px);row-gap:6px;align-items:center;padding:clamp(22px,3vw,34px) clamp(22px,3.5vw,44px)}
+html body .site-footer .footer-newsletter.nl-sub>h3{grid-area:t;align-self:end}
+html body .site-footer .footer-newsletter.nl-sub>p:not(.nl-note){grid-area:p;align-self:start}
+html body .site-footer .footer-newsletter.nl-sub>.newsletter-form{grid-area:f;align-self:end;width:100%;max-width:none;margin:0}
+html body .site-footer .footer-newsletter.nl-sub>.nl-note{grid-area:n;align-self:start;margin:0;padding-left:20px}
+@media (max-width:760px){html body .site-footer .footer-newsletter.nl-sub{grid-template-columns:1fr;grid-template-areas:"t" "p" "f" "n";row-gap:10px}html body .site-footer .footer-newsletter.nl-sub>.nl-note{padding-left:0}}
