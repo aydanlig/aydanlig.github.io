@@ -101,7 +101,7 @@
 	}
 	</script>
 
-	<link rel="stylesheet" href="/css/main.css?v=20261203">
+	<link rel="stylesheet" href="/css/main.css?v=20261209">
 </head>
 
 <body>
@@ -233,7 +233,8 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 .hero--jd .page-peek{display:flex!important;align-items:center;gap:10px;padding:6px 14px!important;width:auto!important;max-width:min(100%,720px)}.hero--jd .page-peek .sh-title{flex:none;font-size:.68rem}.hero--jd .page-peek .sh-list{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}.hero--jd .page-peek b{font-size:1.15rem}
 @media(max-width:600px){.hero--jd .page-peek .sh-list{font-size:.75rem}}
 @media(max-width:900px){.hero--jd .art-credit{left:0!important;right:0!important;text-align:center;padding:0 12px}}
-/* fit the first screen on laptops */@media(min-width:901px){.hero--jd .sg-track,.hero--jd .sg-slide{height:clamp(240px,48svh,520px)!important}.hero--jd .sg-slide img{height:100%!important;object-fit:cover}.stand-gallery:not(.sg-b) .sg-th{aspect-ratio:16/9!important;max-height:11svh}.hero--jd .jd-name{font-size:clamp(2.6rem,7svh,4.6rem)!important}}@media(min-width:901px) and (max-height:900px){:root .hero--jd .jd-art .next-dates{display:none!important}}
+/* top slider: arrows only, no mini tiles */:root .stand-gallery .sg-tabs{display:none!important}
+/* fit the first screen on laptops */@media(min-width:901px){.hero--jd .sg-slide img{height:clamp(240px,48svh,520px)!important;width:100%;object-fit:cover}.stand-gallery:not(.sg-b) .sg-th{aspect-ratio:16/9!important;max-height:11svh}.hero--jd .jd-name{font-size:clamp(2.6rem,7svh,4.6rem)!important}}@media(min-width:901px) and (max-height:900px){:root .hero--jd .jd-art .next-dates{display:none!important}}
 .scroll-tease{display:inline-flex!important;width:auto!important;align-self:flex-start;font-size:.9rem!important;align-items:center;gap:8px;margin-top:14px;padding:9px 18px;border-radius:999px;background:var(--fox,#FF6B35);color:#fff!important;font-weight:600;text-decoration:none;animation:tease-glow 2.4s ease-in-out infinite}
 .scroll-tease b{display:inline-block;animation:hint-bounce 2.2s ease-in-out infinite}
 .scroll-tease:hover{transform:translateY(-1px)}
@@ -297,9 +298,9 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 				<!-- The 6 tiles above are my highlights – everything else lives in the portfolio -->
 				<!-- MORE ART: folded away, opens with "Mehr Kunst ansehen". Click = big view (js/gallery.js).
 				     The first tile (class="hl") is the big highlight piece. To add a picture: put it in img/kunst/ and copy one <a>…</a> line. -->
-				<details class="gallery-more" data-lightbox>
-					<summary><span class="gallery-tease" aria-hidden="true"><img src="/img/kunst/kunst-09a.jpg" alt="" decoding="async"><img src="/img/kunst/insta-2.jpg" alt="" decoding="async"><img src="/img/kunst/kunst-09b.jpg" alt="" decoding="async"><img src="/img/galerie/galerie-01.jpg" alt="" decoding="async"><img src="/img/kunst/insta-3.jpg" alt="" decoding="async"><img src="/img/kunst/insta-5.jpg" alt="" decoding="async"></span><span class="gm-pill">Mehr Kunst ansehen <span>(31 Bilder)</span></span></summary>
-					<div class="gallery-grid">
+				<details class="gallery-more">
+					<summary><span class="gallery-tease" aria-hidden="true"><img src="/img/kunst/kunst-09a.jpg" alt="" decoding="async"><img src="/img/kunst/insta-2.jpg" alt="" decoding="async"><img src="/img/kunst/kunst-09b.jpg" alt="" decoding="async"><img src="/img/galerie/galerie-01.jpg" alt="" decoding="async"><img src="/img/kunst/insta-3.jpg" alt="" decoding="async"><img src="/img/kunst/insta-5.jpg" alt="" decoding="async"></span><span class="gm-pill">Mehr Kunst &amp; Konzert-Zeichnungen ansehen <span>(51 Bilder)</span></span></summary>
+					<div class="gallery-grid" data-lightbox>
 						<a href="/img/kunst/deadpeasnts-junction-bar-band.jpg"><img src="/img/kunst/deadpeasnts-junction-bar-band.jpg" alt="Live-Tuschezeichnung der Band Soul Syndicate mit Bläsern in der Junction Bar" loading="lazy" decoding="async"></a>
 						<a href="/img/kunst/deadpeasnts-junction-bar-saenger.jpg"><img src="/img/kunst/deadpeasnts-junction-bar-saenger.jpg" alt="Live-Zeichnung in Tusche und Orange: Sänger von Soul Syndicate live in der Junction Bar" loading="lazy" decoding="async"></a>
 						<a href="/img/fotos/foxy-freundin.jpg"><img src="/img/fotos/foxy-freundin.jpg" alt="Foto: Aydan und eine Freundin mit ihrem Tusche-Porträt – sie fühlt sich so foxy wie ich" loading="lazy" decoding="async"></a>
@@ -334,10 +335,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 						<a href="/img/kunst/skizze-01.jpg"><img src="/img/kunst/skizze-01.jpg" alt="Blauer Fineliner mit gelbem Marker: Mann mit Schnurrbart" loading="lazy" decoding="async"></a>
 						<a href="/img/galerie/galerie-03.jpg"><img src="/img/galerie/galerie-03.jpg" alt="A5-Skizze von meinem Stand – Fineliner-Skizzen von Menschen beim Konzert" loading="lazy" decoding="async"></a>
 					</div>
-					<p class="center"><button type="button" class="gm-collapse" data-collapse>Kunst einklappen <b aria-hidden="true">↑</b></button></p>
-				</details>
-				<details class="gallery-more concert-more" id="konzerte">
-					<summary><span class="gm-pill gm-pill--small">Mehr Konzert-Zeichnungen ansehen <span>(20 Bilder)</span> <b aria-hidden="true">↓</b></span></summary>
+					<h3 class="center" id="konzerte" style="margin-top:1.4em">Konzert-Zeichnungen</h3>
 					<div class="band-grid" data-lightbox>
 					<!-- NEWEST (Oct/Nov 2026), in order of how much I like them: robber robber, Studio 20, SOUL CLEAR, MOVING AS A GIANT (band-24 … band-40) -->
 					<!-- NEWEST (Nov 2026): YUMNUT 9.11., Bureau de Change + Mad Kitten 11.11., Pat and the Pissers + The Haare 12.11. (band-41 … band-60) -->
@@ -432,7 +430,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 					<a href="/img/musik/band-19.jpg"><img src="/img/musik/band-19-klein.jpg" alt="Drei Aquarell-Skizzen in Händen" width="600" height="600" loading="lazy" decoding="async"></a>
 					<a href="/img/musik/band-20.jpg"><img src="/img/musik/band-20-klein.jpg" alt="Drei Konzertskizzen in orangem Licht" width="600" height="600" loading="lazy" decoding="async"></a>
 				</div>
-					<p class="center"><button type="button" class="gm-collapse" data-collapse>Konzert-Zeichnungen einklappen <b aria-hidden="true">↑</b></button></p>
+					<p class="center"><button type="button" class="gm-collapse" data-collapse>Alles einklappen <b aria-hidden="true">↑</b></button></p>
 				</details>
 				<p class="center hint" style="margin-top:1em"><span class="quiet-link">Psst: Eine Original-Skizze wird gerade versteigert – <a href="/labor/auktion.html">mitbieten bis 31.12. →</a></span></p>
 			</div>
