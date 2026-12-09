@@ -40,3 +40,15 @@
 | 38 | Conditional guarantee | Open – needs Aydan's OK |
 | 39 | Test one thing | ab-test.js → GA events |
 | 40 | Clarity | Ongoing check |
+
+## Lesson 41 (from Reel "Fake Price Gaslight", moneymindnews, instagram.com/reel/DfD_Yc3FbIH)
+Source: Coulter, Choi & Monroe, "Comma N' Cents in Pricing", Journal of Consumer Psychology 2012 (Clark University).
+
+Transcript (summary of the spoken part):
+- Never put a comma in a price: longer-looking numbers feel more expensive ($1,499 vs 1499).
+- Fewer syllables = feels cheaper: say/write "1499", not "one thousand four hundred ninety-nine".
+- Upscale restaurant menus drop the currency sign and the ".00" — just the number (16, 28, 34).
+
+| # | Lesson | Status |
+|---|---|---|
+| 41 | Short prices (no "€", no ",00", no thousands separator) | Open – site already avoids ",00" and separators; dropping "€" on price lists (events packages, commission) needs Aydan's OK |

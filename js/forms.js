@@ -11,6 +11,8 @@
    Earlier dates are greyed out and can't be picked.
 
    Optional: data-express-min-days="3" + a checkbox name="Express"
+   Optional: data-rush-days="1" + a hidden checkbox [data-rush-fee] + <p data-rush-note hidden>:
+     earlier dates (from today + rush days) stay pickable, are shown orange and add the rush fee
    in the same form -> with Express ticked the earliest date is today + 3.
    ========================================================= */
 (function () {
@@ -133,6 +135,36 @@
 			var expressDays = input.getAttribute('data-express-min-days');
 			var form = input.form;
 			var express = form ? form.querySelector('input[name="Express"]') : null;
+			var rushAttr = input.getAttribute('data-rush-days');
+			var rushFee = rushAttr !== null && form ? form.querySelector('[data-rush-fee]') : null;
+			var rushNote = form ? form.querySelector('[data-rush-note]') : null;
+			// Before the normal lead time a date needs Express (ticked automatically);
+			// before even Express's lead time it is a rush date: Express + rush fee.
+			var expressMinDays = expressDays !== null ? parseInt(expressDays, 10) : normalDays;
+			function isEarly(d) { return !!(rushFee && express && d && d < daysFromToday(normalDays)); }
+			function isRush(d) { return !!(rushFee && d && d < daysFromToday(expressMinDays)); }
+			function updateRush() {
+				if (!rushFee) return;
+				var d = picker.selectedDates[0], rush = isRush(d), early = isEarly(d);
+				if (early && !express.checked) {
+					express.checked = true;
+					express.dispatchEvent(new Event('change', { bubbles: true }));
+				}
+				if (rushNote) {
+					rushNote.hidden = !early && !rush;
+					rushNote.innerHTML = rush
+						? (EN
+							? '<strong>Rush date!</strong> Even Express takes 3 days. To finish sooner I have to drop everything else, so on top of Express (+€20) there is a rush fee of €38.'
+							: '<strong>Eiltermin!</strong> Selbst Express dauert 3 Tage. Damit es noch schneller geht, lasse ich alles andere liegen – deshalb kommt zum Express (+20 €) noch ein Eilzuschlag von 38 € dazu.')
+						: (EN
+							? '<strong>Express needed:</strong> this date is earlier than my normal 2 weeks, so Express (+€20) has been ticked for you.'
+							: '<strong>Express nötig:</strong> Das Datum ist früher als meine normalen 2 Wochen, deshalb ist Express (+20 €) jetzt angehakt.');
+				}
+				if (rushFee.checked !== rush) {
+					rushFee.checked = rush;
+					rushFee.dispatchEvent(new Event('change', { bubbles: true }));   // order.js recalculates the total
+				}
+			}
 
 			var booked = null, note = null;
 			if (input.hasAttribute('data-booked') && window.TERMINE) {
@@ -155,7 +187,7 @@
 			var picker = window.flatpickr(input, {
 				locale: EN ? 'default' : 'de',   // 'default' = flatpickr's built-in English
 				dateFormat: 'd.m.Y',      // what the visitor sees AND what arrives in your email
-				minDate: daysFromToday(normalDays),
+				minDate: daysFromToday(rushFee ? parseInt(rushAttr, 10) || 0 : normalDays),
 				disableMobile: true,      // same German calendar on phones
 				allowInput: true,   // every date can be picked OR typed (TT.MM.JJJJ, digits only is enough)
 				// Event forms (data-booked): days that already have a Termin (js/termine.js) look greyed out
@@ -165,8 +197,17 @@
 						day.classList.add('is-booked');
 						day.title = EN ? 'I already have a date here' : 'Hier habe ich schon einen Termin';
 					}
+					if (!/prevMonthDay|nextMonthDay|flatpickr-disabled/.test(day.className)) {
+						if (isRush(day.dateObj)) {
+							day.classList.add('is-rush');
+							day.title = EN ? 'Rush date: Express +€20 and rush fee +€38' : 'Eiltermin: Express +20 € und Eilzuschlag +38 €';
+						} else if (isEarly(day.dateObj)) {
+							day.classList.add('is-express');
+							day.title = EN ? 'Only with Express: +€20' : 'Nur mit Express: +20 €';
+						}
+					}
 				},
-				onChange: function (sel) { if (booked) showBookedNote(sel[0]); }
+				onChange: function (sel) { if (booked) showBookedNote(sel[0]); updateRush(); }
 			});
 
 			// Typing a date: phone number pads often have no "." key, so only digits are needed –
@@ -187,6 +228,10 @@
 			}
 
 			function updateMinDate() {
+				if (rushFee) {   // unticking Express: an early date no longer works, so it is cleared
+					if (!express.checked && isEarly(picker.selectedDates[0])) picker.clear();
+					updateRush(); return;
+				}
 				var days = (express && express.checked && expressDays !== null)
 					? parseInt(expressDays, 10)
 					: normalDays;

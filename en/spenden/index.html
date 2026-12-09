@@ -6,11 +6,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<!-- Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see /js/consent.js -->
-	<script src="/js/consent.js?v=ga1" defer></script>
+	<script src="/js/consent.js?v=20261209d" defer></script>
+	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
-	<script src="/js/termine.js?v=20261203" defer></script>
-	<script src="/js/nav.js?v=20261203" defer></script>
+	<script src="/js/termine.js?v=20261209c" defer></script>
+	<script src="/js/nav.js?v=20261209b" defer></script>
 	<script src="/js/ears.js" defer></script>
 
 	<!-- DONATE PAGE (English twin of /spenden/): linked as "Donate" in every English footer. The old link /donate/ redirects here. -->
@@ -37,7 +38,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261203">
+	<link rel="stylesheet" href="/css/main.css?v=20261209i">
 	<style>
 		/* Two columns from the start: donate (left) and free help (right) – both visible without scrolling on desktop */
 		.support-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; margin-top: 24px; text-align: left; align-items: start; }
@@ -209,17 +210,15 @@
 	<footer class="site-footer">
 		<div class="wrap">
 			<p class="footer-name">Aydan Jason Lig'on <span>· speed portrait artist, Berlin</span></p>
-			<div class="footer-newsletter">
-				<div>
-					<h3>Stay in touch</h3>
-					<p>Be the first to know when and where I'm drawing – and get new originals &amp; prints before anyone else.
-						Free, one e-mail a month at most. <a href="https://aydanligon.substack.com/archive">Read the archive →</a></p>
-				</div>
+			<div class="footer-newsletter nl-sub">
+				<h3>Stay in touch</h3>
+				<p>New dates, originals &amp; prints – in your inbox first.</p>
 				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
-					<label class="sr-only" for="footer-email">E-mail address</label>
-					<input id="footer-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email">
-					<button class="btn btn--fox" type="submit">Subscribe for free</button>
+					<label class="sr-only" for="footer-email">Email address</label>
+					<input id="footer-email" type="email" name="email" placeholder="Your email" required autocomplete="email">
+					<button class="btn btn--fox" type="submit">Subscribe</button>
 				</form>
+				<p class="nl-note">Free · max. 1 email a month · <a href="https://aydanligon.substack.com/archive">Read the archive</a></p>
 			</div>
 
 			<div class="footer-grid">
@@ -227,6 +226,7 @@
 					<h3>Art services</h3>
 					<p><a href="/en/events.html#live-events">Live portraits for events</a></p>
 					<p><a href="/en/events.html#kleckerkasten">Kleckerkasten workshop</a></p>
+					<p><a href="/en/events.html#partner">For libraries, schools &amp; youth clubs</a></p>
 					<p><a href="/en/commission.html">Commission a portrait</a></p>
 					<p><a href="/mitarbeiter-portraets/" hreflang="de">Staff portraits (German)</a></p>
 					<p><a href="/en/auction/">Art auction</a></p>

@@ -135,9 +135,42 @@ details.extras-box[open] > .extras-live { order: 1; }
 
 /* finished steps show a tick instead of their number (is-done is set by js/order.js) */
 [data-step-dot].is-done > span { font-size: 0; }
-[data-step-dot].is-done > span::before { content: "✓"; font-size: 0.85rem; font-weight: 800; }
+/* tick comes from css/order.css (span::after) – a second one here made it double */
 [data-step-dot].is-done { color: var(--ink); }
 /* phones: info bubbles open only by tap (focus), never get stuck open from a leftover hover */
 @media (hover: none) {
 	.info:hover:not(:focus)::after, .info:hover:not(:focus) .info-pop { opacity: 0; visibility: hidden; }
 }
+
+/* phones: extras price rows stay tidy – label left, price right on the same line, never split across lines */
+@media (max-width: 720px) {
+	.extras-box .price-list li { flex-wrap: nowrap; align-items: baseline; }
+	.extras-box .price-list li > span { flex: 1 1 auto; min-width: 0; }
+	.extras-box .price-list li > strong { flex: 0 0 auto; white-space: nowrap; max-width: none; min-width: 0; overflow-wrap: normal; text-align: right; }
+	/* the per-size row is too long for one line: price goes on its own line below the label */
+	.extras-box .price-list li.li-stack { flex-wrap: wrap; }
+	.extras-box .price-list li.li-stack > span { flex-basis: 100%; }
+	.extras-box .price-list li.li-stack > strong { flex: 1 1 100%; white-space: normal; text-align: left; }
+	.extras-pill { text-align: center; }
+}
+/* Extras price list redesign 2026-12-09: one aligned price column, real grid, sentence-case group titles */
+html body .extras-box .extras-groups{display:grid;column-count:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 44px;align-items:start}
+html body .extras-box .extras-groups>div{display:block;width:auto;margin:0 0 18px}
+html body .extras-box .extras-groups h4{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink,#fff);margin:0 0 .4em;padding-bottom:.35em;border-bottom:2px solid var(--accent,#ff6b35)}
+html body .extras-box .extras-groups .price-list{margin:0}
+html body .extras-box .extras-groups .price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:16px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);flex-wrap:initial}
+html body .extras-box .extras-groups .price-list li:last-child{border-bottom:0}
+html body .extras-box .extras-groups .price-list li>span{min-width:0;line-height:1.35}
+html body .extras-box .extras-groups .price-list li>span small{margin-top:2px;line-height:1.3}
+html body .extras-box .extras-groups .price-list li>strong{justify-self:end;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3.2em;margin:0;padding:0}
+html body .extras-box .extras-groups .price-list li>strong:not([data-sz]):not(:is(:has(+*)))::before{content:none}
+@media (max-width:420px){html body .extras-box .extras-groups .price-list li{column-gap:10px}html body .extras-box .extras-groups .price-list li>strong{font-size:.95rem}}
+/* Payment step spacing 2026-12-09: same 24px gap between groups, 8px from a question to its answers */
+.order-step .order-plan{margin-bottom:24px}
+.order-step .order-plan + .field{margin-top:0}
+.order-step .field.order-voucher{margin-top:12px}
+/* Price summary: name left, price in one right-aligned column even when the name wraps */
+html body [data-order-summary] li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:14px;flex-wrap:initial}
+html body [data-order-summary] li>span{min-width:0}
+html body [data-order-summary] li>strong{justify-self:end;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;margin:0;max-width:none;flex:none}
+html body [data-order-summary] li.hint{display:block}

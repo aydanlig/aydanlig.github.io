@@ -2222,9 +2222,9 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 .price-list li { flex-wrap: wrap; }
 .price-list li > strong { white-space: normal; text-align: right; overflow-wrap: anywhere; }
 .order-card-body, .order-card-body strong, .order-extras label span, .order-people .hint { overflow-wrap: anywhere; min-width: 0; }
-.extras-skip { display: none; }
 @media (max-width: 860px) {
-	.extras-skip { display: inline-block; margin: 0 0 10px; }
+	/* room between the frame choices and the wishes box / colours */
+	.order-frames + [data-frame-wish], [data-frame-wish] + [data-frame-colours] { margin-top: 14px; }
 	.order-choices--sizes { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; }
 	.order-choices--sizes > .order-card { flex: 0 0 44%; scroll-snap-align: start; }
 }
@@ -2644,8 +2644,8 @@ body.scrolled .to-top{opacity:1;visibility:visible;transform:none}
 	.story-steps--plain > div:first-child { border-top: 0; padding-top: 0; }
 }
 /* Polaroids: deeper drop shadow; in dark mode a soft light glow instead (inverted) */
-.polaroid{box-shadow:0 3px 6px rgba(0,0,0,.18),0 16px 34px rgba(0,0,0,.26)}
-:root.theme-dark .polaroid{box-shadow:0 3px 8px rgba(255,240,220,.10),0 14px 36px rgba(255,236,210,.16)}
+.polaroid{box-shadow:none}
+:root.theme-dark .polaroid{box-shadow:none}
 .stand-gallery{min-width:0;width:100%}.sg-tabs button{flex:0 0 auto !important;width:auto !important;white-space:nowrap}.sg-tabs::-webkit-scrollbar{display:none}
 .places > *{min-width:0}
 .sg-prev,.sg-next{color:#1a161c;line-height:1;display:grid;place-items:center;padding:0 0 3px}:root.theme-dark .sg-prev,:root.theme-dark .sg-next{background:rgba(23,19,26,.85)!important;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 2px 8px rgba(0,0,0,.5)!important}
@@ -2735,3 +2735,56 @@ img.lb-auto { cursor: zoom-in; }
 .concert-more .band-grid { display: block; }
 .concert-more .band-set.cs-section { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 0 0 1.6em; }
 .concert-more .cs-title { grid-column: 1 / -1; margin: 0 0 .1em; font-size: 1.05rem; font-weight: 700; }
+/* Newsletter like Substack's subscribe box (2026-12-09): centred, one line, joined field + button */
+.footer-newsletter.nl-sub{display:block;text-align:center;max-width:560px;margin-left:auto;margin-right:auto}
+.nl-sub h3{font-size:1.5rem}
+.nl-sub > p{margin:0 0 14px}
+.nl-sub .newsletter-form{display:flex;flex-wrap:nowrap;gap:0;max-width:440px;margin:0 auto;padding:4px;border-radius:999px;background:#fff;border:1px solid rgba(255,255,255,.2)}
+.nl-sub .newsletter-form input{flex:1 1 auto;min-width:0;max-width:none;background:transparent;color:#1a161c;border:0;padding:10px 14px;outline-offset:-2px}
+.nl-sub .newsletter-form .btn{flex:none;border-radius:999px;box-shadow:none;transform:none;padding:10px 20px;margin:0}
+.nl-sub .nl-note{margin-top:10px;font-size:.85rem;opacity:.8}
+/* phone fix: newsletter box never wider than the screen */
+.footer-newsletter.nl-sub{box-sizing:border-box;width:auto;max-width:min(560px,100%);min-width:0}
+.nl-sub .newsletter-form{box-sizing:border-box;width:100%}
+.nl-sub .newsletter-form input{width:0}
+@media (max-width:400px){.nl-sub .newsletter-form .btn{padding:10px 14px}}
+/* Newsletter band 2026-12-09: spans the footer columns, text left / form right, left-aligned with the links below */
+html body .site-footer .footer-newsletter.nl-sub{max-width:none;width:100%;box-sizing:border-box;margin-left:0;margin-right:0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"t f" "p n";column-gap:clamp(24px,5vw,64px);row-gap:6px;align-items:center;padding:clamp(22px,3vw,34px) clamp(22px,3.5vw,44px)}
+html body .site-footer .footer-newsletter.nl-sub>h3{grid-area:t;align-self:end}
+html body .site-footer .footer-newsletter.nl-sub>p:not(.nl-note){grid-area:p;align-self:start}
+html body .site-footer .footer-newsletter.nl-sub>.newsletter-form{grid-area:f;align-self:end;width:100%;max-width:none;margin:0}
+html body .site-footer .footer-newsletter.nl-sub>.nl-note{grid-area:n;align-self:start;margin:0;padding-left:20px}
+@media (max-width:760px){html body .site-footer .footer-newsletter.nl-sub{grid-template-columns:1fr;grid-template-areas:"t" "p" "f" "n";row-gap:10px}html body .site-footer .footer-newsletter.nl-sub>.nl-note{padding-left:0}}
+/* Event calendar page 2026-12-09: calendar spans the text column and starts on the same left edge as the headings */
+html body h2#kalender + .mini-cal[data-mini-cal]{max-width:none;width:100%;box-sizing:border-box;margin:16px 0 0}
+/* Offer cards on the event calendar page (replaces the slider) 2026-12-09 */
+.offer-lead{max-width:62ch;margin:.2em 0 1.2em}
+.offer-grid{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.offer-grid li{margin:0;padding:0}
+.offer-grid li::before{content:none!important}
+.offer-card{display:flex;flex-direction:column;height:100%;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:inherit;text-decoration:none}
+.offer-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#2a2228}
+.oc-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.oc-body strong{font-size:1.05rem;color:var(--fox,#ff6b35)}
+.oc-body span{font-size:.92rem;line-height:1.45;color:var(--ink-soft,#cdbfc6)}
+.offer-card:hover{border-color:var(--fox,#ff6b35)}
+.offer-card:hover strong{text-decoration:underline;text-underline-offset:3px}
+.offer-card:focus-visible{outline:3px solid var(--fox,#ff6b35);outline-offset:3px}
+@media (max-width:520px){.offer-grid{grid-template-columns:1fr 1fr;gap:12px}.oc-body{padding:10px 11px 12px}.oc-body strong{font-size:.95rem}.oc-body span{font-size:.82rem}}
+/* last place card (rain days) needs room before the next section */
+html body #regentage{margin-bottom:clamp(40px,6vw,64px)}
+
+/* ==== De-AI pass 2026-12-09 (advice: no decorative gradients, no shine/spin effects, centred simple newsletter) ==== */
+/* Newsletter: one centred column on a flat surface */
+html body .site-footer .footer-newsletter.nl-sub,:root.theme-dark .footer-newsletter{background:#241D24!important;border:1px solid rgba(255,255,255,.1)}
+html body .site-footer .footer-newsletter.nl-sub{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;grid-template-columns:none;grid-template-areas:none;padding:clamp(28px,4vw,44px) clamp(20px,4vw,48px)}
+html body .site-footer .footer-newsletter.nl-sub>h3,html body .site-footer .footer-newsletter.nl-sub>p:not(.nl-note){align-self:center;margin:0}
+html body .site-footer .footer-newsletter.nl-sub>.newsletter-form{align-self:center;width:100%;max-width:520px;margin:10px 0 0}
+html body .site-footer .footer-newsletter.nl-sub>.nl-note{align-self:center;padding-left:0}
+/* Flat surfaces instead of gradient washes */
+html body .nego{background:var(--tint,#FFF1EA)}
+:root.theme-dark .nego{background:var(--card)}
+/* No sweeping shine on buttons */
+html body .btn-shine::after,html body .btn-portfolio::after{content:none!important;animation:none!important}
+/* Hero photo: steady fox-coloured frame instead of a spinning gradient */
+html body .jd-side .jd-photo{background:var(--fox,#FF6B35)!important;animation:none!important}
