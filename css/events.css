@@ -122,3 +122,9 @@ h3.kk-title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
 /* Event date picker: days with a Termin look greyed out but stay clickable (js/forms.js) */
 .flatpickr-day.is-booked:not(.selected) { color: #b4aca6; background: #efe9e4; text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
 .booked-note { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #fff3e6; color: #6b3d12; }
+/* Stats 2026-12-09: wider cards, numbers on one line at the same height, short labels */
+.live-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.live-stats li{justify-content:flex-start;padding:16px 8px 14px;min-height:0}
+.live-stats strong{font-size:1.6rem;white-space:nowrap}
+.live-stats span{font-size:.8rem}
+@media (max-width:700px){.live-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
