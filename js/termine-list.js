@@ -15,7 +15,7 @@
 		var day = DAYS[d.getDay()] + ' ' + (en ? pad(d.getDate()) + '/' + pad(d.getMonth() + 1) : pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.');
 		var place = (t.place || '').split(',')[0];
 		var time = en ? t.time_en : t.time;
-		var li = document.createElement('li');
+		var li = document.createElement('li'); li.setAttribute('data-date', t.date);
 		li.innerHTML = '<span class="t-date">' + day + '</span><span class="t-what"><strong>' + esc(place) + '</strong> · ' +
 			esc(en ? (t.title_en || t.title) : t.title) + (time ? ', ' + esc(time) : '') + (t.pending ? ' <em class="t-pending">' + (en ? 'pending' : 'angefragt') + '</em>' : '') + '</span>';
 		if (i >= 10) li.className = 't-extra';

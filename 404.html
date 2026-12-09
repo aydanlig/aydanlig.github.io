@@ -6,18 +6,59 @@
 	<meta name="robots" content="noindex">
 	<title>Seite nicht gefunden | SmileyFoxyPortraits</title>
 	<script>
-		// Friendly links: /de/… → German page, /english or /deutsch → home, wrong case → lower case
+		// Wrong or old addresses → the right page (typos, English/German names, .html or not).
 		(function () {
-			var p = location.pathname, q = location.search + location.hash, t = null;
-			if (/^\/de(\/|$)/i.test(p)) t = p.replace(/^\/de/i, '') || '/';
-			else if (/^\/(english|eng)\/?$/i.test(p)) t = '/en/';
-			else if (/^\/(deutsch|german|ger)\/?$/i.test(p)) t = '/';
+			var p = location.pathname, q = location.search + location.hash;
+			var en = /^\/en(\/|$)/i.test(p);
+			var key = p.toLowerCase().replace(/^\/(en|de)(?=\/|$)/, '').replace(/\.html?$/, '').replace(/index$/, '')
+				.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
+			// German page, English page
+			var PAGES = [
+				[['', 'home', 'start', 'startseite', 'english', 'eng', 'deutsch', 'german'], '/', '/en/'],
+				[['eventkalender', 'eventcalendar', 'eventcalender', 'kalender', 'calendar', 'calender', 'termine', 'dates', 'whereidraw', 'wozeichneich', 'events2026', 'mauerpark', 'live', 'schedule'], '/eventkalender/', '/en/event-calendar/'],
+				[['events', 'event', 'liveevents', 'liveportraits', 'liveportraets', 'schnellzeichner', 'kleckerkasten', 'workshop', 'workshops', 'teamevent', 'teambuilding', 'festival', 'festivals', 'hochzeit', 'wedding', 'firmenfeier', 'partner', 'bibliotheken'], '/events.html', '/en/events.html'],
+				[['commission', 'commissions', 'auftrag', 'portraitauftrag', 'portraetauftrag', 'portrait', 'portraet', 'portraits', 'portraets', 'bestellen', 'order', 'shop', 'store', 'preise', 'prices', 'pricing'], '/commission.html', '/en/commission.html'],
+				[['faq', 'faqs', 'fragen', 'haeufigefragen', 'questions', 'hilfe', 'help'], '/faq/', '/en/faq/'],
+				[['contact', 'kontakt', 'kontaktieren', 'email', 'mail', 'visitenkarte', 'businesscard'], '/contact/', '/en/contact/'],
+				[['about', 'aboutme', 'ueber', 'uebermich', 'ich', 'me', 'aydan', 'bands', 'musik', 'music', 'blog'], '/about/', '/en/about/'],
+				[['referenzen', 'references', 'referenz', 'kunden', 'clients', 'erfahrung', 'experience', 'ausstellung'], '/referenzen/', '/en/referenzen/'],
+				[['portfolio', 'kunst', 'art', 'gallery', 'galerie', 'werke', 'works'], '/portfolio.html', '/portfolio.html'],
+				[['jobs', 'job', 'karriere', 'careers', 'mitmachen', 'promoter', 'stellen'], '/jobs/', '/jobs/'],
+				[['spenden', 'spende', 'donate', 'donation', 'support', 'unterstuetzen', 'kofi', 'paypal'], '/spenden/', '/en/spenden/'],
+				[['auktion', 'auction', 'auktionen', 'bieten', 'bid'], '/labor/auktion.html', '/en/auction/'],
+				[['bezahlen', 'pay', 'payment', 'zahlen'], '/bezahlen.html', '/en/bezahlen.html'],
+				[['projekte', 'projects', 'projekt'], '/projects/', '/projects/'],
+				[['webdesign', 'websites', 'website', 'webseite'], '/webdesign/', '/en/webdesign/'],
+				[['impressum', 'imprint', 'legal'], '/ImpressumUndDatenschutz/Impressum.html', '/ImpressumUndDatenschutz/Impressum.html'],
+				[['datenschutz', 'privacy', 'dsgvo', 'gdpr'], '/ImpressumUndDatenschutz/Datenschutz.html', '/ImpressumUndDatenschutz/Datenschutz.html'],
+				[['mitarbeiterportraets', 'mitarbeiterportraits', 'teamportraits', 'teamportraets'], '/mitarbeiter-portraets/', '/mitarbeiter-portraets/'],
+				[['umzugsdesign', 'umzug'], '/umzugsdesign/', '/umzugsdesign/'],
+				[['einwilligung', 'consent', 'bildrechte'], '/einwilligung.html', '/einwilligung.html']
+			];
+			function dist(a, b) {   // edit distance, for typos like "eventkalnder"
+				var d = [], i, j;
+				for (i = 0; i <= a.length; i++) d[i] = [i];
+				for (j = 0; j <= b.length; j++) d[0][j] = j;
+				for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+					d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+				return d[a.length][b.length];
+			}
+			var best = null, bestScore = 99;
+			PAGES.forEach(function (pg) {
+				pg[0].forEach(function (k) {
+					var sc = k === key ? 0 : (k.length >= 6 && key.indexOf(k) === 0 ? 0.5 : dist(k, key));
+					if (sc < bestScore) { bestScore = sc; best = pg; }
+				});
+			});
+			var allowed = key.length <= 4 ? 0.5 : (key.length <= 8 ? 2 : 3);
+			var t = null;
+			if (best && bestScore <= allowed) t = en ? best[2] : best[1];
 			else if (p !== p.toLowerCase()) t = p.toLowerCase();
-			if (t && t !== p) location.replace(t + q);
+			if (t && t !== p && !(t === '/' && p === '/')) location.replace(t + q);
 		})();
 	</script>
 	<link rel="icon" href="/favicon.ico" sizes="48x48">
-	<link rel="stylesheet" href="/css/main.css?v=20261210e">
+	<link rel="stylesheet" href="/css/main.css?v=20261210g">
 </head>
 <body>
 	<main>

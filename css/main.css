@@ -2875,3 +2875,13 @@ html body .compare .highlight s{color:var(--ink-soft,#9d8f96)}
 /* Slider dots: same look, 24px tap area */
 html body .swipe-dots button{box-sizing:content-box!important;padding:7px!important;background-clip:content-box!important;margin:0!important}
 html body .swipe-dots{gap:0!important}
+/* Comparison table: every header on one left edge, bottom-aligned */
+html body .compare th,html body .compare td{text-align:left!important;vertical-align:top}
+html body .compare thead th{vertical-align:bottom!important}
+
+/* Calendar click → list row flashes */
+@keyframes tflash{0%,40%{background:rgba(255,107,53,.28)}100%{background:transparent}}
+html body .termine-list li.t-flash{animation:tflash 2s ease-out;border-radius:8px}
+/* "Date already booked?" note spans the full column */
+html body .booked-note{max-width:none!important;width:100%;box-sizing:border-box;display:block}
+html body .termin-rows li.t-flash{animation:tflash 2s ease-out;border-radius:8px}
