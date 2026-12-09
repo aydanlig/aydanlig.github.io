@@ -44,13 +44,13 @@
 
 	function showBanner() {
 		var css = document.createElement('style');
-		css.textContent = '.cookie-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(13,11,16,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}'
-			+ '.cookie-banner{max-width:440px;width:100%;box-sizing:border-box;padding:28px 24px;border-radius:20px;background:#1d1a1f;color:#f2eae4;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:1rem;line-height:1.5;text-align:center}'
+		css.textContent = '.cookie-screen{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;padding:12px;pointer-events:none}.cookie-screen .cookie-banner{pointer-events:auto}'
+			+ '.cookie-banner{max-width:440px;width:100%;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#1d1a1f;color:#f2eae4;box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:1rem;line-height:1.5;text-align:center}'
 			+ '.cookie-banner h2{margin:0 0 .5em;font-size:1.25rem;color:#fff}'
 			+ '.cookie-banner a{color:#ffb38a}.cookie-banner .cb-row{display:flex;gap:10px;margin-top:20px}'
 			+ '.cookie-banner button{flex:1;padding:.7em 1em;border-radius:999px;border:2px solid #f2eae4;background:transparent;color:#f2eae4;font:inherit;font-weight:700;cursor:pointer}'
 			+ '.cookie-banner button:hover{background:#f2eae4;color:#1d1a1f}'
-			+ 'html.cookie-open{overflow:hidden}';
+			+ '';
 		document.head.appendChild(css);
 		var scr = document.createElement('div');
 		scr.className = 'cookie-screen';
@@ -68,14 +68,13 @@
 		b.addEventListener('click', function (e) {
 			var v = e.target.getAttribute && e.target.getAttribute('data-cb');
 			if (!v) return;
-			setChoice(v);
-			if (v === 'yes') loadAnalytics();
 			scr.remove();
 			document.documentElement.classList.remove('cookie-open');
+			try { setChoice(v); if (v === 'yes') loadAnalytics(); } catch (err) {}
 		});
 		document.body.appendChild(scr);
 		document.documentElement.classList.add('cookie-open');
-		var first = b.querySelector('button'); if (first) first.focus();
+		
 	}
 
 	if (getChoice() === 'yes') loadAnalytics();
