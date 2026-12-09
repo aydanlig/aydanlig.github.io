@@ -129,3 +129,21 @@ h3.kk-title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
 .live-stats span{font-size:.8rem}
 @media (max-width:700px){.live-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .style-pick--all{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+/* Design review 2026-12-09 (frontend-design, design-principles, taste):
+   steps as one line you follow, not four numbered boxes */
+.story-steps.flow{position:relative;gap:28px;counter-reset:none}
+.story-steps.flow::before{content:'';position:absolute;left:6px;right:6px;top:7px;border-top:2px dashed rgba(255,179,138,.45)}
+.story-steps.flow>div{background:none;border:0;box-shadow:none;padding:30px 0 0;position:relative}
+.story-steps.flow>div::before{content:'';position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--fox,#ff6b35);box-shadow:0 0 0 5px var(--bg,#1f1a21)}
+.story-steps.flow>div:last-child::before{background:#ffb38a}
+.story-steps.flow h3{margin:0 0 .3em}
+@media (max-width:700px){
+ html body .story-steps.story-steps--4.flow{grid-template-columns:1fr!important;gap:18px;padding-left:30px}
+ .story-steps.flow::before{left:7px;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dashed rgba(255,179,138,.45)}
+ .story-steps.flow>div{padding-top:0}
+ .story-steps.flow>div::before{left:-30px;top:3px}
+}
+/* labels in sentence case, no tracked caps */
+#live-events .eyebrow,#kleckerkasten .eyebrow,.hero .eyebrow{text-transform:none;letter-spacing:0;font-size:.95rem}
+/* style choices: quiet columns with a colour rule instead of identical boxes */
+.style-pick--all>div{background:none;border:0;border-top:3px solid rgba(255,179,138,.5);border-radius:0;padding:14px 4px 0}
