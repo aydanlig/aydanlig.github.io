@@ -58,7 +58,7 @@
 		box.innerHTML = '<button class="sfp-share__x" type="button" aria-label="' + T.later + '">×</button>' +
 			'<h2>' + T.title + '</h2><p>' + T.text + '</p><div class="btn-row">' +
 			(navigator.share ? '<button class="btn btn--fox" type="button" data-s="native">' + T.share + '</button>' : '') +
-			'<a class="btn ' + (navigator.share ? 'btn--ghost' : 'btn--fox') + '" target="_blank" rel="noopener" href="https://wa.me/?text=' + body + '">' + T.wa + '</a>' +
+			'<a class="btn ' + (navigator.share || document.querySelector('a[href*="paypal"], a[href*="sumup"]') ? 'btn--ghost' : 'btn--fox') + '" target="_blank" rel="noopener" href="https://wa.me/?text=' + body + '">' + T.wa + '</a>' +
 			'<a class="btn btn--ghost" href="mailto:?subject=' + encodeURIComponent(T.subj) + '&body=' + body + '">' + T.mail + '</a>' +
 			'<button class="btn btn--ghost" type="button" data-s="copy">' + T.copy + '</button></div>' +
 			'<div class="sfp-share__foot"><button type="button" data-s="never">' + T.never + '</button></div>';
