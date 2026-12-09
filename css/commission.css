@@ -135,7 +135,7 @@ details.extras-box[open] > .extras-live { order: 1; }
 
 /* finished steps show a tick instead of their number (is-done is set by js/order.js) */
 [data-step-dot].is-done > span { font-size: 0; }
-[data-step-dot].is-done > span::before { content: "✓"; font-size: 0.85rem; font-weight: 800; }
+/* tick comes from css/order.css (span::after) – a second one here made it double */
 [data-step-dot].is-done { color: var(--ink); }
 /* phones: info bubbles open only by tap (focus), never get stuck open from a leftover hover */
 @media (hover: none) {
