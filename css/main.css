@@ -2743,3 +2743,8 @@ img.lb-auto { cursor: zoom-in; }
 .nl-sub .newsletter-form input{flex:1 1 auto;min-width:0;max-width:none;background:transparent;color:#1a161c;border:0;padding:10px 14px;outline-offset:-2px}
 .nl-sub .newsletter-form .btn{flex:none;border-radius:999px;box-shadow:none;transform:none;padding:10px 20px;margin:0}
 .nl-sub .nl-note{margin-top:10px;font-size:.85rem;opacity:.8}
+/* phone fix: newsletter box never wider than the screen */
+.footer-newsletter.nl-sub{box-sizing:border-box;width:auto;max-width:min(560px,100%);min-width:0}
+.nl-sub .newsletter-form{box-sizing:border-box;width:100%}
+.nl-sub .newsletter-form input{width:0}
+@media (max-width:400px){.nl-sub .newsletter-form .btn{padding:10px 14px}}
