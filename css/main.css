@@ -2771,3 +2771,5 @@ html body h2#kalender + .mini-cal[data-mini-cal]{max-width:none;width:100%;box-s
 .offer-card:hover strong{text-decoration:underline;text-underline-offset:3px}
 .offer-card:focus-visible{outline:3px solid var(--fox,#ff6b35);outline-offset:3px}
 @media (max-width:520px){.offer-grid{grid-template-columns:1fr 1fr;gap:12px}.oc-body{padding:10px 11px 12px}.oc-body strong{font-size:.95rem}.oc-body span{font-size:.82rem}}
+/* last place card (rain days) needs room before the next section */
+html body #regentage{margin-bottom:clamp(40px,6vw,64px)}
