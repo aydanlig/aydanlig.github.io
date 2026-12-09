@@ -2872,3 +2872,6 @@ html body .compare thead .highlight{color:var(--fox,#ff6b35)!important;border-to
 html body .compare tbody tr:last-child .highlight{border-bottom:2px solid var(--fox,#ff6b35)}
 html body .compare .highlight small{display:block;color:var(--ink-soft,#cdbfc6);font-size:.85rem;margin-top:6px}
 html body .compare .highlight s{color:var(--ink-soft,#9d8f96)}
+/* Slider dots: same look, 24px tap area */
+html body .swipe-dots button{box-sizing:content-box!important;padding:7px!important;background-clip:content-box!important;margin:0!important}
+html body .swipe-dots{gap:0!important}
