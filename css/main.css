@@ -2875,3 +2875,6 @@ html body .compare .highlight s{color:var(--ink-soft,#9d8f96)}
 /* Slider dots: same look, 24px tap area */
 html body .swipe-dots button{box-sizing:content-box!important;padding:7px!important;background-clip:content-box!important;margin:0!important}
 html body .swipe-dots{gap:0!important}
+/* Comparison table: every header on one left edge, bottom-aligned */
+html body .compare th,html body .compare td{text-align:left!important;vertical-align:top}
+html body .compare thead th{vertical-align:bottom!important}
