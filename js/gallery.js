@@ -55,7 +55,7 @@
 		box.setAttribute('aria-modal', 'true');
 		box.hidden = true;
 		box.innerHTML =
-			'<button type="button" class="lb-back">' + (EN ? 'Back' : 'Zurück') + '</button>' +
+			'<button type="button" class="lb-back">← ' + (EN ? 'Back' : 'Zurück') + '</button>' +
 			'<button type="button" class="lb-close" aria-label="' + (EN ? 'Close' : 'Schließen') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
 			'<button type="button" class="lb-zoom" aria-label="' + (EN ? 'Zoom' : 'Vergrößern') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 8v5M8 10.5h5"/></svg></button>' +
 			'<button type="button" class="lb-prev arrow-btn" aria-label="' + (EN ? 'Previous image' : 'Vorheriges Bild') + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +

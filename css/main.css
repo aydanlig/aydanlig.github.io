@@ -2810,3 +2810,7 @@ html body .more-offers>a>strong,html body .more-offers>a>small{grid-column:auto;
 .ref-client{margin:-.2em 0 1em;font-size:.95rem;color:var(--ink-soft,#cdbfc6)}
 .ref-client a{font-weight:700}
 html body #mitarbeiter-portraets .ref-side .ref-frame img{width:100%!important;height:auto;max-height:520px;object-fit:cover;object-position:50% 30%;display:block}
+/* Lightbox: back button sits centred below the picture */
+html body .lightbox .lb-back{top:auto!important;left:50%!important;bottom:18px!important;transform:translateX(-50%)}
+/* About page: text uses the full content width so it is quicker to scroll through */
+html body .wrap.prose.prose--full{max-width:var(--max)}
