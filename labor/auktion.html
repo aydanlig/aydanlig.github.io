@@ -37,7 +37,7 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261209z">
 	<script src="/js/forms.js?v=20261201a" defer></script>
-	<script src="/js/auction.js" defer></script>
+	<script src="/js/auction.js?v=20261209" defer></script>
 	<style>
 		.leftover-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 1.2em 0 .6em; }
 		.leftover-strip img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block; }
@@ -103,10 +103,9 @@
 			</div>
 		</section>
 
-		<!-- AUCTION LOTS: loaded from Supabase (see setup/supabase-labor.md) -->
+		<!-- AUCTION LOTS: loaded from /data/auction.json (edit that file to update lots and bids) -->
 		<section class="section" style="padding-top:0" data-auction
-			data-supabase-url="https://qhvjvalycyqxxyxgecal.supabase.co"
-			data-supabase-key="sb_publishable_F1hnVQPC4g68vXrEsCyBUA_rxOxfZow"
+			data-lots-url="/data/auction.json"
 			data-notify-email="aydan@smileyfoxyportraits.com">
 			<div class="wrap">
 				<div class="lots" data-lots><p class="community-empty">Auktionen werden geladen …</p></div>
@@ -119,7 +118,7 @@
 				<ul class="checks">
 					<li><strong>Verbindlich:</strong> Jedes Gebot ist ein verbindliches Kaufangebot. Mit dem höchsten Gebot bei Auktionsende kommt der Kauf zustande.</li>
 					<li><strong>Kein Startpreis:</strong> Du bestimmst, was dir das Bild wert ist. Jedes neue Gebot muss nur höher sein als das aktuelle.</li>
-					<li><strong>Kein Last-Second-Sniping:</strong> Kommt in den letzten 2 Minuten ein Gebot, verlängert sich die Auktion um 2 Minuten.</li>
+					<li><strong>Bis zum Ende:</strong> Es zählen alle Gebote, die vor dem angegebenen Ende bei mir ankommen. Das aktuelle Höchstgebot trage ich von Hand ein, meist am selben Tag.</li>
 					<li><strong>Nach dem Ende:</strong> Ich melde mich innerhalb von 48 Stunden bei der höchstbietenden Person (per E-Mail, Telefon oder persönlich an der Lieferadresse) mit Zahlungslink (PayPal oder Karte). Zahlung innerhalb von 7 Tagen.</li>
 					<li><strong>Versand:</strong> innerhalb Deutschlands 6,90 € (mit Rahmen 8,90 €), EU 12,90 € (16,90 €), weltweit 33,90 € (43,90 €), Abholung in Berlin kostenlos.</li>
 					<li><strong>Widerrufsrecht:</strong> Als Privatperson hast du das gesetzliche 14-tägige <a href="/labor/widerruf.html">Widerrufsrecht</a>.</li>

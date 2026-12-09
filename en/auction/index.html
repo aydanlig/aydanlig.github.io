@@ -40,7 +40,7 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261209z">
 	<script src="/js/forms.js?v=20261201a" defer></script>
-	<script src="/js/auction.js" defer></script>
+	<script src="/js/auction.js?v=20261209" defer></script>
 	<style>
 		/* Two columns from the start: donate (left) and free help (right) – both visible without scrolling on desktop */
 		.support-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; margin-top: 24px; text-align: left; align-items: start; }
@@ -147,8 +147,7 @@
 
 		<!-- AUCTION LOTS: loaded from Supabase (same data as the German page /labor/auktion.html) -->
 		<section class="section" style="padding-top:0" data-auction
-			data-supabase-url="https://qhvjvalycyqxxyxgecal.supabase.co"
-			data-supabase-key="sb_publishable_F1hnVQPC4g68vXrEsCyBUA_rxOxfZow"
+			data-lots-url="/data/auction.json"
 			data-notify-email="aydan@smileyfoxyportraits.com">
 			<div class="wrap">
 				<div class="lots" data-lots><p class="community-empty">Loading auctions …</p></div>
@@ -161,7 +160,7 @@
 				<ul class="checks">
 					<li><strong>Binding:</strong> every bid is a binding offer to buy. The highest bid when the auction ends makes the purchase.</li>
 					<li><strong>No starting price:</strong> you decide what the picture is worth to you. Each new bid only has to be higher than the current one.</li>
-					<li><strong>No last-second sniping:</strong> if a bid comes in during the last 2 minutes, the auction is extended by 2 minutes.</li>
+					<li><strong>Until the end:</strong> every bid that reaches me before the stated end counts. I update the current top bid by hand, usually the same day.</li>
 					<li><strong>After the end:</strong> within 48 hours I contact the highest bidder (by email, phone or in person at the delivery address) with a payment link (PayPal or card). Payment within 7 days.</li>
 					<li><strong>Shipping:</strong> within Germany €4.90 (with frame €6.90), pick-up in Berlin free, abroad on request.</li>
 					<li><strong>Right of withdrawal:</strong> as a private person you have the statutory 14-day <a href="/labor/widerruf.html" hreflang="de">right of withdrawal (German)</a>.</li>

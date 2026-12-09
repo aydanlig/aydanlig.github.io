@@ -3,7 +3,7 @@
 
    HOW IT WORKS:
    - Lots (artworks) live in the Supabase table "auction_lots".
-     You create them in the Supabase Table Editor (see setup/supabase-labor.md).
+     Lots come from /data/auction.json (edit it to add lots and update the top bid).
    - Bids go through the database function "place_bid". It checks on the
      server that the bid is high enough and the auction is still running,
      so nobody can cheat from the browser.
@@ -13,7 +13,7 @@
    - Every bid also emails you (formsubmit.co).
 
    SETTINGS on <section data-auction ...> in the HTML:
-     data-supabase-url, data-supabase-key, data-notify-email
+     data-lots-url (optional), data-notify-email (bids are emailed there via FormSubmit)
    ========================================================= */
 (function () {
 	'use strict';
@@ -60,15 +60,14 @@
 	function remember(me) { try { localStorage.setItem('auction-bidder', JSON.stringify(me)); } catch (e) { } }
 
 	function mount(section) {
-		var url = (section.getAttribute('data-supabase-url') || '').replace(/\/+$/, '');
-		var key = section.getAttribute('data-supabase-key') || '';
+		var url = section.getAttribute('data-lots-url') || '/data/auction.json';
 		var notify = section.getAttribute('data-notify-email') || '';
 		var list = section.querySelector('[data-lots]');
 		if (!list) return;
 
 		var SOON = (EN ? '<p class="community-empty">The first auction starts soon. Join my ' : '<p class="community-empty">Die erste Auktion startet bald. Trag dich in meine ') +
 			(EN ? '<a href="https://aydanligon.substack.com/subscribe">email list</a> so you don’t miss it.</p>' : '<a href="https://aydanligon.substack.com/subscribe">E-Mail-Liste</a> ein, dann verpasst du sie nicht.</p>');
-		if (!url || !key) { list.innerHTML = SOON; return; }
+		
 
 		var lots = [];
 		var history = {};   // lot id -> last bids (first names only)
@@ -136,23 +135,17 @@
 				: (EN ? '<p class="community-empty">No auction running right now. I announce the next one on my <a href="https://aydanligon.substack.com/subscribe">email list</a>.</p>' : '<p class="community-empty">Gerade läuft keine Auktion. Die nächste kündige ich über meine <a href="https://aydanligon.substack.com/subscribe">E-Mail-Liste</a> an.</p>');
 		}
 
-		async function loadHistory() {
-			// optional: works once "get_bids" exists in the database; otherwise simply nothing is shown
-			await Promise.all(lots.map(async function (lot) {
-				try {
-					var res = await fetch(url + '/rest/v1/rpc/get_bids', { method: 'POST', headers: headers(key), body: JSON.stringify({ p_lot: lot.id }) });
-					history[lot.id] = res.ok ? await res.json() : [];
-				} catch (e) { history[lot.id] = []; }
-			}));
-		}
-
 		async function load() {
 			try {
-				var res = await fetch(url + '/rest/v1/auction_lots?select=*&active=eq.true&order=ends_at.asc', { headers: headers(key) });
-				if (res.status === 404) { list.innerHTML = SOON; return; }   // tables not set up yet
+				var res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
 				if (!res.ok) throw new Error();
-				lots = await res.json();
-				await loadHistory();
+				var data = await res.json();
+				lots = (data.lots || []).filter(function (l) { return l.active !== false; }).map(function (l) {
+					var c = Object.assign({}, l);
+					if (EN) { c.title = l.title_en || l.title; c.description = l.description_en || l.description; }
+					history[l.id] = l.bids || [];
+					return c;
+				}).sort(function (x, y) { return new Date(x.ends_at) - new Date(y.ends_at); });
 				render();
 			} catch (e) {
 				list.innerHTML = (EN ? '<p class="community-empty">The auctions couldn’t be loaded just now. Please try again later.</p>' : '<p class="community-empty">Die Auktionen konnten gerade nicht geladen werden. Bitte versuch es später noch einmal.</p>');
@@ -182,31 +175,27 @@
 			var amount = Number(form.elements.amount.value);
 			var lotId = form.getAttribute('data-lot');
 			var lot = lots.filter(function (l) { return l.id === lotId; })[0];
-			status.textContent = (EN ? 'Checking your bid …' : 'Gebot wird geprüft …');
+			status.textContent = (EN ? 'Sending your bid …' : 'Gebot wird gesendet …');
 			button.disabled = true;
+			if (lot && lot.current_bid != null && amount <= Number(lot.current_bid)) {
+				status.textContent = (EN ? 'Please bid more than ' : 'Bitte biete mehr als ') + euro(lot.current_bid) + '.';
+				button.disabled = false;
+				return;
+			}
 			try {
-				var res = await fetch(url + '/rest/v1/rpc/place_bid', {
-					method: 'POST', headers: headers(key),
-					body: JSON.stringify({ p_lot: lotId, p_name: name, p_email: email, p_phone: phone, p_address: address, p_doorbell: doorbell, p_amount: amount })
+				var res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(notify), {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					body: JSON.stringify({ _subject: 'Neues Gebot: ' + (lot ? lot.title : 'Auktion') + ' – ' + euro(amount), _template: 'table', Los: lotId, Name: name, email: email || '–', Telefon: phone || '–', Lieferadresse: address ? address + ' (Klingel: ' + doorbell + ')' : '–', Gebot: euro(amount), Seite: location.href })
 				});
-				var data = await res.json();
-				if (!res.ok || !data || data.ok !== true) {
-					status.textContent = (data && data.message) || (EN ? 'The bid couldn’t be accepted.' : 'Das Gebot konnte nicht angenommen werden.');
-					button.disabled = false;
-					return;
-				}
+				var data = await res.json().catch(function () { return {}; });
+				if (!res.ok || String(data.success) !== 'true') throw new Error();
 				remember({ name: name, email: email, phone: phone, address: address, doorbell: doorbell });
-				status.textContent = (EN ? 'Thanks! You are now the highest bidder with ' : 'Danke! Du bist jetzt Höchstbietende:r mit ') + euro(amount) + '.';
-				if (notify) {
-					fetch('https://formsubmit.co/ajax/' + encodeURIComponent(notify), {
-						method: 'POST',
-						headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-						body: JSON.stringify({ _subject: 'Neues Gebot: ' + (lot ? lot.title : 'Auktion') + ' – ' + euro(amount), Name: name, email: email || '–', Telefon: phone || '–', Lieferadresse: address ? address + ' (Klingel: ' + doorbell + ')' : '–', Gebot: euro(amount) })
-					}).catch(function () { });
-				}
-				setTimeout(load, 1500);
+				status.textContent = (EN ? 'Thanks! Your bid of ' + euro(amount) + ' has reached me. I add it as the new top bid as soon as I’ve checked it (usually the same day).' : 'Danke! Dein Gebot über ' + euro(amount) + ' ist bei mir angekommen. Ich trage es als neues Höchstgebot ein, sobald ich es geprüft habe (meist am selben Tag).');
+				form.elements.amount.value = '';
+				button.disabled = false;
 			} catch (err) {
-				status.textContent = (EN ? 'Connection problem – please try again.' : 'Verbindungsproblem – bitte versuch es noch einmal.');
+				status.textContent = (EN ? 'The bid couldn’t be sent – please try again or email aydan@smileyfoxyportraits.com.' : 'Das Gebot konnte nicht gesendet werden – bitte versuch es noch einmal oder schreib an aydan@smileyfoxyportraits.com.');
 				button.disabled = false;
 			}
 		});
@@ -223,7 +212,7 @@
 			});
 		}, 1000);
 		// Every 20 seconds: fetch new bids (not while someone is typing)
-		setInterval(function () { if (!list.contains(document.activeElement)) load(); }, 20000);
+		setInterval(function () { if (!list.contains(document.activeElement)) load(); }, 60000);
 
 		load();
 	}

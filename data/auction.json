@@ -1,0 +1,61 @@
+{
+  "_howto": "Edit this file to run the auction. One entry per sketch. When a bid email arrives, set current_bid (number), current_bidder (first name) and bid_count. Set active to false to hide a lot. ends_at = end time (Berlin time, +01:00 in winter).",
+  "lots": [
+    {
+      "id": "robber-robber",
+      "active": true,
+      "title": "robber robber im Schokoladen",
+      "title_en": "robber robber at Schokoladen",
+      "description": "Tusche-Skizze, live beim Konzert gezeichnet.",
+      "description_en": "Ink sketch, drawn live at the gig.",
+      "image_url": "/img/musik/band-29.jpg",
+      "ends_at": "2026-12-31T20:00:00+01:00",
+      "current_bid": null,
+      "current_bidder": "",
+      "bid_count": 0,
+      "min_increment": 1
+    },
+    {
+      "id": "studio-20",
+      "active": true,
+      "title": "Studio 20",
+      "title_en": "Studio 20",
+      "description": "Konzertskizze in orangem Sharpie.",
+      "description_en": "Gig sketch in orange Sharpie.",
+      "image_url": "/img/musik/band-24.jpg",
+      "ends_at": "2026-12-31T20:00:00+01:00",
+      "current_bid": null,
+      "current_bidder": "",
+      "bid_count": 0,
+      "min_increment": 1
+    },
+    {
+      "id": "soul-clear",
+      "active": true,
+      "title": "SOUL CLEAR – Bassist",
+      "title_en": "SOUL CLEAR – bassist",
+      "description": "Verwischte Tusche, live gezeichnet.",
+      "description_en": "Smudged ink, drawn live.",
+      "image_url": "/img/musik/band-36.jpg",
+      "ends_at": "2026-12-31T20:00:00+01:00",
+      "current_bid": null,
+      "current_bidder": "",
+      "bid_count": 0,
+      "min_increment": 1
+    },
+    {
+      "id": "moving-as-a-giant",
+      "active": true,
+      "title": "MOVING AS A GIANT",
+      "title_en": "MOVING AS A GIANT",
+      "description": "Tusche-Skizze eines Musikers, live gezeichnet.",
+      "description_en": "Ink sketch of a musician, drawn live.",
+      "image_url": "/img/musik/band-39.jpg",
+      "ends_at": "2026-12-31T20:00:00+01:00",
+      "current_bid": null,
+      "current_bidder": "",
+      "bid_count": 0,
+      "min_increment": 1
+    }
+  ]
+}
