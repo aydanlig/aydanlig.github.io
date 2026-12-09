@@ -183,3 +183,8 @@ h3.kk-title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
 .pw-places ul{margin:0;padding-left:1.1em;color:var(--ink-soft)}
 .pw-places li{margin-bottom:.45em}
 @media (max-width:900px){.pw-places{grid-template-columns:1fr}}
+.pw-visited{max-width:760px;margin:2em auto 0;padding:18px 22px;border-left:3px solid var(--fox,#ff6b35);background:rgba(255,179,138,.06);border-radius:0 12px 12px 0}
+.pw-visited h3{margin:0 0 .3em}
+.pw-visited p{margin:0 0 .5em;color:var(--ink-soft)}
+.pw-visited ul{margin:0;padding-left:1.1em}
+.pw-visited li{margin-bottom:.35em}
