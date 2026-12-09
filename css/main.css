@@ -2831,3 +2831,17 @@ html body .faq-group details{border-bottom:1px solid rgba(255,255,255,.12);paddi
 html body .faq-group summary{padding:12px 0;font-weight:700;cursor:pointer}
 html body .faq-group details p{margin:0 0 14px;color:var(--ink-soft,#cdbfc6);line-height:1.6}
 html body .faq-link{text-align:center;margin:32px 0 0}
+/* Sitewide rhythm 2026-12-09: below the hero everything shares ONE left edge.
+   Text keeps a readable measure (~70ch) but is anchored left; boxes/lists use the full column. */
+html body main section:not([class*="hero"]):not(.faq-page) > .wrap > :is(h2,h3,p,.lead,.hint).center,
+html body main section:not([class*="hero"]) > .wrap > :is(h2,h3).live-subtitle{text-align:left!important}
+html body main section:not([class*="hero"]) > .wrap > *{margin-left:0!important}
+html body main section:not([class*="hero"]) > .wrap > :is(p,.lead){max-width:70ch}
+html body main section:not([class*="hero"]) > .wrap > :is(.pw-visited,.pw-facts,.price-facts,.price-facts-cta,.pakete-cta){max-width:none!important}
+html body main section:not([class*="hero"]) > .wrap > .pakete-cta{text-align:left!important;justify-content:flex-start!important}
+html body main section:not([class*="hero"]) > .wrap > .pakete-cta > *{margin-left:0!important}
+html body main section:not([class*="hero"]) > .wrap > :is(ul,ol,.btn-row,.cta-row){justify-content:flex-start!important;text-align:left!important}
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap,
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,p,h2,h3,.price-note,.faq-link,.pilot-banner,.proof-logos){text-align:left!important}
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,.proof-logos){justify-content:flex-start!important}
+html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > div.center > *{margin-left:0!important}
