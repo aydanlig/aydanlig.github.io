@@ -2788,3 +2788,6 @@ html body .nego{background:var(--tint,#FFF1EA)}
 html body .btn-shine::after,html body .btn-portfolio::after{content:none!important;animation:none!important}
 /* Hero photo: steady fox-coloured frame instead of a spinning gradient */
 html body .jd-side .jd-photo{background:var(--fox,#FF6B35)!important;animation:none!important}
+/* offer tiles without emoji icons: title above subline */
+html body .more-offers>a{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;grid-template-columns:none}
+html body .more-offers>a>strong,html body .more-offers>a>small{grid-column:auto;grid-row:auto;margin:0}
