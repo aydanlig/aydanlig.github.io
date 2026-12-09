@@ -197,3 +197,11 @@ html body .style-pick--all .style-time{grid-area:t;background:none!important;pad
 html body .style-pick--all p{grid-area:d;margin:0;color:var(--ink-soft,#cdbfc6);line-height:1.5}
 html body .style-pick--all + .hint{margin-top:14px}
 @media (max-width:700px){html body .style-pick--all>div{grid-template-columns:1fr auto;grid-template-areas:"n t" "d d";row-gap:4px}}
+/* Price facts 2026-12-09: one aligned list instead of scattered notes */
+html body .price-facts{max-width:860px;margin:36px auto 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+html body .price-facts>div{display:grid;grid-template-columns:11em minmax(0,1fr);column-gap:28px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+html body .price-facts dt{font-weight:700;color:var(--ink,#fff)}
+html body .price-facts dd{margin:0;color:var(--ink-soft,#cdbfc6);line-height:1.55}
+html body .price-facts-cta{max-width:860px;margin:24px auto 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+html body .price-facts-cta .hint{margin:0;font-size:.88rem}
+@media (max-width:640px){html body .price-facts>div{grid-template-columns:1fr;row-gap:2px}}
