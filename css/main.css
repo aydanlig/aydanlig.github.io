@@ -2773,3 +2773,18 @@ html body h2#kalender + .mini-cal[data-mini-cal]{max-width:none;width:100%;box-s
 @media (max-width:520px){.offer-grid{grid-template-columns:1fr 1fr;gap:12px}.oc-body{padding:10px 11px 12px}.oc-body strong{font-size:.95rem}.oc-body span{font-size:.82rem}}
 /* last place card (rain days) needs room before the next section */
 html body #regentage{margin-bottom:clamp(40px,6vw,64px)}
+
+/* ==== De-AI pass 2026-12-09 (advice: no decorative gradients, no shine/spin effects, centred simple newsletter) ==== */
+/* Newsletter: one centred column on a flat surface */
+html body .site-footer .footer-newsletter.nl-sub,:root.theme-dark .footer-newsletter{background:#241D24!important;border:1px solid rgba(255,255,255,.1)}
+html body .site-footer .footer-newsletter.nl-sub{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;grid-template-columns:none;grid-template-areas:none;padding:clamp(28px,4vw,44px) clamp(20px,4vw,48px)}
+html body .site-footer .footer-newsletter.nl-sub>h3,html body .site-footer .footer-newsletter.nl-sub>p:not(.nl-note){align-self:center;margin:0}
+html body .site-footer .footer-newsletter.nl-sub>.newsletter-form{align-self:center;width:100%;max-width:520px;margin:10px 0 0}
+html body .site-footer .footer-newsletter.nl-sub>.nl-note{align-self:center;padding-left:0}
+/* Flat surfaces instead of gradient washes */
+html body .nego{background:var(--tint,#FFF1EA)}
+:root.theme-dark .nego{background:var(--card)}
+/* No sweeping shine on buttons */
+html body .btn-shine::after,html body .btn-portfolio::after{content:none!important;animation:none!important}
+/* Hero photo: steady fox-coloured frame instead of a spinning gradient */
+html body .jd-side .jd-photo{background:var(--fox,#FF6B35)!important;animation:none!important}
