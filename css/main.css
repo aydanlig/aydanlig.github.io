@@ -2890,3 +2890,14 @@ html body .footer-banner{display:block;width:min(340px,80%);height:auto;margin:0
 /* Event list: fixed date column so every title starts on the same line */
 html body .termin{grid-template-columns:7.5em minmax(0,1fr) auto;column-gap:24px}
 @media (max-width:600px){html body .termin{grid-template-columns:minmax(0,1fr) auto}}
+/* Hero right side: the six "What I do" cards replace the slideshow */
+html body .hero--jd .jd-side .stand-gallery{display:none!important}
+html body .offer-grid--hero{list-style:none;margin:0;padding:0;width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body .offer-grid--hero li{margin:0}
+html body .offer-grid--hero .offer-card{height:100%}
+html body .offer-grid--hero .offer-card img{aspect-ratio:4/3;width:100%;object-fit:cover}
+html body .offer-grid--hero .oc-body{padding:10px 12px 12px}
+html body .offer-grid--hero .oc-body strong{font-size:.92rem;line-height:1.25}
+html body .offer-grid--hero .oc-body span,html body .offer-grid--hero .oc-body small,html body .offer-grid--hero .oc-body p{display:none}
+@media (max-width:600px){html body .offer-grid--hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+html body .offer-grid--hero .oc-body > span{display:block!important;font-size:.78rem;line-height:1.35;margin-top:4px;color:var(--ink-soft,#bfb2b9)}
