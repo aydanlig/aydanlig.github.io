@@ -34,7 +34,7 @@
 		// show from this month up to the last date, at most 3 months
 		var months = [], m = new Date(today.getFullYear(), today.getMonth(), 1);
 		var prev = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-		if (Object.keys(byDay).some(function (k) { return new Date(k + 'T00:00:00') >= prev && new Date(k + 'T00:00:00') < m; })) months.push(new Date(prev));
+		months.push(new Date(prev)); // always show last month too
 		while (months.length < 6) { months.push(new Date(m)); m.setMonth(m.getMonth() + 1); }
 		if (!months.length) months.push(new Date(today.getFullYear(), today.getMonth(), 1));
 
@@ -82,8 +82,20 @@
 		box.querySelectorAll('[data-day]').forEach(function (b) {
 			b.addEventListener('mouseenter', function () { stop(); show(b.getAttribute('data-day')); });
 			b.addEventListener('focus', function () { stop(); show(b.getAttribute('data-day')); });
-			b.addEventListener('click', function () { stop(); show(b.getAttribute('data-day')); });
+			b.addEventListener('click', function () { stop(); var k = b.getAttribute('data-day'); show(k); jump(k); });
 		});
+		// click a day → scroll to that date in the upcoming list and flash it
+		function jump(k) {
+			var li = document.querySelector('.termine-list li[data-date="' + k + '"]') || document.querySelector('[id^="termin-' + k + '-"]');
+			if (!li) return;
+			var fold = li.closest('details'); if (fold) fold.open = true;
+			var ul = li.closest('.termine-list');
+			if (ul && ul.classList.contains('is-collapsed') && (li.classList.contains('t-extra') || li.classList.contains('t-fade'))) {
+				var more = document.querySelector('.termine-more'); if (more) more.click();
+			}
+			li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+			li.classList.remove('t-flash'); void li.offsetWidth; li.classList.add('t-flash');
+		}
 		var ex = box.querySelector('.mc-expand');
 		if (ex) ex.addEventListener('click', function () { box.classList.remove('is-short'); ex.remove(); });
 		// autoplay: drawings from past dates first, then upcoming dates; stops once the visitor hovers or taps a day
