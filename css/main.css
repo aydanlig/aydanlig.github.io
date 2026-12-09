@@ -2755,3 +2755,5 @@ html body .site-footer .footer-newsletter.nl-sub>p:not(.nl-note){grid-area:p;ali
 html body .site-footer .footer-newsletter.nl-sub>.newsletter-form{grid-area:f;align-self:end;width:100%;max-width:none;margin:0}
 html body .site-footer .footer-newsletter.nl-sub>.nl-note{grid-area:n;align-self:start;margin:0;padding-left:20px}
 @media (max-width:760px){html body .site-footer .footer-newsletter.nl-sub{grid-template-columns:1fr;grid-template-areas:"t" "p" "f" "n";row-gap:10px}html body .site-footer .footer-newsletter.nl-sub>.nl-note{padding-left:0}}
+/* Event calendar page 2026-12-09: calendar spans the text column and starts on the same left edge as the headings */
+html body h2#kalender + .mini-cal[data-mini-cal]{max-width:none;width:100%;box-sizing:border-box;margin:16px 0 0}
