@@ -161,3 +161,17 @@ h3.kk-title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
  html body .live-stats li{grid-column:span 2!important}
  html body .live-stats li:nth-child(n+4){grid-column:span 3!important}
 }
+/* Partner workshops (2026-12-09) */
+.pw-lead{max-width:62ch;margin-left:auto;margin-right:auto}
+.pw-groups,.pw-money{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:1.6em}
+.pw-groups article{border-top:3px solid var(--fox,#ff6b35);padding-top:14px}
+.pw-groups article:last-child{border-top-color:#ffb38a}
+.pw-groups h3,.pw-money h4{margin:0 0 .4em}
+.pw-modules{list-style:none;padding:0;margin:1em 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px}
+.pw-modules strong{display:block;margin-bottom:.2em}
+.pw-modules li{color:var(--ink-soft)}
+.pw-modules strong{color:var(--ink,#fff)}
+.pw-facts{max-width:760px;margin:1.8em auto 0;display:grid;gap:.6em}
+.pw-facts p{margin:0}
+.pw-facts strong{display:inline-block;min-width:7.5em}
+@media (max-width:700px){.pw-groups,.pw-money{grid-template-columns:1fr}.pw-facts strong{display:block}}
