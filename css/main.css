@@ -2845,3 +2845,7 @@ html body main section:not([class*="hero"]):not(:has(h1)) > .wrap,
 html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,p,h2,h3,.price-note,.faq-link,.pilot-banner,.proof-logos){text-align:left!important}
 html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > :is(div.center,.proof-logos){justify-content:flex-start!important}
 html body main section:not([class*="hero"]):not(:has(h1)) > .wrap > div.center > *{margin-left:0!important}
+/* Very wide screens / zoomed out (Apple-style): full-bleed areas stop growing at 1600px and centre */
+html body :is(.jd-grid,.in-trust){max-width:1600px;margin-inline:auto}
+@media (min-width:1700px){html body .hero--jd{display:flex;flex-direction:column;align-items:center}html body .hero--jd>.jd-grid{width:100%}}
+@media (min-width:1700px){html body .hero--jd>.page-peek{left:calc(50% - 800px + 60px)!important}}
