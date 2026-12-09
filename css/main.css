@@ -2814,3 +2814,11 @@ html body #mitarbeiter-portraets .ref-side .ref-frame img{width:100%!important;h
 html body .lightbox .lb-back{top:auto!important;left:50%!important;bottom:18px!important;transform:translateX(-50%)}
 /* About page: text uses the full content width so it is quicker to scroll through */
 html body .wrap.prose.prose--full{max-width:var(--max)}
+/* Contact share box: below the business card, one calm row (text left, actions right) */
+html body .card-share.card-share--stack{display:flex;flex-direction:column;gap:24px}
+html body .card-share--stack .share-me{display:grid;grid-template-columns:minmax(0,1.6fr) auto;grid-template-areas:"h a" "t a";column-gap:40px;align-items:center;padding:24px 28px}
+html body .card-share--stack .share-me h3{grid-area:h;margin:0 0 6px}
+html body .card-share--stack .share-me .share-text{grid-area:t;margin:0;max-width:70ch}
+html body .card-share--stack .share-actions{grid-area:a;justify-content:flex-end;max-width:260px}
+html body .card-share--stack .share-actions .btn{box-shadow:none!important;transform:none!important}
+@media (max-width:760px){html body .card-share--stack .share-me{grid-template-columns:1fr;grid-template-areas:"h" "t" "a";row-gap:14px}html body .card-share--stack .share-actions{justify-content:flex-start;max-width:none}}
