@@ -101,7 +101,7 @@
 	}
 	</script>
 
-	<link rel="stylesheet" href="/css/main.css?v=20261210i">
+	<link rel="stylesheet" href="/css/main.css?v=20261211k">
 </head>
 
 <body>
@@ -144,13 +144,6 @@
 
 		<!-- ================= MOBILE QUICK START (phones only): Shop / Buchen / FAQ first =================
 		     Hidden on desktop. On phones it replaces the intro clutter (event banner, scroll prompt). -->
-		<nav class="m-quick" aria-label="Schnellstart">
-			<p class="m-quick-hi">Live-Porträts in Tusche &amp; Aquarell · Berlin</p>
-			<a class="m-quick-card m-quick-card--main" href="/commission.html"><b>🛒 Porträt kaufen</b><span>Nach deinem Foto, gerahmt als Geschenk</span></a>
-			<a class="m-quick-card" href="/events.html#anfrage-event"><b>📅 Für Event buchen</b><span>Feier, Firma, Hochzeit, Teamworkshop</span></a>
-			<a class="m-quick-card" href="/faq/"><b>❓ Häufig gestellte Fragen</b><span>Preise, Dauer, Versand, Ablauf</span></a>
-			<a class="m-quick-more" href="/eventkalender/">Live sehen: Sa 14–22 Uhr Mauerpark · alle Termine →</a>
-		</nav>
 		<style>
 		.m-quick{display:none}
 		@media(max-width:700px){
@@ -163,7 +156,7 @@
 		.m-quick-card--main span{opacity:.9}
 		.m-quick-more{font-size:.82rem;text-align:center;padding:4px 0}
 		/* declutter: no sticky scroll prompt, no big event box, no roles list on phones */
-		:root:root .hero--jd .page-peek,:root:root .hero--jd .next-dates,:root:root .hero--jd .jd-roles,:root:root .hero--jd .hero-hi{display:none!important}
+		:root:root .hero--jd .page-peek{display:none!important}
 		}
 		</style>
 
@@ -198,14 +191,6 @@
 
 				<!-- RIGHT: kept short on purpose (Jackie Droujko style) – one line, two buttons, where to find me -->
 				<div class="jd-side">
-					<ul class="offer-grid offer-grid--hero" aria-label="Was ich mache">
-					<li><a class="offer-card" href="/events.html#live-events"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Live gemalte Aquarell-Porträts vom Saunasplash-Festival" loading="eager" decoding="async"><span class="oc-body"><strong>Live-Porträts für Events</strong><span>Festivals, Partys, Hochzeiten, Firmenfeiern. Ich bringe den Stand mit.</span></span></a></li>
-					<li><a class="offer-card" href="/portfolio.html#konzerte"><img src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="Musiker mit ihren live gezeichneten Konzert-Porträts" loading="eager" decoding="async"><span class="oc-body"><strong>Live-Konzerte</strong><span>Die Band in Action, gezeichnet während der Show.</span></span></a></li>
-					<li><a class="offer-card" href="/events.html#kleckerkasten"><img src="/img/platzhalter/kleckerkasten-nachstellung.svg" alt="Platzhalter: Foto vom Kleckerkasten-Workshop folgt" loading="eager" decoding="async"><span class="oc-body"><strong>Kleckerkasten-Workshop</strong><span>Teambuilding mit Aquarell. Pilot-Teams sparen 20 € pro Person.</span></span></a></li>
-					<li><a class="offer-card" href="/referenzen/#mitarbeiter-portraets"><img src="/img/fotos/spaghettaria-2.jpg" alt="Gerahmtes Mitarbeiter-Porträt an der Wand der Spaghetteria" loading="eager" decoding="async"><span class="oc-body"><strong>Mitarbeiter-Porträts</strong><span>Euer Team gerahmt an der Wand, wie bei der Spaghetteria.</span></span></a></li>
-					<li><a class="offer-card" href="/eventkalender/#mauerpark"><img src="/img/fotos/stand-mauerpark-totale-klein.jpg" alt="Mein Stand im Mauerpark" loading="eager" decoding="async"><span class="oc-body"><strong>1-€-Skizze im Mauerpark</strong><span>Samstags am Stand. Auf Wunsch auch in meinen Hauptstilen.</span></span></a></li>
-					<li><a class="offer-card" href="/commission.html"><img src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="Gerahmte Porträts an der Wand" loading="eager" decoding="async"><span class="oc-body"><strong>Porträt-Auftrag</strong><span>Nach Foto oder live bei dir, gerahmt fürs Wohnzimmer.</span></span></a></li>
-				</ul>
 					<div class="stand-gallery" style="position:relative;max-width:100%">
 				<div class="sg-track" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth">
 					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Live gemalte Aquarell-Porträts vom Saunasplash-Festival" loading="lazy" decoding="async" style="width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;display:block"><p style="margin:.6em 0 0"><strong>Live-Porträts für Events</strong> – Festivals, Partys, Hochzeiten, Firmenfeiern – ich bringe den Stand mit <a href="/events.html#live-events">Mehr dazu →</a></p></div>
@@ -813,7 +798,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 	<footer class="site-footer">
 		<div class="wrap">
 			<img class="footer-banner" src="/img/footer-aydan-fuchspfoten.jpg" alt="Tuschezeichnung von Aydan mit erhobenen Fuchspfoten und Fuchsohren-Mütze, gezeichnet von jemandem aus meinem Freundeskreis" width="800" height="362" loading="lazy" decoding="async">
-			<p class="footer-name">Aydan Jason Lig'on <span>· Schnellzeichner aus Berlin</span></p>
+			<p class="footer-name">Aydan Jason Lig'on <span>Schnellzeichner aus Berlin</span></p>
 			<!-- NEWSLETTER BAND: the email field opens Substack with the address already filled in -->
 			<div class="footer-newsletter nl-sub">
 				<h3>Bleib in Kontakt</h3>
@@ -821,7 +806,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
 					<label class="sr-only" for="footer-email">E-Mail-Adresse</label>
 					<input id="footer-email" type="email" name="email" placeholder="Deine E-Mail" required autocomplete="email">
-					<button class="btn btn--fox" type="submit">Abonnieren</button>
+					<button class="btn btn--fox" type="submit">Abonnieren</button><span class="nl-to" aria-hidden="true">zu</span><img class="nl-sig" src="/img/nl-signature-aydan.webp" alt="" width="182" height="56" loading="lazy" decoding="async">
 				</form>
 				<p class="nl-note">Kostenlos · max. 1 E-Mail im Monat · <a href="https://aydanligon.substack.com/archive">Archiv lesen</a></p>
 			</div>

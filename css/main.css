@@ -2891,7 +2891,6 @@ html body .footer-banner{display:block;width:min(340px,80%);height:auto;margin:0
 html body .termin{grid-template-columns:7.5em minmax(0,1fr) auto;column-gap:24px}
 @media (max-width:600px){html body .termin{grid-template-columns:minmax(0,1fr) auto}}
 /* Hero right side: the six "What I do" cards replace the slideshow */
-html body .hero--jd .jd-side .stand-gallery{display:none!important}
 html body .offer-grid--hero{list-style:none;margin:0;padding:0;width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 html body .offer-grid--hero li{margin:0}
 html body .offer-grid--hero .offer-card{height:100%}
@@ -2901,3 +2900,191 @@ html body .offer-grid--hero .oc-body strong{font-size:.92rem;line-height:1.25}
 html body .offer-grid--hero .oc-body span,html body .offer-grid--hero .oc-body small,html body .offer-grid--hero .oc-body p{display:none}
 @media (max-width:600px){html body .offer-grid--hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 html body .offer-grid--hero .oc-body > span{display:block!important;font-size:.78rem;line-height:1.35;margin-top:4px;color:var(--ink-soft,#bfb2b9)}
+/* "Mehr Monate" sits below the faded months instead of on top of them */
+html body .mc-expand{position:relative;z-index:1;margin:14px auto 16px;background:var(--bg,#17131a);padding:6px 16px}
+html body .mini-cal.is-short .mc-month:nth-child(n+4){max-height:40px}
+/* "Live erleben" block sits outside .wrap: give it the same side margins */
+html body .termine--compact{box-sizing:border-box;max-width:var(--max,1200px);margin-inline:auto;padding-inline:20px}
+/* About photo: caption and story link start on the photo's left edge (phones) */
+html body .about-photo{display:flex;flex-direction:column;align-items:stretch}
+html body .about-photo img{margin-inline:0!important;max-width:100%!important;width:100%!important}
+html body .about-photo figcaption,html body .about-photo .story-link{margin-inline:0!important;padding-inline:0!important;text-align:left}
+html body .about-photo .story-link a{margin-left:0!important;padding-left:0!important}
+html body .about-photo figcaption{margin-top:10px}
+/* Phone footer: compact, fits roughly one screen */
+@media (max-width:600px){
+html body .site-footer{padding-top:22px!important;padding-bottom:14px!important}
+html body .site-footer .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+html body .site-footer .wrap > *{grid-column:1/-1}
+html body .footer-banner{grid-column:1!important;width:118px!important;margin:0 0 12px!important;transform:rotate(-2deg)}
+html body .footer-name{grid-column:2!important;margin:0 0 12px!important;font-size:1rem!important;line-height:1.25}
+html body .footer-name span{display:block;font-size:.8rem}
+html body .footer-newsletter{padding:12px 14px!important;margin-bottom:16px!important;gap:6px!important}
+html body .footer-newsletter h3{font-size:1rem!important;margin:0 0 4px!important}
+html body .footer-newsletter > p:not(.nl-note),html body .footer-newsletter .nl-note{display:none!important}
+html body .footer-newsletter .newsletter-form{gap:6px}
+html body .footer-newsletter .newsletter-form input,html body .footer-newsletter .newsletter-form button{min-height:40px;padding-block:6px!important}
+html body .footer-grid{grid-template-columns:1fr 1fr!important;gap:12px 16px!important}
+html body .footer-grid h3{font-size:.72rem!important;margin:0 0 4px!important;letter-spacing:.06em}
+html body .footer-grid .footer-sub{font-size:.68rem!important;margin:6px 0 2px!important}
+html body .footer-grid p{margin:0!important;font-size:.8rem;line-height:1.3}
+html body .footer-grid p a{display:inline-block;padding-block:3px}
+html body .footer-grid .footer-mail{font-size:.72rem}
+html body .footer-legal{gap:0 12px!important}
+html body .footer-legal .cookie-toggle{margin-top:4px!important}
+html body .footer-bottom{padding-top:8px!important;margin-top:8px!important;font-size:.75rem}
+}
+@media (max-width:600px){
+html body .site-footer .footer-grid p,html body .site-footer .footer-grid p a{font-size:.78rem!important;line-height:1.25!important}
+html body .site-footer .footer-grid p a{padding-block:2px!important}
+html body .site-footer .footer-grid .footer-mail,html body .site-footer .footer-grid br{display:none!important}
+html body .site-footer .footer-grid h3{padding-bottom:3px!important;margin-bottom:4px!important}
+html body .site-footer .footer-banner{margin-top:0!important}
+}
+@media (max-width:600px){
+html body .site-footer .footer-legal{grid-column:auto!important;display:block!important}
+html body .site-footer .footer-legal h3{grid-column:auto!important}
+html body .site-footer .footer-legal p,html body .site-footer .footer-legal a{font-size:.78rem!important}
+html body .site-footer .footer-newsletter h3{display:none!important}
+}
+/* ===== Newsletter: Aydan's banner drawing holds up the email bar ===== */
+html body .site-footer .footer-banner{display:none!important}
+html body .site-footer .footer-newsletter.nl-sub{position:relative;display:block!important;aspect-ratio:1400/633;max-width:1100px;margin-inline:auto;padding:0!important;border:0!important;border-radius:18px;overflow:hidden;
+	background:url(/img/newsletter-banner-lines.webp) center/100% 100% no-repeat,radial-gradient(ellipse at 45% 58%,#4a2c3a 0%,#2a1c25 55%,#1c1419 100%)!important}
+html body .site-footer .footer-newsletter.nl-sub h3{position:absolute;left:5.5%;top:7%;margin:0!important;font-size:clamp(1rem,2vw,1.5rem)!important;color:#fff3e6;transform:rotate(-2deg)}
+html body .site-footer .footer-newsletter.nl-sub > p:not(.nl-note){position:absolute;left:5.5%;top:calc(7% + 2.2em);max-width:20%;margin:0;font-size:.85rem;line-height:1.35;color:#e6d4dc}
+html body .site-footer .footer-newsletter.nl-sub .nl-note{position:absolute;right:5%;bottom:5%;margin:0;font-size:.78rem;color:#d9c9d1}
+/* the bar sits on the raised paws */
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{position:absolute;left:24.5%;width:42.5%;bottom:70%;display:flex;gap:0;margin:0!important;transform:rotate(-1.2deg);
+	border:2.5px solid #f3e7dd;border-radius:14px 10px 15px 9px;background:rgba(28,20,25,.55);backdrop-filter:blur(2px);box-shadow:3px 4px 0 rgba(243,231,221,.25)}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{flex:1;min-width:0;background:transparent!important;border:0!important;color:#fff!important;padding:10px 14px!important;font-size:.95rem;box-shadow:none!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form input::placeholder{color:#e6d4dc;opacity:.85}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{border-radius:0 8px 12px 0!important;margin:0!important;white-space:nowrap}
+@media (max-width:900px){
+html body .site-footer .footer-newsletter.nl-sub > p:not(.nl-note){display:none}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{left:14%;width:64%}
+}
+@media (max-width:600px){
+html body .site-footer .footer-newsletter.nl-sub{aspect-ratio:auto;padding:46px 12px calc(45.2% + 6px)!important;background-position:center bottom,center!important;background-size:100% auto,cover!important}
+html body .site-footer .footer-newsletter.nl-sub h3{display:block!important;top:12px;left:14px;font-size:.95rem!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{position:relative;left:auto;bottom:auto;width:auto;transform:rotate(-1deg)}
+html body .site-footer .footer-newsletter.nl-sub .nl-note{display:none!important}
+}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{left:28%;width:43%;bottom:67%}
+html body .site-footer .footer-newsletter.nl-sub h3,html body .site-footer .footer-newsletter.nl-sub > p,html body .site-footer .footer-newsletter.nl-sub .nl-note{text-shadow:0 0 6px #241a20,0 0 12px #241a20}
+@media (max-width:900px){html body .site-footer .footer-newsletter.nl-sub .newsletter-form{left:18%;width:62%}}
+@media (max-width:600px){html body .site-footer .footer-newsletter.nl-sub .newsletter-form{left:auto;width:auto;bottom:auto}}
+/* ===== Mobile menu, Apple-style: frosted bar; opened = solid full-screen sheet ===== */
+@media (max-width:900px){
+html body .site-header{-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+html body .site-header.nav-open{position:fixed!important;inset:0!important;height:100dvh;overflow-y:auto;overscroll-behavior:contain;z-index:1000;
+	background:var(--bg,#17131a)!important;-webkit-backdrop-filter:none;backdrop-filter:none;align-content:flex-start}
+html:has(.site-header.nav-open),html:has(.site-header.nav-open) body{overflow:hidden}
+html body .site-header.nav-open .main-nav{padding:18px 8px 40px!important;animation:navIn .28s ease-out both}
+html body .site-header.nav-open .main-nav > a,html body .site-header.nav-open .main-nav .nav-more > a,html body .site-header.nav-open .nav-group-toggle{
+	font-size:1.6rem!important;font-weight:700!important;letter-spacing:-.01em;padding:10px 4px!important;border-bottom:0!important;color:var(--ink,#f3ece8)!important}
+html body .site-header.nav-open .main-nav .nav-offer,html body .site-header.nav-open .main-nav .nav-more-menu a{font-size:1.05rem!important;color:var(--ink-soft,#cdbfc6)!important;border-bottom:0!important}
+html body .site-header.nav-open .main-nav .nav-more{border-bottom:0!important}
+html body .site-header.nav-open .nav-desc{font-size:.85rem}
+@keyframes navIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){html body .site-header.nav-open .main-nav{animation:none}}
+@media (max-width:900px){
+html body .site-header.nav-open .nav-desc{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}
+html body .site-header.nav-open .main-nav > a{white-space:normal!important}
+html body .site-header.nav-open .nav-group-toggle span,html body .site-header.nav-open .main-nav .nav-more-toggle span{margin-left:10px;border:0!important;width:auto!important;height:auto!important;font-size:1rem;opacity:.7}
+}
+/* Phone footer: every link a full-width, 44px-tall tap target */
+@media (max-width:600px){
+html body .site-footer .footer-grid p a,html body .site-footer .footer-legal a,html body .site-footer .footer-bottom a{display:flex!important;align-items:center;min-height:44px;padding-block:0!important;width:100%;box-sizing:border-box;font-size:.88rem!important;-webkit-tap-highlight-color:rgba(255,107,53,.25)}
+html body .site-footer .footer-grid{row-gap:18px!important}
+html body .site-footer .footer-bottom a{width:auto}
+}
+/* Newsletter bar: lower, tilted with the sketched frame, button under the "Aydan" signature */
+@media (min-width:601px){
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{left:27%;width:61%;bottom:61%;transform:rotate(-2.4deg);transform-origin:left center}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{padding-inline:22px!important}
+}
+@media (min-width:601px){html body .site-footer .footer-newsletter.nl-sub .newsletter-form{left:27%;width:65.5%}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{min-width:15%}}
+@media (min-width:601px){html body .site-footer .footer-newsletter.nl-sub .newsletter-form{max-width:none!important;left:27%;width:61%}}
+/* ===== Phone hero: name → roles → the drawing as a framed artwork → one button → Saturday line ===== */
+@media (max-width:600px){
+html body .hero--jd .jd-art{display:flex!important;flex-direction:column;align-items:stretch;min-height:0!important;clip-path:none!important;padding:22px 20px 10px!important;background:none!important}
+html body .hero--jd .jd-art::after{display:none!important}
+html body .hero--jd .jd-art > *{position:static!important;margin:0}
+html body .hero--jd .hero-hi{display:block!important;order:1;font-size:.95rem;opacity:.8;color:var(--ink,#f3ece8)}
+html body .hero--jd .jd-name{order:2;font-size:2.6rem!important;line-height:1}
+html body .hero--jd .jd-roles{display:flex!important;flex-wrap:wrap;gap:2px 10px;order:3;margin-top:10px!important;font-size:1rem!important;line-height:1.3}
+html body .hero--jd .jd-roles li + li::before{content:"/";margin-right:10px;opacity:.45}
+html body .hero--jd .jd-art > img{order:4;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:4/5;object-fit:cover!important;object-position:55% 35%!important;
+	margin-top:18px!important;border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.45);z-index:auto!important}
+html body .hero--jd .art-credit{order:5;margin-top:8px!important;text-align:left!important;font-size:.78rem;opacity:.65;padding:0!important}
+html body .hero--jd .btn-portfolio{order:6;margin-top:18px!important;justify-content:center;width:100%}
+html body .hero--jd .saturday-line{order:7;margin-top:14px!important;padding:0!important;background:none!important;border:0!important;font-size:.9rem;line-height:1.45;align-self:stretch}
+}
+@media (max-width:600px){html body .hero--jd .jd-roles{text-transform:none!important;letter-spacing:0!important;font-size:1.1rem!important}}
+html body .vor-ort-solo{max-width:560px}
+html body .vor-ort-solo .card{height:auto}
+/* Selected/hovered cards inside sideways scrollers were clipped: give the strip room for the lift + focus ring */
+html body .order-choices--sizes{padding:8px 6px 10px!important;margin-inline:-6px;scroll-padding-inline:6px}
+/* Touch screens: no hover lift (it sticks after a tap and pokes out of clipped boxes) */
+@media (hover:none){
+html body .order-card:hover,html body .card:hover,html body .btn:hover,html body .proof-logo:hover,html body .more-offers a:hover,html body .hallo-links a:hover,html body a.door:hover,html body .job-sum:hover,html body .polaroid:hover,html body .offer-card:hover{transform:none!important}
+}
+html body .archive-list{padding:2px 6px!important}
+/* ===== Newsletter v2 (Aydan's Photoshop layout): heading → bar "E-Mail | Abonnieren zu Aydan" sitting on the frame → drawing ===== */
+html body .site-footer .footer-newsletter.nl-sub{aspect-ratio:auto!important;display:flex!important;flex-direction:column;gap:0;max-width:1100px;padding:20px 22px 0!important;
+	background:#1f171c!important;border:0!important;border-radius:18px;overflow:hidden}
+html body .site-footer .footer-newsletter.nl-sub::after{content:"";display:block;width:100%;aspect-ratio:1400/557;margin-top:-14px;
+	background:url(/img/newsletter-banner-drawing.webp) center top/100% auto no-repeat;pointer-events:none}
+html body .site-footer .footer-newsletter.nl-sub h3{position:static!important;display:block!important;transform:none!important;margin:0 0 12px!important;font-size:1.05rem!important}
+html body .site-footer .footer-newsletter.nl-sub > p,html body .site-footer .footer-newsletter.nl-sub .nl-note{display:none!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;width:100%!important;max-width:none!important;transform:none!important;
+	display:flex!important;align-items:center;gap:0;z-index:1;border:2px solid #f3e7dd;border-radius:12px 9px 13px 8px;background:#1f171c;box-shadow:none}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{flex:1 1 auto;min-width:0}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{flex:none;border-radius:0!important;align-self:stretch;margin:0!important}
+html body .footer-newsletter .nl-to{flex:none;padding:0 6px 0 12px;font:700 1.35rem/1 var(--font-head);color:#f3e7dd}
+html body .footer-newsletter .nl-sig{flex:none;height:30px;width:auto;margin-right:12px;opacity:.95}
+@media (max-width:600px){
+html body .site-footer .footer-newsletter.nl-sub{padding:14px 12px 0!important}
+html body .site-footer .footer-newsletter.nl-sub::after{margin-top:-8px}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{flex-wrap:wrap}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{flex:1 1 100%;border-bottom:1px solid rgba(243,231,221,.35)!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{flex:1 1 auto;min-height:44px;border-radius:0 0 0 8px!important}
+html body .footer-newsletter .nl-to{font-size:1.1rem;padding-left:10px}
+html body .footer-newsletter .nl-sig{height:24px;margin-right:10px}
+}
+html body .site-footer .footer-newsletter.nl-sub h3{text-align:left!important;align-self:flex-start}
+/* ===== Newsletter v3: black box, bar tilted along the frame's top line, purple right side, handwriting font ===== */
+@font-face{font-family:"Aydan Hand";src:local("Segoe Print"),local("Bradley Hand"),local("Bradley Hand ITC");font-display:swap}
+html body .site-footer .footer-newsletter.nl-sub{background:#000!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{width:88%!important;margin:6px 0 0 5%!important;transform:rotate(-2.2deg)!important;transform-origin:left center;background:#000;overflow:hidden;position:relative;z-index:2;top:22px}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button,html body .footer-newsletter .nl-to,html body .footer-newsletter .nl-sig{background:#5a3a78!important;color:#f3e7dd!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{border:0!important;box-shadow:none!important;padding:0 6px 0 16px!important;font:400 1.35rem/1 "Aydan Hand","Segoe Print","Bradley Hand",cursive!important;letter-spacing:0!important;text-transform:none!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button:hover{background:#6c4891!important;color:#fff!important;transform:none!important}
+html body .footer-newsletter .nl-to{align-self:stretch;display:flex;align-items:center;padding:0 8px!important;font:400 1.35rem/1 "Aydan Hand","Segoe Print","Bradley Hand",cursive!important}
+html body .footer-newsletter .nl-sig{align-self:stretch;height:auto!important;max-height:46px;object-fit:contain;padding:6px 14px 6px 0;margin:0!important;box-sizing:content-box}
+@media (max-width:600px){
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{width:94%!important;margin-left:3%!important;top:10px;transform:rotate(-2deg)!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{background:#000!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{border-radius:0!important;font-size:1.15rem!important;min-height:44px}
+html body .footer-newsletter .nl-to{font-size:1.15rem!important}
+html body .footer-newsletter .nl-sig{max-height:34px}
+}
+/* ===== Newsletter v4: no box background (lines sit on the page), one flat orange right side, tap hint ===== */
+html body .site-footer .footer-newsletter.nl-sub,html body .site-footer .footer-newsletter.nl-sub .newsletter-form,html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{background:transparent!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button,html body .site-footer .footer-newsletter.nl-sub .newsletter-form button:hover,html body .footer-newsletter .nl-to,html body .footer-newsletter .nl-sig{background:var(--fox,#FF6B35)!important;color:#1f171c!important}
+html body .footer-newsletter .nl-sig{filter:brightness(0) opacity(.85)}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before{content:"";position:absolute;left:30%;top:50%;width:26px;height:30px;margin-top:-6px;pointer-events:none;z-index:3;
+	background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M4 2l15 13-6.5 1 3.8 8-3 1.4-3.8-8L4 22z' fill='%23f3e7dd' stroke='%231f171c' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+	animation:nlTap 2.4s ease-in-out infinite}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{content:"";position:absolute;left:calc(30% - 9px);top:50%;width:22px;height:22px;margin-top:-17px;border:2px solid var(--fox,#FF6B35);border-radius:50%;pointer-events:none;z-index:2;opacity:0;animation:nlRing 2.4s ease-out infinite}
+@keyframes nlTap{0%,100%{transform:translate(14px,10px)}40%{transform:translate(0,0)}48%{transform:translate(0,0) scale(.85)}56%{transform:translate(0,0)}}
+@keyframes nlRing{0%,46%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(.6)}80%,100%{opacity:0;transform:scale(1.6)}}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form:focus-within::before,html body .site-footer .footer-newsletter.nl-sub .newsletter-form:focus-within::after,
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form:has(input:not(:placeholder-shown))::before,html body .site-footer .footer-newsletter.nl-sub .newsletter-form:has(input:not(:placeholder-shown))::after{display:none}
+@media (max-width:600px){html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before{top:24px}html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{top:24px}}
+@media (prefers-reduced-motion:reduce){html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before,html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{animation:none}}
+html body .footer-newsletter .nl-sig{filter:none!important}
+html:root:root body .hero--jd .jd-art .next-dates{display:block!important;margin-top:14px}
