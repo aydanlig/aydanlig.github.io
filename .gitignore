@@ -9,3 +9,8 @@ wilhelmsmarkt/
 dl/Anmeldung.pdf
 photos/stand-smileyfoxyportraits.jpg
 photos/stand-mauerpark.jpg
+
+# private invoices / signature
+Rechnung-*.pdf
+make_rechnung.py
+signature.png
