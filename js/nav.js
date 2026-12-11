@@ -54,9 +54,19 @@
 		b.innerHTML = "<span></span><span></span>";
 		nav.parentNode.insertBefore(b, nav);
 		var when = nav.querySelector(".nav-when");
-		if (when) when.insertAdjacentHTML("beforeend", '<small class="nav-desc">' + (EN ? "Every Saturday at Mauerpark · Christmas markets · live concerts" : "Jeden Samstag Mauerpark · Weihnachtsmärkte · Live-Konzerte") + "</small>");
+		/* phone: the event calendar gets its own sub-links (each part of the page), like the offers group */
+		if (when) {
+			var base = when.getAttribute("href").split("#")[0], prev = when;
+			(EN ? [["Every Saturday · Mauerpark", "#jeden-samstag"], ["Christmas markets & concerts", "#kalender"]]
+			    : [["Jeden Samstag · Mauerpark", "#jeden-samstag"], ["Weihnachtsmärkte & Konzerte", "#kalender"]]).forEach(function (it) {
+				var s = document.createElement("a");
+				s.href = base + it[1]; s.textContent = it[0];
+				s.className = "nav-when-sub nav-phone-only";
+				prev.parentNode.insertBefore(s, prev.nextSibling); prev = s;
+			});
+		}
 		/* phone: the 3 offers (also under "Anfragen") fold into one "Angebote" row */
-		var offers = [].slice.call(nav.querySelectorAll(":scope > a")).filter(function (l) { return !l.classList.contains("nav-when"); });
+		var offers = [].slice.call(nav.querySelectorAll(":scope > a")).filter(function (l) { return !l.classList.contains("nav-when") && !l.classList.contains("nav-when-sub"); });
 		if (offers.length) {
 			var g = document.createElement("button");
 			g.type = "button"; g.className = "nav-group-toggle";
@@ -64,6 +74,15 @@
 			g.innerHTML = (EN ? "Offers" : "Angebote") + ' <span aria-hidden="true">▾</span>';
 			nav.insertBefore(g, offers[0]);
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
+			/* phone: say what each offer is, in one short line under its name */
+			var descs = EN
+				? { "live-events": ["Live event portraits", "Birthdays, house parties, weddings, company parties, trade fairs"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
+				: { "live-events": ["Live-Event-Porträts", "Geburtstage, Homepartys, Hochzeiten, Firmen- & Weihnachtsfeiern, Messen"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
+			offers.forEach(function (l) {
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				if (!k) return;
+				l.insertAdjacentHTML("beforeend", '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>");
+			});
 			/* auction + bands also count as offers on the phone: copy them into the group, hide them under "Über mich" */
 			var last = offers[offers.length - 1];
 			nav.querySelectorAll('.nav-more-menu a[href*="auktion"], .nav-more-menu a[href*="auction"], .nav-more-menu a[href*="#bands"]').forEach(function (l) {

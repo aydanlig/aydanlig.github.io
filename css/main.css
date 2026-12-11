@@ -1884,9 +1884,9 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .footer-grid p { margin: 0 0 0.75em; line-height: 1.35; }
 .footer-grid a { display: inline-block; padding: 2px 0; }
 .footer-grid a:hover { text-decoration: underline; text-underline-offset: 3px; }
-/* legal links: a quiet row at the bottom instead of a fifth column */
-.footer-grid .footer-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--plum); }
-.footer-grid .footer-legal h3 { border: 0; padding: 0; margin: 0; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mauve); }
+/* legal links: full-width row at the bottom; the heading sits above the divider like the other column titles */
+.footer-grid .footer-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: auto; padding-top: 22px; }
+.footer-grid .footer-legal h3 { flex: 0 0 100%; margin: 0 0 0.5em; }
 .footer-grid .footer-legal p { margin: 0; font-size: 0.88rem; }
 .footer-grid .footer-legal a { color: #D9C9D1; }
 .site-footer > .wrap { justify-content: space-between; } /* newsletter top, links middle, © bottom */
@@ -3088,3 +3088,14 @@ html body .site-footer .footer-newsletter.nl-sub .newsletter-form:has(input:not(
 @media (prefers-reduced-motion:reduce){html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before,html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{animation:none}}
 html body .footer-newsletter .nl-sig{filter:none!important}
 html:root:root body .hero--jd .jd-art .next-dates{display:block!important;margin-top:14px}
+
+/* phone menu: Eventkalender sub-links + one-line description under each offer (see js/nav.js) */
+.nav-phone-name { display: none; }
+@media (max-width: 720px) {
+	.site-header.nav-open .main-nav .nav-when { border-bottom: 0 !important; }
+	.site-header.nav-open .main-nav .nav-when-sub { display: block !important; order: -1; padding: 6px 4px 6px 18px !important; font-size: .9rem !important; font-weight: 500 !important; border-bottom: 0 !important; }
+	.site-header.nav-open .main-nav .nav-when-sub:last-of-type { padding-bottom: 12px !important; border-bottom: 1px solid rgba(0, 0, 0, .08) !important; }
+	.site-header.nav-open .main-nav .nav-offer:has(.nav-phone-name) > :not(.nav-phone-name):not(.nav-desc) { display: none; }
+	.site-header.nav-open .main-nav .nav-offer:has(.nav-phone-name) { font-size: 0 !important; }
+	.site-header.nav-open .main-nav .nav-offer .nav-phone-name { display: block; font-size: .95rem; }
+}
