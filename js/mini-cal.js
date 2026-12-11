@@ -101,6 +101,7 @@
 		// autoplay: drawings from past dates first, then upcoming dates; stops once the visitor hovers or taps a day
 		var seq = Object.keys(byDay).sort().filter(function (k) { var b = box.querySelector('[data-day="' + k + '"]'); return b && !b.closest('.mc-month:nth-child(n+4)'); }), i = 0, timer = null;
 		function stop() { clearInterval(timer); timer = null; }
-		if (seq.length) { show(seq[0]); timer = setInterval(function () { i = (i + 1) % seq.length; show(seq[i]); }, 2200); }
+		// phones: no autoplay – the changing snippet height made the page below jump around
+		if (seq.length && !matchMedia('(max-width: 720px)').matches) { show(seq[0]); timer = setInterval(function () { i = (i + 1) % seq.length; show(seq[i]); }, 2200); }
 	});
 })();
