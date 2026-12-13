@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Übung – Einstellungstest Finanzamt (Diplom)</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#6b6a65;--acc:#1f4e79;--ok:#2e7d32;--bad:#c62828}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:800px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 4px}h3{font-size:1rem;margin:16px 0 4px}
+p.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px}
+.mod{background:var(--card);border:1px solid #ddd;border-radius:10px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mod:hover{border-color:var(--acc)}.mod b{display:block}.mod small{color:var(--mut)}.mod .best{color:var(--acc);font-size:.85rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid #ddd;border-radius:10px;padding:10px 14px;position:sticky;top:8px;z-index:2}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{color:var(--bad)}
+.q{background:var(--card);border:1px solid #ddd;border-radius:10px;padding:18px;margin-top:14px}
+.btn{font:inherit;padding:10px 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}.btn:disabled{opacity:.35;cursor:default}
+.res{background:var(--card);border:1px solid #ddd;border-radius:10px;padding:18px;margin-top:14px}
+.big{font-size:2rem;font-weight:700}.hint{font-size:.88rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.75rem;background:#e7eef6;color:var(--acc);border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.expl{margin-top:8px;color:#444;font-size:.92rem}
+.fb{margin-top:12px;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.settings{background:var(--card);border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin:10px 0}
+/* Datenblätter */
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid #ddd;margin-bottom:8px}
+.tabs button{font:inherit;font-size:.9rem;border:0;background:none;padding:6px 10px;cursor:pointer;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.sheet{max-height:380px;overflow:auto;border:1px solid #e3e3e3;border-radius:8px;padding:10px 14px;font-size:.95rem}
+.sheet h3{margin:0 0 6px;text-align:center}
+.sheet table,.res table{border-collapse:collapse;width:100%}.sheet th,.sheet td,.res th,.res td{border-bottom:1px solid #e5e5e5;padding:5px 8px;text-align:right}
+.sheet th,.res th{background:#ececec}.sheet td:first-child,.sheet th:first-child,.res td:first-child,.res th:first-child{text-align:left}
+.chart{width:100%;height:auto;display:block}
+.stmt{font-size:1.05rem;margin:14px 0 10px}
+.answers{display:flex;gap:8px;flex-wrap:wrap}.answers button{flex:1;min-width:110px;font:inherit;padding:10px;border-radius:8px;border:1px solid #bbb;background:#f3f3f3;cursor:pointer}
+.answers.vert{flex-direction:column}.answers.vert button{text-align:left;background:#fff}
+.answers button.sel{border-color:var(--acc);background:#dfe8f2;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.dots button{width:30px;height:30px;font-size:.78rem;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer;padding:0}
+.dots button.done{background:#dfe8f2;border-color:var(--acc)}.dots button.cur{outline:2px solid var(--acc)}
+.rev{border-left:5px solid #bbb}.rev.ok{border-left-color:var(--ok)}.rev.no{border-left-color:var(--bad)}
+/* Formen, Code, Gitter */
+.tile{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;background:#e4e4e4;border-radius:9px}
+.codeflow{display:flex;flex-direction:column;align-items:center;gap:8px}.shapes{display:flex;gap:10px}
+.funnel{color:#777;font-size:.9rem;line-height:1}
+.codeopt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.codeopt button,.codeopt span{font:500 1.35rem ui-monospace,monospace;letter-spacing:.25em;padding:10px 14px 10px 18px;border-radius:8px;border:2px solid #ccc;background:#e9e9e9;cursor:pointer}
+.codeknown{font:500 1.35rem ui-monospace,monospace;letter-spacing:.25em;padding:10px 14px 10px 18px;border-radius:8px;background:#555;color:#fff}
+table.lgrid{border-collapse:separate;border-spacing:6px;background:#1d1d1b;border-radius:10px;margin:6px 0}
+table.lgrid td{width:54px;height:54px;background:#e4e4e4;border-radius:6px;text-align:center;vertical-align:middle;cursor:pointer;padding:0}
+table.lgrid td.qm{font-size:1.9rem;cursor:default}table.lgrid td.given{cursor:default}table.lgrid td .note{opacity:.35}
+.palette{display:flex;gap:8px;background:#aebfc4;padding:8px;border-radius:10px;width:max-content;max-width:100%;flex-wrap:wrap}
+.palette button,.palette span{width:58px;height:58px;border:2px solid transparent;border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.figs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:1px solid #ddd;border-radius:10px;padding:14px 8px}
+.figs button,.figs span{width:54px;height:54px;padding:6px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.figs span::after{content:attr(data-n);position:absolute;bottom:-17px;font-size:.7rem;color:var(--mut)}.figs.static{padding-bottom:22px}
+.right{border-color:var(--ok)!important;background:#e8f5e9!important}.wrong{border-color:var(--bad)!important;background:#fdecea!important}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.opts button,.opts span{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer}
+/* Rechenfähigkeit */
+.eq{font:400 1.9rem system-ui;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 12px;background:#ececec;border-radius:10px;padding:10px}
+.slot{display:inline-block;width:44px;height:58px;line-height:58px;background:#c9c9c9;border-radius:8px;text-align:center;font-weight:600}.slot.act{background:#666;color:#fff}.slot.f{background:#dfe8f2;color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:8px;justify-content:center}
+.pad button{font:400 1.5rem system-ui;height:58px;border-radius:10px;border:0;background:#e9e9e9;cursor:pointer}.pad button:disabled{opacity:.3}
+.pad .okb{font-size:1rem;background:var(--acc);color:#fff}.pad .okb:disabled{background:#bbb}
+/* Konzentration */
+.conc{font:600 1.3rem ui-monospace,monospace;letter-spacing:.15em;word-break:break-all;line-height:2.2}
+.conc span{cursor:pointer;padding:2px;border-radius:4px}.conc span.on{background:#ffe08a}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+/* Übungsseite nach den offiziellen Aon-Übungsaufgaben (aon.com → Talent Assessment → Vorbereitung).
+   Alle Aufgaben sind selbst erstellt und bilden nur das Format nach. */
+const app=document.getElementById("app");
+const best=JSON.parse(localStorage.getItem("fa-best")||"{}");
+const settings=JSON.parse(localStorage.getItem("fa-set")||"{}");
+let timerId=null,sim=null;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const perm=n=>shuffle([...Array(n).keys()]);
+const f=(x,d=2)=>Number(x).toLocaleString("de-DE",{maximumFractionDigits:d});
+const r10=x=>Math.abs(x)>=2000?Math.round(x/100)*100:Math.round(x/10)*10;
+const two=a=>{const s=shuffle(a.slice());return[s[0],s[1]]};
+
+/* ---------- Formen (wie in den Aon-Aufgaben) ---------- */
+const STAR24=(()=>{const p=[];for(let i=0;i<10;i++){const r=i%2?4.4:10.5,a=Math.PI/5*i-Math.PI/2;p.push((12+r*Math.cos(a)).toFixed(1)+","+(12.8+r*Math.sin(a)).toFixed(1))}return p.join(" ")})();
+const SHAPES=[
+ {n:"Dreieck",c:"#1b2a7a",d:'<polygon points="12,2.5 22.5,20.5 1.5,20.5" stroke-linejoin="round"/>'},
+ {n:"Kreis",c:"#d1105a",d:'<circle cx="12" cy="12" r="9.5"/>'},
+ {n:"Kreuz",c:"#f59a00",d:'<path d="M8.5 2.5h7v6h6v7h-6v6h-7v-6h-6v-7h6z"/>'},
+ {n:"Stern",c:"#6a1b8a",d:`<polygon points="${STAR24}"/>`},
+ {n:"Quadrat",c:"#2a9d8f",d:'<rect x="3" y="3" width="18" height="18" rx="1"/>'}];
+const svgShape=(i,s=34)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${SHAPES[i].c}" role="img" aria-label="${SHAPES[i].n}">${SHAPES[i].d}</svg>`;
+const tile=i=>`<span class="tile">${svgShape(i)}</span>`;
+
+/* ---------- Rechenfähigkeit ---------- */
+const RT={1:["d+d","d−d"],2:["d+d−d","d−d+d","d+d+d"],3:["d−d+d−d","d+d−d−d","d+d+d−d"],
+ 4:["d+(d×d)","(d×d)−d","(d×d)+d"],5:["(d×d)−d−d","(d×d)+d−d","d+(d×d)−d"],6:["(d×d)−(d×d)","(d×d)+(d×d)","(d×d)−d+d"]};
+const rcCache={};
+function rcF(t){if(!rcCache[t]){let k=0;rcCache[t]=new Function("a","return "+t.replace(/d/g,()=>"a["+(k++)+"]").replace(/×/g,"*").replace(/−/g,"-"))}return rcCache[t]}
+const slotsOf=t=>t.split("d").length-1;
+function rcSols(t,R){const fn=rcF(t),n=slotsOf(t),res=[],cur=[],used=[];
+ (function bt(){if(cur.length===n){if(fn(cur)===R)res.push(cur.slice());return}for(let d=1;d<=9;d++)if(!used[d]){used[d]=1;cur.push(d);bt();cur.pop();used[d]=0}})();return res}
+const rcShow=(t,ds)=>{let k=0;return t.replace(/d/g,()=>ds[k++]).replace(/×/g," x ").replace(/([+−])/g," $1 ")};
+function genRechenItem(lv){const L=Math.min(Math.max(lv,1),6);let bc=null;
+ for(let k=0;k<30;k++){const t=pick(RT[L]),ds=perm(9).slice(0,slotsOf(t)).map(x=>x+1),R=rcF(t)(ds);if(R<1)continue;
+  const s=rcSols(t,R);if(!bc||s.length<bc.s.length)bc={t,R,s};if(s.length<=(L===1?2:4))break}
+ const{t,R,s}=bc;let si=0;
+ const html=`<div class="eq">${[...t].map(ch=>ch==="d"?`<span class="slot" data-s="${si++}"></span>`:`<span>${ch==="×"?"x":ch}</span>`).join("")}<span>=${R}</span></div>`;
+ return{kind:"pad",n:slotsOf(t),html,sols:s,value:a=>rcF(t)(a),check:a=>new Set(a).size===a.length&&rcF(t)(a)===R,
+  sol:`Mögliche Lösungen: ${s.slice(0,8).map(x=>rcShow(t,x)).join(" · ")}${s.length>8?" · …":""} (${s.length} insgesamt, jede zählt).`}}
+
+/* ---------- Deduktiv-logisches Schlussfolgern (Code) ---------- */
+const codeStr=c=>c.map(i=>i+1).join(" ");
+function genCodeItem(lv){const inp=perm(4),twoStep=lv>=3;let known=null;
+ if(twoStep)do{known=perm(4)}while(known.every((v,i)=>v===i));
+ const mid=twoStep?known.map(i=>inp[i]):inp;let c;do{c=perm(4)}while(lv>=2&&c.every((v,i)=>v===i));
+ const out=c.map(i=>mid[i]),inv=[];c.forEach((v,i)=>inv[v]=i);
+ const pri=[];if(twoStep)pri.push(c.map(i=>known[i]));pri.push(inv);
+ const swaps=[];for(let x=0;x<4;x++)for(let y=x+1;y<4;y++){const d=c.slice();[d[x],d[y]]=[d[y],d[x]];swaps.push(d)}
+ const M=new Map([[codeStr(c),c]]);for(const d of[...pri,...shuffle(swaps)]){if(M.size>=3)break;M.set(codeStr(d),d)}
+ const o=shuffle([...M.keys()]),nm=i=>SHAPES[i].n;
+ const row=a=>`<div class="shapes">${a.map(tile).join("")}</div>`;
+ const html=`<div class="codeflow"><span class="hint">Eingabe</span>${row(inp)}<div class="funnel">▼</div>${twoStep?`<div class="codeknown">${codeStr(known)}</div><div class="funnel">▼</div>`:""}<div data-opts></div><div class="funnel">▼</div>${row(out)}<span class="hint">Ausgabe</span></div>`;
+ return{kind:"opts",optClass:"codeopt",html,o,a:o.indexOf(codeStr(c)),
+  verify:()=>o.filter(s=>s.split(" ").map(x=>mid[x-1]).join()===out.join()).length===1&&o[o.indexOf(codeStr(c))].split(" ").map(x=>mid[x-1]).join()===out.join(),
+  sol:`${twoStep?`Nach dem ersten Code (${codeStr(known)}) lautet die Reihenfolge: ${mid.map(nm).join(", ")}. Davon ausgehend: `:""}${c.map((k,i)=>`Position ${i+1} = ${nm(out[i])}, stand an Stelle ${k+1}`).join("; ")} → Code ${codeStr(c)}.`}}
+
+/* ---------- Deduktiv-logisches Denken (Gitter) ---------- */
+function gridVals(g,n,tr,tc){const res=new Set(),cells=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(g[r][c]<0)cells.push([r,c]);
+ const ok=(r,c,v)=>{for(let k=0;k<n;k++)if(g[r][k]===v||g[k][c]===v)return false;return true};
+ (function bt(k){if(res.size>1)return;if(k===cells.length){res.add(g[tr][tc]);return}const[r,c]=cells[k];for(let v=0;v<n;v++)if(ok(r,c,v)){g[r][c]=v;bt(k+1);g[r][c]=-1}})(0);return res}
+function genGridItem(lv){const n=lv>=4?5:4,rs=perm(n),cp=perm(n),sym=n===4?shuffle([0,1,2,3]):perm(5);
+ const full=rs.map(a=>cp.map(b=>(a+b)%n)),g=full.map(r=>r.slice()),tr=rnd(0,n-1),tc=rnd(0,n-1);g[tr][tc]=-1;
+ const maxRm=n===4?{1:6,2:9,3:99}[Math.min(lv,3)]:{4:13,5:17,6:99}[Math.min(lv,6)];let rm=0;
+ for(const k of shuffle([...Array(n*n).keys()])){if(rm>=maxRm)break;const r=Math.floor(k/n),c=k%n;if(g[r][c]<0)continue;const v=g[r][c];g[r][c]=-1;if(gridVals(g.map(x=>x.slice()),n,tr,tc).size===1)rm++;else g[r][c]=v}
+ const ans=full[tr][tc],nm=v=>SHAPES[sym[v]].n,all=[...Array(n).keys()];
+ const html=`<table class="lgrid">${g.map((row,r)=>`<tr>${row.map((v,c)=>r===tr&&c===tc?`<td class="qm">?</td>`:v>=0?`<td class="given">${svgShape(sym[v],32)}</td>`:`<td class="empty" data-r="${r}" data-c="${c}"></td>`).join("")}</tr>`).join("")}</table><div data-opts></div><p class="hint">Leere Felder antippen = Notiz setzen (im echten Test darfst du Felder als Hilfe ausfüllen).</p>`;
+ const rowHas=new Set(g[tr].filter(v=>v>=0)),colHas=new Set(g.map(r=>r[tc]).filter(v=>v>=0));
+ const mr=all.filter(v=>!rowHas.has(v)),mc=all.filter(v=>!colHas.has(v)),cand=mr.filter(v=>mc.includes(v));
+ return{kind:"opts",optClass:"palette",html,o:all.map(v=>svgShape(sym[v],36)),a:ans,
+  sol:`Antwort: ${nm(ans)}. In Zeile ${tr+1} fehlen ${mr.map(nm).join(", ")}; in Spalte ${tc+1} fehlen ${mc.map(nm).join(", ")}. `+(cand.length===1?`Nur ${nm(ans)} fehlt in beiden.`:`Beides zusammen lässt noch ${cand.map(nm).join(" oder ")} zu. Suche eine dieser Formen, die in Zeile ${tr+1} oder Spalte ${tc+1} nur noch an eine einzige andere Stelle passt – dann bleibt für das „?“ nur ${nm(ans)}.`),
+  verify:()=>{const s=gridVals(g.map(x=>x.slice()),n,tr,tc);return s.size===1&&s.has(ans)},
+  mount:box=>box.querySelectorAll("td.empty").forEach(td=>{let k=-1;td.onclick=()=>{k=k+1>=n?-1:k+1;td.innerHTML=k<0?"":`<span class="note">${svgShape(sym[k],30)}</span>`}})}}
+
+/* ---------- Induktives Schlussfolgern (Bildfolgen) ---------- */
+const K="#111";
+const STAR40=(()=>{const p=[];for(let i=0;i<10;i++){const r=i%2?6.5:16,a=Math.PI/5*i-Math.PI/2;p.push((20+r*Math.cos(a)).toFixed(1)+","+(21.5+r*Math.sin(a)).toFixed(1))}return p.join(" ")})();
+const DICE={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8],7:[0,2,3,4,5,6,8],8:[0,1,2,3,5,6,7,8],9:[0,1,2,3,4,5,6,7,8]};
+const fg={
+ tri:(a,b=1)=>`<polygon points="20,5 31,33 9,33" fill="${b?K:"#fff"}" stroke="${K}" stroke-width="2" stroke-linejoin="round" transform="rotate(${a} 20 20)"/>`,
+ arrow:a=>`<path d="M20 4 L31 16 H24.5 V36 H15.5 V16 H9 Z" fill="${K}" transform="rotate(${a} 20 20)"/>`,
+ box:n=>`<rect x="7" y="6" width="26" height="28" fill="none" stroke="${K}" stroke-width="2"/>`+Array.from({length:n},(_,k)=>{const x=(7+26*(k+1)/(n+1)).toFixed(1);return`<line x1="${x}" y1="11" x2="${x}" y2="29" stroke="${K}" stroke-width="2.5"/>`}).join(""),
+ star:b=>`<polygon points="${STAR40}" fill="${b?K:"#fff"}" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/>`,
+ poly:pts=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="${K}"/>`,
+ dots:n=>DICE[n].map(k=>`<circle cx="${10+10*(k%3)}" cy="${10+10*Math.floor(k/3)}" r="3.6" fill="${K}"/>`).join(""),
+ basic:(t,b)=>{const st=`fill="${b?K:"#fff"}" stroke="${K}" stroke-width="2"`;return t===0?`<circle cx="20" cy="20" r="13" ${st}/>`:t===1?`<rect x="8" y="8" width="24" height="24" ${st}/>`:`<polygon points="20,6 34,32 6,32" ${st} stroke-linejoin="round"/>`}};
+const BN=["Kreis","Quadrat","Dreieck"];
+const regPoly=(n,r=15)=>Array.from({length:n},(_,i)=>{const a=2*Math.PI*i/n-Math.PI/2;return[20+r*Math.cos(a),20+r*Math.sin(a)]});
+const POLY={3:[[[20,6],[34,32],[6,32]],[[8,7],[8,33],[33,33]],[[4,28],[36,28],[14,11]]],
+ 4:[[[9,9],[31,9],[31,31],[9,31]],[[5,12],[35,12],[35,28],[5,28]],[[20,4],[34,20],[20,36],[6,20]],[[13,10],[27,10],[36,30],[4,30]],[[13,10],[36,10],[27,30],[4,30]],[[20,4],[31,15],[20,36],[9,15]]],
+ 5:[regPoly(5),[[20,4],[35,16],[35,35],[5,35],[5,16]],[[12,6],[30,6],[36,22],[20,35],[4,22]]],
+ 6:[regPoly(6),[[11,8],[29,8],[37,20],[29,32],[11,32],[3,20]]]};
+function rpoly(N){const p=pick(POLY[N]),a=rnd(0,11)*Math.PI/6,c=Math.cos(a),s=Math.sin(a);return p.map(([x,y])=>[20+(x-20)*c-(y-20)*s,20+(x-20)*s+(y-20)*c])}
+function containFig(ot,it,inside){let cx,cy,o,isIn;const h=4.5,S=`fill="none" stroke="${K}" stroke-width="2"`;
+ if(ot===0){o=`<circle cx="20" cy="20" r="15" ${S}/>`;const a=Math.random()*6.283,d=inside?Math.random()*4:15;cx=20+d*Math.cos(a);cy=20+d*Math.sin(a);isIn=(x,y)=>Math.hypot(x-20,y-20)<=14}
+ else if(ot===1){o=`<rect x="6" y="6" width="28" height="28" ${S}/>`;if(inside){cx=rnd(13,27);cy=rnd(13,27)}else{const t=rnd(12,28);[cx,cy]=pick([[6,t],[34,t],[t,6],[t,34]])}isIn=(x,y)=>x>=7&&x<=33&&y>=7&&y<=33}
+ else{o=`<ellipse cx="20" cy="20" rx="16" ry="11" ${S}/>`;if(inside){cx=20+rnd(-4,4);cy=20+rnd(-1,1)}else{const a=Math.random()*6.283;cx=20+16*Math.cos(a);cy=20+11*Math.sin(a)}isIn=(x,y)=>((x-20)/15)**2+((y-20)/10)**2<=1}
+ const X=v=>v.toFixed(1);
+ const inner=it===0?`<rect x="${X(cx-h)}" y="${X(cy-h)}" width="${2*h}" height="${2*h}" fill="${K}"/>`:it===1?`<circle cx="${X(cx)}" cy="${X(cy)}" r="${h}" fill="${K}"/>`:`<polygon points="${X(cx)},${X(cy-h-.5)} ${X(cx+h+.5)},${X(cy+h)} ${X(cx-h-.5)},${X(cy+h)}" fill="${K}"/>`;
+ return{svg:o+inner,inside:[[cx-h,cy-h],[cx+h,cy-h],[cx-h,cy+h],[cx+h,cy+h]].every(([x,y])=>isIn(x,y))}}
+function mkSeq(exp,oddAttr,odd,draw,rule){const at=[...Array(9).keys()].map(i=>i===odd?oddAttr:exp(i));
+ return{items:at.map(draw),odd,rule,check:()=>{const b=at.map((x,i)=>JSON.stringify(x)!==JSON.stringify(exp(i)));return b.filter(Boolean).length===1&&b[odd]}}}
+const IR={
+ rot90:()=>{const s=rnd(0,3)*90,d=pick([1,-1]),odd=rnd(3,8),e=i=>((s+d*90*i)%360+360)%360;
+  return mkSeq(e,(e(odd)+180)%360,odd,a=>fg.tri(a),`Jedes Dreieck ist gegenüber dem vorherigen um 90° ${d>0?"im":"gegen den"} Uhrzeigersinn gedreht. Objekt ${odd+1} ist in die falsche Richtung gedreht.`)},
+ rot45:()=>{const s=rnd(0,7)*45,d=pick([1,-1]),odd=rnd(3,8),e=i=>((s+d*45*i)%360+360)%360;
+  return mkSeq(e,(e(odd)+pick([90,180,270]))%360,odd,a=>fg.arrow(a),`Der Pfeil dreht sich jeweils um 45° ${d>0?"im":"gegen den"} Uhrzeigersinn. Objekt ${odd+1} passt nicht in diese Drehung.`)},
+ lines:t=>{const pat=pick([[[1,2],[1,1,2],[2,1]],[[1,1,2],[1,2,3],[3,2,1],[1,2,2]],[[1,2,3,2],[1,3,2],[2,2,1,3]]][t]),L=pat.length,odd=rnd(L,8),e=i=>pat[i%L];let v;do{v=rnd(1,4)}while(v===e(odd));
+  return mkSeq(e,v,odd,n=>fg.box(n),`Die Anzahl der Linien wiederholt sich im Muster ${pat.join("-")}. Objekt ${odd+1} hat ${v} statt ${e(odd)} Linie${e(odd)>1?"n":""}.`)},
+ fill:()=>{const pat=pick([[1,0],[1,0,0],[1,1,0],[0,1]]),L=pat.length,odd=rnd(L,8),e=i=>pat[i%L];
+  return mkSeq(e,1-e(odd),odd,b=>fg.star(b),`Die Sterne folgen dem Muster ${pat.map(b=>b?"schwarz":"weiß").join(" – ")} usw. Objekt ${odd+1} ist ${e(odd)?"weiß statt schwarz":"schwarz statt weiß"}.`)},
+ dots:()=>{const up=Math.random()<.5,odd=rnd(2,8),e=i=>up?i+1:9-i;let v=e(odd)+pick([-1,1]);if(v<1)v=2;if(v>9)v=8;
+  return mkSeq(e,v,odd,n=>fg.dots(n),`Die Anzahl der Punkte ${up?"steigt":"sinkt"} jeweils um 1. Objekt ${odd+1} hat ${v} statt ${e(odd)} Punkte.`)},
+ two:()=>{const so=perm(3),fs=rnd(0,1),odd=rnd(3,8),e=i=>[so[i%3],(fs+i)%2],ex=e(odd),br=Math.random()<.5;
+  return mkSeq(e,br?[so[(odd+1)%3],ex[1]]:[ex[0],1-ex[1]],odd,a=>fg.basic(a[0],a[1]),`Die Form wechselt im Muster ${so.map(x=>BN[x]).join(" – ")}, die Füllung wechselt zwischen schwarz und weiß. Objekt ${odd+1} hat ${br?"die falsche Form":"die falsche Füllung"}.`)},
+ rotfill:()=>{const s=rnd(0,3)*90,fs=rnd(0,1),odd=rnd(3,8),e=i=>[(s+90*i)%360,(fs+i)%2],ex=e(odd),br=Math.random()<.5;
+  return mkSeq(e,br?[(ex[0]+180)%360,ex[1]]:[ex[0],1-ex[1]],odd,a=>fg.tri(a[0],a[1]),`Jedes Dreieck ist um 90° im Uhrzeigersinn weitergedreht, und die Füllung wechselt zwischen schwarz und weiß. Objekt ${odd+1} hat ${br?"die falsche Drehung":"die falsche Füllung"}.`)},
+ sides:t=>{const N=t===0?4:pick([3,4,5]);let M;do{M=N+pick([-1,1])}while(M<3||M>6);const odd=rnd(0,8),at=[...Array(9).keys()].map(i=>i===odd?M:N),pts=at.map(rpoly);
+  return{items:pts.map(fg.poly),odd,rule:`Alle Formen haben ${N} Seiten – Objekt ${odd+1} hat ${M}.`,check:()=>pts.filter(p=>p.length!==N).length===1&&pts[odd].length===M}},
+ contain:()=>{const odd=rnd(0,8),its=[...Array(9).keys()].map(i=>containFig(rnd(0,2),rnd(0,2),i!==odd));
+  return{items:its.map(x=>x.svg),odd,rule:`In jeder Form liegt eine kleine Form vollständig innerhalb. Bei Objekt ${odd+1} ragt sie über den Rand hinaus.`,check:()=>its.every((x,i)=>x.inside===(i!==odd))}}};
+function genIndItem(i){const t=i<6?0:i<13?1:2;
+ const pool=[["rot90","lines","fill","sides"],["rot90","lines","fill","sides","contain","dots","rot45"],["contain","rot45","two","rotfill","sides","lines"]][t];
+ const g=IR[pick(pool)](t);
+ return{kind:"opts",optClass:"figs",html:`<p><b>Bitte wähle das Objekt aus, das nicht der Regel entspricht.</b></p><div data-opts></div>`,
+  o:g.items.map(s=>`<svg viewBox="0 0 40 40" width="40" height="40">${s}</svg>`),a:g.odd,sol:`Objekt ${g.odd+1}: ${g.rule}`,verify:g.check}}
+
+/* ---------- Angewandtes Rechnen (4 Antworten, typische Rechenfehler als Ablenker) ---------- */
+function mc(cat,q,ans,ds,unit,dec,e){const F=x=>f(x,dec)+(unit?" "+unit:"");const o=[F(ans)],seen=new Set(o);
+ for(const d of ds){if(o.length>=4)break;if(!(d>0)||!isFinite(d))continue;const s=F(d);if(!seen.has(s)){seen.add(s);o.push(s)}}
+ let g=0;while(o.length<4&&g++<60){const s=F(ans*pick([0.5,0.75,1.25,1.5,2])*(1+Math.random()*0.08));if(!seen.has(s)){seen.add(s);o.push(s)}}
+ const sh=shuffle(o.slice());return{q:`<span class="tag">${cat}</span>${q}`,o:sh,a:sh.indexOf(F(ans)),e}}
+const ANG={
+ "Einheiten":[
+  ()=>{const s=rnd(8,30),d=rnd(60,600),v=d/s*3.6;return mc("Einheiten",`Ein Fahrzeug legt in ${s} Sekunden ${d} m zurück. Wie schnell ist es in km/h?`,v,[d/s/3.6,d/s*36,d/s],"km/h",2,`Geschwindigkeit = Weg ÷ Zeit = ${d} ÷ ${s} = ${f(d/s)} m/s. 1 m/s = 3,6 km/h → ${f(d/s)} × 3,6 = ${f(v)} km/h.`)},
+  ()=>{const L=rnd(120,2400);return mc("Einheiten",`Ein Tank fasst ${f(L,0)} Liter. Wie viele Kubikmeter sind das?`,L/1000,[L/100,L/10000,L/10],"m³",3,`1 m³ = 1.000 Liter → ${f(L,0)} ÷ 1.000 = ${f(L/1000,3)} m³.`)},
+  ()=>{const m=pick([75,105,135,165,195,225,255]);return mc("Einheiten",`Eine Schulung dauert ${m} Minuten. Wie viele Stunden sind das?`,m/60,[m/100,Math.floor(m/60)+(m%60)/100,m/36],"h",2,`${m} ÷ 60 = ${f(m/60)} h (Achtung: ${Math.floor(m/60)} h ${m%60} min ≠ ${f(Math.floor(m/60)+(m%60)/100)} h).`)},
+  ()=>{const v=pick([18,27,36,45,54,63,72,90,108]);return mc("Einheiten",`Ein Radfahrer fährt ${v} km/h. Wie viele Meter legt er pro Sekunde zurück?`,v/3.6,[v*3.6,v/36,v/60],"m/s",2,`km/h ÷ 3,6 = m/s → ${v} ÷ 3,6 = ${f(v/3.6)} m/s.`)}],
+ "Dreisatz":[
+  ()=>{const h=rnd(30,40),B=rnd(550,900);return mc("Dreisatz",`Für ${h} Arbeitsstunden erhält eine Aushilfe ${B} €. Wie hoch ist der Stundenlohn?`,B/h,[B/(h-5),B*h/1000,(B-h)/h*0.8],"€/Std.",2,`${B} € ÷ ${h} Std. = ${f(B/h)} € pro Stunde.`)},
+  ()=>{let a,b;do{a=rnd(1,3);b=rnd(2,5)}while(a===b);const V=rnd(200,900)/100,x=V*a/(a+b);return mc("Dreisatz",`Ein Reinigungsgemisch besteht aus ${a} Teil${a>1?"en":""} Konzentrat und ${b} Teilen Wasser. Insgesamt werden ${f(V)} Liter angesetzt. Wie viel Konzentrat ist darin?`,x,[V*b/(a+b),V*a/b,V/a],"Liter",2,`${a} + ${b} = ${a+b} Teile. 1 Teil = ${f(V)} ÷ ${a+b} = ${f(V/(a+b),3)} l → ${a} Teil${a>1?"e":""} = ${f(x)} l.`)},
+  ()=>{const k=rnd(3,8),t=rnd(4,15);let k2;do{k2=rnd(2,10)}while(k2===k);return mc("Dreisatz",`${k} Sachbearbeiter brauchen für einen Aktenstapel ${t} Arbeitstage. Wie lange brauchen ${k2} Sachbearbeiter bei gleichem Tempo?`,k*t/k2,[t*k2/k,k*t,t+k-k2],"Tage",2,`Umgekehrter Dreisatz: ${k} × ${t} = ${k*t} Personentage; ${k*t} ÷ ${k2} = ${f(k*t/k2)} Tage.`)},
+  ()=>{const km=rnd(120,900),c=pick([4.5,5.2,5.8,6.4,7.1,7.6,8.3]),v=km*c/100;return mc("Dreisatz",`Ein Dienstwagen verbraucht ${f(c,1)} Liter auf 100 km. Wie viel Kraftstoff braucht er für ${km} km?`,v,[km/c,km*c/10,c*100/km],"Liter",2,`${km} ÷ 100 × ${f(c,1)} = ${f(v)} Liter.`)},
+  ()=>{const a=rnd(3,9),p=rnd(2000,9000)/100,b=rnd(10,25);return mc("Dreisatz",`${a} kg Streusalz kosten ${f(p)} €. Wie viel kosten ${b} kg?`,p/a*b,[p*b,p/b*a,p+b-a],"€",2,`1 kg = ${f(p)} ÷ ${a} = ${f(p/a,4)} € → ${b} kg = ${f(p/a*b)} €.`)}],
+ "Prozent":[
+  ()=>{let p,T,x;for(let g=0;g<500;g++){p=pick([12.5,13.5,15,16,18,22.5,24,35]);T=rnd(10,120)*10;x=T*p/100;if(Number.isInteger(x))break}
+   return mc("Prozent",`An einer Fortbildung nehmen ${x} Beschäftigte aus der Veranlagung teil. Das sind ${f(p,1)} % aller Teilnehmenden. Wie viele Personen nehmen insgesamt teil?`,T,[x*p/100,x*(1+p/100),x/p*10],"Personen",2,`Gesucht ist der Grundwert (100 %). ${f(p,1)} % = ${x} → 1 % = ${f(x/p,4)} → 100 % = ${T}.`)},
+  ()=>{const w=rnd(20,80),p=rnd(12,38),v=w*(1-p/100);return mc("Prozent",`Ein Aktenschrank wiegt ${w} kg. Das neue Modell ist ${p} % leichter. Wie viel wiegt es?`,v,[w*p/100,w-p,w*(1+p/100)],"kg",2,`100 % − ${p} % = ${100-p} % bleiben → ${w} × ${f((100-p)/100)} = ${f(v)} kg.`)},
+  ()=>{const n=rnd(80,2000)+pick([0,0.5,0.9]),v=n*1.19;return mc("Prozent",`Eine Rechnung lautet über ${f(n)} € netto. Wie hoch ist der Bruttobetrag bei 19 % Umsatzsteuer?`,v,[n*0.19,n/1.19,n*1.07],"€",2,`${f(n)} × 1,19 = ${f(v)} €.`)},
+  ()=>{const b=rnd(100,3000),u=b-b/1.19;return mc("Prozent",`Ein Bruttobetrag von ${f(b)} € enthält 19 % Umsatzsteuer. Wie viel Umsatzsteuer ist darin enthalten?`,u,[b*0.19,b/1.19,b*0.81],"€",2,`Netto = ${f(b)} ÷ 1,19 = ${f(b/1.19)} €. Umsatzsteuer = ${f(b)} − ${f(b/1.19)} = ${f(u)} € (nicht 19 % vom Bruttobetrag!).`)},
+  ()=>{const a=rnd(200,900);let b;do{b=a+rnd(-150,250)}while(b===a);const up=b>a,p=Math.abs(b-a)/a*100;return mc("Prozent",`Die Zahl der eingegangenen Einsprüche ${up?"stieg":"sank"} von ${a} auf ${b}. Um wie viel Prozent hat sie sich ${up?"erhöht":"verringert"}?`,p,[Math.abs(b-a)/b*100,Math.abs(b-a),b/a*100],"%",2,`Änderung ${Math.abs(b-a)} ÷ Ausgangswert ${a} × 100 = ${f(p)} %.`)},
+  ()=>{const R=rnd(400,5000),s=pick([2,3]),v=R*(1-s/100);return mc("Prozent",`Eine Rechnung über ${f(R,0)} € wird innerhalb der Frist mit ${s} % Skonto bezahlt. Wie hoch ist der Zahlbetrag?`,v,[R*s/100,R-s,R*(1+s/100)],"€",2,`${f(R,0)} × ${f((100-s)/100)} = ${f(v)} €.`)}],
+ "Flächen und Räume":[
+  ()=>{const L=rnd(15,45)/10,B=rnd(15,40)/10,H=rnd(20,32)/10,v=L*B*H;return mc("Flächen und Räume",`Ein Lagerraum ist ${f(L,1)} m lang, ${f(B,1)} m breit und ${f(H,1)} m hoch. Wie groß ist sein Volumen?`,v,[L*B,2*(L*B+L*H+B*H),L+B+H],"m³",2,`Quader: V = L × B × H = ${f(L,1)} × ${f(B,1)} × ${f(H,1)} = ${f(v)} m³.`)},
+  ()=>{const r=rnd(15,60)/10,h=rnd(10,40)/10,v=3.14*r*r*h;return mc("Flächen und Räume",`Ein zylinderförmiger Wasserspeicher hat einen Radius von ${f(r,1)} m und eine Höhe von ${f(h,1)} m. Wie groß ist sein Volumen? (π = 3,14)`,v,[3.14*4*r*r*h,2*3.14*r*h,3.14*r*h],"m³",2,`Zylinder: V = π × r² × h = 3,14 × ${f(r,1)}² × ${f(h,1)} = ${f(v)} m³.`)},
+  ()=>{const d=rnd(30,90)/10,h=rnd(25,45)/10,s=rnd(2,6)/10,hh=h-s,v=3.14*(d/2)**2*hh;return mc("Flächen und Räume",`Ein runder Tank hat einen Durchmesser von ${f(d,1)} m und ist ${f(h,1)} m hoch. Er darf nur bis ${f(s*100,0)} cm unter den Rand gefüllt werden. Wie viel passt hinein? (π = 3,14)`,v,[3.14*(d/2)**2*h,3.14*d*d*hh,3.14*(d/2)*hh],"m³",2,`Füllhöhe = ${f(h,1)} − ${f(s)} = ${f(hh)} m; Radius = ${f(d/2)} m. V = 3,14 × ${f(d/2)}² × ${f(hh)} = ${f(v)} m³.`)},
+  ()=>{const a=rnd(30,80)/10,b=rnd(25,60)/10,c=rnd(18,65),v=a*b*c;return mc("Flächen und Räume",`Ein Büro ist ${f(a,1)} m × ${f(b,1)} m groß. Der neue Bodenbelag kostet ${c} € pro m². Was kostet der Belag?`,v,[2*(a+b)*c,(a+b)*c,a*b],"€",2,`Fläche = ${f(a,1)} × ${f(b,1)} = ${f(a*b)} m² → × ${c} € = ${f(v)} €.`)},
+  ()=>{const a=rnd(60,100)/10,b=rnd(40,70)/10,c=rnd(15,30)/10,d=rnd(10,25)/10,v=a*b-c*d;return mc("Flächen und Räume",`Ein Raum ist ${f(a,1)} m × ${f(b,1)} m groß. In einer Ecke ist ein Schacht von ${f(c,1)} m × ${f(d,1)} m abgetrennt. Wie groß ist die nutzbare Fläche?`,v,[a*b,a*b+c*d,(a-c)*(b-d)],"m²",2,`${f(a,1)} × ${f(b,1)} = ${f(a*b)} m² minus ${f(c,1)} × ${f(d,1)} = ${f(c*d)} m² → ${f(v)} m².`)}]};
+function setupAng(){const items=[];Object.values(ANG).forEach(list=>{const fns=shuffle(list.slice());for(let i=0;i<5;i++)items.push(fns[i%fns.length]())});return{items:shuffle(items)}}
+
+/* ---------- Numerisches Schlussfolgern (Daten werden jedes Mal neu erzeugt) ---------- */
+function niceStep(max){for(const s of[1,2,5,10,20,25,50,100,200,500,1000])if(max/s<=6)return s;return 2000}
+function barChart(years,ser,cols){const W=560,H=240,L=34,T=16,pw=W-L-8,ph=H-T-26;const max=Math.max(...ser.flatMap(s=>years.map(y=>s.v[y])))*1.15,gw=pw/years.length,bw=(gw-16)/ser.length;
+ let s=`<svg viewBox="0 0 ${W} ${H+26}" class="chart" font-family="system-ui">`;const st=niceStep(max);
+ for(let v=0;v<=max;v+=st){const y=T+ph-v/max*ph;s+=`<line x1="${L}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#e5e5e5"/><text x="${L-4}" y="${y+4}" text-anchor="end" font-size="11" fill="#777">${f(v)}</text>`}
+ years.forEach((yr,gi)=>{ser.forEach((se,si)=>{const v=se.v[yr],x=L+gi*gw+8+si*bw,h=v/max*ph,y=T+ph-h;s+=`<rect x="${x}" y="${y}" width="${bw-3}" height="${h}" fill="${cols[si]}"/><text x="${x+(bw-3)/2}" y="${y-3}" text-anchor="middle" font-size="12" font-weight="600" fill="#333">${f(v)}</text>`});
+  s+=`<text x="${L+gi*gw+gw/2}" y="${T+ph+16}" text-anchor="middle" font-size="11">Jahr ${yr}</text>`});
+ s+=ser.map((se,si)=>`<rect x="${L+si*128}" y="${H+10}" width="10" height="10" fill="${cols[si]}"/><text x="${L+si*128+14}" y="${H+19}" font-size="11">${se.name}</text>`).join("");return s+"</svg>"}
+function lineChart(years,ser,cols){const W=560,H=250,L=34,T=14,pw=W-L-44,ph=H-T-26;const max=Math.ceil(Math.max(...ser.flatMap(s=>years.map(y=>s.v[y])))*2+0.4)/2;
+ const X=i=>L+16+i*(pw/(years.length-1)),Y=v=>T+ph-v/max*ph;let s=`<svg viewBox="0 0 ${W} ${H+26}" class="chart" font-family="system-ui">`;
+ for(let v=0;v<=max+1e-9;v+=0.5){s+=`<line x1="${L}" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e5e5e5"/><text x="${L-4}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#777">${f(v,1)}</text>`}
+ years.forEach((yr,i)=>s+=`<text x="${X(i)}" y="${T+ph+16}" text-anchor="middle" font-size="11">Jahr ${yr}</text>`);
+ ser.forEach((se,si)=>{s+=`<polyline fill="none" stroke="${cols[si]}" stroke-width="2.5" points="${years.map((y,i)=>X(i)+","+Y(se.v[y])).join(" ")}"/>`+years.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(se.v[y])}" r="4.5" fill="${cols[si]}" stroke="#fff" stroke-width="1.5"/>`).join("")});
+ years.forEach((yr,i)=>{const pts=ser.map((se,si)=>({si,v:se.v[yr],y:Y(se.v[yr])})).sort((a,b)=>a.y-b.y);let prev=-99;
+  pts.forEach(p=>{const ly=Math.max(p.y+5,prev+15);prev=ly;s+=`<text x="${X(i)+8}" y="${ly}" font-size="13" font-weight="700" fill="${cols[p.si]}" stroke="#fff" stroke-width="3" paint-order="stroke">${f(p.v)}</text>`})});
+ s+=ser.map((se,si)=>`<circle cx="${L+6+si*150}" cy="${H+14}" r="5" fill="${cols[si]}"/><text x="${L+15+si*150}" y="${H+18}" font-size="11">${se.name}</text>`).join("");return s+"</svg>"}
+const tbl=(head,rows)=>`<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+function setupNum(){
+ const CO=["Brandholt AG","Kessmann AG","Nordwerk AG"],me=CO[0];
+ const KR=["Personalkosten","Materialkosten","Energiekosten","Abschreibungen","Verwaltungskosten","Marketingkosten"],KB=[[9000,14000],[900,1600],[200,600],[1800,2600],[600,1000],[2200,3200]],KY=[5,6,7],K={};
+ KR.forEach((r,i)=>{K[r]={};KY.forEach(y=>K[r][y]=rnd(...KB[i]))});
+ const RG=["Deutschland","Europa","Amerika","Asien"],MY=[3,4,5,6,7],M={};
+ RG.forEach((r,i)=>{M[r]={};let v=i===0?rnd(45,70):rnd(8,30);MY.forEach(y=>{M[r][y]=v;let d=rnd(-9,9);if(d===0)d=pick([-3,3]);v=Math.max(4,v+d)})});
+ const EY=[3,4,5,6,7],E={};CO.forEach(c=>{E[c]={};EY.forEach(y=>E[c][y]=Math.round((0.2+Math.random()*2.6)*100)/100)});
+ const eqC=pick(CO),eqY=two(EY);if(Math.random()<.6)E[eqC][eqY[1]]=E[eqC][eqY[0]];
+ const SP=["Maschinenbau","Medizintechnik","Service","Software"],UY=[4,5,6,7],U={};
+ SP.forEach(s=>{U[s]={};let v=rnd(300,2500);UY.forEach(y=>{U[s][y]=v;v=Math.round(v*(0.85+Math.random()*0.35))})});
+ const sheets=[
+  {t:"Kosten",h:`<p class="hint">${me}, in Mio. €</p>`+tbl(["Geschäftsjahr","Jahr 7","Jahr 6","Jahr 5"],KR.map(r=>[r,...[7,6,5].map(y=>f(K[r][y]))]))},
+  {t:"Mitarbeitende",h:`<p class="hint">${me}, Mitarbeitende nach Region in Tausend</p>`+barChart(MY,RG.map(r=>({name:r,v:M[r]})),["#1f4e79","#4f8fc0","#9cc3e0","#f0a04b"])},
+  {t:"Eigenkapitalrendite",h:`<p class="hint">Eigenkapitalrendite in %</p>`+lineChart(EY,CO.map(c=>({name:c,v:E[c]})),["#f08a24","#1f6aa5","#6cb4dc"])},
+  {t:"Umsatz",h:`<p class="hint">${me}, Umsatz nach Sparten in Mio. €</p>`+tbl(["Sparte","Jahr 4","Jahr 5","Jahr 6","Jahr 7"],SP.map(s=>[s,...UY.map(y=>f(U[s][y]))]))}];
+ const P=[],seen=new Set(),add=(sheet,q,a,e,key)=>{const k=key||q;if(!seen.has(k)){seen.add(k);P.push({sheet,q,a,e})}},mio=x=>f(x)+" Mio. €";
+ for(let k=0;k<10;k++){
+  {const r=pick(KR),[y1,y2]=two(KY);if(K[r][y1]!==K[r][y2])add(0,`Die ${r} der ${me} waren im Geschäftsjahr ${y1} höher als im Geschäftsjahr ${y2}.`,K[r][y1]>K[r][y2]?0:1,`${r}: Jahr ${y1} = ${mio(K[r][y1])}, Jahr ${y2} = ${mio(K[r][y2])}.`)}
+  {const r=pick(KR),[y1,y2]=two(KY).sort((a,b)=>a-b),d=K[r][y2]-K[r][y1];if(Math.abs(d)>=60){const tr=Math.random()<.5;let st=r10(Math.abs(d)),dir=d>0?"gestiegen":"gesunken";
+   if(!tr){if(Math.random()<.5)st=r10(Math.abs(d)*pick([0.6,1.5]));else dir=d>0?"gesunken":"gestiegen"}
+   add(0,`Die ${r} sind vom Geschäftsjahr ${y1} bis zum Geschäftsjahr ${y2} um rund ${mio(st)} ${dir}.`,tr?0:1,`Jahr ${y1}: ${mio(K[r][y1])}, Jahr ${y2}: ${mio(K[r][y2])} → ${d>0?"plus":"minus"} ${mio(Math.abs(d))}.`)}}
+  {const r=pick(KR),y=pick([3,4,8]);add(0,`Die ${r} der ${me} betrugen im Geschäftsjahr ${y} rund ${mio(Math.round(K[r][5]/100)*100)}.`,2,`Das Geschäftsjahr ${y} ist in der Tabelle „Kosten“ nicht aufgeführt.`,"u5"+k%3)}
+  {const y=pick(KY),tot=KR.reduce((s,r)=>s+K[r][y],0),p=K.Personalkosten[y]/tot,th=pick([[0.5,"die Hälfte"],[0.6,"60 %"],[2/3,"zwei Drittel"]]);
+   if(Math.abs(p-th[0])>0.03)add(0,`Im Geschäftsjahr ${y} machten die Personalkosten mehr als ${th[1]} der aufgeführten Kosten aus.`,p>th[0]?0:1,`Personalkosten ${mio(K.Personalkosten[y])} von insgesamt ${mio(tot)} = ${f(p*100,1)} %.`)}
+  {const[r1,r2]=two(KR),y=pick(KY),s=K[r1][y]+K[r2][y],tr=Math.random()<.5,st=tr?r10(s):r10(s*pick([0.8,1.2]));
+   add(0,`Im Geschäftsjahr ${y} betrugen die ${r1} und die ${r2} zusammen rund ${mio(st)}.`,tr?0:1,`${mio(K[r1][y])} + ${mio(K[r2][y])} = ${mio(s)}.`)}
+  add(0,pick([`Die Reisekosten der ${me} lagen im Geschäftsjahr 6 unter 100 Mio. €.`,`Die Personalkosten der Kessmann AG waren im Geschäftsjahr 7 niedriger als die der ${me}.`,`Die ${me} hat im Geschäftsjahr 7 mehr für Forschung ausgegeben als für Marketing.`]),2,"Diese Angabe steht in keinem Datenblatt.","u0"+k%2);
+  {const r=pick(RG),y=pick([4,5,6,7]),a=M[r][y],b=M[r][y-1];if(a!==b)add(1,`Die Zahl der Mitarbeitenden in der Region ${r} ist im Geschäftsjahr ${y} gegenüber dem Geschäftsjahr ${y-1} gestiegen.`,a>b?0:1,`${r}: Jahr ${y-1} = ${f(b)} Tsd., Jahr ${y} = ${f(a)} Tsd.`)}
+  add(1,`Die Zahl der Mitarbeitenden in der Region ${pick(RG)} ist im Geschäftsjahr 8 gegenüber dem Geschäftsjahr 7 gestiegen.`,2,"Das Geschäftsjahr 8 ist im Diagramm „Mitarbeitende“ nicht aufgeführt.","u4"+k%3);
+  {const r=pick(RG),y=pick([4,5,6,7]),d=M[r][y]-M[r][y-1];if(d!==0){const tr=Math.random()<.5;let n=Math.abs(d),w=d<0?"weniger":"mehr";
+   if(!tr){if(Math.random()<.5)w=d<0?"mehr":"weniger";else{n=n+pick([-1,1])*rnd(3,5);if(n<=0)n=Math.abs(d)+4}}
+   add(1,`Im Geschäftsjahr ${y} beschäftigte die ${me} in der Region ${r} rund ${f(n*1000)} Mitarbeitende ${w} als im Geschäftsjahr ${y-1}.`,tr?0:1,`${r}: Jahr ${y-1} = ${f(M[r][y-1])} Tsd., Jahr ${y} = ${f(M[r][y])} Tsd. → ${f(Math.abs(d)*1000)} ${d<0?"weniger":"mehr"}.`)}}
+  {const y=pick(MY),[r1,r2]=two(RG);if(M[r1][y]!==M[r2][y])add(1,`Im Geschäftsjahr ${y} arbeiteten in der Region ${r1} mehr Menschen für die ${me} als in der Region ${r2}.`,M[r1][y]>M[r2][y]?0:1,`Jahr ${y}: ${r1} = ${f(M[r1][y])} Tsd., ${r2} = ${f(M[r2][y])} Tsd.`)}
+  {const y=pick(MY),tot=RG.reduce((s,r)=>s+M[r][y],0),th=Math.round(tot/10)*10+pick([-10,10]);add(1,`Im Geschäftsjahr ${y} hatte die ${me} insgesamt mehr als ${f(th*1000)} Mitarbeitende.`,tot>th?0:1,`Jahr ${y}: ${RG.map(r=>f(M[r][y])).join(" + ")} = ${f(tot)} Tsd.`)}
+  add(1,pick([`Mehr als die Hälfte der Mitarbeitenden in Deutschland arbeitete im Geschäftsjahr 5 in Teilzeit.`,`In der Region Afrika beschäftigte die ${me} im Geschäftsjahr 6 mehr als 2.000 Mitarbeitende.`,`Der Frauenanteil in der Region Asien stieg vom Geschäftsjahr 4 bis zum Geschäftsjahr 7.`]),2,"Dazu enthält das Diagramm „Mitarbeitende“ keine Angaben.","u1"+k%2);
+  {const c=Math.random()<.5?eqC:pick(CO),[y1,y2]=c===eqC&&Math.random()<.6?eqY:two(EY),eq=E[c][y1]===E[c][y2];add(2,`Im Geschäftsjahr ${y1} war die Eigenkapitalrendite der ${c} genauso hoch wie im Geschäftsjahr ${y2}.`,eq?0:1,`${c}: Jahr ${y1} = ${f(E[c][y1])} %, Jahr ${y2} = ${f(E[c][y2])} %.`)}
+  {const y=pick(EY),c=pick(CO),mx=Math.max(...CO.map(x=>E[x][y]));if(CO.filter(x=>E[x][y]===mx).length===1)add(2,`Im Geschäftsjahr ${y} hatte die ${c} die höchste Eigenkapitalrendite der drei Unternehmen.`,E[c][y]===mx?0:1,`Jahr ${y}: ${CO.map(x=>x+" "+f(E[x][y])+" %").join(", ")}.`)}
+  {const c=pick(CO),[y1,y2]=two(EY).sort((a,b)=>a-b),q=E[c][y2]/E[c][y1];if(E[c][y1]>=0.3&&Math.abs(q-2)>0.15)add(2,`Die Eigenkapitalrendite der ${c} hat sich vom Geschäftsjahr ${y1} bis zum Geschäftsjahr ${y2} mehr als verdoppelt.`,q>2?0:1,`${f(E[c][y1])} % → ${f(E[c][y2])} % (Faktor ${f(q)}).`)}
+  {const c=pick(CO),y=pick(EY),th=pick([1,1.5,2]);if(Math.abs(E[c][y]-th)>=0.1)add(2,`Im Geschäftsjahr ${y} lag die Eigenkapitalrendite der ${c} über ${f(th)} %.`,E[c][y]>th?0:1,`${c}, Jahr ${y}: ${f(E[c][y])} %.`)}
+  add(2,pick([`Im Geschäftsjahr 2 lag die Eigenkapitalrendite der ${pick(CO)} unter 1 %.`,`Die Eigenkapitalrendite der Larsen AG war im Geschäftsjahr 5 höher als die der ${me}.`,`Die Eigenkapitalrendite der ${pick(CO)} wird im Geschäftsjahr 8 wieder steigen.`]),2,"Diese Angabe ist im Diagramm „Eigenkapitalrendite“ nicht enthalten.","u2"+k%2);
+  {const s=pick(SP),y=pick([5,6,7]),g=(U[s][y]/U[s][y-1]-1)*100,p=pick([5,10,15,20]);if(Math.abs(g-p)>=2)add(3,`Der Umsatz der Sparte ${s} stieg vom Geschäftsjahr ${y-1} auf das Geschäftsjahr ${y} um mehr als ${p} %.`,g>p?0:1,`${mio(U[s][y-1])} → ${mio(U[s][y])} = ${g>=0?"+":""}${f(g,1)} %.`)}
+  {const y=pick(UY),s=pick(SP),mx=Math.max(...SP.map(x=>U[x][y]));add(3,`Im Geschäftsjahr ${y} erzielte die Sparte ${s} den höchsten Umsatz.`,U[s][y]===mx?0:1,`Jahr ${y}: ${SP.map(x=>x+" "+f(U[x][y])).join(", ")} Mio. €.`)}
+  {const y=pick(UY),tot=SP.reduce((a,s)=>a+U[s][y],0),tr=Math.random()<.5,st=tr?Math.round(tot/100)*100:Math.round(tot*pick([0.85,1.15])/100)*100;add(3,`Im Geschäftsjahr ${y} betrug der Umsatz aller vier Sparten zusammen rund ${mio(st)}.`,tr?0:1,`Summe Jahr ${y}: ${mio(tot)}.`)}
+  add(3,pick([`Die Sparte ${pick(SP)} erzielte im Geschäftsjahr 6 einen Gewinn.`,`Der Umsatz der Sparte Logistik stieg im Geschäftsjahr 7.`,`Im Geschäftsjahr 3 erzielte die Sparte ${pick(SP)} mehr als 500 Mio. € Umsatz.`]),2,"Diese Angabe ist in der Tabelle „Umsatz“ nicht enthalten.","u3"+k%2)}
+ const items=[],want=[14,13,10];[0,1,2].forEach(a=>items.push(...shuffle(P.filter(p=>p.a===a)).slice(0,want[a])));
+ const rest=shuffle(P.filter(p=>!items.includes(p)));while(items.length<37&&rest.length)items.push(rest.pop());
+ return{sheets,items:shuffle(items)}}
+
+/* ---------- Verbales Schlussfolgern ---------- */
+const VS=[
+ {t:"Aufbau",h:`<p><b>Finanzministerium:</b> Das Finanzministerium der Westmark ist die oberste Landesbehörde der Steuerverwaltung. Es legt die Grundsätze der Verwaltung fest, bearbeitet selbst aber keine Steuerfälle.</p>
+ <p><b>Landesamt für Steuern (LfSt):</b> Das LfSt ist dem Ministerium unmittelbar unterstellt. Es steuert die 38 Finanzämter fachlich und organisatorisch und betreibt das zentrale Rechenzentrum.</p>
+ <p><b>Finanzämter:</b> Die Finanzämter sind die örtlichen Behörden. Sie setzen die Steuern fest und erheben sie. 12 der 38 Finanzämter haben zusätzlich eine Außenprüfungsstelle für Großbetriebe.</p>
+ <p><b>Bildungszentrum:</b> Das Bildungszentrum in Kellbach bildet den Nachwuchs aus. Es gehört organisatorisch zum LfSt.</p>`},
+ {t:"Personal",h:`<p><b>Beschäftigte:</b> In der Steuerverwaltung der Westmark arbeiten rund 9.400 Menschen, davon 61 % Frauen. Knapp ein Drittel arbeitet in Teilzeit.</p>
+ <p><b>Altersstruktur:</b> In den nächsten zehn Jahren erreichen etwa 3.000 Beschäftigte die Altersgrenze. Die Zahl der Ausbildungsplätze wurde deshalb in den letzten drei Jahren jedes Jahr erhöht.</p>
+ <p><b>Mobiles Arbeiten:</b> Seit 2024 können alle Beschäftigten bis zu drei Tage pro Woche mobil arbeiten, sofern ihre Tätigkeit dies zulässt. Ausgenommen sind Tätigkeiten mit Publikumsverkehr.</p>`},
+ {t:"Ausbildung",h:`<p><b>Gehobener Dienst:</b> Das duale Studium dauert drei Jahre und endet mit dem Grad Diplom-Finanzwirt/-in (FH). Die Studienabschnitte finden an der Hochschule in Kellbach statt, die Praxisabschnitte im Ausbildungsfinanzamt.</p>
+ <p><b>Mittlerer Dienst:</b> Die Ausbildung dauert zwei Jahre. Sie umfasst fachtheoretische Lehrgänge am Bildungszentrum und eine praktische Ausbildung im Finanzamt.</p>
+ <p><b>Bezüge und Verpflichtung:</b> Anwärterinnen und Anwärter erhalten während der gesamten Ausbildung Anwärterbezüge. Wer nach dem Abschluss vor Ablauf von fünf Jahren aus dem Landesdienst ausscheidet, muss einen Teil der Bezüge zurückzahlen.</p>
+ <p><b>Auswahl:</b> Bewerberinnen und Bewerber durchlaufen zunächst einen Online-Test. Nur wer ihn besteht, wird zu einem Auswahlgespräch eingeladen.</p>`},
+ {t:"Digitalisierung",h:`<p><b>Elektronische Erklärung:</b> Im Jahr 2025 gingen 84 % der Einkommensteuererklärungen elektronisch ein. Papiererklärungen werden weiterhin angenommen.</p>
+ <p><b>Risikomanagement:</b> Ein Computerprogramm prüft jede Erklärung auf Auffälligkeiten. Unauffällige Fälle können vollautomatisch bearbeitet werden; auffällige Fälle werden stets von einer Person geprüft.</p>
+ <p><b>Rechenzentrum:</b> Das Rechenzentrum des LfSt wurde 2023 modernisiert. Die Kosten trug zur Hälfte der Bund.</p>`},
+ {t:"Service",h:`<p><b>Servicezentren:</b> Jedes Finanzamt hat ein Servicezentrum. Dort können Erklärungen abgegeben und einfache Auskünfte eingeholt werden. Eine Steuerberatung im Einzelfall leisten die Servicezentren nicht.</p>
+ <p><b>Öffnungszeiten:</b> Die Servicezentren sind montags bis donnerstags von 8 bis 15 Uhr und freitags von 8 bis 12 Uhr geöffnet. Termine außerhalb dieser Zeiten sind nach Vereinbarung möglich.</p>
+ <p><b>Hotline:</b> Die zentrale Hotline ist montags bis freitags von 8 bis 18 Uhr erreichbar. Kann die Hotline eine Frage nicht beantworten, wird der Anruf an das zuständige Finanzamt weitergeleitet.</p>`}];
+const VI=[
+ [0,"Das Finanzministerium bearbeitet selbst Steuerfälle.",1,"Es bearbeitet selbst keine Steuerfälle."],
+ [0,"Das Landesamt für Steuern ist dem Finanzministerium direkt unterstellt.",0,"„unmittelbar unterstellt“."],
+ [0,"Alle Finanzämter haben eine Außenprüfungsstelle für Großbetriebe.",1,"Nur 12 der 38."],
+ [0,"Das Bildungszentrum ist organisatorisch Teil des Landesamts für Steuern.",0,"„gehört organisatorisch zum LfSt“."],
+ [0,"Die Westmark hat mehr Finanzämter als jedes andere Bundesland.",2,"Über andere Länder steht nichts im Text."],
+ [0,"Das zentrale Rechenzentrum wird vom Landesamt für Steuern betrieben.",0,""],
+ [0,"Die Finanzämter legen die Grundsätze der Verwaltung fest.",1,"Das macht das Ministerium."],
+ [0,"Weniger als ein Drittel der Finanzämter hat eine Außenprüfungsstelle für Großbetriebe.",0,"12 von 38 = 31,6 %."],
+ [1,"In der Steuerverwaltung arbeiten mehr Frauen als Männer.",0,"61 % Frauen."],
+ [1,"Mehr als die Hälfte der Beschäftigten arbeitet in Teilzeit.",1,"Knapp ein Drittel."],
+ [1,"Die Zahl der Ausbildungsplätze ist in den letzten drei Jahren gestiegen.",0,"Sie wurde jedes Jahr erhöht."],
+ [1,"Beschäftigte mit Publikumsverkehr können bis zu drei Tage pro Woche mobil arbeiten.",1,"Tätigkeiten mit Publikumsverkehr sind ausgenommen."],
+ [1,"In den nächsten zehn Jahren erreichen etwa 3.000 Beschäftigte die Altersgrenze.",0,""],
+ [1,"Das Durchschnittsalter der Beschäftigten liegt über 45 Jahren.",2,"Zum Durchschnittsalter steht nichts im Text."],
+ [1,"Vor 2024 war mobiles Arbeiten in der Steuerverwaltung nicht möglich.",2,"Der Text sagt nur, was seit 2024 gilt – nicht, wie es vorher war."],
+ [2,"Das duale Studium im gehobenen Dienst dauert länger als die Ausbildung im mittleren Dienst.",0,"Drei gegenüber zwei Jahren."],
+ [2,"Die Praxisabschnitte des Studiums finden an der Hochschule in Kellbach statt.",1,"Sie finden im Ausbildungsfinanzamt statt."],
+ [2,"Anwärterinnen und Anwärter erhalten nur während der Praxisabschnitte Bezüge.",1,"Während der gesamten Ausbildung."],
+ [2,"Wer drei Jahre nach dem Abschluss aus dem Landesdienst ausscheidet, muss einen Teil der Bezüge zurückzahlen.",0,"Ausscheiden vor Ablauf von fünf Jahren."],
+ [2,"Wer vier Jahre nach dem Abschluss ausscheidet, muss die Bezüge vollständig zurückzahlen.",1,"Bei Ausscheiden vor Ablauf von fünf Jahren muss nur ein Teil zurückgezahlt werden."],
+ [2,"Alle Bewerberinnen und Bewerber werden zu einem Auswahlgespräch eingeladen.",1,"Nur wer den Online-Test besteht."],
+ [2,"Das Auswahlgespräch dauert etwa eine Stunde.",2,"Zur Dauer steht nichts im Text."],
+ [2,"Die Lehrgänge des mittleren Dienstes finden am Bildungszentrum statt.",0,""],
+ [2,"Die Hochschule in Kellbach gehört organisatorisch zum Landesamt für Steuern.",2,"Nur das Bildungszentrum in Kellbach gehört zum LfSt. Ob die Hochschule dazugehört, steht nicht im Text."],
+ [3,"Im Jahr 2025 wurde weniger als ein Fünftel der Einkommensteuererklärungen auf Papier abgegeben.",0,"100 % − 84 % = 16 %."],
+ [3,"Papiererklärungen werden seit 2025 nicht mehr angenommen.",1,"Sie werden weiterhin angenommen."],
+ [3,"Auffällige Erklärungen werden vollautomatisch bearbeitet.",1,"Sie werden stets von einer Person geprüft."],
+ [3,"Jede Erklärung wird von einem Computerprogramm auf Auffälligkeiten geprüft.",0,""],
+ [3,"Der Bund hat die gesamten Kosten für die Modernisierung des Rechenzentrums übernommen.",1,"Nur die Hälfte."],
+ [3,"Die Modernisierung des Rechenzentrums kostete mehr als 10 Mio. €.",2,"Die Höhe der Kosten wird nicht genannt."],
+ [4,"In den Servicezentren erhält man eine individuelle Steuerberatung.",1,"Eine Steuerberatung im Einzelfall leisten sie nicht."],
+ [4,"Freitags um 13 Uhr ist das Servicezentrum regulär geöffnet.",1,"Freitags nur bis 12 Uhr."],
+ [4,"Ein Termin am Montag um 17 Uhr ist nach Vereinbarung möglich.",0,"Außerhalb der Öffnungszeiten nach Vereinbarung."],
+ [4,"Die Hotline ist auch sonntags erreichbar.",1,"Nur montags bis freitags."],
+ [4,"Kann die Hotline eine Frage nicht beantworten, wird der Anruf an das zuständige Finanzamt weitergeleitet.",0,""],
+ [4,"Die Hotline beantwortet jährlich mehr als eine Million Anrufe.",2,"Zur Zahl der Anrufe steht nichts im Text."],
+ [4,"Steuererklärungen können im Servicezentrum abgegeben werden.",0,""],
+ [4,"Servicezentren gibt es nur in den Finanzämtern mit Außenprüfungsstelle.",1,"Jedes Finanzamt hat ein Servicezentrum (Datenblatt „Service“)."],
+ [4,"Die meisten Anrufe bei der Hotline betreffen die Einkommensteuer.",2,"Dazu steht nichts im Text."],
+ [3,"Unauffällige Erklärungen können ohne Prüfung durch eine Person bearbeitet werden.",0,"„können vollautomatisch bearbeitet werden“."]
+].map(([sheet,q,a,e])=>({sheet,q,a,e}));
+const setupVerbal=()=>({sheets:VS,items:shuffle(VI.slice())});
+
+/* ---------- Verständnis einfacher Instruktionen ---------- */
+const IS=[
+ {t:"Mischen",h:`<p><b>Reinigungslösung ansetzen</b></p><p>Füllen Sie zuerst 4 Liter kaltes Wasser in den Eimer. Geben Sie danach 40 ml Reinigungskonzentrat hinzu – niemals umgekehrt, da das Konzentrat sonst stark schäumt. Tragen Sie dabei Schutzhandschuhe.</p><p>Die angesetzte Lösung ist 24 Stunden haltbar. Reste dürfen in den Ausguss gegossen werden, aber nicht in die Toilette.</p>`},
+ {t:"Gerät bedienen",h:`<p><b>Multifunktionsdrucker</b></p><p>Melden Sie sich am Gerät an, indem Sie Ihre Dienstkarte auf das Lesefeld legen. Wählen Sie dann „Kopieren“. Für beidseitige Kopien tippen Sie auf „Duplex“, bevor Sie die Starttaste drücken.</p><p>Papierstaus beheben Sie nur an den grün markierten Klappen. Erscheint eine rote Anzeige, rufen Sie die Hausverwaltung an (Durchwahl 220).</p><p>Melden Sie sich nach Gebrauch mit der Taste „Abmelden“ ab. Nach drei Minuten ohne Eingabe werden Sie automatisch abgemeldet.</p>`},
+ {t:"Sicherheit",h:`<p><b>Verhalten bei Feueralarm</b></p><p>Verlassen Sie das Gebäude über den nächstgelegenen Fluchtweg. Benutzen Sie keine Aufzüge.</p><p>Schließen Sie Fenster und Türen, schließen Sie die Türen aber nicht ab. Sammelpunkt ist der Parkplatz Nord.</p><p>Kehren Sie erst ins Gebäude zurück, wenn die Einsatzleitung dies ausdrücklich freigibt.</p>`},
+ {t:"Wegbeschreibung",h:`<p><b>Weg zum Prüfungsraum</b></p><p>Gehen Sie vom Haupteingang geradeaus bis zum Aufzug und fahren Sie in den 3. Stock. Verlassen Sie den Aufzug nach links und folgen Sie dem Flur bis zur Glastür.</p><p>Hinter der Glastür ist der Prüfungsraum die zweite Tür auf der rechten Seite (Raum 318).</p><p>Ist der Aufzug außer Betrieb, nutzen Sie das Treppenhaus B neben der Poststelle.</p>`},
+ {t:"Zugangsrechte",h:`<p><b>Aktenarchiv im Untergeschoss</b></p><p>Das Archiv ist montags bis freitags von 7 bis 16 Uhr zugänglich. Halten Sie Ihre Dienstkarte an den Leser. Die Tür öffnet sich erst, wenn Sie danach innerhalb von zehn Sekunden Ihre vierstellige PIN eingeben.</p><p>Akten dürfen höchstens vier Wochen entliehen werden. Tragen Sie jede Entnahme in das ausliegende Ausleihbuch ein.</p><p>Auszubildende dürfen das Archiv nur in Begleitung einer beschäftigten Person betreten.</p>`},
+ {t:"Datenschutz",h:`<p><b>Entsorgung vertraulicher Unterlagen</b></p><p>Vertrauliche Unterlagen gehören in die grauen Datenschutztonnen auf jedem Flur. Büroklammern und Heftklammern müssen nicht entfernt werden, Ordner und Hängemappen jedoch schon.</p><p>Ist eine Tonne voll, leeren Sie sie nicht selbst, sondern melden dies über das Formular „Entsorgung“ im Intranet.</p><p>Datenträger wie USB-Sticks oder CDs gehören nicht in die Tonne. Geben Sie sie in der IT-Stelle (Raum 014) gegen Unterschrift ab.</p>`}];
+const II=[
+ [0,"Das Konzentrat wird vor dem Wasser in den Eimer gegeben.",1,"Erst Wasser, dann Konzentrat."],
+ [0,"Für 4 Liter Wasser werden 40 ml Konzentrat verwendet.",0,""],
+ [0,"Die angesetzte Lösung kann zwei Tage lang verwendet werden.",1,"Nur 24 Stunden haltbar."],
+ [0,"Reste der Lösung dürfen in den Ausguss gegossen werden.",0,""],
+ [1,"Zur Anmeldung wird die Dienstkarte in einen Schlitz gesteckt.",1,"Sie wird auf das Lesefeld gelegt."],
+ [1,"„Duplex“ muss vor dem Drücken der Starttaste gewählt werden.",0,""],
+ [1,"Bei einer roten Anzeige öffnen Sie die grün markierten Klappen.",1,"Bei roter Anzeige die Hausverwaltung anrufen."],
+ [1,"Wer vergisst, sich abzumelden, wird nach drei Minuten ohne Eingabe automatisch abgemeldet.",0,""],
+ [2,"Bei Feueralarm darf der Aufzug benutzt werden, wenn er schneller zu erreichen ist.",1,"Keine Aufzüge benutzen."],
+ [2,"Türen werden geschlossen, aber nicht abgeschlossen.",0,""],
+ [2,"Der Sammelpunkt ist der Parkplatz Süd.",1,"Parkplatz Nord."],
+ [2,"Sobald der Alarm verstummt, dürfen Sie zurück ins Gebäude.",1,"Erst nach Freigabe durch die Einsatzleitung."],
+ [3,"Der Prüfungsraum liegt im 3. Stock.",0,""],
+ [3,"Nach dem Verlassen des Aufzugs gehen Sie nach rechts.",1,"Nach links."],
+ [3,"Der Prüfungsraum ist die erste Tür hinter der Glastür.",1,"Die zweite Tür rechts."],
+ [3,"Ist der Aufzug außer Betrieb, nehmen Sie das Treppenhaus neben der Poststelle.",0,""],
+ [4,"Die PIN wird eingegeben, bevor die Dienstkarte an den Leser gehalten wird.",1,"Erst die Karte, danach die PIN."],
+ [4,"Akten dürfen bis zu sechs Wochen entliehen werden.",1,"Höchstens vier Wochen."],
+ [4,"Auszubildende dürfen das Archiv nur in Begleitung betreten.",0,""],
+ [4,"Samstags ist das Archiv von 7 bis 16 Uhr zugänglich.",1,"Nur montags bis freitags."],
+ [5,"Heftklammern müssen vor dem Einwerfen entfernt werden.",1,"Klammern müssen nicht entfernt werden."],
+ [5,"Hängemappen dürfen nicht mit in die Tonne.",0,"Ordner und Hängemappen müssen entfernt werden."],
+ [5,"Eine volle Tonne leeren Sie selbst in den Container im Hof.",1,"Nicht selbst leeren, sondern per Formular melden."],
+ [5,"USB-Sticks werden in Raum 014 abgegeben.",0,""]
+].map(([sheet,q,a,e])=>({sheet,q,a,e}));
+const setupInstr=()=>({sheets:IS,items:shuffle(II.slice())});
+
+/* ---------- Extras (nicht aus den Aon-PDFs) ---------- */
+const SPRACHE=[
+ {q:"Der Bescheid wurde fristgerecht ____ .",o:["zugestellt","zugestanden","zugelassen","zugesetzt"],a:0},
+ {q:"Trotz des Einspruchs blieb die Behörde bei ihrer ____ .",o:["Entscheidung","Entscheidbarkeit","Entschiedenheit","Scheidung"],a:0},
+ {q:"Welches Wort bedeutet „Rückzahlung eines zu viel gezahlten Betrags“?",o:["Erstattung","Stundung","Veranlagung","Pfändung"],a:0},
+ {q:"Welches Wort bedeutet „Aufschub einer Zahlungsfrist“?",o:["Erlass","Stundung","Säumnis","Abschlag"],a:1},
+ {q:"Welches Wort bedeutet „unparteiisch“?",o:["neutral","nachlässig","nominell","normativ"],a:0},
+ {q:"Welche Schreibweise ist richtig?",o:["Standart","Standard","Standarth","Stanndard"],a:1},
+ {q:"Welche Schreibweise ist richtig?",o:["Rhytmus","Rythmus","Rhythmus","Ryhthmus"],a:2},
+ {q:"Welche Schreibweise ist richtig?",o:["Wiederspruch","Widerspruch","Wiederspruh","Widersprch"],a:1},
+ {q:"Welcher Satz ist richtig?",o:["Er sagte gestern das er kommt.","Er sagte gestern, dass er kommt.","Er sagte gestern, das er kommt.","Er sagte, gestern dass er kommt."],a:1},
+ {q:"Welche Schreibweise ist richtig?",o:["seid gestern","seit gestern","seidt gestern","seyt gestern"],a:1},
+ {q:"Das Finanzamt ____ die Einkommensteuer fest.",o:["setzt","sitzt","setzen","sitzte"],a:0},
+ {q:"Welche Schreibweise ist richtig?",o:["Akkomodation","Akkommodation","Akomodation","Akkommodatzion"],a:1}];
+const IND=[
+ {q:"Welches Wort passt nicht? Einkommensteuer – Umsatzsteuer – Gewerbesteuer – Rundfunkbeitrag – Erbschaftsteuer",o:["Einkommensteuer","Gewerbesteuer","Rundfunkbeitrag","Erbschaftsteuer"],a:2,e:"Ein Beitrag, keine Steuer."},
+ {q:"Welche Zahl passt nicht? 3 – 9 – 27 – 54 – 81 – 243",o:["9","27","54","243"],a:2,e:"Potenzen von 3."},
+ {q:"Welche Zahl passt nicht? 2 – 3 – 5 – 7 – 9 – 11 – 13",o:["3","9","11","13"],a:1,e:"Primzahlen – 9 ist keine."},
+ {q:"Buch : Seite = Gesetz : ?",o:["Richter","Paragraph","Bibliothek","Urteil"],a:1}];
+function genReihe(){const t=rnd(0,3);let s=[];
+ if(t===0){const a=rnd(2,20),d=rnd(3,9);for(let i=0;i<6;i++)s.push(a+i*d)}
+ else if(t===1){const a=rnd(1,4),m=rnd(2,3);for(let i=0;i<6;i++)s.push(a*m**i)}
+ else if(t===2){const a=rnd(1,10),d=rnd(1,3);s.push(a);for(let i=1;i<6;i++)s.push(s[i-1]+d*i)}
+ else{const a=rnd(10,30),p=rnd(2,5),m=rnd(2,4);s.push(a);for(let i=1;i<6;i++)s.push(i%2?s[i-1]+p:s[i-1]*m)}
+ const n=s.pop(),set=new Set([n]);while(set.size<4){const v=n+rnd(-6,6);if(v>0)set.add(v)}const o=shuffle([...set]);
+ return{q:"Wie lautet die nächste Zahl? "+s.join(" – ")+" – ?",o:o.map(String),a:o.indexOf(n)}}
+
+/* ---------- Module ---------- */
+const WFU=["wahr","falsch","unbestimmt"];
+const MODULES=[
+{id:"rechen",grp:1,name:"Rechenfähigkeit",min:5,type:"endless",item:genRechenItem,
+ real:"Eine Gleichung, bei der nur das Ergebnis steht. Du setzt Ziffern von 1 bis 9 ein – jede Ziffer nur einmal pro Aufgabe. Es kommen +, − und × vor; Malaufgaben stehen in Klammern, z. B. _ + (_ x _) = 46. Oft gibt es mehrere richtige Lösungen. Der Test ist adaptiv: richtig → schwerer, falsch → leichter. Für „Rechenfähigkeit“ nennt die Aon-Seite keine Zeit; für den ähnlichen Test „Rechenfertigkeit“ (Gleichungen ergänzen) stehen dort 5 Minuten – daher hier 5 Minuten.",
+ how:"Ziffern über das Tastenfeld oder die Tastatur (1–9) eintragen. ⌫ löscht die letzte Ziffer, 🗑 alle. Mit „Weiter“ oder Enter abgeben.",
+ tips:["Große Ergebnisse: zuerst die Klammer abschätzen – welches Produkt liegt knapp über dem Ergebnis?","Minus-Aufgaben: große Ziffern (9, 8) nach vorn, kleine (1, 2) zum Abziehen.","Jede Ziffer nur einmal – 8 + 8 geht nicht."]},
+{id:"ang",grp:1,name:"Angewandtes Rechnen",min:15,type:"quiz",setup:setupAng,vert:true,
+ real:"Textaufgaben mit vier Antwortmöglichkeiten aus vier Bereichen: Einheiten umrechnen, Dreisatz (auch Mischungsverhältnisse), Prozentrechnung (auch: Grundwert gesucht) und Flächen/Räume (Quader, Zylinder mit π = 3,14). Die offiziellen Lösungen sind auf zwei Nachkommastellen gerundet. Eine Zeitangabe nennt Aon für diesen Test nicht – hier 20 Aufgaben in 15 Minuten. Ob ein Taschenrechner erlaubt ist, steht in deiner Einladung.",
+ how:"Antwort antippen; mit „Weiter“ oder über die Nummern springen. Die falschen Antworten sind typische Fehler (falsche Einheit, Radius statt Durchmesser, Prozentwert statt Grundwert …).",
+ tips:["1 m/s = 3,6 km/h · 1 m³ = 1.000 Liter","Grundwert = Prozentwert ÷ Prozentsatz × 100","„26 % leichter“ → mal 0,74","Zylinder: V = π × r² × h (Radius = halber Durchmesser)","Mischung 2 : 3 → 5 Teile insgesamt"]},
+{id:"num",grp:1,name:"Numerisches Schlussfolgern",min:12,type:"quiz",setup:setupNum,opts:WFU,
+ real:"Mehrere Datenblätter (Tabellen und Diagramme) zu einem Unternehmen. Zu jeder Aussage suchst du selbst das passende Datenblatt und wählst „wahr“, „falsch“ oder „unbestimmt“. Laut Aon-Seite 37 Aussagen in 12 Minuten.",
+ how:"Datenblätter über die Reiter wechseln. Die Zahlen und Aussagen sind bei jedem Durchgang neu.",
+ tips:["„Unbestimmt“, wenn die Daten nicht reichen – z. B. weil das Geschäftsjahr gar nicht im Datenblatt steht. So lauten zwei der vier offiziellen Beispiele.","Genau auf Jahr, Einheit (Mio., Tausend, %) und Unternehmen achten.","„Rund“ heißt ungefähr – kleine Rundungsunterschiede sind okay."]},
+{id:"verbal",grp:1,name:"Verbales Schlussfolgern",min:10,type:"quiz",setup:setupVerbal,opts:WFU,
+ real:"Mehrere Datenblätter mit Texten zu einer Organisation. Zu jeder Aussage findest du das richtige Datenblatt und wählst „wahr“, „falsch“ oder „unbestimmt“. Laut Aon-Seite 49 Aussagen in 12 Minuten – hier 40 Aussagen in 10 Minuten (gleiches Tempo).",
+ how:"Datenblätter über die Reiter wechseln. Die Aussage verrät nicht, auf welches Datenblatt sie sich bezieht.",
+ tips:["Nur zählt, was im Text steht – kein Allgemeinwissen.","„Falsch“: Der Text sagt das Gegenteil. „Unbestimmt“: Der Text sagt dazu nichts.","Achte auf Wörter wie „alle“, „nur“, „einige“, „stets“, „seit“."]},
+{id:"instr",grp:1,name:"Verständnis einfacher Instruktionen",min:8,type:"quiz",setup:setupInstr,opts:["wahr","falsch"],autoSheet:true,
+ real:"Anleitungen zu Abläufen, die du nicht kennst (Gerät bedienen, Sicherheit, Wegbeschreibung, Zugangsrechte …). Zu jeder Aussage wird das passende Datenblatt automatisch angezeigt; du wählst „wahr“ oder „falsch“. Laut Aon-Seite 24 Aussagen in 8 Minuten.",
+ how:"Das passende Datenblatt springt automatisch auf. Andere Reiter kannst du trotzdem öffnen.",
+ tips:["Reihenfolgen beachten: erst …, dann …, gleichzeitig.","„darf“ ist nicht „muss“, „hygienischer wäre“ ist kein Verbot."]},
+{id:"ind",grp:1,name:"Induktives Schlussfolgern",min:5,type:"endless",item:genIndItem,byIndex:true,cap:20,
+ real:"Eine Bildfolge aus 9 Objekten. Alle bis auf eines folgen einer Regel – du wählst das Objekt, das nicht passt. 20 Bildfolgen mit steigender Schwierigkeit, jeweils genau eine richtige Antwort, 5 Minuten.",
+ how:"Objekt antippen. Die Regeln wechseln von Aufgabe zu Aufgabe.",
+ tips:["Typische Regeln in den offiziellen Lösungen: Drehung um 90° pro Schritt, ein wiederkehrendes Muster (z. B. 1-1-2 Linien), abwechselnd schwarz/weiß, alle Formen mit gleich vielen Seiten, eine Form liegt vollständig in einer anderen.","Regel an den ersten 3–4 Objekten erkennen, dann den Ausreißer suchen."]},
+{id:"code",grp:1,name:"Deduktiv-logisches Schlussfolgern",min:6,type:"endless",item:genCodeItem,
+ real:"Eingabe (4 Formen) → Code → Ausgabe. Aus drei Codes wählst du den, der die Eingabe in die Ausgabe umsortiert: 1 2 3 4 = unverändert, 1 3 2 4 = zweite und dritte Form getauscht. Schwerere Aufgaben haben zwei Codezeilen: Die Ausgabe des ersten Codes ist die Eingabe für den zweiten. Keine feste Aufgabenzahl, die Aufgaben werden schwerer. Laut Aon-Seite 6 Minuten.",
+ how:"Code antippen.",
+ tips:["Für jede Position der Ausgabe fragen: An welcher Stelle stand diese Form vorher? Das ist die Ziffer.","Bei zwei Codezeilen zuerst die Reihenfolge nach dem ersten Code notieren."]},
+{id:"gitter",grp:1,name:"Deduktiv-logisches Denken",min:6,type:"endless",item:genGridItem,
+ real:"4×4- oder 5×5-Gitter mit Formen. Keine Form kommt in einer Zeile oder Spalte doppelt vor. Gesucht ist nur die Form für das Feld mit dem „?“, nicht das ganze Gitter. Leere Felder darfst du als Hilfe ausfüllen. Keine feste Aufgabenzahl, die Aufgaben werden schwerer. Laut Aon-Seite 6 Minuten.",
+ how:"Form in der Leiste unter dem Gitter antippen. Leere Felder antippen = Notiz.",
+ tips:["Erst Zeile und Spalte des „?“ ansehen: Was fehlt in beiden?","Reicht das nicht, eine Form suchen, die in dieser Spalte (oder Zeile) nur noch an eine einzige Stelle passt."]},
+{id:"sprache",grp:2,name:"Sprachkenntnisse",min:10,type:"quiz",setup:()=>({items:shuffle(SPRACHE.slice())}),vert:true,
+ real:"Laut Aon-Seite 10 Minuten: Lücken in Sätzen füllen, Wörter zu Definitionen finden, Rechtschreibfehler korrigieren. Dazu gibt es kein offizielles Übungs-PDF – die Fragen hier sind allgemeines Training.",how:"Antwort antippen."},
+{id:"konz",grp:2,name:"Konzentrationsfähigkeit",min:2,type:"konz",
+ real:"Laut Aon-Seite 2 Minuten: Daueraufmerksamkeit und schnelle Reaktion auf bestimmte Signale. Das genaue Format ist nicht veröffentlicht – dies ist ein klassischer Ersatz-Test.",how:"Markiere jedes „d“ mit genau zwei Strichen (ʹdʹ, dʺ, ʺd), indem du es antippst."},
+{id:"reihen",grp:3,name:"Zahlenreihen & Analogien",min:6,type:"quiz",setup:()=>({items:shuffle(Array.from({length:8},genReihe).concat(IND.slice()))}),
+ real:"Kein Aon-Format. Aon empfiehlt Zahlenreihen und „falsche Begriffe streichen“ als Zusatztraining für das induktive Denken.",how:"Antwort antippen."}];
+
+/* ---------- Gemeinsame Bausteine ---------- */
+function startTimer(min,el,onEnd){let s=min*60;const tick=()=>{el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;el.classList.toggle("low",s<=30);if(s--<=0){clearInterval(timerId);onEnd()}};tick();timerId=setInterval(tick,1000)}
+function stopAll(){clearInterval(timerId);document.onkeydown=null}
+function staticItem(it,mark){const so=it.kind==="opts"?`<div class="${it.optClass||"opts"} static">${it.o.map((o,j)=>`<span data-n="${j+1}" class="${mark&&j===it.a?"right":""}">${o}</span>`).join("")}</div>`:"";
+ return it.html.includes("<div data-opts></div>")?it.html.replace("<div data-opts></div>",so):it.html+so}
+function result(m,pct,head,body){stopAll();if(best[m.id]==null||pct>best[m.id]){best[m.id]=pct;localStorage.setItem("fa-best",JSON.stringify(best))}
+ const nxt=sim&&sim.length?MODULES.find(x=>x.id===sim[0]):null;
+ app.innerHTML=`<div class="res"><h2 style="margin-top:0">${m.name}</h2>${head}<p>${nxt?`<button class="btn" id="nx">Weiter: ${nxt.name} ›</button> `:""}<button class="btn ${nxt?"ghost":""}" id="again">Nochmal</button> <button class="btn ghost" id="back">Übersicht</button></p></div>${body}`;
+ if(nxt)document.getElementById("nx").onclick=()=>{sim.shift();intro(nxt)};
+ document.getElementById("again").onclick=()=>run(m);document.getElementById("back").onclick=home;scrollTo(0,0)}
+function run(m){stopAll();({endless,quiz,konz})[m.type](m)}
+
+/* ---------- Ablauf: eine Aufgabe nach der anderen (adaptiv) ---------- */
+function endless(m){let lv=1,r=0,w=0,cnt=0,busy=false,over=false;const log=[];
+ app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div><div class="q" id="box"></div>`;
+ const box=document.getElementById("box"),st=document.getElementById("st");
+ const answer=(res,it,msg)=>{if(busy||over)return;busy=true;
+  if(res>0){r++;lv=Math.min(lv+1,6)}else if(res<0){w++;lv=Math.max(lv-1,1)}
+  if(res<=0)log.push({it,skip:res===0});
+  if(settings.exam){setTimeout(()=>{if(!over)next()},120);return}
+  const fb=document.createElement("div");fb.className="fb "+(res>0?"ok":res<0?"no":"");fb.textContent=res>0?"✓ Richtig":(res<0?"✗ Falsch. ":"Übersprungen. ")+(msg||"")+it.sol;box.appendChild(fb);
+  setTimeout(()=>{if(!over)next()},res>0?450:2200)};
+ function next(){busy=false;if(m.cap&&cnt>=m.cap)return fin();const it=m.item(m.byIndex?cnt:lv);cnt++;
+  st.textContent=`Aufgabe ${cnt}${m.cap?" / "+m.cap:""}${m.byIndex?"":" · Stufe "+lv} · ${r-w} Pkt`;box.innerHTML=it.html;
+  const holder=box.querySelector("[data-opts]")||box;
+  if(it.kind==="pad"){const vals=[],slots=box.querySelectorAll(".slot"),pad=document.createElement("div");pad.className="pad";
+   pad.innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join("")+`<button data-x="del" title="Letzte Ziffer löschen">⌫</button><button data-x="clr" title="Alle löschen">🗑</button><button data-x="ok" class="okb">Weiter ›</button>`;
+   const upd=()=>{slots.forEach((s,i)=>{s.textContent=vals[i]??"";s.classList.toggle("f",vals[i]!=null);s.classList.toggle("act",i===vals.length)});
+    pad.querySelectorAll("[data-d]").forEach(b=>b.disabled=vals.includes(+b.dataset.d));pad.querySelector(".okb").disabled=vals.length<it.n};
+   const press=k=>{if(busy||over)return;if(k==="del")vals.pop();else if(k==="clr")vals.length=0;else if(k==="ok"){if(vals.length===it.n){const ok=it.check(vals);answer(ok?1:-1,it,ok?"":`Deine Eingabe ergibt ${it.value(vals)}. `)}return}else if(vals.length<it.n&&!vals.includes(k))vals.push(k);upd()};
+   pad.onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)press(b.dataset.x||+b.dataset.d)};
+   document.onkeydown=e=>{if(/^[1-9]$/.test(e.key))press(+e.key);else if(e.key==="Backspace")press("del");else if(e.key==="Enter")press("ok")};
+   holder.appendChild(pad);upd()}
+  else{const d=document.createElement("div");d.className=it.optClass||"opts";d.innerHTML=it.o.map((o,j)=>`<button data-j="${j}" aria-label="Antwort ${j+1}">${o}</button>`).join("");
+   d.onclick=e=>{const b=e.target.closest("button");if(!b||busy||over)return;const j=+b.dataset.j;if(!settings.exam){b.classList.add(j===it.a?"right":"wrong");d.children[it.a].classList.add("right")}answer(j===it.a?1:-1,it)};holder.appendChild(d)}
+  if(it.mount)it.mount(box);
+  const sk=document.createElement("p");sk.innerHTML=`<button class="btn ghost">Überspringen (nur in der Übung)</button>`;sk.firstChild.onclick=()=>answer(0,it);box.appendChild(sk)}
+ function fin(){if(over)return;over=true;const score=r-w,pct=Math.max(0,Math.round(score/Math.max(cnt,1)*100));
+  result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"}</div><p>${r} richtig · ${w} falsch · ${cnt-r-w} übersprungen/offen${m.byIndex?"":" · erreichte Stufe: "+lv+" (von 6)"}</p><p class="hint">Übungswertung: richtig +1, falsch −1. Laut Aon kosten falsche Antworten Punkte; im echten Test kommt nach jeder beantworteten Aufgabe die nächste.</p>`,
+   log.length?`<h2>Fehler und übersprungene Aufgaben</h2>${log.map(({it,skip})=>`<div class="q rev ${skip?"":"no"}">${staticItem(it,true)}<div class="expl">${skip?"Übersprungen. ":""}${it.sol}</div></div>`).join("")}`:"")}
+ document.getElementById("done").onclick=fin;startTimer(m.min,document.getElementById("t"),fin);next()}
+
+/* ---------- Ablauf: Aussagen mit Datenblättern / Multiple Choice ---------- */
+function quiz(m){const{sheets,items}=m.setup(),N=items.length,ans=Array(N).fill(null);let cur=0,tab=0,over=false;
+ const opts=i=>items[i].o||m.opts;
+ app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div><div class="q">${sheets?`<div class="tabs" id="tabs"></div><div class="sheet" id="sheet"></div>`:""}<div id="stm"></div></div>`;
+ const st=document.getElementById("st"),stm=document.getElementById("stm");
+ const drawSheet=()=>{if(!sheets)return;document.getElementById("tabs").innerHTML=sheets.map((s,i)=>`<button data-t="${i}" class="${i===tab?"on":""}">${s.t}</button>`).join("");const sh=document.getElementById("sheet");sh.innerHTML=`<h3>${sheets[tab].t}</h3>${sheets[tab].h}`;sh.scrollTop=0};
+ if(sheets)document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.t;drawSheet()}};
+ const draw=()=>{const it=items[cur];if(sheets&&m.autoSheet&&tab!==it.sheet){tab=it.sheet;drawSheet()}
+  st.textContent=`${ans.filter(x=>x!==null).length} / ${N} beantwortet`;
+  stm.innerHTML=`<div class="stmt"><span class="hint">${sheets?"Aussage":"Aufgabe"} ${cur+1} von ${N}</span><div>${it.q}</div></div>
+  <div class="answers ${m.vert?"vert":""}">${opts(cur).map((o,j)=>`<button data-j="${j}" class="${ans[cur]===j?"sel":""}">${o}</button>`).join("")}</div>
+  <div class="nav"><button class="btn ghost" data-n="-1" ${cur?"":"disabled"}>‹ Zurück</button><button class="btn ghost" data-n="1" ${cur<N-1?"":"disabled"}>Weiter ›</button></div>
+  <div class="dots">${items.map((_,i)=>`<button data-g="${i}" class="${ans[i]!==null?"done":""} ${i===cur?"cur":""}">${i+1}</button>`).join("")}</div>`};
+ stm.onclick=e=>{const b=e.target.closest("button");if(!b||over)return;
+  if(b.dataset.j!==undefined){const j=+b.dataset.j;ans[cur]=ans[cur]===j?null:j;draw();if(ans[cur]!==null&&cur<N-1){const c0=cur;setTimeout(()=>{if(!over&&cur===c0){cur++;draw()}},250)}}
+  else if(b.dataset.n){cur=Math.min(N-1,Math.max(0,cur+ +b.dataset.n));draw()}
+  else if(b.dataset.g!==undefined){cur=+b.dataset.g;draw()}};
+ const fin=()=>{if(over)return;over=true;let r=0,w=0;items.forEach((it,i)=>{if(ans[i]===it.a)r++;else if(ans[i]!==null)w++});
+  const score=r-w,pct=Math.max(0,Math.round(score/N*100));
+  const row=(it,i)=>{const o=opts(i),u=ans[i];return`<div class="q rev ${u===null?"":u===it.a?"ok":"no"}"><div class="hint">${i+1}.${sheets?` Datenblatt „${sheets[it.sheet].t}“`:""}</div><div>${it.q}</div><div class="hint">Deine Antwort: <b>${u===null?"–":o[u]}</b> · Richtig: <b>${o[it.a]}</b></div>${it.e?`<div class="expl">${it.e}</div>`:""}</div>`};
+  const bad=items.map((it,i)=>ans[i]===it.a?"":row(it,i)).join(""),good=items.map((it,i)=>ans[i]===it.a?row(it,i):"").join("");
+  result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"} (${pct} %)</div><p>${r} richtig · ${w} falsch · ${N-r-w} offen</p><p class="hint">Übungswertung: richtig +1, falsch −1, offen 0 (laut Aon kosten falsche Antworten Punkte).</p>`,
+   `${bad?`<h2>Fehler und offene Aufgaben</h2>${bad}`:""}${good?`<details><summary>Richtig beantwortete Aufgaben anzeigen</summary>${good}</details>`:""}${sheets?`<details><summary>Datenblätter ansehen</summary><div class="res">${sheets.map(s=>`<h3>${s.t}</h3>${s.h}`).join("")}</div></details>`:""}`)};
+ document.getElementById("done").onclick=fin;drawSheet();draw();startTimer(m.min,document.getElementById("t"),fin)}
+
+/* ---------- Konzentration (Extra) ---------- */
+function konz(m){const variants=["ʹdʹ","dʺ","ʺd","ʹd","dʹ","ʹpʹ","pʺ","ʺp","ʹdʺ","ʺdʹ"];
+ const items=Array.from({length:120},()=>{const v=Math.random()<.4?variants[rnd(0,2)]:variants[rnd(3,9)];return{v,t:v.includes("d")&&[...v].filter(c=>c==="ʹ").length+[...v].filter(c=>c==="ʺ").length*2===2,on:false}});
+ app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div><div class="q"><p class="hint">${m.how}</p><div class="conc">${items.map((x,i)=>`<span data-i="${i}">${x.v}</span>`).join(" ")}</div></div>`;
+ app.querySelectorAll(".conc span").forEach(s=>s.onclick=()=>{const x=items[s.dataset.i];x.on=!x.on;s.classList.toggle("on",x.on)});
+ let over=false;const fin=()=>{if(over)return;over=true;let r=0,w=0,miss=0;items.forEach(x=>{if(x.on&&x.t)r++;else if(x.on)w++;else if(x.t)miss++});
+  const tot=items.filter(x=>x.t).length,pct=Math.max(0,Math.round((r-w)/tot*100));
+  result(m,pct,`<div class="big">${pct} %</div><p>${r} richtig markiert · ${w} falsch markiert · ${miss} übersehen</p>`,"")};
+ document.getElementById("done").onclick=fin;startTimer(m.min,document.getElementById("t"),fin)}
+
+/* ---------- Einleitung & Übersicht ---------- */
+function intro(m){stopAll();
+ app.innerHTML=`<p><button class="btn ghost" id="back">‹ Übersicht</button>${sim?` <span class="hint">Simulation: noch ${sim.length} Test${sim.length===1?"":"s"} danach</span>`:""}</p><div class="q"><h2 style="margin-top:0">${m.name}</h2>
+ <h3>Im echten Test</h3><p>${m.real}</p>${m.how?`<h3>Bedienung hier</h3><p>${m.how}</p>`:""}
+ ${m.tips?`<h3>Tipps aus den offiziellen Lösungen</h3><ul>${m.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<div id="ex"></div>
+ <p style="margin-top:18px"><button class="btn" id="go">Test starten (${m.min} Min)</button></p><p class="hint">Wie bei Aon: Einleitung und Beispiel ohne Zeit – die Uhr läuft erst ab „Test starten“. Ein gestarteter Test lässt sich nicht pausieren.</p></div>`;
+ if(m.item){const it=m.item(m.byIndex?0:1);document.getElementById("ex").innerHTML=`<h3>Beispiel</h3>${staticItem(it,false)}<details><summary>Lösung anzeigen</summary><p>${it.sol}</p></details>`}
+ document.getElementById("back").onclick=home;document.getElementById("go").onclick=()=>run(m);scrollTo(0,0)}
+function home(){stopAll();sim=null;
+ const card=m=>`<button class="mod" data-id="${m.id}"><b>${m.name}</b><small>${m.min} Min</small>${best[m.id]!=null?`<div class="best">Bestwert: ${best[m.id]} %</div>`:""}</button>`;
+ const grp=g=>MODULES.filter(m=>m.grp===g).map(card).join("");
+ app.innerHTML=`<h1>Einstellungstest Finanzamt – Übung</h1>
+ <p class="sub">Nachgebaut nach den offiziellen Aon-Übungsaufgaben (aon.com → Talent Assessment → Vorbereitung). Alle Aufgaben sind selbst erstellt und bei den meisten Tests jedes Mal neu. Übungswertung: richtig +1, falsch −1, ausgelassen 0 (laut Aon-Seite kosten falsche Antworten im echten Test Punkte). Bei den Aussagen-Tests heißt das: lieber auslassen als blind raten.</p>
+ <div class="settings"><label><input type="checkbox" id="exam" ${settings.exam?"checked":""}> Prüfungsmodus: kein Feedback während des Tests (wie im echten Test) – Lösungen gibt es am Ende</label></div>
+ <p><button class="btn" id="simb">▶ Komplette Simulation: alle 8 offiziellen Formate nacheinander (~68 Min)</button></p>
+ <h2>Offizielle Formate (mit Aon-Übungs-PDF)</h2><div class="grid">${grp(1)}</div>
+ <h2>Weitere Tests von der Aon-Seite (ohne Übungs-PDF)</h2><div class="grid">${grp(2)}</div>
+ <h2>Extra-Training</h2><p class="hint">Kein Aon-Format, nur zum Aufwärmen.</p><div class="grid">${grp(3)}</div>`;
+ document.getElementById("exam").onchange=e=>{settings.exam=e.target.checked;localStorage.setItem("fa-set",JSON.stringify(settings))};
+ document.getElementById("simb").onclick=()=>{const ids=MODULES.filter(m=>m.grp===1).map(m=>m.id);sim=ids.slice(1);intro(MODULES.find(m=>m.id===ids[0]))};
+ app.querySelectorAll(".mod").forEach(b=>b.onclick=()=>intro(MODULES.find(m=>m.id===b.dataset.id)));scrollTo(0,0)}
+
+/* Selbsttest der Lösungsschlüssel (Konsole: selfTest()) */
+function rcSolsCount(it){let c=0;const a=Array(it.n).fill(1);for(;;){if(it.check(a))c++;let i=0;while(i<it.n&&a[i]===9){a[i]=1;i++}if(i===it.n)return c;a[i]++}}
+window.selfTest=()=>{const out={};const cnt=(k,ok)=>{out[k]=out[k]||{ok:0,bad:0};out[k][ok?"ok":"bad"]++};
+ for(let lv=1;lv<=6;lv++)for(let k=0;k<40;k++){const it=genRechenItem(lv);const brute=rcSolsCount(it);cnt("rechen",it.sols.length>0&&it.sols.length===brute&&it.sols.every(s=>it.check(s))&&!it.check(Array(it.n).fill(it.sols[0][0])))}
+ for(let lv=1;lv<=6;lv++)for(let k=0;k<60;k++){const c=genCodeItem(lv);cnt("code",c.o.length===3&&c.verify())}
+ for(let lv=1;lv<=6;lv++)for(let k=0;k<25;k++)cnt("gitter",genGridItem(lv).verify());
+ for(let i=0;i<20;i++)for(let k=0;k<30;k++){const it=genIndItem(i);cnt("ind",it.o.length===9&&it.verify())}
+ for(let k=0;k<30;k++){const{items}=setupAng();items.forEach(x=>cnt("ang",x.o.length===4&&new Set(x.o).size===4&&x.a>=0))}
+ for(let k=0;k<30;k++){const{items,sheets}=setupNum();cnt("num",items.length===37&&items.every(x=>x.a>=0&&x.a<=2&&sheets[x.sheet]))}
+ cnt("verbal",VI.every(x=>VS[x.sheet]&&x.a>=0&&x.a<=2));cnt("instr",II.every(x=>IS[x.sheet]&&(x.a===0||x.a===1)));
+ return out};
+home();
+</script>
+</body>
+</html>
