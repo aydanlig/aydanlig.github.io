@@ -32,7 +32,7 @@
 		});
 	});
 
-	/* ---------- 2. "Nächste Events": two rolling lists (concerts + live markets) from js/termine.js ---------- */
+	/* ---------- 2. "Nächste Events": the next 3 concerts + live markets from js/termine.js ---------- */
 	var rolls = document.querySelectorAll('.next-dates ul[data-kind]');
 	if (rolls.length && window.TERMINE) {
 		var today = new Date(); today.setHours(0, 0, 0, 0);
@@ -42,7 +42,8 @@
 				return t.kind === ul.getAttribute('data-kind') && new Date(t.date + 'T23:59:59') >= today;
 			});
 			if (!list.length) { ul.innerHTML = '<li>' + (en ? 'None planned right now' : 'Gerade keine geplant') + '</li>'; return; }
-			list.forEach(function (t) {
+			// only the next 3 dates, no rolling animation (calmer hero); "alle Events" links to the full list
+			list.slice(0, 3).forEach(function (t) {
 				var d = new Date(t.date + 'T12:00:00');
 				var li = document.createElement('li');
 				var a = document.createElement('span'); a.className = 't-date';
@@ -51,12 +52,6 @@
 				b.textContent = ((en && t.place_en) || t.place).split(',')[0];
 				li.appendChild(a); li.appendChild(b); ul.appendChild(li);
 			});
-			// long list: copy it once and let it roll (CSS), so it loops without a jump
-			if (list.length > 3) {
-				[].slice.call(ul.children).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
-				ul.classList.add('rolling');
-				ul.style.animationDuration = (list.length * 1.6) + 's';
-			}
 		});
 	}
 

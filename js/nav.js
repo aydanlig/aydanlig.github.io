@@ -172,7 +172,7 @@
 		}).join('<span class="tk-sep" aria-hidden="true">•</span>');
 		el.innerHTML = "<strong>" + (EN ? "Next dates:" : "Nächste Events:") + '</strong><span class="tk"><span class="tk-run">' + items + '<span class="tk-sep" aria-hidden="true">•</span><span aria-hidden="true">' + items + '<span class="tk-sep">•</span></span></span></span>';
 		var run = el.querySelector(".tk-run");
-		requestAnimationFrame(function () { run.style.animationDuration = Math.max(20, run.scrollWidth / 2 / 35) + "s"; });
+		requestAnimationFrame(function () { run.style.animationDuration = Math.max(30, run.scrollWidth / 2 / 24) + "s"; });
 		var a = el.closest("a");
 		if (a) a.setAttribute("href", (EN ? "/en/event-calendar/#" : "/eventkalender/#") + next._id);
 	});

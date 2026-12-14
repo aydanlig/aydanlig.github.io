@@ -12,14 +12,14 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/termine.js?v=20261214" defer></script>
-	<script src="/js/termine-list.js" defer></script>
+	<script src="/js/termine-list.js?v=20261215a" defer></script>
 	<script src="/js/nav.js?v=20261214a" defer></script>
 	<script src="/js/ears.js" defer></script>
 	<script src="/js/concert-sections.js?v=1" defer></script><script src="/js/gallery.js?v=20261209" defer></script>
 	<script src="/js/confirm-link.js" defer></script>
 	<script src="/js/smiley.js" defer></script>
 	<script src="/js/mini-cal.js?v=20261211a" defer></script>
-	<script src="/js/home.js?v=20261108" defer></script>
+	<script src="/js/home.js?v=20261215a" defer></script>
 
 	<!-- SEO: title + description are what Google shows in search results.
 	     Keep the title under ~60 characters, the description under ~155. -->
@@ -170,7 +170,7 @@
 					<img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Ausdrucksstarkes Porträt in Aquarell und Fineliner von Aydan Lig'on: Mann mit Brille und Bart" width="960" height="1200" fetchpriority="high" decoding="async">
 					<p class="hero-hi">Hi, ich bin Aydan Lig'on</p>
 					<!-- Only ONE <h1> per page – my name + what I do -->
-					<h1 class="jd-name jd-offer">Live-Porträts für Events &amp; Teams<small>Nach Gefühl gezeichnet, keine Karikatur. Tusche &amp; Aquarell aus Berlin.</small></h1>
+					<h1 class="jd-name jd-offer">Live-Porträts für Events &amp; Teams <small>Nach Gefühl gezeichnet, keine Karikatur. Tusche &amp; Aquarell aus Berlin.</small></h1>
 					<a class="btn-portfolio" href="/events.html#anfrage-event">Event anfragen <b aria-hidden="true">→</b></a><a class="hero-sec-link" href="/portfolio.html">Portfolio ansehen</a>
 					<div class="saturday-line"><strong>Jeden Samstag 14–22 Uhr</strong> im Mauerpark, neben dem Photoautomaten · <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener" data-photoautomat>📍 Karte</a></div>
 					<div class="next-dates">
@@ -216,7 +216,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 .stand-gallery:not(.sg-b) .sg-th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
 }
 </style><style>
-.hero--jd .jd-name.jd-offer{font-size:clamp(2rem,4.2vw,3.4rem)!important;line-height:1.04}.hero--jd .hero-sec-link{display:inline-block;margin-top:12px;color:#FBF3EA;font-weight:600;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){html body .hero--jd .hero-sec-link{order:6;text-align:center}}
+.hero--jd .jd-name.jd-offer{font-size:clamp(2rem,4.2vw,3.4rem)!important;line-height:1.04}.hero--jd .hero-sec-link{display:inline-block;margin-top:12px;color:#FBF3EA;font-weight:600;text-decoration:underline;text-underline-offset:3px}.hero--jd .nd-roll{height:auto!important;-webkit-mask-image:none!important;mask-image:none!important}@media(max-width:600px){html body .hero--jd .jd-art .btn-portfolio,html body .hero--jd .jd-art .hero-sec-link{order:3}html body .hero--jd .hero-sec-link{text-align:center}html body .hero--jd .jd-art .next-dates{order:8;margin-top:18px!important}}@media(max-width:600px){#sechs-jahre .sj-lt,#sechs-jahre .sj-line,#sechs-jahre .sj-ticket{display:none!important}}
 .hero--jd .jd-art .saturday-line{margin-top:28px!important}
 .hero--jd .page-peek{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;background:var(--bg,#151515);border-style:solid;box-shadow:0 8px 28px rgba(0,0,0,.45)}
 .hero--jd .page-peek{display:flex!important;align-items:center;gap:10px;padding:6px 14px!important;width:auto!important;max-width:min(100%,720px)}.hero--jd .page-peek .sh-title{flex:none;font-size:.68rem}.hero--jd .page-peek .sh-list{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}.hero--jd .page-peek b{font-size:1.15rem}
@@ -239,19 +239,6 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 			<a class="page-peek" href="#kunst"><span class="sh-title">Weiter unten</span><span class="sh-list">Glückliche Gesichter · Meine Kunst · Events · Angebote &amp; Preise · Über mich</span><b aria-hidden="true">↓</b></a>
 		</section>
 
-		<!-- WHAT I DO: same cards as on the event calendar -->
-		<section class="section" id="was-ich-mache"><div class="wrap">
-				<h2 style="margin-top:0">Was ich mache – vom Stand bis zu deinem Event</h2>
-				<p class="offer-lead">Vom 1-€-Porträt im Mauerpark bis zum gerahmten Team-Porträt: such dir aus, was zu dir passt.</p>
-				<ul class="offer-grid">
-					<li><a class="offer-card" href="/events.html#live-events"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Live gemalte Aquarell-Porträts vom Saunasplash-Festival" loading="lazy" decoding="async"><span class="oc-body"><strong>Live-Porträts für Events</strong><span>Festivals, Partys, Hochzeiten, Firmenfeiern. Ich bringe den Stand mit.</span></span></a></li>
-					<li><a class="offer-card" href="/portfolio.html#konzerte"><img src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="Musiker mit ihren live gezeichneten Konzert-Porträts" loading="lazy" decoding="async"><span class="oc-body"><strong>Live-Konzerte</strong><span>Die Band in Action, gezeichnet während der Show.</span></span></a></li>
-					<li><a class="offer-card" href="/events.html#kleckerkasten"><img src="/img/platzhalter/kleckerkasten-nachstellung.svg" alt="Illustration: bunte Farbkleckse" loading="lazy" decoding="async"><span class="oc-body"><strong>Kleckerkasten-Workshop</strong><span>Teambuilding mit Aquarell. Pilot-Team: 59 € pro Person.</span></span></a></li>
-					<li><a class="offer-card" href="/referenzen/#mitarbeiter-portraets"><img src="/img/fotos/spaghettaria-2.jpg" alt="Gerahmtes Mitarbeiter-Porträt an der Wand der Spaghetteria" loading="lazy" decoding="async"><span class="oc-body"><strong>Mitarbeiter-Porträts</strong><span>Euer Team gerahmt an der Wand, wie bei der Spaghetteria.</span></span></a></li>
-					<li><a class="offer-card" href="/eventkalender/#mauerpark"><img src="/img/fotos/stand-mauerpark-totale-klein.jpg" alt="Mein Stand im Mauerpark" loading="lazy" decoding="async"><span class="oc-body"><strong>1-€-Skizze im Mauerpark</strong><span>Samstags am Stand. Auf Wunsch auch in meinen Hauptstilen.</span></span></a></li>
-					<li><a class="offer-card" href="/commission.html"><img src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="Gerahmte Porträts an der Wand" loading="lazy" decoding="async"><span class="oc-body"><strong>Porträt-Auftrag</strong><span>Nach Foto oder live bei dir, gerahmt fürs Wohnzimmer.</span></span></a></li>
-				</ul>
-			</div></section>
 
 		<!-- ================= HAPPY FACES: polaroids, scroll sideways. Add one: copy a <figure class="polaroid">. ================= -->
 		<section class="section faces-sec" aria-labelledby="faces-title">
