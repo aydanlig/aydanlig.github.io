@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1f4e79">
 <title>Übung – Einstellungstest Finanzamt (Diplom)</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#6b6a65;--acc:#1f4e79;--ok:#2e7d32;--bad:#c62828}
@@ -69,6 +70,43 @@ table.lgrid td.qm{font-size:1.9rem;cursor:default}table.lgrid td.given{cursor:de
 .conc{font:600 1.3rem ui-monospace,monospace;letter-spacing:.15em;word-break:break-all;line-height:2.2}
 .conc span{cursor:pointer;padding:2px;border-radius:4px}.conc span.on{background:#ffe08a}
 details{margin-top:10px}summary{cursor:pointer;color:var(--acc)}
+/* Fokus, Notizen, Plan */
+.remind{background:#fff4c2;border:1px solid #f0d36b;border-radius:8px;padding:6px 12px;margin-top:8px;font-size:.92rem}
+.focusbox{background:#fffaf0;border:2px solid #f0b43c;border-radius:12px;padding:14px 16px;margin:14px 0}.focusbox h2{margin-top:0}
+.prio{margin:8px 0 6px;padding-left:22px}.prio li{margin-bottom:10px}
+.chip{font:inherit;font-size:.82rem;padding:3px 10px;margin:4px 4px 0 0;border-radius:999px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}.chip:hover{background:#dfe8f2}
+.mod.focus{border:2px solid #f0b43c;background:#fffaf0}.mod.strong{border-color:#9ccc9c}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 7px;margin-bottom:4px;background:#f0b43c;color:#1d1d1b}.badge.ok{background:#cfe8cf;color:#1e5e20}
+.day1{display:block;font-size:.8rem;color:#7a5a00}
+.mynotes{background:#fff4c2;border:1px solid #f0d36b;border-radius:10px;padding:10px 14px;margin:6px 0 10px}.mynotes h3{margin-top:0}.mynotes ul{margin:4px 0;padding-left:20px}
+.mynotes .del{border:0;background:none;color:var(--bad);cursor:pointer;font:inherit}
+.mynotes textarea{width:100%;font:inherit;min-height:52px;margin-top:6px;border-radius:6px;border:1px solid #d9c27a;padding:6px}
+.note2{background:#e7eef6;border-radius:8px;padding:6px 10px;font-size:.9rem;margin:6px 0 0}
+table.cheat{border-collapse:collapse;width:100%;margin:6px 0}table.cheat th,table.cheat td{text-align:left!important;vertical-align:top;padding:5px 8px;border-bottom:1px solid #eee;font-size:.92rem;background:none}table.cheat th{white-space:nowrap}
+.plan h3{margin:12px 0 2px}.plan label{display:block;padding:4px 0}.plan label.done{color:var(--mut)}.plan label.done .txt{text-decoration:line-through}.plan label.locked input{cursor:default}.plan .lk{font-size:.75rem;font-weight:700;color:#1e5e20;background:#cfe8cf;border-radius:4px;padding:0 6px;white-space:nowrap}.plan details.dayd{margin:12px 0 2px}.plan details.dayd>summary{font-weight:700;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:repeat(4,58px);gap:6px;margin:10px 0}.mgrid button{width:58px;height:58px;border:1px solid #c9c9c9;border-radius:8px;background:#fff;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mgrid button.mk{outline:3px solid #f0b43c;outline-offset:-3px;background:#fff6dd}.mgrid button.right{background:#dff3df;border-color:#5a9e5a}.mgrid button.wrong{background:#fbe0e0;border-color:#c55}
+.mgrid.sm{grid-template-columns:repeat(4,30px);gap:3px}.mgrid.sm button{width:30px;height:30px;border-radius:5px}
+.symopts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.symopts button{width:62px;height:62px;border:1px solid #c9c9c9;border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.symopts button.right{background:#dff3df;border-color:#5a9e5a}.symopts button.wrong{background:#fbe0e0;border-color:#c55}
+.msym svg{vertical-align:middle}.goal{font-weight:600}.goal.ok{color:var(--ok)}.goal.mid{color:#b7791f}.goal.slow{color:var(--bad)}
+table.log td,table.log th{font-size:.85rem}
+.pace.slow{color:var(--bad);font-weight:600}.pace.ok{color:var(--ok);font-weight:600}
+.answers span{flex:1;min-width:110px;padding:10px;border-radius:8px;border:1px solid #bbb;background:#fff}.answers.vert span{display:block;margin-bottom:6px}
+button,.chip,.mod,.mgrid button,.symopts button{touch-action:manipulation}
+.sheet{max-height:min(380px,60vh)}.mobhint{display:none}
+@media (max-width:600px){
+ main{padding:12px 10px 60px}h1{font-size:1.35rem}
+ .q,.res{padding:12px}.focusbox{padding:12px}
+ .bar{flex-wrap:wrap;row-gap:2px;padding:8px 10px;top:4px}
+ .bar>b{flex:1 1 100%;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bar .btn{padding:8px 14px}
+ .sheet{max-height:46vh;padding:6px 8px;font-size:.84rem}.sheet th,.sheet td{padding:4px 5px}
+ .sheet svg.chart{min-width:500px}
+ .mobhint{display:block;font-size:.8rem;color:var(--mut);margin:4px 0 0}
+ .res table{font-size:.85rem}.res th,.res td{padding:4px 5px}
+ .mynotes textarea{font-size:16px}
+ .answers button{min-width:90px}
+}
 </style>
 </head>
 <body>
@@ -213,13 +251,19 @@ const ANG={
   ()=>{const s=rnd(8,30),d=rnd(60,600),v=d/s*3.6;return mc("Einheiten",`Ein Fahrzeug legt in ${s} Sekunden ${d} m zurück. Wie schnell ist es in km/h?`,v,[d/s/3.6,d/s*36,d/s],"km/h",2,`Geschwindigkeit = Weg ÷ Zeit = ${d} ÷ ${s} = ${f(d/s)} m/s. 1 m/s = 3,6 km/h → ${f(d/s)} × 3,6 = ${f(v)} km/h.`)},
   ()=>{const L=rnd(120,2400);return mc("Einheiten",`Ein Tank fasst ${f(L,0)} Liter. Wie viele Kubikmeter sind das?`,L/1000,[L/100,L/10000,L/10],"m³",3,`1 m³ = 1.000 Liter → ${f(L,0)} ÷ 1.000 = ${f(L/1000,3)} m³.`)},
   ()=>{const m=pick([75,105,135,165,195,225,255]);return mc("Einheiten",`Eine Schulung dauert ${m} Minuten. Wie viele Stunden sind das?`,m/60,[m/100,Math.floor(m/60)+(m%60)/100,m/36],"h",2,`${m} ÷ 60 = ${f(m/60)} h (Achtung: ${Math.floor(m/60)} h ${m%60} min ≠ ${f(Math.floor(m/60)+(m%60)/100)} h).`)},
-  ()=>{const v=pick([18,27,36,45,54,63,72,90,108]);return mc("Einheiten",`Ein Radfahrer fährt ${v} km/h. Wie viele Meter legt er pro Sekunde zurück?`,v/3.6,[v*3.6,v/36,v/60],"m/s",2,`km/h ÷ 3,6 = m/s → ${v} ÷ 3,6 = ${f(v/3.6)} m/s.`)}],
+  ()=>{const v=pick([18,27,36,45,54,63,72,90,108]);return mc("Einheiten",`Ein Radfahrer fährt ${v} km/h. Wie viele Meter legt er pro Sekunde zurück?`,v/3.6,[v*3.6,v/36,v/60],"m/s",2,`km/h ÷ 3,6 = m/s → ${v} ÷ 3,6 = ${f(v/3.6)} m/s.`)},
+  ()=>{const v=rnd(12,95)/10,ans=v*1e4;return mc("Einheiten",`Ein Baugrundstück ist ${f(v,1)} ha groß. Wie viele Quadratmeter sind das?`,ans,[v*1e3,v*100,v*1e5],"m²",2,`1 ha = 10.000 m² → ${f(v,1)} × 10.000 = ${f(ans)} m². Flächeneinheiten: je Stufe ×100 (m² → a → ha).`)},
+  ()=>{const v=rnd(15,95)*100,ans=v/1e4;return mc("Einheiten",`Eine Glasscheibe hat eine Fläche von ${f(v)} cm². Wie viele Quadratmeter sind das?`,ans,[v/100,v/1000,v/1e5],"m²",4,`1 m² = 100 dm² = 10.000 cm² → ${f(v)} ÷ 10.000 = ${f(ans,4)} m².`)},
+  ()=>{const t=pick([12,15,30,45]),v=rnd(15,45)*4,k=v*t/60;return mc("Einheiten",`Ein Regionalzug legt ${f(k,1)} km in ${t} Minuten zurück. Wie hoch ist seine Durchschnittsgeschwindigkeit in km/h?`,v,[k/t,k*t/60,k/t*100,v/3.6],"km/h",2,`${t} min = ${f(t/60,2)} h → ${f(k,1)} km ÷ ${f(t/60,2)} h = ${f(v)} km/h (oder: ${f(k,1)} ÷ ${t} × 60).`)},
+  ()=>{const n=rnd(12,48),g=pick([125,250,400,750]),ans=n*g/1000;return mc("Einheiten",`Für eine Veranstaltung werden ${n} Packungen Kaffee zu je ${g} g gekauft. Wie viele Kilogramm Kaffee sind das?`,ans,[n*g/100,n*g/10000,n*g],"kg",2,`${n} × ${g} g = ${f(n*g)} g; ${f(n*g)} ÷ 1.000 = ${f(ans)} kg.`)}],
  "Dreisatz":[
   ()=>{const h=rnd(30,40),B=rnd(550,900);return mc("Dreisatz",`Für ${h} Arbeitsstunden erhält eine Aushilfe ${B} €. Wie hoch ist der Stundenlohn?`,B/h,[B/(h-5),B*h/1000,(B-h)/h*0.8],"€/Std.",2,`${B} € ÷ ${h} Std. = ${f(B/h)} € pro Stunde.`)},
   ()=>{let a,b;do{a=rnd(1,3);b=rnd(2,5)}while(a===b);const V=rnd(200,900)/100,x=V*a/(a+b);return mc("Dreisatz",`Ein Reinigungsgemisch besteht aus ${a} Teil${a>1?"en":""} Konzentrat und ${b} Teilen Wasser. Insgesamt werden ${f(V)} Liter angesetzt. Wie viel Konzentrat ist darin?`,x,[V*b/(a+b),V*a/b,V/a],"Liter",2,`${a} + ${b} = ${a+b} Teile. 1 Teil = ${f(V)} ÷ ${a+b} = ${f(V/(a+b),3)} l → ${a} Teil${a>1?"e":""} = ${f(x)} l.`)},
   ()=>{const k=rnd(3,8),t=rnd(4,15);let k2;do{k2=rnd(2,10)}while(k2===k);return mc("Dreisatz",`${k} Sachbearbeiter brauchen für einen Aktenstapel ${t} Arbeitstage. Wie lange brauchen ${k2} Sachbearbeiter bei gleichem Tempo?`,k*t/k2,[t*k2/k,k*t,t+k-k2],"Tage",2,`Umgekehrter Dreisatz: ${k} × ${t} = ${k*t} Personentage; ${k*t} ÷ ${k2} = ${f(k*t/k2)} Tage.`)},
   ()=>{const km=rnd(120,900),c=pick([4.5,5.2,5.8,6.4,7.1,7.6,8.3]),v=km*c/100;return mc("Dreisatz",`Ein Dienstwagen verbraucht ${f(c,1)} Liter auf 100 km. Wie viel Kraftstoff braucht er für ${km} km?`,v,[km/c,km*c/10,c*100/km],"Liter",2,`${km} ÷ 100 × ${f(c,1)} = ${f(v)} Liter.`)},
-  ()=>{const a=rnd(3,9),p=rnd(2000,9000)/100,b=rnd(10,25);return mc("Dreisatz",`${a} kg Streusalz kosten ${f(p)} €. Wie viel kosten ${b} kg?`,p/a*b,[p*b,p/b*a,p+b-a],"€",2,`1 kg = ${f(p)} ÷ ${a} = ${f(p/a,4)} € → ${b} kg = ${f(p/a*b)} €.`)}],
+  ()=>{const a=rnd(3,9),p=rnd(2000,9000)/100,b=rnd(10,25);return mc("Dreisatz",`${a} kg Streusalz kosten ${f(p)} €. Wie viel kosten ${b} kg?`,p/a*b,[p*b,p/b*a,p+b-a],"€",2,`1 kg = ${f(p)} ÷ ${a} = ${f(p/a,4)} € → ${b} kg = ${f(p/a*b)} €.`)},
+  ()=>{const p=rnd(12,40),t=pick([2,3,4,5]),z=rnd(15,90)*10,ans=z*t/p;return mc("Dreisatz",`Ein Drucker druckt ${p} Seiten in ${t} Minuten. Wie viele Minuten braucht er für ${z} Seiten?`,ans,[z/(p*t),z*p/t,z/p],"Min",2,`1 Seite dauert ${t} ÷ ${p} Min → ${z} Seiten: ${z} × ${t} ÷ ${p} = ${f(ans)} Min.`)},
+  ()=>{const a=pick([4,6,8,12]),g=rnd(3,15)*50,b=a+rnd(1,20),ans=g/a*b;return mc("Dreisatz",`Für ${a} Portionen braucht die Kantine ${g} g Reis. Wie viel Gramm braucht sie für ${b} Portionen?`,ans,[g*b,g/b*a,g+b-a],"g",2,`1 Portion = ${g} ÷ ${a} = ${f(g/a)} g → ${b} Portionen = ${f(ans)} g.`)}],
  "Prozent":[
   ()=>{let p,T,x;for(let g=0;g<500;g++){p=pick([12.5,13.5,15,16,18,22.5,24,35]);T=rnd(10,120)*10;x=T*p/100;if(Number.isInteger(x))break}
    return mc("Prozent",`An einer Fortbildung nehmen ${x} Beschäftigte aus der Veranlagung teil. Das sind ${f(p,1)} % aller Teilnehmenden. Wie viele Personen nehmen insgesamt teil?`,T,[x*p/100,x*(1+p/100),x/p*10],"Personen",2,`Gesucht ist der Grundwert (100 %). ${f(p,1)} % = ${x} → 1 % = ${f(x/p,4)} → 100 % = ${T}.`)},
@@ -227,14 +271,52 @@ const ANG={
   ()=>{const n=rnd(80,2000)+pick([0,0.5,0.9]),v=n*1.19;return mc("Prozent",`Eine Rechnung lautet über ${f(n)} € netto. Wie hoch ist der Bruttobetrag bei 19 % Umsatzsteuer?`,v,[n*0.19,n/1.19,n*1.07],"€",2,`${f(n)} × 1,19 = ${f(v)} €.`)},
   ()=>{const b=rnd(100,3000),u=b-b/1.19;return mc("Prozent",`Ein Bruttobetrag von ${f(b)} € enthält 19 % Umsatzsteuer. Wie viel Umsatzsteuer ist darin enthalten?`,u,[b*0.19,b/1.19,b*0.81],"€",2,`Netto = ${f(b)} ÷ 1,19 = ${f(b/1.19)} €. Umsatzsteuer = ${f(b)} − ${f(b/1.19)} = ${f(u)} € (nicht 19 % vom Bruttobetrag!).`)},
   ()=>{const a=rnd(200,900);let b;do{b=a+rnd(-150,250)}while(b===a);const up=b>a,p=Math.abs(b-a)/a*100;return mc("Prozent",`Die Zahl der eingegangenen Einsprüche ${up?"stieg":"sank"} von ${a} auf ${b}. Um wie viel Prozent hat sie sich ${up?"erhöht":"verringert"}?`,p,[Math.abs(b-a)/b*100,Math.abs(b-a),b/a*100],"%",2,`Änderung ${Math.abs(b-a)} ÷ Ausgangswert ${a} × 100 = ${f(p)} %.`)},
-  ()=>{const R=rnd(400,5000),s=pick([2,3]),v=R*(1-s/100);return mc("Prozent",`Eine Rechnung über ${f(R,0)} € wird innerhalb der Frist mit ${s} % Skonto bezahlt. Wie hoch ist der Zahlbetrag?`,v,[R*s/100,R-s,R*(1+s/100)],"€",2,`${f(R,0)} × ${f((100-s)/100)} = ${f(v)} €.`)}],
+  ()=>{const R=rnd(400,5000),s=pick([2,3]),v=R*(1-s/100);return mc("Prozent",`Eine Rechnung über ${f(R,0)} € wird innerhalb der Frist mit ${s} % Skonto bezahlt. Wie hoch ist der Zahlbetrag?`,v,[R*s/100,R-s,R*(1+s/100)],"€",2,`${f(R,0)} × ${f((100-s)/100)} = ${f(v)} €.`)},
+  ()=>{const p=rnd(3,15),w=rnd(40,300)*5,ans=w*(1+p/100);return mc("Prozent",`Die Miete für ein Büro beträgt ${f(w,0)} €. Sie steigt um ${p} %. Wie hoch ist die neue Miete?`,ans,[w*p/100,w+p,w*(1-p/100)],"€",2,`100 % + ${p} % = ${100+p} % → ${f(w,0)} × ${f(1+p/100)} = ${f(ans)} €.`)},
+  ()=>{const T=rnd(8,40)*10,x=rnd(5,Math.floor(T/2)),ans=x/T*100;return mc("Prozent",`Von ${T} Steuererklärungen wurden ${x} auf Papier abgegeben. Wie viel Prozent sind das?`,ans,[T/x,(T-x)/T*100,x/T*10],"%",2,`Prozentsatz = Teil ÷ Ganzes × 100 = ${x} ÷ ${T} × 100 = ${f(ans)} %.`)}],
  "Flächen und Räume":[
   ()=>{const L=rnd(15,45)/10,B=rnd(15,40)/10,H=rnd(20,32)/10,v=L*B*H;return mc("Flächen und Räume",`Ein Lagerraum ist ${f(L,1)} m lang, ${f(B,1)} m breit und ${f(H,1)} m hoch. Wie groß ist sein Volumen?`,v,[L*B,2*(L*B+L*H+B*H),L+B+H],"m³",2,`Quader: V = L × B × H = ${f(L,1)} × ${f(B,1)} × ${f(H,1)} = ${f(v)} m³.`)},
   ()=>{const r=rnd(15,60)/10,h=rnd(10,40)/10,v=3.14*r*r*h;return mc("Flächen und Räume",`Ein zylinderförmiger Wasserspeicher hat einen Radius von ${f(r,1)} m und eine Höhe von ${f(h,1)} m. Wie groß ist sein Volumen? (π = 3,14)`,v,[3.14*4*r*r*h,2*3.14*r*h,3.14*r*h],"m³",2,`Zylinder: V = π × r² × h = 3,14 × ${f(r,1)}² × ${f(h,1)} = ${f(v)} m³.`)},
   ()=>{const d=rnd(30,90)/10,h=rnd(25,45)/10,s=rnd(2,6)/10,hh=h-s,v=3.14*(d/2)**2*hh;return mc("Flächen und Räume",`Ein runder Tank hat einen Durchmesser von ${f(d,1)} m und ist ${f(h,1)} m hoch. Er darf nur bis ${f(s*100,0)} cm unter den Rand gefüllt werden. Wie viel passt hinein? (π = 3,14)`,v,[3.14*(d/2)**2*h,3.14*d*d*hh,3.14*(d/2)*hh],"m³",2,`Füllhöhe = ${f(h,1)} − ${f(s)} = ${f(hh)} m; Radius = ${f(d/2)} m. V = 3,14 × ${f(d/2)}² × ${f(hh)} = ${f(v)} m³.`)},
   ()=>{const a=rnd(30,80)/10,b=rnd(25,60)/10,c=rnd(18,65),v=a*b*c;return mc("Flächen und Räume",`Ein Büro ist ${f(a,1)} m × ${f(b,1)} m groß. Der neue Bodenbelag kostet ${c} € pro m². Was kostet der Belag?`,v,[2*(a+b)*c,(a+b)*c,a*b],"€",2,`Fläche = ${f(a,1)} × ${f(b,1)} = ${f(a*b)} m² → × ${c} € = ${f(v)} €.`)},
-  ()=>{const a=rnd(60,100)/10,b=rnd(40,70)/10,c=rnd(15,30)/10,d=rnd(10,25)/10,v=a*b-c*d;return mc("Flächen und Räume",`Ein Raum ist ${f(a,1)} m × ${f(b,1)} m groß. In einer Ecke ist ein Schacht von ${f(c,1)} m × ${f(d,1)} m abgetrennt. Wie groß ist die nutzbare Fläche?`,v,[a*b,a*b+c*d,(a-c)*(b-d)],"m²",2,`${f(a,1)} × ${f(b,1)} = ${f(a*b)} m² minus ${f(c,1)} × ${f(d,1)} = ${f(c*d)} m² → ${f(v)} m².`)}]};
-function setupAng(){const items=[];Object.values(ANG).forEach(list=>{const fns=shuffle(list.slice());for(let i=0;i<5;i++)items.push(fns[i%fns.length]())});return{items:shuffle(items)}}
+  ()=>{const a=rnd(60,100)/10,b=rnd(40,70)/10,c=rnd(15,30)/10,d=rnd(10,25)/10,v=a*b-c*d;return mc("Flächen und Räume",`Ein Raum ist ${f(a,1)} m × ${f(b,1)} m groß. In einer Ecke ist ein Schacht von ${f(c,1)} m × ${f(d,1)} m abgetrennt. Wie groß ist die nutzbare Fläche?`,v,[a*b,a*b+c*d,(a-c)*(b-d)],"m²",2,`${f(a,1)} × ${f(b,1)} = ${f(a*b)} m² minus ${f(c,1)} × ${f(d,1)} = ${f(c*d)} m² → ${f(v)} m².`)},
+  ()=>{const d=rnd(8,30)/10,ans=3.14*(d/2)**2;return mc("Flächen und Räume",`Ein runder Tisch hat einen Durchmesser von ${f(d,1)} m. Wie groß ist die Tischfläche? (π = 3,14)`,ans,[3.14*d*d,3.14*d,3.14*d/2],"m²",2,`Kreis: A = π × r². r = ${f(d,1)} ÷ 2 = ${f(d/2,2)} m → 3,14 × ${f(d/2,2)}² = ${f(ans)} m².`)},
+  ()=>{const a=rnd(28,65)*10,b=rnd(22,45)*10,ans=a*b/1e4;return mc("Flächen und Räume",`Ein Büro ist ${a} cm lang und ${b} cm breit. Wie viele m² Teppich werden gebraucht?`,ans,[a*b/100,a*b/1000,2*(a+b)/100],"m²",2,`Erst in Meter umrechnen: ${f(a/100,2)} m × ${f(b/100,2)} m = ${f(ans)} m² (oder ${f(a*b)} cm² ÷ 10.000).`)},
+  ()=>{const g=rnd(30,90)/10,h=rnd(20,60)/10,ans=g*h/2;return mc("Flächen und Räume",`Ein dreieckiges Beet hat eine Grundseite von ${f(g,1)} m und eine Höhe von ${f(h,1)} m. Wie groß ist seine Fläche?`,ans,[g*h,g+h,g*h/4],"m²",2,`Dreieck: A = Grundseite × Höhe ÷ 2 = ${f(g,1)} × ${f(h,1)} ÷ 2 = ${f(ans)} m².`)}]};
+const ANG_ORDER=Object.keys(ANG),ANG_TITLE={"Einheiten":"Umrechnung von Einheiten","Dreisatz":"Dreisatz","Prozent":"Prozentrechnung","Flächen und Räume":"Flächen und Räume"};
+/* Wie im echten Test: 4 Abschnitte à 8 Aufgaben, jeder Abschnitt mit eigener Zeit */
+function setupAng(){return{parts:ANG_ORDER.map(k=>{const fns=shuffle(ANG[k].slice()),items=[];for(let i=0;i<8;i++)items.push(fns[i%fns.length]());return{title:ANG_TITLE[k],items}})}}
+
+/* ---------- Einheiten-Drill (Training für Angewandtes Rechnen) ---------- */
+const UNITS={
+ "Länge":{u:{mm:1e-3,cm:1e-2,dm:1e-1,m:1,km:1e3},rule:"Längeneinheiten: je Stufe ×10 (mm → cm → dm → m), von m zu km ×1.000."},
+ "Masse":{u:{g:1e-3,kg:1,t:1e3},rule:"Masse: 1 kg = 1.000 g, 1 t = 1.000 kg."},
+ "Fläche":{u:{"mm²":1e-6,"cm²":1e-4,"dm²":1e-2,"m²":1,a:1e2,ha:1e4,"km²":1e6},rule:"Flächeneinheiten: je Stufe ×100 (mm² → cm² → dm² → m² → a → ha → km²)."},
+ "Volumen":{u:{ml:1e-3,"cm³":1e-3,l:1,"dm³":1,hl:1e2,"m³":1e3},rule:"Volumen: je Stufe ×1.000 (cm³ → dm³ → m³); 1 l = 1 dm³ = 1.000 cm³ = 1.000 ml; 1 m³ = 1.000 l."}};
+const clean=x=>Number(Number(x).toPrecision(10));
+function convItem(fam,pool){const U=UNITS[fam].u,P=pool||Object.keys(U);let a,b,r,v,ans;
+ for(let g=0;g<300;g++){[a,b]=two(P);r=clean(U[a]/U[b]);if(r>1e4||r<1e-4)continue;v=clean(rnd(1,99)*pick([0.01,0.1,1,10]));ans=clean(v*r);if(ans>=0.001&&ans<=1e6)break}
+ const k=Math.round(Math.log10(r)),ds=[];
+ if(fam==="Fläche"&&k&&k%2===0)ds.push(clean(v*10**(k/2)));
+ if(fam==="Volumen"&&k&&k%3===0)ds.push(clean(v*10**(k*2/3)),clean(v*10**(k/3)));
+ ds.push(clean(v/r),clean(ans*10),clean(ans/10),clean(ans*100),clean(ans/100));
+ const rel=r>=1?`1 ${a} = ${f(r,6)} ${b}`:`1 ${b} = ${f(1/r,6)} ${a}`;
+ return mc(fam,`Rechne um: <b>${f(v,6)} ${a}</b> = ? ${b}`,ans,ds.filter(d=>d>=1e-6&&d<=1e9),b,6,`${rel} → ${f(v,6)} ${a} = ${f(ans,6)} ${b}. ${UNITS[fam].rule} ${r>1?"Große → kleine Einheit: Die Zahl wird größer.":r<1?"Kleine → große Einheit: Die Zahl wird kleiner.":"Gleich groß – nur ein anderer Name."}`)}
+const EX={
+ minH:()=>{const m=pick([6,12,15,18,24,30,36,42,45,48,54,66,75,84,90,96,105,135,150,165]),w=Math.floor(m/60)+(m%60)/100;return mc("Zeit",`Rechne um: <b>${m} min</b> = ? h (als Dezimalzahl)`,m/60,[w,m/100,60/m,m/6],"h",2,`${m} ÷ 60 = ${f(m/60)} h.${m>=60?` Achtung: ${Math.floor(m/60)} h ${m%60} min sind nicht ${f(w)} h.`:""}`)},
+ hMin:()=>{const h=pick([0.1,0.2,0.25,0.3,0.4,0.6,0.75,0.8,1.2,1.25,1.4,1.5,1.75,2.2,2.4,2.6,3.3]),H=Math.floor(h),c=Math.round((h-H)*100),ans=clean(h*60);return mc("Zeit",`Rechne um: <b>${f(h)} h</b> = ? min`,ans,[H*60+c,h*100,h*3600,h*6],"min",2,`${f(h)} × 60 = ${f(ans)} min${H?` = ${H} h ${f(ans-H*60)} min – nicht ${H} h ${c} min`:""}.`)},
+ kmhMs:()=>{const v=pick([18,36,54,72,90,108,126,144]);return mc("Geschwindigkeit",`Rechne um: <b>${v} km/h</b> = ? m/s`,v/3.6,[v*3.6,v/36,v/60],"m/s",2,`km/h ÷ 3,6 = m/s → ${v} ÷ 3,6 = ${f(v/3.6)} m/s.`)},
+ msKmh:()=>{const v=pick([5,7.5,10,12.5,15,20,25,30]);return mc("Geschwindigkeit",`Rechne um: <b>${f(v)} m/s</b> = ? km/h`,v*3.6,[v/3.6,v*60,v*36],"km/h",2,`m/s × 3,6 = km/h → ${f(v)} × 3,6 = ${f(v*3.6)} km/h.`)},
+ rectCm:()=>{const a=rnd(12,48)*10,b=rnd(8,35)*10,ans=a*b/1e4;return mc("Fläche",`Eine Wand ist ${a} cm breit und ${b} cm hoch. Wie groß ist ihre Fläche in m²?`,ans,[ans*10,ans*100,ans/10,(a+b)/100],"m²",2,`Erst in Meter: ${f(a/100)} m × ${f(b/100)} m = ${f(ans)} m² (oder ${f(a*b)} cm² ÷ 10.000).`)},
+ tankL:()=>{const L=rnd(4,12)*10,B=rnd(3,6)*10,H=rnd(3,6)*10,ans=L*B*H/1000;return mc("Volumen",`Ein Aquarium ist ${L} cm lang, ${B} cm breit und ${H} cm hoch. Wie viele Liter passen hinein?`,ans,[ans*10,ans/10,ans*100],"l",2,`In dm rechnen: ${L/10} × ${B/10} × ${H/10} = ${f(ans)} dm³ = ${f(ans)} l (1 l = 1 dm³ = 1.000 cm³).`)},
+ pump:()=>{const x=rnd(4,60)*5,ans=x*60/1000;return mc("Volumen",`Eine Pumpe fördert ${x} Liter pro Minute. Wie viele m³ sind das pro Stunde?`,ans,[x*60,x/1000,x*60/100,x/60],"m³",3,`${x} l × 60 = ${f(x*60)} l pro Stunde; 1 m³ = 1.000 l → ${f(ans,3)} m³ pro Stunde.`)}};
+function genEinhItem(lv){const L=Math.min(Math.max(lv,1),6);let x;
+ if(L===1)x=Math.random()<.75?convItem(pick(["Länge","Masse"])):EX.minH();
+ else if(L===2)x=pick([()=>convItem("Fläche",["mm²","cm²","dm²","m²"]),()=>convItem("Volumen",["ml","cm³","l","dm³"]),EX.hMin])();
+ else if(L===3)x=pick([()=>convItem("Fläche",["m²","a","ha","km²"]),()=>convItem("Volumen",["l","hl","dm³","m³"]),EX.minH,EX.hMin])();
+ else if(L===4)x=pick([EX.kmhMs,EX.msKmh,EX.rectCm,EX.tankL,EX.pump])();
+ else x=Math.random()<.5?convItem(pick(Object.keys(UNITS))):pick(Object.values(EX))();
+ return{kind:"opts",optClass:"answers vert",html:`<div class="stmt">${x.q}</div><div data-opts></div>`,o:x.o,a:x.a,sol:x.e}}
 
 /* ---------- Numerisches Schlussfolgern (Daten werden jedes Mal neu erzeugt) ---------- */
 function niceStep(max){for(const s of[1,2,5,10,20,25,50,100,200,500,1000])if(max/s<=6)return s;return 2000}
@@ -360,7 +442,14 @@ const VI=[
  [4,"Steuererklärungen können im Servicezentrum abgegeben werden.",0,""],
  [4,"Servicezentren gibt es nur in den Finanzämtern mit Außenprüfungsstelle.",1,"Jedes Finanzamt hat ein Servicezentrum (Datenblatt „Service“)."],
  [4,"Die meisten Anrufe bei der Hotline betreffen die Einkommensteuer.",2,"Dazu steht nichts im Text."],
- [3,"Unauffällige Erklärungen können ohne Prüfung durch eine Person bearbeitet werden.",0,"„können vollautomatisch bearbeitet werden“."]
+ [3,"Unauffällige Erklärungen können ohne Prüfung durch eine Person bearbeitet werden.",0,"„können vollautomatisch bearbeitet werden“."],
+ [1,"Nicht alle Beschäftigten arbeiten in Vollzeit.",0,"Knapp ein Drittel arbeitet in Teilzeit."],
+ [2,"Wer den Online-Test nicht besteht, wird nicht zum Auswahlgespräch eingeladen.",0,"„Nur wer ihn besteht, wird zu einem Auswahlgespräch eingeladen.“"],
+ [0,"Das Bildungszentrum gehört nicht zum Landesamt für Steuern.",1,"Es gehört organisatorisch zum LfSt."],
+ [4,"In den Servicezentren gibt es keine Steuerberatung im Einzelfall.",0,"„Eine Steuerberatung im Einzelfall leisten die Servicezentren nicht.“"],
+ [3,"Auffällige Erklärungen werden nicht in jedem Fall von einer Person geprüft.",1,"Auffällige Fälle werden stets von einer Person geprüft."],
+ [1,"Tätigkeiten mit Publikumsverkehr sind vom mobilen Arbeiten nicht ausgenommen.",1,"Doch: „Ausgenommen sind Tätigkeiten mit Publikumsverkehr.“"],
+ [2,"Die Ausbildung im mittleren Dienst dauert nicht länger als zwei Jahre.",0,"Sie dauert zwei Jahre."]
 ].map(([sheet,q,a,e])=>({sheet,q,a,e}));
 const setupVerbal=()=>({sheets:VS,items:shuffle(VI.slice())});
 
@@ -427,41 +516,131 @@ function genReihe(){const t=rnd(0,3);let s=[];
  const n=s.pop(),set=new Set([n]);while(set.size<4){const v=n+rnd(-6,6);if(v>0)set.add(v)}const o=shuffle([...set]);
  return{q:"Wie lautet die nächste Zahl? "+s.join(" – ")+" – ?",o:o.map(String),a:o.indexOf(n)}}
 
+/* ---------- Persönlich: Ergebnisse Tag 1, Notizen, Lernplan ---------- */
+const DAY1={ang:{r:"3 von 8 richtig, 2 falsch, 3 nicht geschafft",t:"25 Min",prio:5},
+ gitter:{r:"4 von 5",t:"18 Min",prio:2},verbal:{r:"4 von 5",t:"8 Min",prio:4},instr:{r:"2 von 3",t:"4 Min",prio:4},
+ rechen:{r:"4 von 5",t:"4 Min",prio:5},code:{r:"5 von 5",t:"4 Min",prio:2},num:{r:"4 von 4",t:"3 Min",prio:1},ind:{r:"4 von 5",t:"3 Min",prio:2}};
+const LOGIK="Logikaufgaben: auf Tempo trainieren – und die erste Aufgabe ist bei mir manchmal falsch.";
+const NOTES={
+ memo:["Präsenztest: Symbole – Kurzzeitgedächtnis."],
+ num:["Präsenztest: Datentabelle mit 18 Aufgaben in 6 Minuten."],
+ code:[LOGIK],
+ ang:["Dreisatz war leicht.","Prozent kann ich – die Fehler kamen daher, dass ich die Aufgabe nicht genau genug gelesen habe.","Umrechnen, Einheiten und Flächeneinheiten sind schwer.","Nicht schnell genug."],
+ gitter:["Erst die Beispielaufgabe genau durchgehen und verstehen.","Alle Antworten auf offensichtliche Fehler prüfen.","Ich habe das Prinzip erst spät verstanden und dann vergessen, meine zweite Antwort zu korrigieren.",LOGIK],
+ ind:["Nach Fehlern in der Logik suchen, nicht nach Unterschieden in der Form.",LOGIK],
+ rechen:["Die ersten Aufgaben bringen mich raus – Aufgabe 1 war falsch, weil ich nicht genau hingeschaut habe.","Nichts annehmen: Rechenzeichen abgleichen.","Wenn Zeit bleibt, die ersten Antworten nochmal prüfen."],
+ verbal:["Aufpassen bei Verneinungen: „nicht“.","Präsenztest: Textverständnis mit wahr / falsch / unbestimmt."],
+ instr:["Mir keine Ereigniskette ausdenken, nur damit die Antwort passt, die ich ankreuzen will."]};
+const HINTS={
+ ang:"Laut Aon-PDF hat der echte Test vier Abschnitte (Einheiten, Dreisatz, Prozent, Flächen und Räume) mit je 8 Aufgaben in 3–5 Minuten – also etwa 25–35 Sekunden pro Aufgabe. Für den Online-Test sollst du laut Aon-PDF einen Taschenrechner bereithalten – im Präsenztest am 16.12. sind laut deinen Unterlagen aber keine Hilfsmittel und kein Taschenrechner erlaubt. Übe hier deshalb im Kopf, mit Runden und Überschlag.",
+ gitter:"Laut Aon-PDF bekommst du nach jeder beantworteten Aufgabe sofort eine neue – ein Zurück ist also sehr wahrscheinlich nicht vorgesehen. Prüfe deshalb vor dem Klick. Das Beispiel vor dem Test läuft ohne Zeit: Nimm dir dort die Zeit, das Prinzip zu verstehen.",
+ rechen:"Der Test ist adaptiv: Nach „Weiter“ kommt sofort die nächste, schwerere oder leichtere Aufgabe – ein Zurück gibt es dabei sehr wahrscheinlich nicht. „Am Ende nochmal prüfen“ klappt also nur in den PDF-Beispielen; im Test prüfst du die Rechenzeichen vor dem Abschicken.",
+ verbal:"Hier kannst du zwischen den Aussagen navigieren (Aon empfiehlt trotzdem die vorgegebene Reihenfolge). Am Ende zurückgehen und prüfen geht also, wenn Zeit bleibt.",
+ instr:"Es zählt nur, was im Datenblatt steht – denk dir keine Zwischenschritte, Ausnahmen oder Gründe dazu.",
+ num:"Im echten Test sind es 37 Aussagen in 12 Minuten – ca. 19 Sekunden pro Aussage. Deine 4 PDF-Beispiele waren alle richtig, aber mit Einlesen deutlich langsamer. Laut Aon-PDF kannst du zwischen den Aussagen navigieren (empfohlen wird die vorgegebene Reihenfolge): Rechenaufwendige Aussagen erst überspringen und am Ende machen, wenn Zeit bleibt.",
+ ind:"Erst die Regel an den ersten 3–4 Objekten finden (Drehung, Anzahl, Füllung, wiederkehrendes Muster), dann das Objekt suchen, das sie bricht."};
+const CHEAT=`<table class="cheat">
+<tr><th>Länge</th><td>mm → cm → dm → m: je ×10 · m → km: ×1.000</td></tr>
+<tr><th>Fläche</th><td>mm² → cm² → dm² → m² → a → ha → km²: je ×100<br>1 m² = 10.000 cm² · 1 a = 100 m² · 1 ha = 10.000 m² · 1 km² = 100 ha</td></tr>
+<tr><th>Volumen</th><td>mm³ → cm³ → dm³ → m³: je ×1.000<br>1 l = 1 dm³ = 1.000 cm³ = 1.000 ml · 1 m³ = 1.000 l · 1 hl = 100 l</td></tr>
+<tr><th>Masse</th><td>1 kg = 1.000 g · 1 t = 1.000 kg</td></tr>
+<tr><th>Zeit</th><td>min ÷ 60 = h: 6 min = 0,1 h · 15 min = 0,25 h · 45 min = 0,75 h<br>h × 60 = min: 2,4 h = 144 min = 2 h 24 min (nicht 2 h 40 min!)</td></tr>
+<tr><th>Tempo</th><td>m/s × 3,6 = km/h · km/h ÷ 3,6 = m/s</td></tr>
+<tr><th>Merke</th><td>Große → kleine Einheit: Zahl wird größer (mal). Kleine → große Einheit: Zahl wird kleiner (geteilt).</td></tr></table>`;
+const PLAN=[
+ {d:"Tag 1 – So 13.12.: PDF-Auswertung und Grundlagen",past:1,s:[
+  ["d1a","15 Min","Lösungserklärungen in den PDFs nachlesen – nur für Aufgaben, die falsch oder offen waren: Angewandtes Rechnen (5 Aufgaben), Gitter Aufgabe 2, Rechenfähigkeit Aufgabe 1, Verbal, Instruktionen."],
+  ["d1b","20 Min","Spickzettel Einheiten lernen, dann Einheiten-Drill, bis du Stufe 4 erreichst.",[["einh","Einheiten-Drill"]]],
+  ["d1c","40 Min","Angewandtes Rechnen: „nur Einheiten“ und „nur Flächen und Räume“ je 2×, mit Taschenrechner, 5 Min pro Abschnitt. Jeden Fehler nachlesen.",[["ang-0","Nur Einheiten"],["ang-3","Nur Flächen"]]],
+  ["d1d","20 Min","Gitter: erst das Beispiel in der Einleitung ohne Zeit lösen, dann 2 Läufe. Vor jedem Klick prüfen.",[["gitter","Gitter"]]],
+  ["d1e","10 Min","Rechenfähigkeit 1 Lauf – vor jedem „Weiter“ die Rechenzeichen abgleichen.",[["rechen","Rechenfähigkeit"]]]]},
+ {d:"Tag 2 – Mo 14.12.: Schwachstellen trainieren",past:1,s:[
+  ["d2e","25 Min","Tempo-Check: Numerisch, Induktiv und Code-Test je 1× unter Zeit. Im Ergebnis die Tempo-Zeile ansehen – ist sie rot, kommt der Test mit auf deine Fokus-Liste.",[["num","Numerisch"],["ind","Induktiv"],["code","Code"]]],
+  ["d2a","15 Min","Aufwärmen fürs Rechnen: Einheiten-Drill und Rechenfähigkeit.",[["einh","Einheiten-Drill"],["rechen","Rechenfähigkeit"]]],
+  ["d2n","20 Min","Numerisch-Tempo-Training 2×.",[["num-t","Datentabelle"]]],
+  ["d2b","45 Min","Angewandtes Rechnen komplett (alle 4 Abschnitte) 2×.",[["ang","Angewandtes Rechnen"]]],
+  ["d2c","25 Min","Gitter 3 Läufe. Ziel: das 5×5-Gitter (Stufe 4) erreichen.",[["gitter","Gitter"]]]]},
+ {d:"Tag 3 – Di 15.12. (heute): die Präsenztest-Formate",s:[
+  ["d4m","15 Min","Vormittag, vor deinem Termin – so viel, wie bis zur Abfahrt passt, in dieser Reihenfolge: Symbole merken (neues Training). Ziel: 6 Symbole erreichen.",[["memo","Symbole merken"]]],
+  ["d4d","20 Min","Vormittag: Datentabelle 2× (18 Aufgaben in 6 Min, ohne Taschenrechner). Ziel: mindestens 90 % richtig.",[["num-t","Datentabelle"]]],
+  ["d4l","25 Min","Vormittag: Logik-Tempo – Gitter, Code-Test und Induktiv je 1 Lauf. Die erste Aufgabe jeweils besonders genau lesen.",[["gitter","Gitter"],["code","Code"],["ind","Induktiv"]]],
+  ["d4t","25 Min","Vormittag: Textverständnis – Verbal 1× im Prüfungsmodus. Danach jeden Fehler einordnen: „nicht“ überlesen? Etwas dazugedacht?",[["verbal","Verbal"]]],
+  ["d4e","30 Min","Abends, nur leicht: je 1 Lauf Symbole merken und Datentabelle, dann 5 Min Einheiten-Drill im Kopf.",[["memo","Symbole merken"],["num-t","Datentabelle"],["einh","Einheiten-Drill"]]],
+  ["d4p","","Tasche packen: Personalausweis oder Reisepass (ohne geht es nicht) und etwas zu trinken. Früh schlafen."]]},
+ {d:"Tag 4 – Mi 16.12.: Testtag (16 Uhr)",s:[
+  ["d5a","20 Min","Vormittag: Aufwärmen – je 1 kurzer Lauf Symbole merken und Datentabelle. Kein neuer Stoff, keine komplette Simulation.",[["memo","Symbole merken"],["num-t","Datentabelle"]]],
+  ["d5b","","Rechtzeitig losfahren: 15 Minuten vorher da sein und beim Pförtner anmelden. Ausweis dabei – einen Taschenrechner brauchst du nicht."]]}];
+const notesStore=JSON.parse(localStorage.getItem("fa-notes")||"{}"),planStore=JSON.parse(localStorage.getItem("fa-plan")||"{}");
+/* Fest erledigt (vom Nutzer bestätigt) – gilt in jedem Browser, auch ohne gespeicherte Häkchen */
+const LOCKED=new Set(["d1a","d1b","d1c","d1d","d1e","d2e"]),isDone=k=>LOCKED.has(k)||!!planStore[k];
+const saveNotes=()=>localStorage.setItem("fa-notes",JSON.stringify(notesStore)),savePlan=()=>localStorage.setItem("fa-plan",JSON.stringify(planStore)),saveSet=()=>localStorage.setItem("fa-set",JSON.stringify(settings));
+const angMin=()=>settings.angMin||5;
+
 /* ---------- Module ---------- */
 const WFU=["wahr","falsch","unbestimmt"];
+const ANGBASE={type:"parts",setup:setupAng,vert:true,noteKey:"ang",cheat:true,remind:"Ohne Taschenrechner (im Präsenztest nicht erlaubt) · Aufgabe genau lesen: Was ist gefragt – und in welcher Einheit?"};
 const MODULES=[
+{id:"memo",grp:0,name:"Symbole merken (Kurzzeitgedächtnis)",min:5,type:"memo",
+ remind:"Erst das Gesamtbild, dann in Gruppen merken („oben links Stern über Kreis“) · Symbole leise benennen",
+ real:"Laut deiner Notiz kommt im Präsenztest ein Test zum Kurzzeitgedächtnis mit Symbolen. Wie er genau aussieht, steht weder auf der Aon-Seite noch in den Übungs-PDFs. Dieses Training übt deshalb das Grundprinzip: Symbole und ihre Positionen kurz ansehen und danach aus dem Gedächtnis Fragen beantworten.",
+ how:"Ein 4×4-Gitter mit Symbolen erscheint für ein paar Sekunden („Ich hab’s“ geht früher weiter). Dann verschwinden die Symbole und du beantwortest zwei Fragen: Welches Symbol stand im markierten Feld? Wo stand dieses Symbol? Ab 5 Symbolen auch: Welches Symbol war nicht dabei? Beide richtig → ein Symbol mehr, ein Fehler → eins weniger (3 bis 9 Symbole).",
+ tipsTitle:"Tipps",
+ tips:["Erst ein Blick aufs Ganze: Wie sind die Symbole verteilt – eher oben, links, in einer Diagonale?","In Gruppen merken: zwei, drei Symbole pro Zeile als kurzes Bild („Stern über Kreis“).","Leise benennen hilft: „Kreuz, Pfeil, Ring“ – Wörter bleiben besser hängen als Formen."]},
+{id:"num-t",grp:0,noteKey:"num",name:"Datentabelle – 18 Aufgaben in 6 Min",min:6,type:"quiz",opts:WFU,pace:20,
+ setup:()=>{const d=setupNum();return{sheets:d.sheets,items:d.items.slice(0,18)}},
+ remind:"Aussage → Jahr und Kennzahl → Datenblatt → Überschlag im Kopf · Jahr oder Angabe fehlt → unbestimmt",
+ real:"Laut deiner Notiz hat der Präsenztest eine Datentabelle mit 18 Aufgaben in 6 Minuten – das sind 20 Sekunden pro Aufgabe, ohne Taschenrechner. Wie die Aufgaben dort genau aussehen, weiß ich nicht. Dieses Training nutzt die Datenblätter aus dem Aon-Format „Numerisches Schlussfolgern“ (wahr / falsch / unbestimmt) im gleichen Tempo.",
+ how:"Datenblätter über die Reiter wechseln, Aussagen mit „Weiter“ oder über die Nummern ansteuern. Im Ergebnis siehst du dein Tempo und deine Richtig-Quote.",
+ tipsTitle:"Tempo-Tipps",
+ tips:["Vor der ersten Aufgabe 20 Sekunden alle Reiter einmal durchklicken: Welche Jahre gibt es, welche Einheiten (Mio. €, Tausend, %)?","Zuerst prüfen, ob es das Jahr oder die Angabe überhaupt gibt – wenn nicht: sofort „unbestimmt“.","Ohne Taschenrechner: runden (2.486 ≈ 2.500) und überschlagen. Genau rechnen nur, wenn es knapp ist.","„Rund“ und „mehr als“ heißt: Ein Überschlag reicht.","Aufwendige Aufgaben (Anteile, Summen über viele Werte) erst überspringen und am Ende machen – im Aon-Format kannst du zwischen den Aussagen springen."]},
+{id:"einh",grp:0,name:"Einheiten-Drill",min:5,type:"endless",item:genEinhItem,pace:15,paceLabel:"Dein Ziel",cheat:true,noteKey:"ang",tipsTitle:"Tipps",
+ remind:"Länge ×10 · Fläche ×100 · Volumen ×1.000 pro Stufe · 1 l = 1 dm³ · m/s × 3,6 = km/h",
+ real:"Kein eigener Aon-Test, sondern Training für die Abschnitte „Umrechnung von Einheiten“ und „Flächen und Räume“ im Test Angewandtes Rechnen. Die falschen Antworten sind typische Fehler: falsche Umrechnungszahl (10 statt 100), falsche Richtung (mal statt geteilt), 2,4 h mit 2 h 40 min verwechselt.",
+ how:"Antwort antippen. Richtig → schwerer: Länge und Masse → kleine Flächen und Volumen → ha, m³ und Zeit → km/h, cm × cm → m², Liter pro Minute → m³ pro Stunde.",
+ tips:["Erst fragen: Wird die Einheit größer oder kleiner? Große → kleine Einheit = Zahl wird größer.","Dann die Stufen zählen und pro Stufe mal oder geteilt durch 10 (Länge), 100 (Fläche) oder 1.000 (Volumen)."]},
+{...ANGBASE,id:"ang-0",grp:0,only:[0],name:"Angewandtes Rechnen – nur Einheiten",real:"Abschnitt „Umrechnung von Einheiten“ aus dem Test Angewandtes Rechnen: 8 Textaufgaben mit je vier Antworten, 3–5 Minuten.",how:"Wie der echte Abschnitt. Zeit unten wählen."},
+{...ANGBASE,id:"ang-3",grp:0,only:[3],name:"Angewandtes Rechnen – nur Flächen und Räume",real:"Abschnitt „Flächen und Räume“ aus dem Test Angewandtes Rechnen: 8 Textaufgaben mit je vier Antworten, 3–5 Minuten. Oft musst du dabei auch Einheiten umrechnen (cm → m, cm³ → Liter).",how:"Wie der echte Abschnitt. Zeit unten wählen."},
+{...ANGBASE,id:"ang-1",grp:-1,only:[1],name:"Angewandtes Rechnen – nur Dreisatz",real:"Abschnitt „Dreisatz“: 8 Textaufgaben, 3–5 Minuten.",how:""},
+{...ANGBASE,id:"ang-2",grp:-1,only:[2],name:"Angewandtes Rechnen – nur Prozentrechnung",real:"Abschnitt „Prozentrechnung“: 8 Textaufgaben, 3–5 Minuten.",how:""},
 {id:"rechen",grp:1,name:"Rechenfähigkeit",min:5,type:"endless",item:genRechenItem,
+ remind:"Rechenzeichen abgleichen (+ − x), bevor du „Weiter“ drückst – danach kommt sofort die nächste Aufgabe.",
  real:"Eine Gleichung, bei der nur das Ergebnis steht. Du setzt Ziffern von 1 bis 9 ein – jede Ziffer nur einmal pro Aufgabe. Es kommen +, − und × vor; Malaufgaben stehen in Klammern, z. B. _ + (_ x _) = 46. Oft gibt es mehrere richtige Lösungen. Der Test ist adaptiv: richtig → schwerer, falsch → leichter. Für „Rechenfähigkeit“ nennt die Aon-Seite keine Zeit; für den ähnlichen Test „Rechenfertigkeit“ (Gleichungen ergänzen) stehen dort 5 Minuten – daher hier 5 Minuten.",
  how:"Ziffern über das Tastenfeld oder die Tastatur (1–9) eintragen. ⌫ löscht die letzte Ziffer, 🗑 alle. Mit „Weiter“ oder Enter abgeben.",
  tips:["Große Ergebnisse: zuerst die Klammer abschätzen – welches Produkt liegt knapp über dem Ergebnis?","Minus-Aufgaben: große Ziffern (9, 8) nach vorn, kleine (1, 2) zum Abziehen.","Jede Ziffer nur einmal – 8 + 8 geht nicht."]},
-{id:"ang",grp:1,name:"Angewandtes Rechnen",min:15,type:"quiz",setup:setupAng,vert:true,
- real:"Textaufgaben mit vier Antwortmöglichkeiten aus vier Bereichen: Einheiten umrechnen, Dreisatz (auch Mischungsverhältnisse), Prozentrechnung (auch: Grundwert gesucht) und Flächen/Räume (Quader, Zylinder mit π = 3,14). Die offiziellen Lösungen sind auf zwei Nachkommastellen gerundet. Eine Zeitangabe nennt Aon für diesen Test nicht – hier 20 Aufgaben in 15 Minuten. Ob ein Taschenrechner erlaubt ist, steht in deiner Einladung.",
- how:"Antwort antippen; mit „Weiter“ oder über die Nummern springen. Die falschen Antworten sind typische Fehler (falsche Einheit, Radius statt Durchmesser, Prozentwert statt Grundwert …).",
- tips:["1 m/s = 3,6 km/h · 1 m³ = 1.000 Liter","Grundwert = Prozentwert ÷ Prozentsatz × 100","„26 % leichter“ → mal 0,74","Zylinder: V = π × r² × h (Radius = halber Durchmesser)","Mischung 2 : 3 → 5 Teile insgesamt"]},
-{id:"num",grp:1,name:"Numerisches Schlussfolgern",min:12,type:"quiz",setup:setupNum,opts:WFU,
+{...ANGBASE,id:"ang",grp:1,name:"Angewandtes Rechnen",
+ real:"Vier Abschnitte – Umrechnung von Einheiten, Dreisatz, Prozentrechnung, Flächen und Räume – mit je 8 Aufgaben. Jeder Abschnitt hat ein eigenes Zeitlimit von 3 bis 5 Minuten, also etwa 25–35 Sekunden pro Aufgabe. Zu jeder Aufgabe gibt es vier Antworten; einige falsche beruhen auf häufig falsch angewandten Regeln. Laut Aon-PDF sollst du für den Online-Test Stift, Papier und einen Taschenrechner bereithalten – im Präsenztest am 16.12. sind laut deinen Unterlagen aber keine Hilfsmittel und kein Taschenrechner erlaubt. Es wird nicht erwartet, dass du alle Aufgaben schaffst – arbeite schnell und genau.",
+ how:"Antwort antippen; mit „Weiter“ oder über die Nummern springen. Nach jedem Abschnitt kommt der nächste; am Ende siehst du jeden Fehler mit Lösungsweg und dein Tempo.",
+ tips:["Im Präsenztest gibt es keinen Taschenrechner: runden und überschlagen. Viele falsche Antworten liegen um den Faktor 10 oder 100 daneben – dann reicht der Überschlag.","Erst ansehen, in welcher Einheit die Antwort gefragt ist, dann rechnen.","1 m/s = 3,6 km/h · 1 m³ = 1.000 Liter · 1 ha = 10.000 m²","Grundwert = Prozentwert ÷ Prozentsatz × 100","„26 % leichter“ → mal 0,74","Zylinder: V = π × r² × h (Radius = halber Durchmesser)","Mischung 2 : 3 → 5 Teile insgesamt"]},
+{id:"num",grp:1,name:"Numerisches Schlussfolgern",min:12,type:"quiz",setup:setupNum,opts:WFU,pace:19,
+ remind:"Jahr, Einheit und Unternehmen prüfen · Jahr nicht im Datenblatt → unbestimmt",
  real:"Mehrere Datenblätter (Tabellen und Diagramme) zu einem Unternehmen. Zu jeder Aussage suchst du selbst das passende Datenblatt und wählst „wahr“, „falsch“ oder „unbestimmt“. Laut Aon-Seite 37 Aussagen in 12 Minuten.",
  how:"Datenblätter über die Reiter wechseln. Die Zahlen und Aussagen sind bei jedem Durchgang neu.",
  tips:["„Unbestimmt“, wenn die Daten nicht reichen – z. B. weil das Geschäftsjahr gar nicht im Datenblatt steht. So lauten zwei der vier offiziellen Beispiele.","Genau auf Jahr, Einheit (Mio., Tausend, %) und Unternehmen achten.","„Rund“ heißt ungefähr – kleine Rundungsunterschiede sind okay."]},
-{id:"verbal",grp:1,name:"Verbales Schlussfolgern",min:10,type:"quiz",setup:setupVerbal,opts:WFU,
- real:"Mehrere Datenblätter mit Texten zu einer Organisation. Zu jeder Aussage findest du das richtige Datenblatt und wählst „wahr“, „falsch“ oder „unbestimmt“. Laut Aon-Seite 49 Aussagen in 12 Minuten – hier 40 Aussagen in 10 Minuten (gleiches Tempo).",
+{id:"verbal",grp:1,name:"Verbales Schlussfolgern",min:11,type:"quiz",setup:setupVerbal,opts:WFU,pace:15,
+ remind:"Achtung bei „nicht“, „kein“, „nur“ · Steht es nicht im Text → unbestimmt",
+ real:"Mehrere Datenblätter mit Texten zu einer Organisation. Zu jeder Aussage findest du das richtige Datenblatt und wählst „wahr“, „falsch“ oder „unbestimmt“. Laut Aon-Seite 49 Aussagen in 12 Minuten – hier 47 Aussagen in 11 Minuten (gleiches Tempo).",
  how:"Datenblätter über die Reiter wechseln. Die Aussage verrät nicht, auf welches Datenblatt sie sich bezieht.",
- tips:["Nur zählt, was im Text steht – kein Allgemeinwissen.","„Falsch“: Der Text sagt das Gegenteil. „Unbestimmt“: Der Text sagt dazu nichts.","Achte auf Wörter wie „alle“, „nur“, „einige“, „stets“, „seit“."]},
-{id:"instr",grp:1,name:"Verständnis einfacher Instruktionen",min:8,type:"quiz",setup:setupInstr,opts:["wahr","falsch"],autoSheet:true,
+ tips:["Nur zählt, was im Text steht – kein Allgemeinwissen.","„Falsch“: Der Text sagt das Gegenteil. „Unbestimmt“: Der Text sagt dazu nichts.","Achte auf Wörter wie „alle“, „nur“, „einige“, „stets“, „seit“ – und auf Verneinungen wie „nicht“ und „kein“."]},
+{id:"instr",grp:1,name:"Verständnis einfacher Instruktionen",min:8,type:"quiz",setup:setupInstr,opts:["wahr","falsch"],autoSheet:true,pace:20,
+ remind:"Nur was dasteht – keine Ereigniskette dazudenken, damit die Antwort passt.",
  real:"Anleitungen zu Abläufen, die du nicht kennst (Gerät bedienen, Sicherheit, Wegbeschreibung, Zugangsrechte …). Zu jeder Aussage wird das passende Datenblatt automatisch angezeigt; du wählst „wahr“ oder „falsch“. Laut Aon-Seite 24 Aussagen in 8 Minuten.",
  how:"Das passende Datenblatt springt automatisch auf. Andere Reiter kannst du trotzdem öffnen.",
  tips:["Reihenfolgen beachten: erst …, dann …, gleichzeitig.","„darf“ ist nicht „muss“, „hygienischer wäre“ ist kein Verbot."]},
-{id:"ind",grp:1,name:"Induktives Schlussfolgern",min:5,type:"endless",item:genIndItem,byIndex:true,cap:20,
+{id:"ind",grp:1,name:"Induktives Schlussfolgern",min:5,type:"endless",item:genIndItem,byIndex:true,cap:20,pace:15,
+ remind:"Logische Regel suchen (Drehung, Anzahl, Füllung, Muster) – nicht kleine Formunterschiede. · Erste Aufgabe besonders genau.",
  real:"Eine Bildfolge aus 9 Objekten. Alle bis auf eines folgen einer Regel – du wählst das Objekt, das nicht passt. 20 Bildfolgen mit steigender Schwierigkeit, jeweils genau eine richtige Antwort, 5 Minuten.",
  how:"Objekt antippen. Die Regeln wechseln von Aufgabe zu Aufgabe.",
  tips:["Typische Regeln in den offiziellen Lösungen: Drehung um 90° pro Schritt, ein wiederkehrendes Muster (z. B. 1-1-2 Linien), abwechselnd schwarz/weiß, alle Formen mit gleich vielen Seiten, eine Form liegt vollständig in einer anderen.","Regel an den ersten 3–4 Objekten erkennen, dann den Ausreißer suchen."]},
 {id:"code",grp:1,name:"Deduktiv-logisches Schlussfolgern",min:6,type:"endless",item:genCodeItem,
+ remind:"Für jede Position der Ausgabe: An welcher Stelle stand diese Form vorher? · Erste Aufgabe besonders genau.",
  real:"Eingabe (4 Formen) → Code → Ausgabe. Aus drei Codes wählst du den, der die Eingabe in die Ausgabe umsortiert: 1 2 3 4 = unverändert, 1 3 2 4 = zweite und dritte Form getauscht. Schwerere Aufgaben haben zwei Codezeilen: Die Ausgabe des ersten Codes ist die Eingabe für den zweiten. Keine feste Aufgabenzahl, die Aufgaben werden schwerer. Laut Aon-Seite 6 Minuten.",
  how:"Code antippen.",
  tips:["Für jede Position der Ausgabe fragen: An welcher Stelle stand diese Form vorher? Das ist die Ziffer.","Bei zwei Codezeilen zuerst die Reihenfolge nach dem ersten Code notieren."]},
 {id:"gitter",grp:1,name:"Deduktiv-logisches Denken",min:6,type:"endless",item:genGridItem,
+ remind:"Vor dem Klick prüfen: Passt die Form in Zeile UND Spalte? · Erste Aufgabe besonders genau.",
  real:"4×4- oder 5×5-Gitter mit Formen. Keine Form kommt in einer Zeile oder Spalte doppelt vor. Gesucht ist nur die Form für das Feld mit dem „?“, nicht das ganze Gitter. Leere Felder darfst du als Hilfe ausfüllen. Keine feste Aufgabenzahl, die Aufgaben werden schwerer. Laut Aon-Seite 6 Minuten.",
  how:"Form in der Leiste unter dem Gitter antippen. Leere Felder antippen = Notiz.",
- tips:["Erst Zeile und Spalte des „?“ ansehen: Was fehlt in beiden?","Reicht das nicht, eine Form suchen, die in dieser Spalte (oder Zeile) nur noch an eine einzige Stelle passt."]},
+ tips:["Schritt 1: Welche Formen fehlen in der Zeile des „?“? Schritt 2: Welche fehlen in seiner Spalte? Schritt 3: Was fehlt in beiden?","Bleiben zwei Formen übrig: eine davon suchen, die in dieser Zeile oder Spalte nur noch an eine einzige andere Stelle passt."]},
 {id:"sprache",grp:2,name:"Sprachkenntnisse",min:10,type:"quiz",setup:()=>({items:shuffle(SPRACHE.slice())}),vert:true,
  real:"Laut Aon-Seite 10 Minuten: Lücken in Sätzen füllen, Wörter zu Definitionen finden, Rechtschreibfehler korrigieren. Dazu gibt es kein offizielles Übungs-PDF – die Fragen hier sind allgemeines Training.",how:"Antwort antippen."},
 {id:"konz",grp:2,name:"Konzentrationsfähigkeit",min:2,type:"konz",
@@ -470,20 +649,27 @@ const MODULES=[
  real:"Kein Aon-Format. Aon empfiehlt Zahlenreihen und „falsche Begriffe streichen“ als Zusatztraining für das induktive Denken.",how:"Antwort antippen."}];
 
 /* ---------- Gemeinsame Bausteine ---------- */
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const remindHtml=m=>m.remind?`<div class="remind">💡 ${m.remind}</div>`:"";
+function paceLine(sec,n,target,lab){if(!n)return"";const s=Math.round(sec/n);
+ return`<p class="pace ${target?(s<=target?"ok":"slow"):""}">Tempo: ${s} s pro beantworteter Aufgabe (${fmtT(sec)} insgesamt)${target?` · ${lab||"Ziel im echten Test"}: ca. ${target} s${s>target?" → schneller werden":" ✓"}`:""}</p>`}
 function startTimer(min,el,onEnd){let s=min*60;const tick=()=>{el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;el.classList.toggle("low",s<=30);if(s--<=0){clearInterval(timerId);onEnd()}};tick();timerId=setInterval(tick,1000)}
 function stopAll(){clearInterval(timerId);document.onkeydown=null}
 function staticItem(it,mark){const so=it.kind==="opts"?`<div class="${it.optClass||"opts"} static">${it.o.map((o,j)=>`<span data-n="${j+1}" class="${mark&&j===it.a?"right":""}">${o}</span>`).join("")}</div>`:"";
  return it.html.includes("<div data-opts></div>")?it.html.replace("<div data-opts></div>",so):it.html+so}
-function result(m,pct,head,body){stopAll();if(best[m.id]==null||pct>best[m.id]){best[m.id]=pct;localStorage.setItem("fa-best",JSON.stringify(best))}
- const nxt=sim&&sim.length?MODULES.find(x=>x.id===sim[0]):null;
- app.innerHTML=`<div class="res"><h2 style="margin-top:0">${m.name}</h2>${head}<p>${nxt?`<button class="btn" id="nx">Weiter: ${nxt.name} ›</button> `:""}<button class="btn ${nxt?"ghost":""}" id="again">Nochmal</button> <button class="btn ghost" id="back">Übersicht</button></p></div>${body}`;
+function result(m,pct,head,body,x){stopAll();if(best[m.id]==null||pct>best[m.id]){best[m.id]=pct;localStorage.setItem("fa-best",JSON.stringify(best))}
+ const lg=JSON.parse(localStorage.getItem("fa-log")||"[]");lg.push(Object.assign({t:Date.now(),id:m.id,name:m.name,pct},x||{}));localStorage.setItem("fa-log",JSON.stringify(lg.slice(-200)));
+ const nxt=sim&&sim.length?MODULES.find(y=>y.id===sim[0]):null;
+ let goal="";if(x&&x.base){const q=Math.round(x.r/x.base*100);goal=`<p class="goal ${q>=90?"ok":q>=80?"mid":"slow"}">Richtig: ${x.r} von ${x.base}${x.all?"":" bearbeiteten"} Aufgaben = ${q} % · Ziel 90 % (Maßstab im Test: 80 %)${x.all&&x.r+x.w?` <span class="hint">– von den bearbeiteten: ${Math.round(x.r/(x.r+x.w)*100)} %</span>`:""}</p>`}
+ app.innerHTML=`<div class="res"><h2 style="margin-top:0">${m.name}</h2>${head}${goal}<p>${nxt?`<button class="btn" id="nx">Weiter: ${nxt.name} ›</button> `:""}<button class="btn ${nxt?"ghost":""}" id="again">Nochmal</button> <button class="btn ghost" id="back">Übersicht</button></p></div>${body}`;
  if(nxt)document.getElementById("nx").onclick=()=>{sim.shift();intro(nxt)};
  document.getElementById("again").onclick=()=>run(m);document.getElementById("back").onclick=home;scrollTo(0,0)}
-function run(m){stopAll();({endless,quiz,konz})[m.type](m)}
+function run(m){stopAll();({endless,quiz,konz,parts,memo})[m.type](m)}
 
 /* ---------- Ablauf: eine Aufgabe nach der anderen (adaptiv) ---------- */
-function endless(m){let lv=1,r=0,w=0,cnt=0,busy=false,over=false;const log=[];
- app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div><div class="q" id="box"></div>`;
+function endless(m){let lv=1,r=0,w=0,cnt=0,busy=false,over=false;const log=[],t0=Date.now();
+ app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div>${remindHtml(m)}<div class="q" id="box"></div>`;
  const box=document.getElementById("box"),st=document.getElementById("st");
  const answer=(res,it,msg)=>{if(busy||over)return;busy=true;
   if(res>0){r++;lv=Math.min(lv+1,6)}else if(res<0){w++;lv=Math.max(lv-1,1)}
@@ -506,15 +692,15 @@ function endless(m){let lv=1,r=0,w=0,cnt=0,busy=false,over=false;const log=[];
    d.onclick=e=>{const b=e.target.closest("button");if(!b||busy||over)return;const j=+b.dataset.j;if(!settings.exam){b.classList.add(j===it.a?"right":"wrong");d.children[it.a].classList.add("right")}answer(j===it.a?1:-1,it)};holder.appendChild(d)}
   if(it.mount)it.mount(box);
   const sk=document.createElement("p");sk.innerHTML=`<button class="btn ghost">Überspringen (nur in der Übung)</button>`;sk.firstChild.onclick=()=>answer(0,it);box.appendChild(sk)}
- function fin(){if(over)return;over=true;const score=r-w,pct=Math.max(0,Math.round(score/Math.max(cnt,1)*100));
-  result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"}</div><p>${r} richtig · ${w} falsch · ${cnt-r-w} übersprungen/offen${m.byIndex?"":" · erreichte Stufe: "+lv+" (von 6)"}</p><p class="hint">Übungswertung: richtig +1, falsch −1. Laut Aon kosten falsche Antworten Punkte; im echten Test kommt nach jeder beantworteten Aufgabe die nächste.</p>`,
-   log.length?`<h2>Fehler und übersprungene Aufgaben</h2>${log.map(({it,skip})=>`<div class="q rev ${skip?"":"no"}">${staticItem(it,true)}<div class="expl">${skip?"Übersprungen. ":""}${it.sol}</div></div>`).join("")}`:"")}
+ function fin(){if(over)return;over=true;const score=r-w,pct=Math.max(0,Math.round(score/Math.max(cnt,1)*100)),sec=Math.round((Date.now()-t0)/1000);
+  result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"}</div><p>${r} richtig · ${w} falsch · ${cnt-r-w} übersprungen/offen${m.byIndex?"":" · erreichte Stufe: "+lv+" (von 6)"}</p>${paceLine(sec,r+w,m.pace,m.paceLabel)}<p class="hint">Übungswertung: richtig +1, falsch −1. Laut Aon kosten falsche Antworten Punkte; im echten Test kommt nach jeder beantworteten Aufgabe die nächste.</p>`,
+   (log.length?`<h2>Fehler und übersprungene Aufgaben</h2>${log.map(({it,skip})=>`<div class="q rev ${skip?"":"no"}">${staticItem(it,true)}<div class="expl">${skip?"Übersprungen. ":""}${it.sol}</div></div>`).join("")}`:"")+(m.cheat?`<details><summary>Spickzettel Einheiten</summary><div class="res">${CHEAT}</div></details>`:""),{score,n:cnt,sec,r,w,base:r+w})}
  document.getElementById("done").onclick=fin;startTimer(m.min,document.getElementById("t"),fin);next()}
 
 /* ---------- Ablauf: Aussagen mit Datenblättern / Multiple Choice ---------- */
-function quiz(m){const{sheets,items}=m.setup(),N=items.length,ans=Array(N).fill(null);let cur=0,tab=0,over=false;
+function quiz(m,data,onFin){const{sheets,items}=data||m.setup(),N=items.length,ans=Array(N).fill(null);let cur=0,tab=0,over=false;const t0=Date.now();
  const opts=i=>items[i].o||m.opts;
- app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div><div class="q">${sheets?`<div class="tabs" id="tabs"></div><div class="sheet" id="sheet"></div>`:""}<div id="stm"></div></div>`;
+ app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div>${remindHtml(m)}<div class="q">${sheets?`<div class="tabs" id="tabs"></div><div class="sheet" id="sheet"></div><p class="mobhint">Diagramm zu breit? Seitlich wischen oder das Handy quer halten.</p>`:""}<div id="stm"></div></div>`;
  const st=document.getElementById("st"),stm=document.getElementById("stm");
  const drawSheet=()=>{if(!sheets)return;document.getElementById("tabs").innerHTML=sheets.map((s,i)=>`<button data-t="${i}" class="${i===tab?"on":""}">${s.t}</button>`).join("");const sh=document.getElementById("sheet");sh.innerHTML=`<h3>${sheets[tab].t}</h3>${sheets[tab].h}`;sh.scrollTop=0};
  if(sheets)document.getElementById("tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.t;drawSheet()}};
@@ -528,13 +714,24 @@ function quiz(m){const{sheets,items}=m.setup(),N=items.length,ans=Array(N).fill(
   if(b.dataset.j!==undefined){const j=+b.dataset.j;ans[cur]=ans[cur]===j?null:j;draw();if(ans[cur]!==null&&cur<N-1){const c0=cur;setTimeout(()=>{if(!over&&cur===c0){cur++;draw()}},250)}}
   else if(b.dataset.n){cur=Math.min(N-1,Math.max(0,cur+ +b.dataset.n));draw()}
   else if(b.dataset.g!==undefined){cur=+b.dataset.g;draw()}};
- const fin=()=>{if(over)return;over=true;let r=0,w=0;items.forEach((it,i)=>{if(ans[i]===it.a)r++;else if(ans[i]!==null)w++});
-  const score=r-w,pct=Math.max(0,Math.round(score/N*100));
-  const row=(it,i)=>{const o=opts(i),u=ans[i];return`<div class="q rev ${u===null?"":u===it.a?"ok":"no"}"><div class="hint">${i+1}.${sheets?` Datenblatt „${sheets[it.sheet].t}“`:""}</div><div>${it.q}</div><div class="hint">Deine Antwort: <b>${u===null?"–":o[u]}</b> · Richtig: <b>${o[it.a]}</b></div>${it.e?`<div class="expl">${it.e}</div>`:""}</div>`};
-  const bad=items.map((it,i)=>ans[i]===it.a?"":row(it,i)).join(""),good=items.map((it,i)=>ans[i]===it.a?row(it,i):"").join("");
-  result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"} (${pct} %)</div><p>${r} richtig · ${w} falsch · ${N-r-w} offen</p><p class="hint">Übungswertung: richtig +1, falsch −1, offen 0 (laut Aon kosten falsche Antworten Punkte).</p>`,
-   `${bad?`<h2>Fehler und offene Aufgaben</h2>${bad}`:""}${good?`<details><summary>Richtig beantwortete Aufgaben anzeigen</summary>${good}</details>`:""}${sheets?`<details><summary>Datenblätter ansehen</summary><div class="res">${sheets.map(s=>`<h3>${s.t}</h3>${s.h}`).join("")}</div></details>`:""}`)};
+ const fin=()=>{if(over)return;over=true;stopAll();const R={items,ans,opts:items.map((_,i)=>opts(i)),sheets,sec:Math.round((Date.now()-t0)/1000)};if(onFin)onFin(R);else quizResult(m,[R])};
  document.getElementById("done").onclick=fin;drawSheet();draw();startTimer(m.min,document.getElementById("t"),fin)}
+function quizResult(m,Rs){let r=0,w=0,N=0,done=0,sec=0,k=0;const bad=[],good=[];
+ const row=(R,it,i,no)=>{const o=R.opts[i],u=R.ans[i];return`<div class="q rev ${u===null?"":u===it.a?"ok":"no"}"><div class="hint">${no}.${R.sheets?` Datenblatt „${R.sheets[it.sheet].t}“`:""}${R.title?` ${R.title}`:""}</div><div>${it.q}</div><div class="hint">Deine Antwort: <b>${u===null?"–":o[u]}</b> · Richtig: <b>${o[it.a]}</b></div>${it.e?`<div class="expl">${it.e}</div>`:""}</div>`};
+ const per=Rs.map(R=>{let rr=0,ww=0;R.items.forEach((it,i)=>{k++;const u=R.ans[i];if(u!==null)done++;if(u===it.a)rr++;else if(u!==null)ww++;(u===it.a?good:bad).push(row(R,it,i,k))});
+  r+=rr;w+=ww;N+=R.items.length;sec+=R.sec;return[R.title,rr,ww,R.items.length-rr-ww,fmtT(R.sec)]});
+ const score=r-w,pct=Math.max(0,Math.round(score/N*100)),sheets=Rs[0].sheets,target=m.type==="parts"?Math.round(angMin()*60/8):m.pace;
+ result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"} (${pct} %)</div><p>${r} richtig · ${w} falsch · ${N-r-w} offen</p>${paceLine(sec,done,target)}${Rs.length>1?`<table><tr><th>Abschnitt</th><th>richtig</th><th>falsch</th><th>offen</th><th>Zeit</th></tr>${per.map(p=>`<tr>${p.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`:""}<p class="hint">Übungswertung: richtig +1, falsch −1, offen 0 (laut Aon kosten falsche Antworten Punkte).</p>`,
+  `${bad.length?`<h2>Fehler und offene Aufgaben</h2>${bad.join("")}`:""}${good.length?`<details><summary>Richtig beantwortete Aufgaben anzeigen</summary>${good.join("")}</details>`:""}${sheets?`<details><summary>Datenblätter ansehen</summary><div class="res">${sheets.map(s=>`<h3>${s.t}</h3>${s.h}`).join("")}</div></details>`:""}${m.cheat?`<details><summary>Spickzettel Einheiten</summary><div class="res">${CHEAT}</div></details>`:""}`,
+  {score,n:N,sec,r,w,base:N,all:1})}
+
+/* ---------- Ablauf: Angewandtes Rechnen in Abschnitten (je eigene Zeit) ---------- */
+function parts(m){const all=m.setup().parts,P=(m.only||all.map((_,i)=>i)).map(i=>all[i]),min=angMin(),acc=[];let k=0;
+ const step=()=>{stopAll();const p=P[k];
+  app.innerHTML=`<div class="q"><h2 style="margin-top:0">${m.name}</h2><p>Abschnitt ${k+1} von ${P.length}: <b>${p.title}</b> – ${p.items.length} Aufgaben, ${min} Minuten.</p>${remindHtml(m)}<p class="hint">Taschenrechner weglassen – im Präsenztest ist er nicht erlaubt. Die Zeit läuft erst ab „Abschnitt starten“.</p><p><button class="btn" id="go">Abschnitt starten</button> <button class="btn ghost" id="back">Abbrechen</button></p></div>`;
+  document.getElementById("back").onclick=home;
+  document.getElementById("go").onclick=()=>quiz(Object.assign({},m,{name:`${m.name} · ${p.title}`,min}),{items:p.items},R=>{R.title=p.title;acc.push(R);k++;if(k<P.length)step();else quizResult(m,acc)})};
+ step()}
 
 /* ---------- Konzentration (Extra) ---------- */
 function konz(m){const variants=["ʹdʹ","dʺ","ʺd","ʹd","dʹ","ʹpʹ","pʺ","ʺp","ʹdʺ","ʺdʹ"];
@@ -546,40 +743,118 @@ function konz(m){const variants=["ʹdʹ","dʺ","ʺd","ʹd","dʹ","ʹpʹ","pʺ","
   result(m,pct,`<div class="big">${pct} %</div><p>${r} richtig markiert · ${w} falsch markiert · ${miss} übersehen</p>`,"")};
  document.getElementById("done").onclick=fin;startTimer(m.min,document.getElementById("t"),fin)}
 
+/* ---------- Symbole merken (Kurzzeitgedächtnis) ---------- */
+const MSYM=['<circle cx="20" cy="20" r="14"/>','<rect x="7" y="7" width="26" height="26"/>','<polygon points="20,5 35,33 5,33"/>','<polygon points="20,3 37,20 20,37 3,20"/>','<polygon points="20,3 24.8,14.6 37,15.2 27.5,23.2 30.6,35.3 20,28.6 9.4,35.3 12.5,23.2 3,15.2 15.2,14.6"/>','<polygon points="15,4 25,4 25,15 36,15 36,25 25,25 25,36 15,36 15,25 4,25 4,15 15,15"/>','<circle cx="20" cy="20" r="12.5" fill="none" stroke-width="5"/>','<polygon points="11,5 29,5 38,20 29,35 11,35 2,20"/>','<polygon points="4,14 21,14 21,5 37,20 21,35 21,26 4,26"/>','<path d="M5 29 A15 15 0 0 1 35 29 Z"/>'];
+const MNAME=["Kreis","Quadrat","Dreieck","Raute","Stern","Kreuz","Ring","Sechseck","Pfeil","Halbkreis"];
+const symSvg=(i,sz=34)=>`<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" fill="#1f4e79" stroke="#1f4e79" role="img" aria-label="${MNAME[i]}">${MSYM[i]}</svg>`;
+const mgrid=(cells,o={})=>`<div class="mgrid${o.sm?" sm":""}">${cells.map((c,i)=>`<button data-c="${i}" class="${o.mark===i?"mk":""}${o.right===i?" right":""}${o.wrong===i?" wrong":""}">${o.show&&c!=null?symSvg(c,o.sm?22:34):""}</button>`).join("")}</div>`;
+function genMemo(k){const syms=shuffle([...MSYM.keys()]).slice(0,k),pos=shuffle([...Array(16).keys()]).slice(0,k),cells=Array(16).fill(null);pos.forEach((p,i)=>cells[p]=syms[i]);return{k,syms,pos,cells}}
+function memoQ(g,t){const{syms,pos}=g,notShown=[...MSYM.keys()].filter(x=>!syms.includes(x));
+ if(t==="which"){const i=rnd(0,g.k-1),ans=syms[i],o=shuffle([ans,...shuffle(syms.filter(x=>x!==ans)).slice(0,2),...shuffle(notShown).slice(0,1)]);
+  return{t,q:"Welches Symbol stand im markierten Feld?",mark:pos[i],o,ans,sol:`Im markierten Feld stand: ${MNAME[ans]}.`}}
+ if(t==="pos"){const i=rnd(0,g.k-1),sy=syms[i];return{t,q:"Wo stand dieses Symbol? Tippe auf das Feld.",sym:sy,ans:pos[i],sol:`${MNAME[sy]} stand im grünen Feld.`}}
+ const ans=pick(notShown),o=shuffle([ans,...shuffle(syms.slice()).slice(0,3)]);return{t:"miss",q:"Welches dieser Symbole war NICHT dabei?",o,ans,sol:`Nicht dabei war: ${MNAME[ans]}.`}}
+function memo(m){let k=4,hi=4,r=0,w=0,over=false,showT=null;const log=[],t0=Date.now();
+ app.innerHTML=`<div class="bar"><b>${m.name}</b><span class="hint" id="st"></span><span class="timer" id="t"></span><button class="btn" id="done">Abgeben</button></div>${remindHtml(m)}<div class="q" id="box"></div>`;
+ const box=document.getElementById("box"),st=document.getElementById("st");
+ const round=()=>{if(over||!box.isConnected)return;st.textContent=`${k} Symbole · ${r-w} Pkt`;const g=genMemo(k);let left=Math.max(5,k+2);
+  box.onclick=null;box.innerHTML=`<p><b>Merk dir, welches Symbol wo steht.</b> <span class="hint" id="left">noch ${left} s</span></p>${mgrid(g.cells,{show:1})}<p><button class="btn ghost" id="ready">Ich hab’s – zu den Fragen</button></p>`;
+  const go=()=>{clearInterval(showT);ask(g,0,true)};document.getElementById("ready").onclick=go;
+  showT=setInterval(()=>{if(over||!box.isConnected){clearInterval(showT);return}left--;if(left<=0)go();else document.getElementById("left").textContent=`noch ${left} s`},1000)};
+ const ask=(g,qi,allOk)=>{if(over||!box.isConnected)return;const Q=memoQ(g,pick(k>=5?["which","pos","miss"]:["which","pos"]));let done=false;
+  box.innerHTML=`<p class="hint">Frage ${qi+1} von 2</p><p><b>${Q.q}</b>${Q.t==="pos"?` <span class="msym">${symSvg(Q.sym,40)}</span>`:""}</p>${mgrid(g.cells,{mark:Q.mark})}${Q.o?`<div class="symopts">${Q.o.map(x=>`<button data-s="${x}">${symSvg(x,40)}</button>`).join("")}</div>`:""}`;
+  box.onclick=e=>{if(done||over)return;const b=e.target.closest(Q.t==="pos"?"[data-c]":"[data-s]");if(!b)return;
+   const given=+(Q.t==="pos"?b.dataset.c:b.dataset.s),ok=given===Q.ans;done=true;if(ok)r++;else{w++;log.push({g,Q,given})}
+   if(!settings.exam){if(ok)b.classList.add("right");else{box.querySelector(".mgrid").outerHTML=mgrid(g.cells,{show:1,mark:Q.mark,right:Q.t==="pos"?Q.ans:null,wrong:Q.t==="pos"?given:null});if(Q.o){b.classList.add("wrong");box.querySelector(`[data-s="${Q.ans}"]`).classList.add("right")}}}
+   st.textContent=`${k} Symbole · ${r-w} Pkt`;
+   setTimeout(()=>{if(over)return;if(qi===0)ask(g,1,allOk&&ok);else{k=allOk&&ok?Math.min(9,k+1):Math.max(3,k-1);hi=Math.max(hi,k);round()}},settings.exam?150:ok?450:1600)}};
+ const fin=()=>{if(over)return;over=true;clearInterval(showT);const score=r-w,n=r+w,pct=Math.max(0,Math.round(score/Math.max(n,1)*100)),sec=Math.round((Date.now()-t0)/1000);
+  result(m,pct,`<div class="big">${score} Punkt${Math.abs(score)===1?"":"e"}</div><p>${r} richtig · ${w} falsch · höchste Stufe: ${hi} Symbole</p><p class="hint">Übungswertung: richtig +1, falsch −1. Beide Fragen einer Runde richtig → ein Symbol mehr.</p>`,
+   log.length?`<h2>Fehler</h2>${log.map(({g,Q,given})=>`<div class="q rev no"><div>${Q.q}${Q.t==="pos"?` ${symSvg(Q.sym,24)}`:""}</div>${mgrid(g.cells,{show:1,sm:1,mark:Q.mark,right:Q.t==="pos"?Q.ans:null,wrong:Q.t==="pos"?given:null})}<div class="hint">Deine Antwort: <b>${Q.t==="pos"?"ein anderes Feld":MNAME[given]}</b> · ${Q.sol}</div></div>`).join("")}`:"",{score,n,sec,r,w,base:n})};
+ document.getElementById("done").onclick=fin;startTimer(m.min,document.getElementById("t"),fin);round()}
+
+/* ---------- Notizen ---------- */
+function notesBox(nk){const d=DAY1[nk],mine=NOTES[nk]||[];
+ return`<div class="mynotes"><h3>📝 Deine Notizen</h3>${d?`<p class="hint" style="margin:0 0 4px">Tag 1, offizielle PDF-Beispiele: <b>${d.r}</b> in ${d.t}</p>`:""}${mine.length?`<ul>${mine.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}<ul id="own"></ul>${HINTS[nk]?`<p class="note2"><b>Ergänzung:</b> ${HINTS[nk]}</p>`:""}<textarea id="nt" placeholder="Neue Notiz zu diesem Test …"></textarea><button class="btn ghost" id="ntsave" style="margin-top:6px">Notiz speichern</button></div>`}
+function bindNotes(nk){const ul=document.getElementById("own");if(!ul)return;
+ const draw=()=>{ul.innerHTML=(notesStore[nk]||[]).map((n,i)=>`<li>${esc(n)} <button class="del" data-i="${i}" title="Notiz löschen">✕</button></li>`).join("")};draw();
+ ul.onclick=e=>{const b=e.target.closest(".del");if(b){notesStore[nk].splice(+b.dataset.i,1);saveNotes();draw()}};
+ document.getElementById("ntsave").onclick=()=>{const t=document.getElementById("nt"),v=t.value.trim();if(!v)return;(notesStore[nk]=notesStore[nk]||[]).push(v);saveNotes();t.value="";draw()}}
+
 /* ---------- Einleitung & Übersicht ---------- */
-function intro(m){stopAll();
+function intro(m){stopAll();const nk=m.noteKey||m.id,isP=m.type==="parts",np=isP?(m.only||ANG_ORDER).length:0;
+ const lbl=()=>isP?`${np>1?np+" Abschnitte × ":""}${angMin()} Min`:`${m.min} Min`;
  app.innerHTML=`<p><button class="btn ghost" id="back">‹ Übersicht</button>${sim?` <span class="hint">Simulation: noch ${sim.length} Test${sim.length===1?"":"s"} danach</span>`:""}</p><div class="q"><h2 style="margin-top:0">${m.name}</h2>
+ ${notesBox(nk)}
  <h3>Im echten Test</h3><p>${m.real}</p>${m.how?`<h3>Bedienung hier</h3><p>${m.how}</p>`:""}
- ${m.tips?`<h3>Tipps aus den offiziellen Lösungen</h3><ul>${m.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<div id="ex"></div>
- <p style="margin-top:18px"><button class="btn" id="go">Test starten (${m.min} Min)</button></p><p class="hint">Wie bei Aon: Einleitung und Beispiel ohne Zeit – die Uhr läuft erst ab „Test starten“. Ein gestarteter Test lässt sich nicht pausieren.</p></div>`;
+ ${m.tips?`<h3>${m.tipsTitle||"Tipps aus den offiziellen Lösungen"}</h3><ul>${m.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
+ ${m.cheat?`<details${m.id==="einh"?" open":""}><summary>Spickzettel Einheiten</summary>${CHEAT}</details>`:""}
+ <div id="ex"></div>
+ ${isP?`<p style="margin-top:14px"><b>Zeit pro Abschnitt:</b> ${[5,4,3].map(v=>`<label style="margin-right:12px"><input type="radio" name="amin" value="${v}" ${angMin()===v?"checked":""}> ${v} Min</label>`).join("")}<br><span class="hint">Im echten Test 3–5 Minuten pro Abschnitt. Starte mit 5, dann 4, zum Schluss 3.</span></p>`:""}
+ ${m.id==="ang"?`<p>Nur einen Abschnitt üben: ${ANG_ORDER.map((t,i)=>`<button class="chip" data-sec="${i}">${t}</button>`).join("")}</p>`:""}
+ <p style="margin-top:18px"><button class="btn" id="go">Test starten (${lbl()})</button></p><p class="hint">Wie bei Aon: Einleitung und Beispiel ohne Zeit – die Uhr läuft erst ab „Test starten“. Ein gestarteter Test lässt sich nicht pausieren.</p></div>`;
  if(m.item){const it=m.item(m.byIndex?0:1);document.getElementById("ex").innerHTML=`<h3>Beispiel</h3>${staticItem(it,false)}<details><summary>Lösung anzeigen</summary><p>${it.sol}</p></details>`}
- document.getElementById("back").onclick=home;document.getElementById("go").onclick=()=>run(m);scrollTo(0,0)}
+ document.getElementById("back").onclick=home;document.getElementById("go").onclick=()=>run(m);
+ app.querySelectorAll('input[name="amin"]').forEach(x=>x.onchange=()=>{settings.angMin=+x.value;saveSet();document.getElementById("go").textContent=`Test starten (${lbl()})`});
+ app.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>run(MODULES.find(y=>y.id==="ang-"+b.dataset.sec)));
+ bindNotes(nk);scrollTo(0,0)}
+const simMin=()=>MODULES.filter(m=>m.grp===1).reduce((s,m)=>s+(m.type==="parts"?4*angMin():m.min),0);
+const planCount=()=>{const all=PLAN.flatMap(p=>p.s);return`Dein Lernplan (4 Tage) – ${all.filter(s=>isDone(s[0])).length} von ${all.length} erledigt`};
+const lastRun=ids=>{const e=JSON.parse(localStorage.getItem("fa-log")||"[]").filter(x=>ids.includes(x.id)).pop();return e?`<br><span class="hint">Letzter Lauf in diesem Browser (${esc(e.name)}): ${e.pct} %${e.sec!=null?" in "+fmtT(e.sec):""}</span>`:""};
+function focusPanel(){const go=(id,l)=>`<button class="chip" data-go="${id}">${l}</button>`;
+ const lg=JSON.parse(localStorage.getItem("fa-log")||"[]").slice(-12).reverse();
+ const step=([k,t,txt,ids])=>{const L=LOCKED.has(k),dn=isDone(k);return`<label class="${dn?"done":""}${L?" locked":""}"><input type="checkbox" data-plan="${k}" ${dn?"checked":""} ${L?"disabled":""}> <span class="txt">${t?`<b>${t}</b> – `:""}${txt}</span>${L?` <span class="lk">✓ erledigt</span>`:""} ${(ids||[]).map(([id,l])=>go(id,l)).join("")}</label>`};
+ const day=p=>{const n=p.s.filter(x=>isDone(x[0])).length,all=n===p.s.length;return p.past||all?`<details class="dayd"><summary>${p.d} – ${all?"erledigt ✓":n+" von "+p.s.length+" erledigt"}</summary>${p.s.map(step).join("")}</details>`:`<h3>${p.d}</h3>${p.s.map(step).join("")}`};
+ return`<div class="focusbox"><h2>🎯 Präsenztest Mi 16.12., 16 Uhr – dein Fokus</h2>
+ <p class="remind" style="margin-top:0">Laut deiner Notiz kommen dran: Symbole merken (Kurzzeitgedächtnis) · Datentabelle (18 Aufgaben in 6 Min) · Textverständnis (wahr / falsch / unbestimmt) · Logikaufgaben. <b>Keine Hilfsmittel, kein Taschenrechner.</b> Maßstab 80 % richtig – <b>dein Ziel: 90 %</b>.</p>
+ <ol class="prio">
+ <li><b>Datentabelle</b> – 18 Aufgaben in 6 Min, also 20 s pro Aufgabe, im Kopf gerechnet. Numerisch war richtig (4 von 4), das Tempo ist dein Fokus.${lastRun(["num-t","num"])}<br>${go("num-t","Datentabelle 18 in 6 Min")}${go("num","Numerisch komplett")}</li>
+ <li><b>Logikaufgaben</b> (Gitter, Code-Test, Induktiv) – auf Tempo trainieren. Die erste Aufgabe geht bei dir öfter schief: Lies sie besonders genau.<br>${go("gitter","Gitter")}${go("code","Code-Test")}${go("ind","Induktiv")}</li>
+ <li><b>Symbole merken</b> – neu. Das genaue Format im Test kenne ich nicht; das Training übt Symbole und ihre Positionen.${lastRun(["memo"])}<br>${go("memo","Symbole merken")}</li>
+ <li><b>Textverständnis</b> – „nicht“ beachten, nichts dazudenken (Verbal 4 von 5, Instruktionen 2 von 3).<br>${go("verbal","Verbal")}${go("instr","Instruktionen")}</li>
+ <li><b>Rechnen ohne Taschenrechner</b> – steht nicht in deiner Notiz. Falls es doch drankommt: Einheiten und Prozent im Kopf.<br>${go("einh","Einheiten-Drill")}${go("ang","Angewandtes Rechnen")}${go("rechen","Rechenfähigkeit")}</li></ol>
+ <details><summary>Spickzettel Einheiten</summary>${CHEAT}</details>
+ <details class="plan" open><summary id="plansum">${planCount()}</summary>${PLAN.map(day).join("")}</details>
+ <details><summary>Deine letzten Ergebnisse auf dieser Seite (${lg.length})</summary>${lg.length?`<table class="log"><tr><th>Wann</th><th>Test</th><th>Ergebnis</th><th>Zeit</th></tr>${lg.map(e=>`<tr><td>${new Date(e.t).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(e.name)}</td><td>${e.pct} %${e.n?` (${e.score} Pkt. / ${e.n})`:""}</td><td>${e.sec!=null?fmtT(e.sec):"–"}</td></tr>`).join("")}</table>`:`<p class="hint">Noch keine Ergebnisse – sie erscheinen hier nach jedem Test.</p>`}</details></div>`}
 function home(){stopAll();sim=null;
- const card=m=>`<button class="mod" data-id="${m.id}"><b>${m.name}</b><small>${m.min} Min</small>${best[m.id]!=null?`<div class="best">Bestwert: ${best[m.id]} %</div>`:""}</button>`;
+ const card=m=>{const d=DAY1[m.id],foc=d&&d.prio,st=d&&d.strong;
+  return`<button class="mod${foc||m.grp===0?" focus":st?" strong":""}" data-id="${m.id}">${foc?`<span class="badge">Fokus ${d.prio}</span>`:st?`<span class="badge ok">Tempo-Check erledigt</span>`:m.grp===0?`<span class="badge">Fokus-Training</span>`:""}<b>${m.name}</b><small>${m.type==="parts"?(m.only?"":"4 × ")+angMin()+" Min":m.min+" Min"}</small>${d?`<span class="day1">Tag 1 (PDF): ${d.r} · ${d.t}</span>`:""}${best[m.id]!=null?`<div class="best">Bestwert: ${best[m.id]} %</div>`:""}</button>`};
  const grp=g=>MODULES.filter(m=>m.grp===g).map(card).join("");
  app.innerHTML=`<h1>Einstellungstest Finanzamt – Übung</h1>
  <p class="sub">Nachgebaut nach den offiziellen Aon-Übungsaufgaben (aon.com → Talent Assessment → Vorbereitung). Alle Aufgaben sind selbst erstellt und bei den meisten Tests jedes Mal neu. Übungswertung: richtig +1, falsch −1, ausgelassen 0 (laut Aon-Seite kosten falsche Antworten im echten Test Punkte). Bei den Aussagen-Tests heißt das: lieber auslassen als blind raten.</p>
+ ${focusPanel()}
  <div class="settings"><label><input type="checkbox" id="exam" ${settings.exam?"checked":""}> Prüfungsmodus: kein Feedback während des Tests (wie im echten Test) – Lösungen gibt es am Ende</label></div>
- <p><button class="btn" id="simb">▶ Komplette Simulation: alle 8 offiziellen Formate nacheinander (~68 Min)</button></p>
+ <p><button class="btn" id="simb">▶ Komplette Simulation: alle 8 offiziellen Formate nacheinander (~${simMin()} Min)</button></p>
+ <h2>Fokus-Training</h2><p class="hint">Gezielt für den Präsenztest am Mi 16.12. – „Symbole merken“ und „Datentabelle“ sind neu.</p><div class="grid">${grp(0)}</div>
  <h2>Offizielle Formate (mit Aon-Übungs-PDF)</h2><div class="grid">${grp(1)}</div>
  <h2>Weitere Tests von der Aon-Seite (ohne Übungs-PDF)</h2><div class="grid">${grp(2)}</div>
  <h2>Extra-Training</h2><p class="hint">Kein Aon-Format, nur zum Aufwärmen.</p><div class="grid">${grp(3)}</div>`;
- document.getElementById("exam").onchange=e=>{settings.exam=e.target.checked;localStorage.setItem("fa-set",JSON.stringify(settings))};
- document.getElementById("simb").onclick=()=>{const ids=MODULES.filter(m=>m.grp===1).map(m=>m.id);sim=ids.slice(1);intro(MODULES.find(m=>m.id===ids[0]))};
- app.querySelectorAll(".mod").forEach(b=>b.onclick=()=>intro(MODULES.find(m=>m.id===b.dataset.id)));scrollTo(0,0)}
+ document.getElementById("exam").onchange=e=>{settings.exam=e.target.checked;saveSet()};
+ const startSim=()=>{const ids=MODULES.filter(m=>m.grp===1).map(m=>m.id);sim=ids.slice(1);intro(MODULES.find(m=>m.id===ids[0]))};
+ document.getElementById("simb").onclick=startSim;
+ app.querySelectorAll(".mod").forEach(b=>b.onclick=()=>intro(MODULES.find(m=>m.id===b.dataset.id)));
+ app.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.go;if(id==="sim")startSim();else intro(MODULES.find(m=>m.id===id))});
+ app.querySelectorAll("[data-plan]").forEach(c=>c.onchange=()=>{planStore[c.dataset.plan]=c.checked;savePlan();c.parentElement.classList.toggle("done",c.checked);document.getElementById("plansum").textContent=planCount()});
+ scrollTo(0,0)}
 
 /* Selbsttest der Lösungsschlüssel (Konsole: selfTest()) */
 function rcSolsCount(it){let c=0;const a=Array(it.n).fill(1);for(;;){if(it.check(a))c++;let i=0;while(i<it.n&&a[i]===9){a[i]=1;i++}if(i===it.n)return c;a[i]++}}
 window.selfTest=()=>{const out={};const cnt=(k,ok)=>{out[k]=out[k]||{ok:0,bad:0};out[k][ok?"ok":"bad"]++};
+ const okOpts=x=>x.o.length===4&&new Set(x.o).size===4&&x.a>=0&&!/NaN|Infinity|undefined/.test(x.o.join())&&!/^0 /.test(x.o[x.a]);
  for(let lv=1;lv<=6;lv++)for(let k=0;k<40;k++){const it=genRechenItem(lv);const brute=rcSolsCount(it);cnt("rechen",it.sols.length>0&&it.sols.length===brute&&it.sols.every(s=>it.check(s))&&!it.check(Array(it.n).fill(it.sols[0][0])))}
  for(let lv=1;lv<=6;lv++)for(let k=0;k<60;k++){const c=genCodeItem(lv);cnt("code",c.o.length===3&&c.verify())}
  for(let lv=1;lv<=6;lv++)for(let k=0;k<25;k++)cnt("gitter",genGridItem(lv).verify());
  for(let i=0;i<20;i++)for(let k=0;k<30;k++){const it=genIndItem(i);cnt("ind",it.o.length===9&&it.verify())}
- for(let k=0;k<30;k++){const{items}=setupAng();items.forEach(x=>cnt("ang",x.o.length===4&&new Set(x.o).size===4&&x.a>=0))}
+ for(let k=0;k<30;k++){const{parts}=setupAng();cnt("angParts",parts.length===4&&parts.every(p=>p.items.length===8));parts.forEach(p=>p.items.forEach(x=>cnt("ang",okOpts(x))))}
+ for(let lv=1;lv<=6;lv++)for(let k=0;k<100;k++)cnt("einh",okOpts(genEinhItem(lv)));
  for(let k=0;k<30;k++){const{items,sheets}=setupNum();cnt("num",items.length===37&&items.every(x=>x.a>=0&&x.a<=2&&sheets[x.sheet]))}
+ {const mt=MODULES.find(x=>x.id==="num-t");for(let k=0;k<20;k++){const{items,sheets}=mt.setup();cnt("numT",items.length===18&&items.every(x=>x.a>=0&&x.a<=2&&sheets[x.sheet]))}}
+ for(let kk=3;kk<=9;kk++)for(let j=0;j<40;j++){const g=genMemo(kk);["miss","which","pos","miss","pos"].forEach(t=>{const Q=memoQ(g,t);let ok;if(t==="pos")ok=g.cells[Q.ans]===Q.sym;else if(t==="which")ok=g.cells[Q.mark]===Q.ans&&Q.o.length===4&&new Set(Q.o).size===4&&Q.o.includes(Q.ans);else ok=!g.syms.includes(Q.ans)&&Q.o.length===4&&new Set(Q.o).size===4&&Q.o.filter(x=>g.syms.includes(x)).length===3;cnt("memo",ok&&g.cells.filter(c=>c!=null).length===kk)})}
  cnt("verbal",VI.every(x=>VS[x.sheet]&&x.a>=0&&x.a<=2));cnt("instr",II.every(x=>IS[x.sheet]&&(x.a===0||x.a===1)));
  return out};
 home();
+
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
