@@ -101,7 +101,7 @@
 	}
 	</script>
 
-	<link rel="stylesheet" href="/css/main.css?v=20261211m">
+	<link rel="stylesheet" href="/css/main.css?v=20261215a">
 </head>
 
 <body>
@@ -504,14 +504,14 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 		<div id="sechs-jahre" class="in-trust" style="margin-top:3em" aria-labelledby="years-title">
 			<div class="wrap">
 				<style>
-#sechs-jahre{--fx:var(--fox,#FF6B35);--fx2:#FF8A5C;--ink:var(--paper,#17131A);--brd:var(--night,#0F0C11);--tl:#2a2230;--tl2:#211b24;--ln:#3b3140;--mt:#b9a9b2;--hand:"Aydan Hand","Segoe Print","Bradley Hand",cursive;--wob:16px 26px 14px 30px/30px 14px 26px 16px}
+#sechs-jahre{--fx:var(--fox,#FF6B35);--fx2:var(--accent,#FF8A5C);--sjbg:var(--card,#FBF7F3);--brd:#0F0C11;--tl:#2a2230;--tl2:#211b24;--ln:var(--line,#3b3140);--mt:var(--ink-soft,#b9a9b2);--hand:"Aydan Hand","Segoe Print","Bradley Hand",cursive;--wob:16px 26px 14px 30px/30px 14px 26px 16px}
 #sechs-jahre .sj-head{text-align:center;margin-bottom:clamp(1.25rem,3vw,2rem)}
 #sechs-jahre .yh{margin:.2em 0 0;font-weight:700;letter-spacing:-.022em;line-height:1.05;font-size:clamp(2.2rem,5.5vw,3.6rem)}
 #sechs-jahre .yh span{display:inline}
 #sechs-jahre .yh .to{display:inline-block;font-family:var(--hand);font-weight:400;letter-spacing:0;color:var(--fx2);font-size:.8em;margin:0 .2em;transform:rotate(-6deg) translateY(-.05em)}
 #sechs-jahre .yh-lead{margin:.8rem auto 0;max-width:44ch}
 /* departure board */
-#sechs-jahre .live-counters{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,2vw,1.25rem);background:var(--brd);border:1px solid var(--ln);border-radius:var(--radius,18px);padding:clamp(.5rem,1.5vw,.9rem);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);margin:0 0 clamp(2.25rem,5vw,3.5rem)}
+#sechs-jahre .live-counters{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(.5rem,2vw,1.25rem);background:var(--brd);color:#F2EAE4;--mt:#b9a9b2;border:1px solid #2c2733;border-radius:var(--radius,18px);padding:clamp(.5rem,1.5vw,.9rem);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);margin:0 0 clamp(2.25rem,5vw,3.5rem)}
 #sechs-jahre .live-counters::before,#sechs-jahre .live-counters::after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#2c2733;box-shadow:inset 0 1px 2px #000}
 #sechs-jahre .live-counters::before{left:10px}#sechs-jahre .live-counters::after{right:10px}
 #sechs-jahre .lc-link{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:.75rem .5rem;border-radius:12px;color:inherit;text-decoration:none;height:100%}
@@ -545,31 +545,32 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 #sechs-jahre .sj-line{list-style:none;margin:0 0 clamp(2rem,5vw,3rem);padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
 #sechs-jahre .sj-line::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--fx) 0 76%,transparent 76%),repeating-linear-gradient(90deg,var(--fx) 0 10px,transparent 10px 18px)}
 #sechs-jahre .sj-stop{position:relative;padding:2.8rem 1rem 0 0}
-#sechs-jahre .sj-stop::before{content:"";position:absolute;top:6px;left:0;width:24px;height:24px;border-radius:50%;background:var(--ink);border:5px solid var(--fx);box-sizing:border-box}
+#sechs-jahre .sj-stop::before{content:"";position:absolute;top:6px;left:0;width:24px;height:24px;border-radius:50%;background:var(--sjbg);border:5px solid var(--fx);box-sizing:border-box}
 #sechs-jahre .sj-stop.now::before{background:var(--fx);box-shadow:0 0 0 6px rgba(255,107,53,.25),0 0 24px var(--fx);animation:sjpulse 2.4s ease-in-out infinite}
 #sechs-jahre .sj-stop.future::before{border:3px dashed var(--fx2)}
 @keyframes sjpulse{50%{box-shadow:0 0 0 12px rgba(255,107,53,0),0 0 24px var(--fx)}}
 #sechs-jahre .sj-stop .num{display:block;font-weight:700;font-size:1.6rem;letter-spacing:-.02em;line-height:1;color:var(--fx2)}
 #sechs-jahre .sj-stop h4{margin:.35rem 0 .5rem;font-size:1.05rem;font-weight:700}
 #sechs-jahre .sj-stop p{margin:0;font-size:.95rem}
-#sechs-jahre .sj-stop.future .num{font-family:var(--hand);font-weight:400;font-size:1.7rem;color:var(--fx)}
+#sechs-jahre .sj-stop.future .num{font-family:var(--hand);font-weight:400;font-size:1.7rem;color:var(--fx2)}
 /* ticket */
-#sechs-jahre .sj-ticket{display:grid;grid-template-columns:1.3fr 1fr;border-radius:var(--radius,18px);overflow:hidden;background:var(--tl2);border:1px solid var(--ln);text-align:left}
+#sechs-jahre .sj-ticket{display:grid;grid-template-columns:1.3fr 1fr;border-radius:var(--radius,18px);overflow:hidden;background:var(--paper,#17131A);border:1px solid var(--ln);text-align:left}
 #sechs-jahre .sj-ticket>div{padding:clamp(1.1rem,2.5vw,1.6rem)}
 #sechs-jahre .sj-why{display:grid;gap:1rem;align-content:start}
 #sechs-jahre .sj-why h4{margin:0 0 .3rem;font-size:1.3rem;font-weight:700;letter-spacing:-.012em}
 #sechs-jahre .sj-why p{margin:0;max-width:50ch;line-height:1.55}
-#sechs-jahre .sj-why strong{color:#fff}
+#sechs-jahre .sj-why strong{color:var(--ink)}
 #sechs-jahre .sj-goal{position:relative;background:var(--fx);color:#1a0f0a;border-left:2px dashed rgba(26,15,10,.35)}
-#sechs-jahre .sj-goal::before,#sechs-jahre .sj-goal::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+#sechs-jahre .sj-goal::before,#sechs-jahre .sj-goal::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--sjbg)}
 #sechs-jahre .sj-goal::before{top:-13px}#sechs-jahre .sj-goal::after{bottom:-13px}
-#sechs-jahre .sj-goal small{display:block;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+#sechs-jahre .sj-goal small{display:block;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
 #sechs-jahre .sj-goal .big{display:block;font-weight:700;font-size:clamp(2.6rem,5vw,3.6rem);letter-spacing:-.04em;line-height:.9;margin:.15rem 0 .5rem}
 #sechs-jahre .sj-goal p{margin:0 0 .8rem;font-size:1.05rem;font-weight:600;line-height:1.35;color:#1a0f0a}
 #sechs-jahre .sj-goal ul{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
 #sechs-jahre .sj-goal li{border:2px solid #1a0f0a;border-radius:var(--wob);padding:.2rem .8rem;font-weight:600;font-size:.9rem}
 @media(max-width:860px){
- #sechs-jahre .live-counters{grid-template-columns:1fr}
+ #sechs-jahre .live-counters{padding:.4rem}
+ #sechs-jahre .live-counters::before,#sechs-jahre .live-counters::after{display:none}
  #sechs-jahre .sj-line{grid-template-columns:1fr;padding-left:.25rem}
  #sechs-jahre .sj-line::before{left:12px;right:auto;top:0;bottom:0;width:6px;height:auto;background:linear-gradient(var(--fx) 0 80%,transparent 80%),repeating-linear-gradient(var(--fx) 0 10px,transparent 10px 18px)}
  #sechs-jahre .sj-stop{padding:0 0 1.4rem 3rem}
@@ -579,8 +580,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
  #sechs-jahre .sj-goal::before{top:-13px;left:-13px}
  #sechs-jahre .sj-goal::after{top:-13px;bottom:auto;left:auto;right:-13px}
 }
-#sechs-jahre .sj-cta .btn--ghost{background:transparent!important;color:#F2EAE4!important;border:2px solid #F2EAE4!important;box-shadow:none!important}
-#sechs-jahre .sj-cta .btn--ghost:hover{background:#F2EAE4!important;color:#0F0C11!important}
+@media(max-width:600px){#sechs-jahre .sj-cta{flex-direction:column;align-items:stretch}#sechs-jahre .sj-cta .btn{width:100%;text-align:center}#sechs-jahre .sj-cta .btn--fox{order:-1}}
 @media(prefers-reduced-motion:reduce){#sechs-jahre .sj-stop.now::before{animation:none}}
 				</style>
 
