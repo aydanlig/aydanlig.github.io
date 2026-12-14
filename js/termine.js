@@ -33,7 +33,6 @@ window.TERMINE = [
 	{ date: "2026-12-05", time: "10–16 Uhr", time_en: "10 am – 4 pm", kind: "markt", title: "Live-Porträts beim Weihnachts-Kunstmarkt der Buchkantine", title_en: "Live portraits at the Buchkantine Christmas art market", place: "Buchkantine (Terrasse)", links: [["Instagram", "https://www.instagram.com/p/DfpcWVvDcUb/"]] },
 	{ date: "2026-12-06", time: "14–19 Uhr", time_en: "2–7 pm", kind: "markt", title: "Live-Porträts beim Winterbasar der Regenbogenfabrik", title_en: "Live portraits at the Regenbogenfabrik winter bazaar", place: "Regenbogenfabrik, Lausitzer Str. 21a, Kreuzberg", map: "https://maps.google.com/?q=Regenbogenfabrik+Lausitzer+Stra%C3%9Fe+21a+Berlin" },
 	{ date: "2026-12-08", time: "ab 20 Uhr", time_en: "from 8 pm", kind: "konzert", title: "Antillectual live gezeichnet", title_en: "Drawing Antillectual live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
-	{ date: "2026-12-11", time: "ab 20:30 Uhr", time_en: "from 8:30 pm", kind: "konzert", title: "Funkverband live gezeichnet", title_en: "Drawing Funkverband live", place: "Junction Bar, Gneisenaustr. 18, Kreuzberg", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Junction+Bar+Gneisenaustra%C3%9Fe+18+Berlin" },
 	{ date: "2026-12-12", time: "12–20 Uhr", time_en: "12–8 pm", kind: "markt", title: "Live-Porträts beim Weihnachtsrodeo Designmarkt", title_en: "Live portraits at the Weihnachtsrodeo design market", place: "Colosseum Berlin, Schönhauser Allee 123 · Saal 9", links: [["Instagram", "https://www.instagram.com/weihnachtsrodeo/"]], map: "https://maps.google.com/?q=Colosseum+Sch%C3%B6nhauser+Allee+123+Berlin" },
 	{ date: "2026-12-13", time: "ca. 13–18 Uhr", time_en: "approx. 1–6 pm", kind: "markt", title: "Live-Porträts beim Gütermarkt – Winterweihnachtsedition", title_en: "Live portraits at the Gütermarkt winter Christmas edition", place: "ZK/U, Siemensstr. 27, Moabit", map: "https://maps.google.com/?q=ZK%2FU+Siemensstra%C3%9Fe+27+Berlin" },
 	{ date: "2026-12-20", time: "12–19 Uhr", time_en: "12–7 pm", kind: "markt", title: "Live-Porträts auf dem Advents-Ökomarkt", title_en: "Live portraits at the Advent organic market", place: "Kollwitzplatz, Prenzlauer Berg", map: "https://maps.google.com/?q=%C3%96komarkt+Kollwitzplatz+Berlin" },
@@ -46,18 +45,20 @@ window.TERMINE = [
 	{ date: "2026-11-02", time: "ab 19 Uhr", time_en: "from 7 pm", kind: "konzert", title: "Robber Robber & studio20 live gezeichnet", title_en: "Drawing Robber Robber & studio20 live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2026-11-22", time: "12–20 Uhr", time_en: "12–8 pm", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
 	{ date: "2026-12-10", kind: "konzert", title: "Hey Erection live gezeichnet", title_en: "Drawing Hey Erection live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
-	{ date: "2026-12-15", time: "14–17 Uhr", time_en: "2–5 pm", kind: "event", title: "Live-Porträts bei Herrlich Männergeschenke", title_en: "Live portraits at Herrlich Männergeschenke", place: "Herrlich, Bergmannstr. 2, Kreuzberg", map: "https://maps.google.com/?q=Bergmannstra%C3%9Fe+2+10961+Berlin" },
 	/* --- added 03.12.2026: confirmed dates that were missing --- */
 	{ date: "2026-12-04", time: "ab 14 Uhr", time_en: "from 2 pm", kind: "event", title: "Live-Porträts im Café Mokka Milch", title_en: "Live portraits at Café Mokka Milch", place: "Mokka Milch, Karl-Marx-Allee 35, Friedrichshain", map: "https://maps.google.com/?q=Karl-Marx-Allee+35+Berlin", img: ["band-64"] },
 	{ date: "2026-12-11", time: "14–18:30 Uhr", time_en: "2–6:30 pm", kind: "event", title: "Live-Porträts beim Weihnachtstag im Musicland", title_en: "Live portraits at Musicland's Christmas day", place: "Musicland Spandau, Klosterstr. 12", map: "https://maps.google.com/?q=Klosterstra%C3%9Fe+12+13581+Berlin" },
 	{ date: "2027-01-02", time: "ab 21 Uhr", time_en: "from 9 pm", kind: "konzert", title: "el PolifoNico live gezeichnet", title_en: "Drawing el PolifoNico live", place: "Junction Bar, Gneisenaustr. 18, Kreuzberg", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches" },
 	{ date: "2027-01-09", kind: "konzert", title: "Rat Hole & Not The Ones live gezeichnet", title_en: "Drawing Rat Hole & Not The Ones live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2027-01-16", time: "ab 20 Uhr (Einlass 19 Uhr)", time_en: "from 8 pm (doors 7 pm)", kind: "konzert", title: "Power Müsli of Death & Angelika Express live gezeichnet", title_en: "Drawing Power Müsli of Death & Angelika Express live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", links: [["Bandcamp", "https://pmod.bandcamp.com/"], ["Instagram", "https://www.instagram.com/pmodband/"], ["Tickets", "https://vvk.link/3rvlink"]], map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
+	{ date: "2027-02-09", time: "ab 20 Uhr", time_en: "from 8 pm", kind: "konzert", title: "Johnny Dynamite live gezeichnet", title_en: "Drawing Johnny Dynamite live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
+	{ date: "2027-02-15", kind: "konzert", title: "GLUT live gezeichnet (BURN Tour)", title_en: "Drawing GLUT live (BURN Tour)", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2027-02-17", kind: "konzert", title: "Alien Chicks live gezeichnet", title_en: "Drawing Alien Chicks live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2027-02-22", kind: "konzert", title: "Honig live gezeichnet", title_en: "Drawing Honig live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
+	{ date: "2027-03-01", time: "ab 20 Uhr", time_en: "from 8 pm", kind: "konzert", title: "The Overjoyed live gezeichnet", title_en: "Drawing The Overjoyed live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2026-12-07", time: "ab 19 Uhr", time_en: "from 7 pm", kind: "event", title: "Live-Porträts bei einer Firmen-Weihnachtsfeier", title_en: "Live portraits at a company Christmas party", place: "Privates Event, Berlin-Mitte", place_en: "Private event, Berlin-Mitte" },
 	/* --- PENDING (applied / asked, not confirmed yet) --- */
-	{ pending: true, date: "2026-12-18", time: "18.–19.12.", time_en: "18–19 Dec", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
+	{ pending: true, date: "2026-12-18", time: "18.–20.12.", time_en: "18–20 Dec", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
 	{ pending: true, date: "2026-12-17", time: "17.–18.12.", time_en: "17–18 Dec", kind: "markt", title: "Live-Porträts bei Weihnachten an der Spree", title_en: "Live portraits at Weihnachten an der Spree", place: "Weihnachten an der Spree, Berlin" },
 	{ pending: true, date: "2026-12-19", kind: "markt", title: "Live-Porträts beim Berliner Kunstmarkt", title_en: "Live portraits at the Berliner Kunstmarkt", place: "Berliner Kunstmarkt an der Museumsinsel" },
 	{ pending: true, date: "2027-03-13", time: "9–14 Uhr", time_en: "9 am – 2 pm", kind: "markt", title: "Live-Porträts zum 4. Geburtstag des Wilhelmsmarkts", title_en: "Live portraits at Wilhelmsmarkt's 4th birthday", place: "Wilhelmsmarkt, Berlin" },
@@ -74,15 +75,17 @@ window.TERMINE = [
 	{ pending: true, date: "2027-12-18", time: "18.–19.12., 12–20 Uhr", time_en: "18–19 Dec, 12–8 pm", kind: "markt", title: "Weihnachten in Westend", title_en: "Christmas in Westend", place: "Westend", info: "Live-Porträts", info_en: "live portraits" },
 ];
 
-/* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead. */
+/* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead.
+   MAUER_START: winter break, no Mauerpark Saturdays before this date. */
 (function () {
+	var MAUER_START = "2027-01-02";
 	var booked = {};
 	window.TERMINE.forEach(function (t) { if (!t.cancelled) booked[t.date] = 1; });
 	var d = new Date(); d.setHours(12, 0, 0, 0);
 	d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
 	for (var i = 0; i < 53; i++, d.setDate(d.getDate() + 7)) {
 		var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-		if (booked[iso]) continue;
+		if (iso < MAUER_START || booked[iso]) continue;
 		window.TERMINE.push({ mauer: true, date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
 	}
 	window.TERMINE.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -91,7 +94,7 @@ window.TERMINE = [
 /* TODAY POPUP – small shiny card in the bottom corner when a date above is today (Berlin time). Never blocks the page; × hides it for this visit. */
 (function () {
 	var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
-	var hits = window.TERMINE.filter(function (t) { return t.date === today; });
+	var hits = window.TERMINE.filter(function (t) { return t.date === today && !t.cancelled && !t.pending; });
 	if (!hits.length) return;
 	try { if (sessionStorage.getItem("todayBannerHidden") === today) return; } catch (e) {}
 	var en = (document.documentElement.lang || "").indexOf("en") === 0;
