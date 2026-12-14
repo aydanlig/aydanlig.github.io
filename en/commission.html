@@ -12,7 +12,7 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/termine.js?v=20261214" defer></script>
-	<script src="/js/nav.js?v=20261211b" defer></script>
+	<script src="/js/nav.js?v=20261214a" defer></script>
 	<script src="/js/ears.js" defer></script>
 	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
@@ -56,7 +56,7 @@
 	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
 	<div class="live-bar">
 		<div class="wrap">
-			<a href="/en/event-calendar/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sat 2–10 pm Mauerpark · Thu Kollwitzplatz market · Christmas markets &amp; gigs</span><span class="live-bar-more">Event calendar →</span></a>
+			<a href="/en/event-calendar/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sat 2–10 pm Mauerpark · Thu Kollwitzplatz market · gigs &amp; events</span><span class="live-bar-more">Event calendar →</span></a>
 		</div>
 	</div>
 	<header class="site-header">
@@ -98,11 +98,11 @@
 					<span class="eyebrow">Commissioned portraits</span>
 					<h1>Your portrait – hand-painted, with feeling</h1>
 					<p class="lead">
-						Send me a photo, choose your style, and I'll draw from the gut – so that it fits you exactly. For yourself, as a gift
+						Send me a photo, choose your style, and I'll draw by feel – so that it fits you exactly, not a caricature. For yourself, as a gift
 						or as a keepsake of someone special. Rather have it live? For a surcharge I'll also come to you
 						and draw you right there.
 					</p>
-					<p class="hint" data-hide-after="2026-12-24"><strong>Before Christmas?</strong> Now only with express (+€20, ready in 3 days – or you get the €20 back).</p><script>document.querySelectorAll('[data-hide-after]').forEach(function(e){if(Date.now()>new Date(e.getAttribute('data-hide-after')+'T23:59:59').getTime())e.remove()})</script>
+					<p class="hint" data-hide-after="2026-12-24"><strong>Before Christmas?</strong> Now only with express (+€20, ready in 3 days – or you get the €20 back).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>For Valentine's Day (14 Feb):</strong> order as normal until 31 Jan, after that with express (+€20, ready in 3 days) until 9 Feb.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<div class="btn-row">
 						<a class="btn" href="#bestellen">Order now</a>
 					</div>
@@ -183,13 +183,13 @@
 					</article>
 				</div>
 
-				<div class="nego">
+				<div class="nego" id="grossformat">
 					<div class="nego-visual" aria-hidden="true"><span>A1</span><span>A0</span><span>?</span></div>
 					<div class="nego-text">
 						<span class="eyebrow">Large formats &amp; special requests</span>
 						<h3>Bigger, different, something really special? Let's talk.</h3>
 						<p>Bigger than A2 (A3 and A2 you can order directly), a family picture for the living-room wall or an idea that doesn't fit any box – the price is
-							<strong>negotiable</strong>. Tell me about your idea, and together we'll find a way to art that's made to measure for you.</p>
+							<strong>quoted by size</strong>. Tell me about your idea, and together we'll find a way to art that's made to measure for you.</p>
 					</div>
 					<a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com?subject=Request%3A%20large%20format%20%2F%20special%20request">Write me your idea</a>
 				</div>
@@ -200,7 +200,7 @@
 
 				<!-- EXTRAS (add-ons), grouped – change the prices here AND in the form below (and on /commission.html) -->
 				<details class="extras-box">
-					<summary><span class="extras-sum-title">Extras</span><ul class="price-list extras-top"><li><span>Each extra person or pet</span><strong>A5 +€10 · A4 +€25 · A3 +€55 · A2 +€120</strong></li><li><span>Colourful watercolour background</span><strong>+10</strong></li><li><span>Gold ink / gold leaf</span><strong>+30</strong></li><li><span>Hand-built with my grandpa (a carpenter)</span><strong>from +130</strong></li><li><span>Express delivery, ready in 3 days</span><strong>+20</strong></li></ul><span class="extras-tease" aria-hidden="true"><span>Frame simple / premium</span><span>Gift wrapping</span><span>Canvas or framed print</span><span>Image rights for advertising</span><span>Queen · Majesty · Godlike</span></span><span class="extras-pill">See all extras &amp; prices <span>(21)</span></span><span class="extras-pill extras-pill--close">Collapse extras ▴</span></summary>
+					<summary><span class="extras-sum-title">Extras</span><ul class="price-list extras-top"><li><span>Each extra person or pet</span><strong>A5 +€10 · A4 +€25 · A3 +€55 · A2 +€120</strong></li><li><span>Colourful watercolour background</span><strong>+10</strong></li><li><span>Gold ink / gold leaf</span><strong>+30</strong></li><li><span>Hand-built with my grandpa (a carpenter)</span><strong>from +130</strong></li><li><span>Express delivery, ready in 3 days</span><strong>+20</strong></li></ul><span class="extras-tease" aria-hidden="true"><span>Frame simple / premium</span><span>Gift wrapping</span><span>Canvas or framed print</span><span>Image rights for advertising</span><span>Story package &amp; large projects</span></span><span class="extras-pill">See all extras &amp; prices <span>(20)</span></span><span class="extras-pill extras-pill--close">Collapse extras ▴</span></summary>
 					<div class="size-bar" role="group" aria-label="Prices for size"><span>Prices for size:</span><button type="button" data-size="0" aria-pressed="true">A5</button><button type="button" data-size="1" aria-pressed="false">A4</button><button type="button" data-size="2" aria-pressed="false">A3</button><button type="button" data-size="3" aria-pressed="false">A2</button></div>
 					<div class="extras-groups">
 						<div>
@@ -253,11 +253,10 @@
 							</ul>
 						</div>
 						<div class="extras-tiers">
-							<h4>All-round treatment</h4>
+							<h4>Service packages</h4>
 							<ul class="price-list">
-								<li><span>Queen<small>story talk, progress photos, art purchase certificate</small></span><strong>+100</strong></li>
-								<li><span>Majesty<small>+ size picked for your home, grandpa's frame, making-of folder</small></span><strong>+1000</strong></li>
-								<li><span>Godlike<small>+ a studio just for your project, several sessions, all sketches</small></span><strong>+2000</strong></li>
+								<li><span>Story package<small>a short talk about your story, progress photos, certificate of authenticity</small></span><strong>+100</strong></li>
+								<li><span>Large project<small>wall format made to measure, frame by a carpenter, studio sessions, all preliminary sketches</small></span><strong><a href="#grossformat">on request</a></strong></li>
 							</ul>
 						</div>
 					</div>
@@ -430,14 +429,12 @@
 								</div>
 
 								<!-- IMAGE RIGHTS (mostly for businesses) – same prices as the extras list above -->
-								<p class="order-label">All-round treatment</p>
+								<p class="order-label">Service package</p>
 								<div class="order-pills order-tiers">
 									<label><input type="radio" name="Rundum-Behandlung" value="Keine" checked> None</label>
-									<label><input type="radio" name="Rundum-Behandlung" value="Queen (+100 €)" data-extra data-price="100" data-label="Queen treatment" data-tier-info="Queen: I paint your picture tailored to your story, after a short talk. You get progress photos and an art purchase certificate."> Queen +€100 <span class="info" tabindex="0" data-tip="Queen: I paint your picture tailored to your story, after a short talk. You get progress photos and an art purchase certificate.">?</span></label>
-									<label><input type="radio" name="Rundum-Behandlung" value="Majesty (+1000 €)" data-extra data-price="1000" data-label="Majesty treatment" data-tier-info="Majesty: everything from Queen, plus a hand-picked size that fits your home, a frame I build by hand with my grandpa (a carpenter) and a making-of folder with an art purchase certificate."> Majesty +€1000 <span class="info" tabindex="0" data-tip="Majesty: everything from Queen, plus a hand-picked size that fits your home, a frame I build by hand with my grandpa (a carpenter) and a making-of folder with an art purchase certificate.">?</span></label>
-									<label><input type="radio" name="Rundum-Behandlung" value="Godlike (+2000 €)" data-extra data-price="2000" data-label="Godlike treatment" data-tier-info="Godlike: everything from Majesty, plus I rent a studio just for your project, use the best materials, we do several sessions and you get all the preparatory sketches."> Godlike +€2000 <span class="info" tabindex="0" data-tip="Godlike: everything from Majesty, plus I rent a studio just for your project, use the best materials, we do several sessions and you get all the preparatory sketches.">?</span></label>
+									<label><input type="radio" name="Rundum-Behandlung" value="Story-Paket (+100 €)" data-extra data-price="100" data-label="Story package" data-tier-info="Story package: before I paint, we talk briefly about your story so the picture fits it exactly. You get progress photos and a certificate of authenticity."> Story package +€100 <span class="info" tabindex="0" data-tip="Before I paint, we talk briefly about your story so the picture fits it exactly. You get progress photos and a certificate of authenticity.">?</span></label>
 								</div>
-								<p class="tier-info" data-tier-box hidden></p>
+								<p class="tier-info" data-tier-box hidden></p><p class="hint">Bigger, with a carpenter-made frame or over several sessions? <a href="#grossformat">Ask about a large project</a></p>
 
 								<details class="order-q order-rights">
 									<summary class="order-label">Using the picture for advertising or a business? <span class="hint">Just for you or as a gift: do nothing, it is already included.</span></summary>
@@ -794,7 +791,6 @@
 									<li><strong>Saturday:</strong> <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener">Mauerpark, next to the photo booth (Bernauer Str. 53)</a>, 2–10 pm</li>
 									<li><strong>Thursday:</strong> organic market at Kollwitzplatz, approx. 12–7 pm (on selected Thursdays)</li>
 									<li><strong>Sunday:</strong> at a weekly market</li>
-									<li><strong>During Advent:</strong> Christmas markets, e.g. the ZK/U Gütermarkt on 13 Dec</li>
 									<li><strong>Gig nights:</strong> after the show at Schokoladen (Ackerstr. 169)</li>
 									<li><strong>Now and then:</strong> Brandenburg Gate, whenever I feel like it</li>
 									<li><a href="/en/event-calendar/#termine">All upcoming dates →</a></li>
@@ -849,13 +845,6 @@
 				</div>
 
 				<div>
-					<h3>Other services</h3>
-					<p><a href="/umzugsdesign/" hreflang="de">Move design &amp; 3D visualisation (German)</a></p>
-					<p><a href="/en/webdesign/">Web design skills &amp; responsible AI</a></p>
-					<p><a href="/jobs/" hreflang="de">Jobs: join in (German)</a></p>
-				</div>
-
-				<div>
 					<h3>About me</h3>
 					<p><a href="/en/about/">My story</a></p>
 					<p><a href="/projects/index.html">Projects</a></p>
@@ -864,6 +853,7 @@
 					<p><a href="/en/event-calendar/">Event calendar</a></p>
 					<p><a href="/en/referenzen/">References</a></p>
 					<p><a href="/en/faq/">Frequently asked questions (FAQ)</a></p>
+					<p><a href="/jobs/" hreflang="de">Jobs: join in (German)</a></p>
 				</div>
 
 				<div>
@@ -874,7 +864,6 @@
 					<p><a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Leave a review</a></p>
 					<p><a href="https://maps.app.goo.gl/RwXeujmtz1Rrzpx78" target="_blank" rel="noopener">Leave a Google review with a photo</a></p>
 					<p><a href="https://www.google.com/preferences/source?q=smileyfoxyportraits.com" target="_blank" rel="noopener">Pick me as a preferred source on Google</a></p>
-					<p><a href="/labor/ab-test.html">A/B test: which art do you like best?</a></p>
 					<p><a href="/support-free/">More free ways</a></p>
 				</div>
 

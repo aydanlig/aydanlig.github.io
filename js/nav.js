@@ -57,8 +57,8 @@
 		/* phone: the event calendar gets its own sub-links (each part of the page), like the offers group */
 		if (when) {
 			var base = when.getAttribute("href").split("#")[0], prev = when;
-			(EN ? [["Every Saturday · Mauerpark", "#jeden-samstag"], ["Christmas markets & concerts", "#kalender"]]
-			    : [["Jeden Samstag · Mauerpark", "#jeden-samstag"], ["Weihnachtsmärkte & Konzerte", "#kalender"]]).forEach(function (it) {
+			(EN ? [["Every Saturday · Mauerpark", "#jeden-samstag"], ["Concerts & events", "#kalender"]]
+			    : [["Jeden Samstag · Mauerpark", "#jeden-samstag"], ["Konzerte & Events", "#kalender"]]).forEach(function (it) {
 				var s = document.createElement("a");
 				s.href = base + it[1]; s.textContent = it[0];
 				s.className = "nav-when-sub nav-phone-only";
