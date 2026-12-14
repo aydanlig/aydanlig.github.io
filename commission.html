@@ -17,7 +17,7 @@
 	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
-	<script src="/js/forms.js?v=20261201a" defer></script>
+	<script src="/js/forms.js?v=20261215a" defer></script>
 	<script src="/js/commission.js" defer></script>
 	<script src="/js/order.js?v=20261130" defer></script>
 
@@ -104,7 +104,7 @@
 						oder als Erinnerung an einen besonderen Menschen. Lieber live? Gegen Aufpreis komme ich auch zu dir
 						und zeichne dich direkt vor Ort.
 					</p>
-					<p class="hint" data-hide-after="2026-12-24"><strong>Noch vor Weihnachten?</strong> Jetzt nur noch mit Express (+20 €, fertig in 3 Tagen – sonst gibt es die 20 € zurück).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>Zum Valentinstag (14.02.):</strong> bis 31.01. ganz normal bestellen, danach mit Express (+20 €, fertig in 3 Tagen) bis 09.02.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
+					<p class="hint" data-hide-after="2026-12-24"><strong>Noch vor Weihnachten?</strong> Jetzt nur noch mit Express (+20 €, fertig in 3 Tagen – sonst gibt es die 20 € zurück).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>Porträt zum Valentinstag (14.02.)?</strong> Normale Lieferzeit ab 2 Wochen, mit Express (+20 €) ab 3 Tagen.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<div class="btn-row">
 						<a class="btn" href="#bestellen">Jetzt bestellen</a>
 					</div>
@@ -270,13 +270,13 @@
 						<div class="extras-tiers">
 							<h4>Service-Pakete</h4>
 							<ul class="price-list">
-								<li><span>Story-Paket<small>Vorgespräch zu deiner Geschichte, Fortschrittsfotos, Echtheitszertifikat</small></span><strong>+100</strong></li>
-								<li><span>Großprojekt<small>Wandformat nach Maß, Rahmen vom Tischler, Sitzungen im Atelier, alle Vorskizzen</small></span><strong><a href="#grossformat">auf Anfrage</a></strong></li>
+								<li><span>Story-Paket<small>Gespräch zu deiner Geschichte, Fortschrittsfotos, Kunstkauf-Zertifikat</small></span><strong>+100</strong></li>
+								<li><span>Großprojekt<small>Wandformat passend zu deinem Zuhause, handgebauter Holzrahmen, mehrere Sitzungen, alle Vorskizzen</small></span><strong><a href="#grossformat">auf Anfrage</a></strong></li>
 							</ul>
 						</div>
 					</div>
 					<!-- Live at the customer's place: surcharge on purpose not shown (depends on distance etc.) -->
-					<p class="hint extras-live"><strong>Live bei dir?</strong> Zuhause, im Büro oder am Lieblingsort – Aufpreis nach Absprache. <a href="#live-termin" style="white-space: nowrap">Termin anfragen →</a></p>
+					<p class="hint extras-live"><strong>Live bei dir?</strong> Zuhause, im Büro oder am Lieblingsort – Aufpreis je nach Anfahrt, steht vor dem Termin fest. <a href="#live-termin" style="white-space: nowrap">Termin anfragen →</a></p>
 				</details>
 				<details class="terms">
 					<summary>Rabattkarte, Versand &amp; Bedingungen</summary>
@@ -451,7 +451,7 @@
 								<p class="order-label">Service-Paket</p>
 								<div class="order-pills order-tiers">
 									<label><input type="radio" name="Rundum-Behandlung" value="Keine" checked> Keine</label>
-									<label><input type="radio" name="Rundum-Behandlung" value="Story-Paket (+100 €)" data-extra data-price="100" data-label="Story-Paket" data-tier-info="Story-Paket: Vor dem Malen sprechen wir kurz über deine Geschichte, damit das Bild genau dazu passt. Du bekommst Fortschrittsfotos und ein Echtheitszertifikat."> Story-Paket +100 € <span class="info" tabindex="0" data-tip="Vor dem Malen sprechen wir kurz über deine Geschichte, damit das Bild genau dazu passt. Du bekommst Fortschrittsfotos und ein Echtheitszertifikat.">?</span></label>
+									<label><input type="radio" name="Rundum-Behandlung" value="Story-Paket (+100 €)" data-extra data-price="100" data-label="Story-Paket" data-tier-info="Story-Paket: Vor dem Malen sprechen wir kurz über deine Geschichte, damit das Bild genau dazu passt. Du bekommst Fortschrittsfotos und ein Kunstkauf-Zertifikat."> Story-Paket +100 € <span class="info" tabindex="0" data-tip="Vor dem Malen sprechen wir kurz über deine Geschichte, damit das Bild genau dazu passt. Du bekommst Fortschrittsfotos und ein Kunstkauf-Zertifikat.">?</span></label>
 								</div>
 								<p class="tier-info" data-tier-box hidden></p><p class="hint">Größer, mit Tischler-Rahmen oder in mehreren Sitzungen? <a href="#grossformat">Großprojekt anfragen</a></p>
 
@@ -700,7 +700,7 @@
 							<div class="field">
 								<label for="l-place">Wo?</label>
 								<select id="l-place" name="Live-Ort" onchange="var a=document.getElementById('l-home'),on=this.selectedIndex===0;a.hidden=!on;document.getElementById('l-address').required=on">
-									<option>Bei dir (zu Hause, Büro …) – Aufpreis nach Absprache</option>
+									<option>Bei dir (zu Hause, Büro …) – Aufpreis je nach Anfahrt</option>
 									<option>An meinem Stand (z. B. Mauerpark)</option>
 									<option>Anderer Ort – steht in der Nachricht</option>
 								</select>

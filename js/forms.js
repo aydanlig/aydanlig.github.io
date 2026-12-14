@@ -18,6 +18,8 @@
 (function () {
 	// English pages (<html lang="en">, the /en/ folder) get English texts and an English date picker
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
+	// business forms (events page, _next=…?sie=1): the popups speak "Sie"
+	var SIE = !EN && !!document.querySelector('input[name="_next"][value*="sie=1"]');
 
 	function daysFromToday(days) {
 		var d = new Date();
@@ -42,7 +44,7 @@
 			'<div class="wait-spinner" style="width:42px;height:42px;margin:0 auto 16px;border:4px solid #E2D6CE;border-top-color:#FF6B35;border-radius:50%"></div>' +
 			'<strong style="display:block;font-size:1.15rem;margin-bottom:8px">' + (EN ? 'One moment please …' : 'Einen Moment bitte …') + '</strong>' +
 			'<span style="color:#6B5560;line-height:1.5">' + (EN ? 'Your message is being sent. This can take up to 15 seconds – please don’t close the page.'
-				: 'Deine Nachricht wird gesendet. Das kann bis zu 15 Sekunden dauern – bitte schließe die Seite nicht.') + '</span></div>';
+				: SIE ? 'Ihre Nachricht wird gesendet. Das kann bis zu 15 Sekunden dauern – bitte schließen Sie die Seite nicht.' : 'Deine Nachricht wird gesendet. Das kann bis zu 15 Sekunden dauern – bitte schließe die Seite nicht.') + '</span></div>';
 		var style = document.createElement('style');
 		style.textContent = '@keyframes wait-spin{to{transform:rotate(360deg)}}#wait-popup .wait-spinner{animation:wait-spin 0.9s linear infinite}';
 		box.appendChild(style);
@@ -67,7 +69,7 @@
 		box.querySelector('strong').textContent = EN ? 'Form not working?' : 'Formular klappt nicht?';
 		box.querySelector('span').innerHTML = (EN
 			? 'Our form service is sometimes down – just e-mail me instead: '
-			: 'Der Formular-Dienst ist manchmal kurz gestört – schreib mir einfach eine E-Mail: ') + MAIL +
+			: SIE ? 'Der Formular-Dienst ist manchmal kurz gestört – schreiben Sie mir einfach eine E-Mail: ' : 'Der Formular-Dienst ist manchmal kurz gestört – schreib mir einfach eine E-Mail: ') + MAIL +
 			'<button type="button" data-wait-close style="margin-top:14px;display:block;width:100%;padding:10px;border-radius:12px;border:2px solid #1A1615;background:#fff;color:#1A1615;font:inherit;cursor:pointer">' +
 			(EN ? 'Back to the form' : 'Zurück zum Formular') + '</button>';
 		box.querySelector('[data-wait-close]').addEventListener('click', hideWaitPopup);
@@ -108,7 +110,7 @@
 		}
 		function success() {
 			if (next) location.href = next;
-			else { hideWaitPopup(); form.reset(); alert(EN ? 'Thank you – your message has been sent!' : 'Danke – deine Nachricht ist angekommen!'); }
+			else { hideWaitPopup(); form.reset(); alert(EN ? 'Thank you – your message has been sent!' : SIE ? 'Danke – Ihre Nachricht ist angekommen!' : 'Danke – deine Nachricht ist angekommen!'); }
 		}
 		function attempt(n) {
 			if (n === 3) { setTimeout(function () { if (document.getElementById('wait-popup')) showFailPopup(); }, 45000); return HTMLFormElement.prototype.submit.call(form); }

@@ -16,7 +16,7 @@
 	<script src="/js/ears.js" defer></script>
 	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
-	<script src="/js/forms.js?v=20261201a" defer></script>
+	<script src="/js/forms.js?v=20261215a" defer></script>
 	<script src="/js/commission.js" defer></script>
 	<script src="/js/order.js?v=20261130" defer></script>
 
@@ -102,7 +102,7 @@
 						or as a keepsake of someone special. Rather have it live? For a surcharge I'll also come to you
 						and draw you right there.
 					</p>
-					<p class="hint" data-hide-after="2026-12-24"><strong>Before Christmas?</strong> Now only with express (+€20, ready in 3 days – or you get the €20 back).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>For Valentine's Day (14 Feb):</strong> order as normal until 31 Jan, after that with express (+€20, ready in 3 days) until 9 Feb.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
+					<p class="hint" data-hide-after="2026-12-24"><strong>Before Christmas?</strong> Now only with express (+€20, ready in 3 days – or you get the €20 back).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>A portrait for Valentine's Day (14 Feb)?</strong> Normal delivery from 2 weeks, with express (+€20) from 3 days.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<div class="btn-row">
 						<a class="btn" href="#bestellen">Order now</a>
 					</div>
@@ -255,12 +255,12 @@
 						<div class="extras-tiers">
 							<h4>Service packages</h4>
 							<ul class="price-list">
-								<li><span>Story package<small>a short talk about your story, progress photos, certificate of authenticity</small></span><strong>+100</strong></li>
-								<li><span>Large project<small>wall format made to measure, frame by a carpenter, studio sessions, all preliminary sketches</small></span><strong><a href="#grossformat">on request</a></strong></li>
+								<li><span>Story package<small>a talk about your story, progress photos, art purchase certificate</small></span><strong>+100</strong></li>
+								<li><span>Large project<small>wall format to suit your home, hand-built wooden frame, several sessions, all preliminary sketches</small></span><strong><a href="#grossformat">on request</a></strong></li>
 							</ul>
 						</div>
 					</div>
-					<p class="hint extras-live"><strong>Live at your place?</strong> Home, office or favourite spot – surcharge by arrangement. <a href="#live-termin" style="white-space: nowrap">Request a date →</a></p>
+					<p class="hint extras-live"><strong>Live at your place?</strong> Home, office or favourite spot – surcharge depends on travel, fixed before the appointment. <a href="#live-termin" style="white-space: nowrap">Request a date →</a></p>
 				</details>
 				<details class="terms">
 					<summary>Discount card, shipping &amp; terms</summary>
@@ -432,7 +432,7 @@
 								<p class="order-label">Service package</p>
 								<div class="order-pills order-tiers">
 									<label><input type="radio" name="Rundum-Behandlung" value="Keine" checked> None</label>
-									<label><input type="radio" name="Rundum-Behandlung" value="Story-Paket (+100 €)" data-extra data-price="100" data-label="Story package" data-tier-info="Story package: before I paint, we talk briefly about your story so the picture fits it exactly. You get progress photos and a certificate of authenticity."> Story package +€100 <span class="info" tabindex="0" data-tip="Before I paint, we talk briefly about your story so the picture fits it exactly. You get progress photos and a certificate of authenticity.">?</span></label>
+									<label><input type="radio" name="Rundum-Behandlung" value="Story-Paket (+100 €)" data-extra data-price="100" data-label="Story package" data-tier-info="Story package: before I paint, we talk briefly about your story so the picture fits it exactly. You get progress photos and an art purchase certificate."> Story package +€100 <span class="info" tabindex="0" data-tip="Before I paint, we talk briefly about your story so the picture fits it exactly. You get progress photos and an art purchase certificate.">?</span></label>
 								</div>
 								<p class="tier-info" data-tier-box hidden></p><p class="hint">Bigger, with a carpenter-made frame or over several sessions? <a href="#grossformat">Ask about a large project</a></p>
 
@@ -680,7 +680,7 @@
 							<div class="field">
 								<label for="l-place">Where?</label>
 								<select id="l-place" name="Live-Ort" onchange="var a=document.getElementById('l-home'),on=this.selectedIndex===0;a.hidden=!on;document.getElementById('l-address').required=on">
-									<option>At your place (home, office …) – surcharge by arrangement</option>
+									<option>At your place (home, office …) – surcharge depends on travel</option>
 									<option>At my stand (e.g. Mauerpark)</option>
 									<option>Somewhere else – see message</option>
 								</select>
