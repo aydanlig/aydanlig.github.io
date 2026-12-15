@@ -48,7 +48,6 @@ window.TERMINE = [
 	/* --- added 03.12.2026: confirmed dates that were missing --- */
 	{ date: "2026-12-04", time: "ab 14 Uhr", time_en: "from 2 pm", kind: "event", title: "Live-Porträts im Café Mokka Milch", title_en: "Live portraits at Café Mokka Milch", place: "Mokka Milch, Karl-Marx-Allee 35, Friedrichshain", map: "https://maps.google.com/?q=Karl-Marx-Allee+35+Berlin", img: ["band-64"] },
 	{ date: "2026-12-11", time: "14–18:30 Uhr", time_en: "2–6:30 pm", kind: "event", title: "Live-Porträts beim Weihnachtstag im Musicland", title_en: "Live portraits at Musicland's Christmas day", place: "Musicland Spandau, Klosterstr. 12", map: "https://maps.google.com/?q=Klosterstra%C3%9Fe+12+13581+Berlin" },
-	{ date: "2027-01-02", time: "ab 21 Uhr", time_en: "from 9 pm", kind: "konzert", title: "el PolifoNico live gezeichnet", title_en: "Drawing el PolifoNico live", place: "Junction Bar, Gneisenaustr. 18, Kreuzberg", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches" },
 	{ date: "2027-01-09", kind: "konzert", title: "Rat Hole & Not The Ones live gezeichnet", title_en: "Drawing Rat Hole & Not The Ones live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2027-01-16", time: "ab 20 Uhr (Einlass 19 Uhr)", time_en: "from 8 pm (doors 7 pm)", kind: "konzert", title: "Power Müsli of Death & Angelika Express live gezeichnet", title_en: "Drawing Power Müsli of Death & Angelika Express live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", links: [["Bandcamp", "https://pmod.bandcamp.com/"], ["Instagram", "https://www.instagram.com/pmodband/"], ["Tickets", "https://vvk.link/3rvlink"]], map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2027-02-09", time: "ab 20 Uhr", time_en: "from 8 pm", kind: "konzert", title: "Johnny Dynamite live gezeichnet", title_en: "Drawing Johnny Dynamite live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
@@ -58,9 +57,7 @@ window.TERMINE = [
 	{ date: "2027-03-01", time: "ab 20 Uhr", time_en: "from 8 pm", kind: "konzert", title: "The Overjoyed live gezeichnet", title_en: "Drawing The Overjoyed live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2026-12-07", time: "ab 19 Uhr", time_en: "from 7 pm", kind: "event", title: "Live-Porträts bei einer Firmen-Weihnachtsfeier", title_en: "Live portraits at a company Christmas party", place: "Privates Event, Berlin-Mitte", place_en: "Private event, Berlin-Mitte" },
 	/* --- PENDING (applied / asked, not confirmed yet) --- */
-	{ pending: true, date: "2026-12-18", time: "18.–20.12.", time_en: "18–20 Dec", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
 	{ pending: true, date: "2026-12-17", time: "17.–18.12.", time_en: "17–18 Dec", kind: "markt", title: "Live-Porträts bei Weihnachten an der Spree", title_en: "Live portraits at Weihnachten an der Spree", place: "Weihnachten an der Spree, Berlin" },
-	{ pending: true, date: "2026-12-19", kind: "markt", title: "Live-Porträts beim Berliner Kunstmarkt", title_en: "Live portraits at the Berliner Kunstmarkt", place: "Berliner Kunstmarkt an der Museumsinsel" },
 	{ pending: true, date: "2027-03-13", time: "9–14 Uhr", time_en: "9 am – 2 pm", kind: "markt", title: "Live-Porträts zum 4. Geburtstag des Wilhelmsmarkts", title_en: "Live portraits at Wilhelmsmarkt's 4th birthday", place: "Wilhelmsmarkt, Berlin" },
 	{ pending: true, date: "2027-03-21", time: "11–18 Uhr", time_en: "11 am – 6 pm", kind: "markt", title: "Kunsthandwerklicher Ostermarkt", title_en: "Easter crafts market", place: "Family & Friends e.V., Berlin", info: "Live-Porträts", info_en: "live portraits" },
 	{ pending: true, date: "2027-04-11", time: "11–18 Uhr", time_en: "11 am – 6 pm", kind: "markt", title: "Europäische Tage des Kunsthandwerks", title_en: "European Artistic Crafts Days", place: "Family & Friends e.V., Berlin", info: "Live-Porträts", info_en: "live portraits" },
@@ -78,7 +75,7 @@ window.TERMINE = [
 /* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead.
    MAUER_START: winter break, no Mauerpark Saturdays before this date. */
 (function () {
-	var MAUER_START = "2027-01-02";
+	var MAUER_START = "2027-01-09";
 	var booked = {};
 	window.TERMINE.forEach(function (t) { if (!t.cancelled) booked[t.date] = 1; });
 	var d = new Date(); d.setHours(12, 0, 0, 0);
