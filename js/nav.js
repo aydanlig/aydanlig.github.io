@@ -76,8 +76,8 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Live event portraits", "Birthdays, house parties, weddings, company parties, trade fairs"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
-				: { "live-events": ["Live-Event-Porträts", "Geburtstage, Homepartys, Hochzeiten, Firmen- & Weihnachtsfeiern, Messen"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
+				? { "live-events": ["Business & events", "Company parties, trade fairs, festivals, weddings, birthdays"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
+				: { "live-events": ["Firmen & Events", "Firmenfeiern, Messen, Festivals, Hochzeiten, Geburtstage"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
 			offers.forEach(function (l) {
 				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
