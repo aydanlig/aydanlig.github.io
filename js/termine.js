@@ -75,7 +75,7 @@ window.TERMINE = [
 /* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead.
    MAUER_START: winter break, no Mauerpark Saturdays before this date. */
 (function () {
-	var MAUER_START = "2027-01-09";
+	var MAUER_START = window.MAUER_START = "2027-01-09";
 	var booked = {};
 	window.TERMINE.forEach(function (t) { if (!t.cancelled) booked[t.date] = 1; });
 	var d = new Date(); d.setHours(12, 0, 0, 0);
@@ -86,6 +86,31 @@ window.TERMINE = [
 		window.TERMINE.push({ mauer: true, date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
 	}
 	window.TERMINE.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+})();
+
+/* MAUERPARK NOTE – "every Saturday" texts (data-mauer-next) get the next real Mauerpark date while Saturdays are paused,
+   e.g. "(Winterpause, wieder ab Sa 23.01.)". Gone by itself once the next Mauerpark Saturday is this week. */
+(function () {
+	function run() {
+		var els = document.querySelectorAll("[data-mauer-next]");
+		if (!els.length) return;
+		var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+		var next = window.TERMINE.filter(function (t) { return t.mauer && t.date >= today; })[0];
+		if (!next) return;
+		var d = new Date(next.date + "T12:00:00"), t0 = new Date(today + "T12:00:00");
+		if ((d - t0) / 864e5 < 7) return; // this week's Saturday is a normal one
+		var en = (document.documentElement.lang || "").indexOf("en") === 0;
+		var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+		var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+		var day = en ? "Sat " + d.getDate() + " " + months[d.getMonth()] : "Sa " + pad(d.getDate()) + "." + pad(d.getMonth() + 1) + ".";
+		var brk = today < (window.MAUER_START || "");
+		var txt = en ? (brk ? "winter break, back on " : "next time: ") + day : (brk ? "Winterpause, wieder ab " : "nächstes Mal: ") + day;
+		[].forEach.call(els, function (el) {
+			var s = document.createElement("span"); s.className = "mauer-next"; s.textContent = " (" + txt + ")";
+			if (el.getAttribute("data-mauer-next") === "after") el.parentNode.insertBefore(s, el.nextSibling); else el.appendChild(s);
+		});
+	}
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
 
 /* TODAY POPUP – small shiny card in the bottom corner when a date above is today (Berlin time). Never blocks the page; × hides it for this visit. */

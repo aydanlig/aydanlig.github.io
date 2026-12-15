@@ -10,7 +10,7 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
-	<script src="/js/termine.js?v=20261215b" defer></script>
+	<script src="/js/termine.js?v=20261215c" defer></script>
 	<script src="/js/nav.js?v=20261215b" defer></script>
 	<script src="/js/ears.js" defer></script>
 
@@ -36,7 +36,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261215a">
+	<link rel="stylesheet" href="/css/main.css?v=20261215b">
 </head>
 
 <body>
@@ -82,6 +82,8 @@
 			.pp-steps { counter-reset: pp; }
 			.pp-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 1.4em; }
 			.pp-ladder .card { display: flex; flex-direction: column; }
+			/* basics in row 1, the two coaching tiers side by side in row 2 (no lone top tier) */
+			@media (min-width: 760px) { .pp-ladder { grid-template-columns: repeat(6, 1fr); } .pp-ladder > .card { grid-column: span 2; } .pp-ladder > .card:nth-child(n+4) { grid-column: span 3; } }
 			.pp-ladder .card .btn { margin-top: auto; }
 			.pp-step { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 4px; }
 			.pp-free { color: #2f7d4f; }
@@ -245,7 +247,7 @@
 
 		<!-- ================= 3) HOW IT WORKS ================= -->
 		<section class="section" style="padding-bottom:0">
-			<div class="wrap prose">
+			<div class="wrap prose prose--full">
 				<h2 style="margin-top:0">So läuft es ab</h2>
 				<ol>
 					<li><strong>Melden:</strong> Schreib mir über das Formular, was dich interessiert.</li>

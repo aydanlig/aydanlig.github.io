@@ -12,8 +12,8 @@
 	<script src="/js/fade.js" defer></script>
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
-	<script src="/js/termine.js?v=20261215b" defer></script>
-	<script src="/js/termine-list.js?v=20261215a" defer></script>
+	<script src="/js/termine.js?v=20261215c" defer></script>
+	<script src="/js/termine-list.js?v=20261215b" defer></script>
 	<script src="/js/nav.js?v=20261215b" defer></script>
 	<script src="/js/ears.js" defer></script>
 	<script src="/js/concert-sections.js?v=1" defer></script><script src="/js/gallery.js?v=20261215b" defer></script>
@@ -49,7 +49,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261215a">
+	<link rel="stylesheet" href="/css/main.css?v=20261215b">
 </head>
 
 <body>
@@ -122,7 +122,7 @@
 					<!-- Only ONE <h1> per page – my name + what I do -->
 					<h1 class="jd-name jd-offer">Live portraits for events &amp; teams <small>Drawn by feel, not caricatures. Ink &amp; watercolour from Berlin.</small></h1>
 					<a class="btn-portfolio" href="/en/events.html#anfrage-event">Request your event <b aria-hidden="true">→</b></a><a class="hero-sec-link" href="/portfolio.html">See portfolio</a>
-					<div class="saturday-line"><strong>Every Saturday 2–10 pm</strong> at Mauerpark, next to the photo booth · <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener" data-photoautomat>📍 Map</a></div>
+					<div class="saturday-line"><strong data-mauer-next="after">Every Saturday 2–10 pm</strong> at Mauerpark, next to the photo booth · <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener" data-photoautomat>📍 Map</a></div>
 					<div class="next-dates">
 						<strong>Next dates</strong>
 						<div class="nd-cols">
@@ -482,7 +482,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 							The €1 sketch (A6, drawn in about 5 minutes) is an exclusive Saturday offer: only on Saturdays, only live at Mauerpark. Detailed portraits in ink and watercolour, commissions and events have their own price.<br>
 							I post in my Instagram story when I’m out – if you want to be sure exactly where I’m drawing, have a quick look there.
 						</p>
-						<p><strong>Every Saturday, 2–10 pm</strong> at Mauerpark, right next to the photo booth (Bernauer Str. 53)<br>
+						<p><strong data-mauer-next="after">Every Saturday, 2–10 pm</strong> at Mauerpark, right next to the photo booth (Bernauer Str. 53)<br>
 							<a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener" style="color:var(--fox)" data-photoautomat>📍 View on Google Maps ↗</a></p>
 						<div class="btn-row">
 							<a class="btn btn--fox" href="/en/event-calendar/">See times &amp; places</a>
@@ -512,7 +512,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 					<span class="eyebrow">See it live</span>
 					<h3 id="termine-title">Where to find me next</h3>
 					<ul class="termine-list" data-auto>
-					<li class="termine-weekly"><span class="t-date">Every Sat</span><span class="t-what"><strong>Mauerpark</strong> · 2–10 pm, next to the photo booth · €1 sketches</span></li>
+					<li class="termine-weekly"><span class="t-date">Every Sat</span><span class="t-what" data-mauer-next="end"><strong>Mauerpark</strong> · 2–10 pm, next to the photo booth · €1 sketches</span></li>
 				</ul>
 					<div data-mini-cal></div>
 					<p class="center hint">I post spontaneous dates in my <a href="https://www.instagram.com/smileyfoxyportraits">Instagram story</a> · <a href="/en/event-calendar/">all places &amp; times →</a></p>

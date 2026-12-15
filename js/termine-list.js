@@ -8,7 +8,8 @@
 	var today = new Date(); today.setHours(0, 0, 0, 0);
 	var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 	var esc = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-	var list = window.TERMINE.filter(function (t) { return new Date(t.date + 'T23:59:59') >= today; })
+	var weekly = ul.querySelector('.termine-weekly'); // "every Saturday" row already covers the Mauerpark dates
+	var list = window.TERMINE.filter(function (t) { return new Date(t.date + 'T23:59:59') >= today && !(weekly && t.mauer); })
 		.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 	var CUT = window.matchMedia('(max-width: 600px)').matches ? 5 : 10;
 	list.forEach(function (t, i) {
@@ -27,7 +28,7 @@
 	ul.classList.add('is-collapsed');
 	var btn = document.createElement('button');
 	btn.type = 'button'; btn.className = 'btn btn--small termine-more';
-	btn.textContent = (en ? 'Show all ' : 'Alle ') + list.length + (en ? ' dates' : ' Events anzeigen');
+	btn.textContent = (en ? 'Show all ' : 'Alle ') + (list.length + (weekly ? 1 : 0)) + (en ? ' dates' : ' Events anzeigen');
 	btn.addEventListener('click', function () { ul.classList.remove('is-collapsed'); btn.remove(); var mc = document.querySelector('.mini-cal.is-locked .mc-toggle'); if (mc) mc.click(); });
 	ul.insertAdjacentElement('afterend', btn);
 })();
