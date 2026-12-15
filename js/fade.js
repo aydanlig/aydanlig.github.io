@@ -7,6 +7,8 @@
    look at the first pictures in peace. After that they change every 5 seconds
    (or data-fade on the first stack of the section, in milliseconds).
    Inside a homepage tile with class="fit" the tile's --bg follows the picture that is showing.
+   Nothing changes while a picture is open big (js/gallery.js), and once someone has opened a
+   picture of a section, that section stops changing: they chose what to look at.
    People who prefer reduced motion only see the first picture.
    ========================================================= */
 (function () {
@@ -28,11 +30,12 @@
 			hold.addEventListener('pointerenter', function () { list.held = true; });
 			hold.addEventListener('pointerleave', function () { list.held = false; });
 			hold.addEventListener('pointercancel', function () { list.held = false; });
+			hold.addEventListener('click', function () { list.stopped = true; });
 		});
 
 		function step(list) {
 			if (document.documentElement.classList.contains('crop-edit')) return;   // paused while framing (js/crop.js)
-			if (list.held) return;
+			if (list.held || list.stopped || document.documentElement.classList.contains('lb-open')) return;
 			list.forEach(function (s) {
 				s.imgs[s.i].classList.remove('on');
 				s.i = (s.i + 1) % s.imgs.length;

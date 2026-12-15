@@ -123,6 +123,7 @@
 			links = list; lastFocus = document.activeElement;
 			show(i);
 			box.hidden = false;
+			document.documentElement.classList.add('lb-open');   // js/fade.js holds its pictures still meanwhile
 			document.body.style.overflow = 'hidden';
 			box.querySelector('.lb-close').focus();
 			// phone back button / back gesture closes the picture instead of leaving the page
@@ -137,6 +138,7 @@
 			resetZoom();
 			function done() {
 				box.hidden = true;
+				document.documentElement.classList.remove('lb-open');
 				img.removeAttribute('src');
 				document.body.style.overflow = '';
 				if (lastFocus) lastFocus.focus();
@@ -146,15 +148,47 @@
 			fig.animate([{ transform: getComputedStyle(fig).transform === 'none' ? 'none' : getComputedStyle(fig).transform }, { transform: fromThumb(), opacity: 0.4 }], { duration: 260, easing: ease, fill: 'forwards' }).onfinish = function (ev) { ev.target.cancel(); };
 		}
 
+		// A tile that shows several pictures (a fading stack, or the 4-picture strip) becomes one slide
+		// per picture: what slides in while swiping is exactly what you land on, and every picture can be seen.
+		function slidesOf(a) {
+			var pics = a.querySelectorAll('.fade-stack img, .wide-strip img');
+			if (pics.length < 2) return [a];
+			return Array.prototype.map.call(pics, function (im) {
+				var s = document.createElement('a');
+				s.setAttribute('href', im.getAttribute('data-full') || im.getAttribute('src'));
+				s.setAttribute('data-alt', im.alt);
+				s._thumb = im.closest('.wide-strip') ? im : a;
+				s._pic = im;
+				return s;
+			});
+		}
+		// the picture of a tile you actually tapped; in the middle of a cross-fade: the one you see more of
+		function tapped(a, target) {
+			if (a.querySelector('.fade-stack.js')) {
+				var best = null, most = -1;
+				a.querySelectorAll('.fade-stack img').forEach(function (im) {
+					var o = parseFloat(getComputedStyle(im).opacity);
+					if (o > most) { most = o; best = im; }
+				});
+				return best;
+			}
+			var t = target && target.closest ? target.closest('img') : null;
+			return t && a.contains(t) ? t : null;
+		}
 		// Each [data-set] inside a gallery is its own little carousel (first link visible, the rest hidden);
 		// all other links of the gallery are clicked through together
 		function bind(list) {
-			list.forEach(function (a, i) {
+			list.forEach(function (a) {
 				a.addEventListener('click', function (e) {
 					e.preventDefault();
-					// skip placeholder tiles whose picture file doesn't exist yet (homepage Galerie)
-					var ok = list.filter(function (l) { return !l.classList.contains('is-empty'); });
-					open(ok, Math.max(0, ok.indexOf(a)));
+					var pic = tapped(a, e.target), slides = [], at = 0;
+					list.forEach(function (l) {
+						if (l.classList.contains('is-empty')) return;   // placeholder tiles whose picture doesn't exist yet
+						var own = slidesOf(l);
+						if (l === a) own.forEach(function (s, k) { if (k === 0 || s._pic === pic) at = slides.length + k; });
+						slides = slides.concat(own);
+					});
+					open(slides, at);
 				});
 			});
 		}
