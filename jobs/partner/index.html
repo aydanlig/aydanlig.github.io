@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see /js/consent.js -->
+	<script src="/js/consent.js?v=20261209d" defer></script>
+	<link rel="stylesheet" href="/css/hig.css?v=4">
+	<script src="/js/mail-reveal.js" defer></script>
+	<script src="/js/translate.js?v=20261203" defer></script>
+	<script src="/js/termine.js?v=20261214" defer></script>
+	<script src="/js/nav.js?v=20261214a" defer></script>
+	<script src="/js/ears.js" defer></script>
+
+	<title>Partner-Programm: Marktstände teilen & Reisegewerbe lernen | SmileyFoxyPortraits</title>
+	<meta name="description"
+		content="Partner-Programm von SmileyFoxyPortraits: Marktstände und Kosten mit Künstler:innen teilen, kostenlose Signal-Gruppe fürs eigene Reisegewerbe, Starthilfe, Grundlagen-Kurs und 1:1-Coaching in Berlin.">
+	<meta name="author" content="Aydan Lig'on">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://smileyfoxyportraits.com/jobs/partner/">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="de_DE">
+	<meta property="og:url" content="https://smileyfoxyportraits.com/jobs/partner/">
+	<meta property="og:title" content="Partner-Programm – Marktstände teilen &amp; Reisegewerbe lernen">
+	<meta property="og:description" content="Gemeinsam Märkte machen, Kosten teilen und das eigene Reisegewerbe in Berlin aufbauen.">
+	<meta property="og:image" content="https://smileyfoxyportraits.com/img/og-share.jpg?v=2">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="stylesheet" href="/css/main.css?v=20261211m">
+</head>
+
+<body>
+
+	<!-- ================= HEADER ================= -->
+	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
+	<div class="live-bar">
+		<div class="wrap">
+			<a href="/eventkalender/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Konzerte &amp; Events</span><span class="live-bar-more">Eventkalender →</span></a>
+		</div>
+	</div>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
+			<nav class="main-nav" aria-label="Hauptmenü">
+				<a href="/events.html#live-events"><span class="nav-long">Live-</span>Events</a>
+				<a href="/events.html#kleckerkasten">Kleckerkasten</a>
+				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
+				<a href="/eventkalender/" class="nav-when">Eventkalender</a>
+				<div class="nav-more">
+					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
+					<div class="nav-more-menu">
+						<a href="/labor/prints.html">Prints &amp; Originale</a>
+						<a href="/referenzen/">Referenzen</a>
+						<a href="/about/#bands">Bands, live gezeichnet</a>
+						<a href="/about/#blog">Blog</a>
+						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
+						<a href="/faq/">Häufig gestellte Fragen</a>
+						<a href="/jobs/">Jobs: Mach mit</a>
+					</div>
+				</div>
+			</nav>
+			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="/jobs/partner/">EN</a>
+			<a class="btn btn--small" href="/events.html#anfrage-kleckerkasten">Anfragen</a>
+		</div>
+	</header>
+
+
+	<main>
+
+		<!-- Page-only styles: tier ladder + blurred Notion sneak peek (kept here so main.css ?v= stays untouched) -->
+		<style>
+			.pp-steps { counter-reset: pp; }
+			.pp-ladder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 1.4em; }
+			.pp-ladder .card { display: flex; flex-direction: column; }
+			.pp-ladder .card .btn { margin-top: auto; }
+			.pp-step { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 4px; }
+			.pp-free { color: #2f7d4f; }
+			.pp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px; margin-top: 1.4em; }
+			.pp-two .card { display: flex; flex-direction: column; }
+			.pp-peek { position: relative; margin: 1.4em 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+			.pp-peek-scroll { overflow-x: auto; }
+			.pp-peek table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .85rem; }
+			.pp-peek th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: rgba(127,127,127,.06); }
+			.pp-peek td { padding: 10px 12px; border-bottom: 1px dashed var(--line); }
+			.pp-peek tbody { filter: blur(5px); user-select: none; }
+			.pp-peek .pp-bar { display: inline-block; height: .8em; border-radius: 3px; background: currentColor; opacity: .55; vertical-align: middle; }
+			.pp-peek-label { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); background: var(--fox, #FF6B35); color: #1F1B24; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); white-space: nowrap; }
+			@media (max-width: 520px) { .pp-peek-label { white-space: normal; width: 80%; font-size: .85rem; } }
+		</style>
+
+		<!-- ================= INTRO ================= -->
+		<section class="section" style="padding-bottom:16px">
+			<div class="wrap">
+				<span class="eyebrow">Mitmachen · Partnerschaften</span>
+				<h1>Partner-Programm für Künstler:innen &amp; Selbstständige</h1>
+				<p class="lead">Ich suche keine Angestellten, sondern Leute, mit denen ich zusammenarbeiten kann: Künstler:innen, mit denen ich mir Marktstände und Kosten teile, und Menschen, die parallel zu mir ihr eigenes Reisegewerbe aufbauen wollen. Wer dabei Unterstützung möchte, kann von meinem Wissen aus mehreren Jahren Straßen- und Marktverkauf in Berlin lernen.</p>
+				<div class="facts">
+					<div><strong>Zusammen</strong><span>Stand, Kosten und Erfahrungen teilen</span></div>
+					<div><strong>Eigenständig</strong><span>Jede:r verkauft auf eigene Rechnung</span></div>
+					<div><strong>Kostenlos</strong><span>Signal-Gruppe für den Austausch</span></div>
+					<div><strong>Berlin</strong><span>Mauerpark, Flohmärkte, Märkte &amp; Events</span></div>
+				</div>
+				<p style="margin-top:1.2em"><a href="/jobs/">← Zurück zu den Jobs</a></p>
+			</div>
+		</section>
+
+		<!-- ================= 1) ARTIST PARTNERSHIP ================= -->
+		<section class="section" id="kuenstler" style="padding-top:16px">
+			<div class="wrap">
+				<div class="pp-two">
+					<article class="card">
+						<span class="badge badge--live">Kostenlos · Kosten teilen</span>
+						<h2 style="margin-top:0">Künstler-Partnerschaft: Marktstände teilen</h2>
+						<p>Du zeichnest, malst oder machst Kunsthandwerk und willst auf Märkten verkaufen, aber nicht allein die volle Standgebühr zahlen? Dann lass uns zusammen einen Stand machen.</p>
+						<ul class="checks">
+							<li>Marktgebühr und Standplatz teilen wir anteilig</li>
+							<li>Jede:r verkauft die eigene Kunst und behält die eigenen Einnahmen</li>
+							<li>Ich bringe Tisch und Stühle mit</li>
+							<li>Du bringst deine Staffelei oder Malutensilien, Preisschilder bzw. Werbematerial und einige deiner Arbeiten zur Präsentation</li>
+							<li>Ich melde uns gemeinsam beim Markt an, sobald du zugesagt hast</li>
+						</ul>
+						<p class="hint">Du verkaufst auf eigene Rechnung und kümmerst dich selbst um Anmeldung, Steuer und Versicherung. Noch keine Reisegewerbekarte? Siehe <a href="#preise">Starthilfe</a>.</p>
+						<a class="btn" href="#anfrage" data-pp="Künstler-Partnerschaft (Stand teilen)">Als Künstler:in melden</a>
+					</article>
+
+					<article class="card">
+						<span class="badge badge--live">Kostenlos · Signal-Gruppe</span>
+						<h2 style="margin-top:0">Business-Partnerschaft: parallel arbeiten</h2>
+						<p>Du willst dein eigenes Reisegewerbe aufbauen, als Künstler:in, Händler:in oder mit einer ganz anderen Idee? Wir arbeiten parallel, jede:r für sich, und helfen uns gegenseitig.</p>
+						<ul class="checks">
+							<li>Signal-Gruppe für alle, die ihre eigene Reisegewerbekarte aufbauen</li>
+							<li>Austausch zu Märkten, Plätzen, Terminen und Erfahrungen</li>
+							<li>Gemeinsame Auftritte und Kooperationen, wenn es passt</li>
+						</ul>
+						<p class="hint">Den Einladungslink zur Signal-Gruppe schicke ich dir persönlich, nachdem du dich über das Formular gemeldet hast.</p>
+						<a class="btn btn--ghost" href="#anfrage" data-pp="Signal-Gruppe (kostenlos)">Zur Signal-Gruppe</a>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 2) PRICE LADDER =================
+		     All prices live in this section (and in the form select below). Change them here. -->
+		<section class="section section--alt" id="preise">
+			<div class="wrap">
+				<h2 style="margin-top:0">Lernen von mir: dein Weg zum eigenen Reisegewerbe</h2>
+				<p class="lead" style="max-width:62ch">Ich zeige dir, wie ich es selbst gemacht habe: von der Anmeldung über Steuer und Recht bis zu den Plätzen, an denen sich Verkaufen wirklich lohnt. Jede Stufe baut auf der vorherigen auf.</p>
+
+				<div class="pp-ladder">
+					<article class="card">
+						<p class="pp-step">Stufe 1</p>
+						<h3>Starthilfe Reisegewerbekarte</h3>
+						<p class="tier-price">290 €</p>
+						<ul class="checks">
+							<li>Welche Anmeldung du brauchst und wie du sie beantragst</li>
+							<li>Gemeinsamer Durchgang durch Formulare und Unterlagen</li>
+							<li>Kontakt zu meiner Steuerberatung</li>
+						</ul>
+						<a class="btn btn--ghost" href="#anfrage" data-pp="Stufe 1: Starthilfe Reisegewerbekarte (290 €)">Anfragen</a>
+					</article>
+
+					<article class="card">
+						<p class="pp-step">Stufe 2</p>
+						<h3>Grundlagen-Kurs</h3>
+						<p class="tier-price">410 €</p>
+						<ul class="checks">
+							<li>Grundlagen zu Steuern und Recht im Reisegewerbe</li>
+							<li>Wo du arbeiten darfst, und wo du arbeiten solltest</li>
+							<li>Outreach: wie ich Märkte, Veranstalter:innen und Firmen anschreibe</li>
+						</ul>
+						<a class="btn btn--ghost" href="#anfrage" data-pp="Stufe 2: Grundlagen-Kurs (410 €)">Anfragen</a>
+					</article>
+
+					<article class="card card--featured">
+						<span class="badge">Empfohlen</span>
+						<p class="pp-step">Stufe 1 + 2</p>
+						<h3>Start-Paket</h3>
+						<p class="tier-price"><s>700 €</s> 690 €</p>
+						<ul class="checks">
+							<li>Starthilfe Reisegewerbekarte</li>
+							<li>Grundlagen-Kurs: Steuer, Recht, Standorte, Outreach</li>
+						</ul>
+						<a class="btn" href="#anfrage" data-pp="Start-Paket (690 €)">Anfragen</a>
+					</article>
+
+					<article class="card">
+						<p class="pp-step">Stufe 3</p>
+						<h3>Start-Paket + 1:1-Coaching</h3>
+						<p class="tier-price">1.090 €</p>
+						<ul class="checks">
+							<li>Alles aus dem Start-Paket</li>
+							<li>3 × 60 Minuten 1:1-Coaching zu deinem eigenen Business</li>
+						</ul>
+						<a class="btn btn--ghost" href="#anfrage" data-pp="Stufe 3: Start-Paket + 1:1-Coaching (1.090 €)">Anfragen</a>
+					</article>
+
+					<article class="card">
+						<span class="badge">Top</span>
+						<p class="pp-step">Stufe 4</p>
+						<h3>Mentoring mit meinen Zahlen</h3>
+						<p class="tier-price">1.790 €</p>
+						<ul class="checks">
+							<li>Alles aus Stufe 3, mit 6 statt 3 Coaching-Terminen</li>
+							<li>Einblick in meine echten Business-Zahlen: welche Plätze, Zeiten und Preise sich gelohnt haben</li>
+							<li>Meine Notion-Tabelle als Vorlage für deine eigenen Einnahmen</li>
+						</ul>
+						<a class="btn btn--ghost" href="#anfrage" data-pp="Stufe 4: Mentoring mit meinen Zahlen (1.790 €)">Anfragen</a>
+					</article>
+				</div>
+
+				<p class="price-note">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Amtliche Gebühren für Anmeldung und Genehmigungen sind nicht enthalten.<br>
+					Ich gebe meine eigenen Erfahrungen und allgemeines Grundlagenwissen weiter. Das ist keine Steuer- oder Rechtsberatung im Einzelfall: Dafür vermittle ich dir gern den Kontakt zu meiner Steuerberatung.</p>
+
+				<!-- SNEAK PEEK: real column names of Aydan's Notion income table.
+				     The cells are placeholder bars on purpose, NOT real numbers (a CSS blur would still show real values in the page source). -->
+				<h3 id="notion" style="margin-top:2em">Ein Blick in meine Einnahmen-Tabelle</h3>
+				<p style="max-width:62ch">Ich trage jeden Einsatz in Notion ein: Ort, Wetter, Stunden, Porträts, Trinkgeld. So sehe ich, was sich wirklich lohnt. Im Mentoring bekommst du die Vorlage und gehst mit mir durch meine echten Zahlen.</p>
+				<div class="pp-peek" aria-label="Unscharfe Vorschau der Notion-Einnahmen-Tabelle">
+					<div class="pp-peek-scroll">
+						<table aria-hidden="true">
+							<thead><tr><th>Datum</th><th>Ort</th><th>Spot-Typ</th><th>Wetter</th><th>Verkaufsstunden</th><th>Porträts</th><th>Preis</th><th>Trinkgeld</th><th>Einnahmen</th><th>€/Std. real</th><th>Porträts/Std.</th></tr></thead>
+							<tbody>
+								<tr><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:80px"></span></td><td><span class="pp-bar" style="width:90px"></span></td><td><span class="pp-bar" style="width:50px"></span></td><td><span class="pp-bar" style="width:28px"></span></td><td><span class="pp-bar" style="width:22px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:40px"></span></td><td><span class="pp-bar" style="width:34px"></span></td><td><span class="pp-bar" style="width:24px"></span></td></tr>
+								<tr><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:60px"></span></td><td><span class="pp-bar" style="width:110px"></span></td><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:24px"></span></td><td><span class="pp-bar" style="width:18px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:26px"></span></td><td><span class="pp-bar" style="width:44px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:24px"></span></td></tr>
+								<tr><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:90px"></span></td><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:40px"></span></td><td><span class="pp-bar" style="width:28px"></span></td><td><span class="pp-bar" style="width:24px"></span></td><td><span class="pp-bar" style="width:22px"></span></td><td><span class="pp-bar" style="width:34px"></span></td><td><span class="pp-bar" style="width:40px"></span></td><td><span class="pp-bar" style="width:36px"></span></td><td><span class="pp-bar" style="width:20px"></span></td></tr>
+								<tr><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:74px"></span></td><td><span class="pp-bar" style="width:96px"></span></td><td><span class="pp-bar" style="width:60px"></span></td><td><span class="pp-bar" style="width:24px"></span></td><td><span class="pp-bar" style="width:22px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:22px"></span></td><td><span class="pp-bar" style="width:46px"></span></td><td><span class="pp-bar" style="width:32px"></span></td><td><span class="pp-bar" style="width:24px"></span></td></tr>
+								<tr><td><span class="pp-bar" style="width:70px"></span></td><td><span class="pp-bar" style="width:64px"></span></td><td><span class="pp-bar" style="width:84px"></span></td><td><span class="pp-bar" style="width:56px"></span></td><td><span class="pp-bar" style="width:28px"></span></td><td><span class="pp-bar" style="width:20px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:38px"></span></td><td><span class="pp-bar" style="width:30px"></span></td><td><span class="pp-bar" style="width:22px"></span></td></tr>
+							</tbody>
+						</table>
+					</div>
+					<span class="pp-peek-label">Volle Einsicht im Mentoring (Stufe 4)</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 3) HOW IT WORKS ================= -->
+		<section class="section" style="padding-bottom:0">
+			<div class="wrap prose">
+				<h2 style="margin-top:0">So läuft es ab</h2>
+				<ol>
+					<li><strong>Melden:</strong> Schreib mir über das Formular, was dich interessiert.</li>
+					<li><strong>Kennenlernen:</strong> Ich melde mich bei dir, und wir klären, was zu dir passt.</li>
+					<li><strong>Loslegen:</strong> Für einen geteilten Stand melde ich uns gemeinsam an. Für die Kurse und das Coaching bekommst du von mir Termine und eine Rechnung.</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- ================= 4) INQUIRY FORM ================= -->
+		<section class="section" id="anfrage">
+			<div class="wrap">
+				<div class="form-card">
+					<h2 style="margin-top:0">Anfrage</h2>
+					<p>Kurz reicht: wer du bist, was du machst und was dich interessiert. Alternativ per Direktnachricht auf <a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a>.</p>
+					<form action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+						<input type="hidden" name="_subject" value="Partner-Programm: neue Anfrage">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/danke.html">
+						<input type="text" name="_honey" style="display:none">
+						<input type="hidden" name="_captcha" value="false">
+						<div class="form-grid">
+							<div class="field"><label for="pp-name">Name *</label><input id="pp-name" name="Name" required autocomplete="name"></div>
+							<div class="field"><label for="pp-email">E-Mail *</label><input id="pp-email" type="email" name="email" required autocomplete="email"></div>
+							<div class="field">
+								<label for="pp-what">Was interessiert dich?</label>
+								<select id="pp-what" name="Interesse">
+									<option>Künstler-Partnerschaft (Stand teilen)</option>
+									<option>Signal-Gruppe (kostenlos)</option>
+									<option>Stufe 1: Starthilfe Reisegewerbekarte (290 €)</option>
+									<option>Stufe 2: Grundlagen-Kurs (410 €)</option>
+									<option>Start-Paket (690 €)</option>
+									<option>Stufe 3: Start-Paket + 1:1-Coaching (1.090 €)</option>
+									<option>Stufe 4: Mentoring mit meinen Zahlen (1.790 €)</option>
+									<option>Etwas anderes</option>
+								</select>
+							</div>
+							<div class="field"><label for="pp-phone">Handynummer für Signal (optional)</label><input id="pp-phone" type="tel" name="Signal" autocomplete="tel" placeholder="nur für die Signal-Gruppe"></div>
+							<div class="field full"><label for="pp-insta">Instagram oder Website (optional)</label><input id="pp-insta" name="Links" placeholder="@deinname oder Link zu deinen Arbeiten"></div>
+							<div class="field full"><label for="pp-msg">Was machst du, und wo stehst du gerade?</label><textarea id="pp-msg" name="Nachricht" rows="4" placeholder="z. B. Ich male Tierporträts und habe noch keine Reisegewerbekarte."></textarea></div>
+						</div>
+						<p class="hint form-legal">Mit dem Absenden willigst du ein, dass deine Angaben ausschließlich zur Bearbeitung deiner Anfrage genutzt werden. Mehr in der <a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutzerklärung</a>.</p>
+						<button class="btn" type="submit">Anfrage senden</button>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<!-- Pre-select the option in the form when someone clicks a button on a card -->
+		<script>
+			document.querySelectorAll('[data-pp]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					var sel = document.getElementById('pp-what');
+					for (var i = 0; i < sel.options.length; i++) {
+						if (sel.options[i].text === btn.dataset.pp) sel.selectedIndex = i;
+					}
+				});
+			});
+		</script>
+
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer">
+		<div class="wrap">
+			<img class="footer-banner" src="/img/footer-aydan-fuchspfoten.jpg" alt="Tuschezeichnung von Aydan mit erhobenen Fuchspfoten und Fuchsohren-Mütze, gezeichnet von jemandem aus meinem Freundeskreis" width="800" height="362" loading="lazy" decoding="async">
+			<p class="footer-name">Aydan Jason Lig'on <span>Schnellzeichner aus Berlin</span></p>
+			<!-- NEWSLETTER BAND: the email field opens Substack with the address already filled in -->
+			<div class="footer-newsletter nl-sub">
+				<h3>Bleib in Kontakt</h3>
+				<p>Neue Termine, Originale &amp; Prints – zuerst in deinem Postfach.</p>
+				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
+					<label class="sr-only" for="footer-email">E-Mail-Adresse</label>
+					<input id="footer-email" type="email" name="email" placeholder="Deine E-Mail" required autocomplete="email">
+					<button class="btn btn--fox" type="submit">Abonnieren</button><span class="nl-to" aria-hidden="true">zu</span><img class="nl-sig" src="/img/nl-signature-aydan.webp" alt="" width="182" height="56" loading="lazy" decoding="async">
+				</form>
+				<p class="nl-note">Kostenlos · max. 1 E-Mail im Monat · <a href="https://aydanligon.substack.com/archive">Archiv lesen</a></p>
+			</div>
+
+			<!-- LINK COLUMNS: offers · about me · support · contact · legal -->
+			<div class="footer-grid">
+				<div>
+					<h3>Kunst-Angebote</h3>
+					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
+					<p><a href="/events.html#kleckerkasten">Kleckerkasten-Workshop</a></p>
+					<p><a href="/events.html#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
+					<p><a href="/commission.html">Porträt-Auftrag</a></p>
+					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
+					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>
+				</div>
+
+				<div>
+					<h3>Über mich</h3>
+					<p><a href="/about/">Meine Geschichte</a></p>
+					<p><a href="/projects/index.html">Projekte</a></p>
+					<!-- HIDDEN until the Dankbarkeitswand is finished: <p><a href="/thankyou/index.html">Dankbarkeitswand &amp; Bewertungen</a></p> -->
+					<p><a href="/eventkalender/#termine">Nächste Events</a></p>
+					<p><a href="/eventkalender/">Eventkalender</a></p>
+					<p><a href="/referenzen/">Referenzen</a></p>
+					<p><a href="/faq/">Häufig gestellte Fragen (FAQ)</a></p>
+					<p><a href="/jobs/">Jobs: Mach mit</a></p>
+				</div>
+
+				<div>
+					<h3>Unterstützen</h3>
+					<p><a href="/spenden/">Spenden</a></p>
+					<p><a href="/bezahlen.html">Vor Ort bezahlen</a></p>
+					<h4 class="footer-sub">Kostenlos</h4>
+					<p><a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Bewertung abgeben</a></p>
+					<p><a href="https://maps.app.goo.gl/RwXeujmtz1Rrzpx78" target="_blank" rel="noopener">Google-Bewertung mit Foto schreiben</a></p>
+					<p><a href="https://www.google.com/preferences/source?q=smileyfoxyportraits.com" target="_blank" rel="noopener">Bei Google als bevorzugte Quelle wählen</a></p>
+					<p><a href="/support-free/">Weitere kostenlose Wege</a></p>
+				</div>
+
+				<div>
+					<h3>Kontakt</h3>
+					<p><a href="/contact/">Kontaktseite</a></p>
+					<p><a class="footer-pair" href="mailto:aydan@smileyfoxyportraits.com">Schreib mir eine E-Mail<br><span class="footer-mail">aydan@<wbr>smileyfoxyportraits.com</span></a></p>
+					<p><a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a></p>
+					<p><a href="https://discord.gg/pQaBQjBv4U">Discord</a><br><a class="footer-mail" href="https://discord.gg/pQaBQjBv4U">Aydan's Fox Den</a></p>
+					<p><a class="footer-pair" href="https://aydanligon.substack.com/subscribe">E-Mail-Liste<br><span class="footer-mail">max. 1 E-Mail im Monat</span></a></p>
+				</div>
+
+				<div class="footer-legal">
+					<h3>Rechtliches</h3>
+					<p><a href="/ImpressumUndDatenschutz/Impressum.html">Impressum</a></p>
+					<p><a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutzerklärung</a></p>
+					<p><a href="/einwilligung.html">Einwilligung Foto &amp; Video</a></p>
+					<p><a href="/about/#kontakt">Löschanfragen</a></p>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<span>© SmileyFoxyPortraits · Aydan Lig'on · Berlin</span>
+				<a href="#">↑ nach oben</a>
+			</div>
+
+		</div>
+	</footer>
+
+	<script src="/js/gallery.js?v=20261209" defer></script>
+</body>
+
+</html>
