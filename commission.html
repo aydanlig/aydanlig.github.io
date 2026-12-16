@@ -18,8 +18,8 @@
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261215a" defer></script>
-	<script src="/js/commission.js" defer></script>
-	<script src="/js/order.js?v=20261130" defer></script>
+	<script src="/js/commission.js?v=20261216b" defer></script>
+	<script src="/js/order.js?v=20261216b" defer></script>
 
 	<title>Porträt nach Foto malen lassen – Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
@@ -46,7 +46,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261216news2">
-	<link rel="stylesheet" href="/css/commission.css?v=20261209e">
+	<link rel="stylesheet" href="/css/commission.css?v=20261216b">
 	<link rel="stylesheet" href="/css/order.css">
 </head>
 
@@ -114,7 +114,7 @@
 				<!-- Image with a small caption underneath (what it is + price) -->
 				<figure class="photo-caption">
 					<img src="/img/fotos/gerahmtes-paar-3x4.jpg" alt="Gerahmtes Porträt eines Paares in Fineliner und grünem Aquarell, daneben weitere Tusche-Skizzen der beiden und ein Fotostreifen" class="ph-img ph--natural" width="675" height="900" fetchpriority="high" decoding="async">
-					<figcaption>Gerahmtes A5-Porträt in Tusche, dazu Fotoautomaten-Bilder und drei <span style="white-space:nowrap">1-€-Skizzen</span> · zusammen 33 € (mit einfachem Rahmen)</figcaption>
+					<figcaption>Gerahmtes A5-Porträt in Tusche, dazu Fotoautomaten-Bilder und drei <span style="white-space:nowrap">1-€-Skizzen</span></figcaption>
 				</figure>
 			</div>
 		</section>
@@ -154,70 +154,47 @@
 					<p class="hint">Noch unsicher? Schreib im Formular einfach, welches Gefühl dein Bild ausstrahlen soll – ich wähle dann den passenden Stil für dich.</p>
 				</details>
 
-				<!-- Each card: head / main / (extras) / foot – the foot (button) always sits at the bottom of the card -->
-				<div class="cards">
-
-					<!-- A5 -->
-					<article class="card">
-						<div class="card-head">
-							<span class="tag">Bestellbar</span>
-							<h3>A5</h3>
-							<p class="price">25 <small>Startpreis 2026 · ab 2027 regulär 35</small></p>
-						</div>
-						<div class="card-main">
-							<p>Das kleine Porträt nach deinem Foto, 25 € in jedem Stil. Ideal als Geschenk.</p>
-						</div>
-						<div class="card-foot">
-							<a class="btn btn--ghost" href="#bestellen" data-order-size="A5">Bestellen</a>
-						</div>
-					</article>
-
-					<!-- A4: price depends on style. Change prices here AND in the form (Stil + Größe). -->
-					<article class="card card--featured">
-						<div class="card-head">
-							<span class="tag">Bestellbar</span>
-							<h3>A4</h3>
-							<p class="price">28–50 <small>Startpreis 2026 · ab 2027 regulär ab 75</small></p>
-						</div>
-						<div class="card-main">
-							<ul class="price-list">
-								<li><span>Fineliner + Highlight <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/galerie/galerie-01.jpg" alt="Beispiel: Fineliner-Porträt einer jungen Frau mit Locken" width="1082" height="1600" loading="lazy" decoding="async"></span></span></span><strong>28</strong></li>
-								<li><span>Pinseltinte <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/fotos/tusche-portraet-4x5.jpg" alt="Beispiel: Pinseltinten-Porträt eines Mannes" width="1080" height="1350" loading="lazy" decoding="async"></span></span></span><strong>35</strong></li>
-								<li><span>Aquarell <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/kunst/kunst-06.jpg" alt="Beispiel: Aquarell mit Fineliner-Linien, Gitarrist in Blau" width="1200" height="1600" loading="lazy" decoding="async"></span></span></span><strong>40</strong></li>
-								<li><span>Aquarell + Tusche <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/kunst/kunst-02.jpg" alt="Beispiel: Fineliner und Pinseltinte, Mann mit Brille vor blauem Aquarell-Hintergrund" width="1478" height="1600" loading="lazy" decoding="async"></span></span></span><strong>50</strong></li>
-							</ul>
-						</div>
-						<div class="card-foot">
-							<a class="btn" href="#bestellen" data-order-size="A4">Bestellen</a>
-						</div>
-					</article>
-
-				</div>
-
-
-				<!-- NEGOTIABLE: bigger formats & special wishes (replaces the old A3/A2 card) -->
-				<div class="nego" id="grossformat">
-					<div class="nego-visual" aria-hidden="true"><span>A1</span><span>A0</span><span>?</span></div>
-					<div class="nego-text">
-						<span class="eyebrow">Großformat &amp; Sonderwünsche</span>
-						<h3>Größer als A2 oder ganz eigene Idee?</h3>
-						<p>A1, A0, Familienbild für die Wand: Preis <strong>nach Größe auf Anfrage</strong>. Schreib mir deine Idee.<br>
-							<small>Bis A2 direkt hier bestellbar.</small></p>
+				<!-- PRICE SHEET: every size and style in one table (replaces the A5 card, the A4 card and the big-format box).
+				     Change a price here AND in the order form below (data-a5 / data-a4 / data-a3 / data-a2 on the "Stil" inputs).
+				     Tapping a price pre-picks size + style in the form (js/order.js: data-order-size, data-order-style).
+				     The "?" bubbles show an example picture (css/commission.css). -->
+				<article class="card card--featured price-sheet">
+					<div class="ps-head">
+						<span class="tag">Bestellbar</span>
+						<h3>Preise nach Größe und Stil</h3>
+						<p>In Euro, gemalt nach deinem Foto. A5 kostet in jedem Stil 35 € und ist ideal als Geschenk. Tipp auf einen Preis, dann ist er im Formular schon ausgewählt.</p>
 					</div>
-					<a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com?subject=Anfrage%20Gro%C3%9Fformat%20%2F%20Sonderwunsch">Wunsch schreiben</a>
-				</div>
+					<table class="ps-table">
+						<caption class="sr-only">Preise in Euro nach Stil und Größe</caption>
+						<thead><tr><th scope="col">Stil</th><th scope="col">A5<small>14,8 × 21 cm</small></th><th scope="col">A4<small>21 × 29,7 cm</small></th><th scope="col">A3<small>29,7 × 42 cm</small></th><th scope="col">A2<small>42 × 59,4 cm</small></th></tr></thead>
+						<tbody>
+							<tr><th scope="row">Fineliner + Highlight <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/galerie/galerie-01.jpg" alt="Beispiel: Fineliner-Porträt einer jungen Frau mit Locken" width="1082" height="1600" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Fineliner + Highlight" aria-label="A5 Fineliner + Highlight: 35 € – bestellen">35</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Fineliner + Highlight" aria-label="A4 Fineliner + Highlight: 75 € – bestellen">75</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Fineliner + Highlight" aria-label="A3 Fineliner + Highlight: 300 € – bestellen">300</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Fineliner + Highlight" aria-label="A2 Fineliner + Highlight: 675 € – bestellen">675</a></td></tr>
+							<tr><th scope="row">Pinseltinte <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/fotos/tusche-portraet-4x5.jpg" alt="Beispiel: Pinseltinten-Porträt eines Mannes" width="1080" height="1350" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Pinseltinte" aria-label="A5 Pinseltinte: 35 € – bestellen">35</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Pinseltinte" aria-label="A4 Pinseltinte: 95 € – bestellen">95</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Pinseltinte" aria-label="A3 Pinseltinte: 380 € – bestellen">380</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Pinseltinte" aria-label="A2 Pinseltinte: 855 € – bestellen">855</a></td></tr>
+							<tr><th scope="row">Aquarell <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/kunst/kunst-06.jpg" alt="Beispiel: Aquarell mit Fineliner-Linien, Gitarrist in Blau" width="1200" height="1600" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Aquarell" aria-label="A5 Aquarell: 35 € – bestellen">35</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Aquarell" aria-label="A4 Aquarell: 110 € – bestellen">110</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Aquarell" aria-label="A3 Aquarell: 440 € – bestellen">440</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Aquarell" aria-label="A2 Aquarell: 990 € – bestellen">990</a></td></tr>
+							<tr><th scope="row">Aquarell + Tusche <span class="info info--img" tabindex="0" aria-label="Beispiel ansehen">?<span class="info-pop"><img src="/img/kunst/kunst-02.jpg" alt="Beispiel: Fineliner und Pinseltinte, Mann mit Brille vor blauem Aquarell-Hintergrund" width="1478" height="1600" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Aquarell + Tusche" aria-label="A5 Aquarell + Tusche: 35 € – bestellen">35</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Aquarell + Tusche" aria-label="A4 Aquarell + Tusche: 135 € – bestellen">135</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Aquarell + Tusche" aria-label="A3 Aquarell + Tusche: 540 € – bestellen">540</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Aquarell + Tusche" aria-label="A2 Aquarell + Tusche: 1.215 € – bestellen">1.215</a></td></tr>
+						</tbody>
+					</table>
+					<div class="ps-foot">
+						<p class="ps-note ps-perk"><strong>Ab 150 € versandkostenfrei</strong> innerhalb Deutschlands – das Formular rechnet es automatisch ab.</p>
+						<a class="btn" href="#bestellen">Bestellen</a>
+					</div>
+					<div class="ps-big" id="grossformat">
+						<p><strong>Größer als A2 oder ganz eigene Idee?</strong> A1, A0, Familienbild für die Wand: Preis nach Größe auf Anfrage.</p>
+						<a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com?subject=Anfrage%20Gro%C3%9Fformat%20%2F%20Sonderwunsch">Wunsch schreiben</a>
+					</div>
+				</article>
 
 				<!-- Prices are final prices: small business rule (Kleinunternehmerregelung), no VAT.
 				     The short line stays visible (incl. the no-withdrawal note, which must be clearly shown before ordering);
 				     the details are in a box that opens on click. -->
 				<p class="price-note">
-					Endpreise ohne Umsatzsteuer (§ 19 UStG) · Versand ab 6,90 € · Einzelanfertigung: kein Widerrufsrecht.
+					Endpreise ohne Umsatzsteuer (§ 19 UStG) · Versand ab 7,90 €, in Deutschland ab 150 € kostenlos · Einzelanfertigung: kein Widerrufsrecht.
 				</p>
 
 				<!-- EXTRAS (add-ons), grouped so they are quick to scan.
 				     Change a price here AND in the "Extras" / "Rahmen" fields of the form below (same order there). -->
 				<details class="extras-box">
-					<summary><span class="extras-sum-title">Extras</span><ul class="price-list extras-top"><li class="li-stack"><span>Jede weitere Person oder jedes Haustier</span><strong>A5 +10 € · A4 +25 € · A3 +55 € · A2 +120</strong></li><li><span>Bunter Aquarell-Hintergrund</span><strong>+10</strong></li><li><span>Goldtinte / Blattgold</span><strong>+30</strong></li><li><span>Handgebaut mit meinem Opa (Tischler)</span><strong>ab +130</strong></li><li><span>Expresslieferung, fertig in 3 Tagen</span><strong>+20</strong></li></ul><span class="extras-tease" aria-hidden="true"><span>Rahmen einfach / hochwertig</span><span>Geschenkverpackung</span><span>Leinwand oder gerahmter Druck</span><span>Bildrechte für Werbung</span><span>Story-Paket &amp; Großprojekte</span></span><span class="extras-pill">Alle Extras &amp; Preise ansehen <span>(20)</span></span><span class="extras-pill extras-pill--close">Extras einklappen ▴</span></summary>
+					<summary><span class="extras-sum-title">Extras</span><ul class="price-list extras-top"><li class="li-stack"><span>Jede weitere Person oder jedes Haustier</span><strong>A5 +10 € · A4 +25 € · A3 +55 € · A2 +120</strong></li><li><span>Bunter Aquarell-Hintergrund</span><strong>+10</strong></li><li><span>Goldtinte / Blattgold</span><strong>+30</strong></li><li><span>Handgebaut mit meinem Opa (Tischler)</span><strong>ab +130</strong></li><li><span>Expresslieferung, fertig in 3 Tagen</span><strong>+20</strong></li></ul><span class="extras-tease" aria-hidden="true"><span>Rahmen einfach / hochwertig</span><span>Geschenkverpackung</span><span>Leinwand oder gerahmter Druck</span><span>Bildrechte für Werbung</span><span>Story- &amp; Erbstück-Paket, Großprojekte</span><span>Persönliche Übergabe</span></span><span class="extras-pill">Alle Extras &amp; Preise ansehen <span>(23)</span></span><span class="extras-pill extras-pill--close">Extras einklappen ▴</span></summary>
 					<div class="size-bar" role="group" aria-label="Preise für Größe"><span>Preise für Größe:</span><button type="button" data-size="0" aria-pressed="true">A5</button><button type="button" data-size="1" aria-pressed="false">A4</button><button type="button" data-size="2" aria-pressed="false">A3</button><button type="button" data-size="3" aria-pressed="false">A2</button></div>
 					<div class="extras-groups">
 						<div>
@@ -231,9 +208,9 @@
 							<h4>Persönliche Details</h4>
 							<ul class="price-list">
 								<li><span>Name, Datum oder kurzes Zitat aufs Bild</span><strong>auf Anfrage</strong></li>
-								<li><span>Ganzkörper statt Brustbild</span><strong>auf Anfrage</strong></li>
+								<li><span>Ganzkörper statt Brustbild<small>vom Porträtpreis</small></span><strong>+50 %</strong></li>
 								<li><span>Handgeschriebene Grußkarte</span><strong>auf Anfrage</strong></li>
-								<li><span>Zeitraffer-Video vom Malen</span><strong>auf Anfrage</strong></li>
+								<li><span>Zeitraffer-Video vom Malen<small>der ganze Malprozess in 1–2 Minuten</small></span><strong>+39</strong></li>
 							</ul>
 						</div>
 						<div>
@@ -241,15 +218,16 @@
 							<ul class="price-list">
 								<li><span>Bunter Aquarell-Hintergrund</span><strong>+10</strong></li>
 								<li><span>Goldtinte / Blattgold</span><strong>+30</strong></li>
-								<li><span>+1 Überarbeitung<small>gibt's zurück, wenn keine nötig ist</small></span><strong>+25</strong></li>
+								<li><span>+1 Überarbeitung<small>gibt's zurück, wenn keine nötig ist</small></span><strong data-sz="25,35,60,120">+25</strong></li>
 							</ul>
 						</div>
 						<div>
 							<h4>Rahmen</h4>
 							<ul class="price-list">
-								<li><span>Rahmen einfach<small>schwarz, weiß oder Holz</small></span><strong data-sz="19,25,42,69">+19</strong></li>
+								<li><span>Rahmen einfach<small>schwarz, weiß oder Holz</small></span><strong data-sz="14,25,42,69">+14</strong></li>
 								<li><span>Rahmen hochwertig<small>schwarz, weiß oder Holz</small></span><strong data-sz="25,39,65,99">+25</strong></li>
 								<li><span>Handgebaut mit meinem Opa (Tischler)<small>nach deinen Wünschen</small></span><strong data-sz="130,195,390,690">+130</strong></li>
+								<li><span>Museumsglas<small>entspiegelt, mit UV-Schutz, damit die Farben nicht verblassen · zu jedem Rahmen</small></span><strong data-sz="29,45,79,129">+29</strong></li>
 							</ul>
 						</div>
 						<div>
@@ -258,6 +236,7 @@
 								<li><span>Digitaler Scan per E-Mail</span><strong>kostenlos</strong></li>
 								<li><span>Geschenkverpackung</span><strong>+5</strong></li>
 								<li><span>Expresslieferung<small>fertig in 3 Tagen</small></span><strong>+20</strong></li>
+								<li><span>Persönliche Übergabe<small>ich bringe dein Bild selbst vorbei, überall in Deutschland</small></span><strong>1.000</strong></li>
 								<!-- CANVAS / PRINT COPY – printed on demand (Gelato), price depends on size, so: quote first -->
 								<li><span>Zusätzlich als Leinwand oder gerahmter Druck<small>auch direkt an jemanden in der Ferne, gedruckt im Land der Empfänger:in</small></span><strong>je nach Größe</strong></li>
 							</ul>
@@ -273,6 +252,7 @@
 							<h4>Service-Pakete</h4>
 							<ul class="price-list">
 								<li><span>Story-Paket<small>Gespräch zu deiner Geschichte, Fortschrittsfotos, Kunstkauf-Zertifikat</small></span><strong>+100</strong></li>
+								<li><span>Erbstück-Paket<small>alles aus dem Story-Paket, dazu Zeitraffer-Video, alle Vorskizzen im Original und Geschenkverpackung</small></span><strong>+290</strong></li>
 								<li><span>Großprojekt<small>Wandformat passend zu deinem Zuhause, handgebauter Holzrahmen, mehrere Sitzungen, alle Vorskizzen</small></span><strong><a href="#grossformat">auf Anfrage</a></strong></li>
 							</ul>
 						</div>
@@ -285,10 +265,10 @@
 					<p><strong>Rabattkarte:</strong> Du hast persönlich eine Karte von mir bekommen? Dann erhältst du 5 € Rabatt auf jedes Porträt
 						(eine Karte pro Auftrag, keine Barauszahlung). Für eine <a href="/events.html#live-events">Event-Buchung</a> oder den <a href="/kleckerkasten/">Kleckerkasten-Workshop</a> zählt die Karte sogar als 25 € Rabatt!</p>
 					<!-- SHIPPING COSTS – change the amounts here AND in the "Lieferung" field of the form below -->
-					<p><strong>Versand innerhalb Deutschlands:</strong> A5/A4 6,90 €, mit Rahmen 8,90 € · A3 8,90 € / 11,90 € · A2 12,90 € / 17,90 € (stabil verpackt, mit Sendungsnummer, inkl. handgeschriebener Karte). Abholung in Berlin kostenlos.
+					<p><strong>Versand innerhalb Deutschlands:</strong> A5/A4 7,90 €, mit Rahmen 8,90 € · A3 8,90 € / 11,90 € · A2 12,90 € / 17,90 € (stabil verpackt, mit Sendungsnummer, inkl. handgeschriebener Karte), ab 150 € Bestellwert kostenlos. Abholung in Berlin kostenlos. Persönliche Übergabe durch mich: 1.000 € deutschlandweit.
 						Versand in die EU: A5/A4 12,90 € / 16,90 € · A3 16,90 € / 22,90 € · A2 22,90 € / 29,90 €. Weltweit: A5/A4 33,90 € / 43,90 € · A3 38,90 € / 53,90 € · A2 48,90 € / 68,90 €.</p>
-					<p><strong>Überarbeitungen:</strong> Jedes Porträt ist ein handgemaltes Unikat. Ohne das Extra „+1 Überarbeitung“ (25 €) sind nach Fertigstellung
-						keine Änderungen möglich. Brauchst du die Überarbeitung nicht, bekommst du die 25 € zurück.</p>
+					<p><strong>Überarbeitungen:</strong> Jedes Porträt ist ein handgemaltes Unikat. Ohne das Extra „+1 Überarbeitung“ (A5 25 € · A4 35 € · A3 60 € · A2 120 €) sind nach Fertigstellung
+						keine Änderungen möglich. Brauchst du die Überarbeitung nicht, bekommst du den Betrag zurück.</p>
 					<p><strong>Kein Widerrufsrecht:</strong> Auftrags-Porträts werden individuell nach deinen Wünschen angefertigt.
 						Für solche Einzelanfertigungen besteht kein gesetzliches Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB).
 						Deine gesetzlichen Gewährleistungsrechte bleiben unberührt.</p>
@@ -341,25 +321,25 @@
 										<input type="radio" name="Groesse" value="A5" required>
 										<span class="order-card-body">
 											<strong>A5</strong>
-											<span class="hint">14,8 × 21 cm · 25 €</span>
+											<span class="hint">14,8 × 21 cm · 35 €</span>
 										</span>
 									</label>
 									<label class="order-card">
 										<input type="radio" name="Groesse" value="A4" checked>
 										<span class="order-card-body">
 											<strong>A4</strong>
-											<span class="hint">21 × 29,7 cm · 28–50 €</span>
+											<span class="hint">21 × 29,7 cm · 75–135 €</span>
 										</span>
 									</label>
-									<label class="order-card"><input type="radio" name="Groesse" value="A3"><span class="order-card-body"><strong>A3</strong><span class="hint">29,7 × 42 cm · 112–200 €</span></span></label>
-									<label class="order-card"><input type="radio" name="Groesse" value="A2"><span class="order-card-body"><strong>A2</strong><span class="hint">42 × 59,4 cm · 252–450 €</span></span></label>
+									<label class="order-card"><input type="radio" name="Groesse" value="A3"><span class="order-card-body"><strong>A3</strong><span class="hint">29,7 × 42 cm · 300–540 €</span></span></label>
+									<label class="order-card"><input type="radio" name="Groesse" value="A2"><span class="order-card-body"><strong>A2</strong><span class="hint">42 × 59,4 cm · 675–1.215 €</span></span></label>
 								</div>
 								<p class="hint">Größer als A2? <a href="#preise">Großformat anfragen →</a></p>
 
 								<p class="order-label">Stil <span class="info" tabindex="0" data-tip="Ich zeichne nach Gefühl – der Stil bestimmt die Stimmung deines Porträts.">?</span> <span class="hint"><a href="#preise" data-open-style-guide>Wirkung &amp; Beispiele</a></span></p>
 								<div class="order-choices order-choices--4">
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Fineliner + Highlight" data-label="Fineliner + Highlight" data-a5="25" data-a4="28" data-a3="112" data-a2="252" required>
+										<input type="radio" name="Stil" value="Fineliner + Highlight" data-label="Fineliner + Highlight" data-a5="35" data-a4="75" data-a3="300" data-a2="675" required>
 										<img src="/img/galerie/galerie-01.jpg" alt="" width="1082" height="1600" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Fineliner + Highlight <em data-style-price></em></strong>
@@ -367,7 +347,7 @@
 										</span>
 									</label>
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Pinseltinte" data-label="Pinseltinte" data-a5="25" data-a4="35" data-a3="140" data-a2="315">
+										<input type="radio" name="Stil" value="Pinseltinte" data-label="Pinseltinte" data-a5="35" data-a4="95" data-a3="380" data-a2="855">
 										<img src="/img/fotos/tusche-portraet-4x5.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Pinseltinte <em data-style-price></em></strong>
@@ -375,7 +355,7 @@
 										</span>
 									</label>
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Aquarell" data-label="Aquarell" data-a5="25" data-a4="40" data-a3="160" data-a2="360">
+										<input type="radio" name="Stil" value="Aquarell" data-label="Aquarell" data-a5="35" data-a4="110" data-a3="440" data-a2="990">
 										<img src="/img/art/aquarell-gitarrist-980.webp" alt="" width="980" height="1405" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Aquarell <em data-style-price></em></strong>
@@ -383,7 +363,7 @@
 										</span>
 									</label>
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Aquarell + Tusche" data-label="Aquarell + Tusche" data-a5="25" data-a4="50" data-a3="200" data-a2="450">
+										<input type="radio" name="Stil" value="Aquarell + Tusche" data-label="Aquarell + Tusche" data-a5="35" data-a4="135" data-a3="540" data-a2="1215">
 										<img src="/img/art/tusche-portraet-brille-blau-900.webp" alt="" width="900" height="1238" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Aquarell + Tusche <em data-style-price></em></strong>
@@ -420,9 +400,9 @@
 								<p class="order-label">Rahmen</p>
 								<div class="order-choices order-choices--4 order-frames">
 									<label class="order-card"><input type="radio" name="Rahmen" value="Ohne Rahmen" data-price="0" data-label="Ohne Rahmen" checked><span class="order-card-body"><strong>Ohne</strong><span class="hint">nur das Bild</span></span></label>
-									<label class="order-card"><input type="radio" name="Rahmen" value="Einfacher Rahmen" data-price="19" data-price-a4="25" data-price-a3="42" data-price-a2="69" data-label="Einfacher Rahmen"><span class="order-card-body"><strong>Einfach ab +19 €</strong><span class="hint">schlicht &amp; leicht</span></span></label>
-									<label class="order-card"><input type="radio" name="Rahmen" value="Hochwertiger Rahmen" data-price="25" data-price-a4="39" data-price-a3="65" data-price-a2="99" data-label="Hochwertiger Rahmen"><span class="order-card-body"><strong>Hochwertig ab +25 €</strong><span class="hint">dicker, edler Rahmen</span></span></label>
-									<label class="order-card"><input type="radio" name="Rahmen" value="Handgebaut mit Opa" data-price="130" data-price-a4="195" data-price-a3="390" data-price-a2="690" data-label="Rahmen handgebaut mit meinem Opa" data-frame-custom><span class="order-card-body"><strong>Handgebaut ab +130 €</strong><span class="hint">von meinem Opa, Tischler</span></span></label>
+									<label class="order-card"><input type="radio" name="Rahmen" value="Einfacher Rahmen" data-price="14" data-price-a4="25" data-price-a3="42" data-price-a2="69" data-label="Einfacher Rahmen"><span class="order-card-body"><strong>Einfach <span class="oc-price">ab +14 €</span></strong><span class="hint">schlicht &amp; leicht</span></span></label>
+									<label class="order-card"><input type="radio" name="Rahmen" value="Hochwertiger Rahmen" data-price="25" data-price-a4="39" data-price-a3="65" data-price-a2="99" data-label="Hochwertiger Rahmen"><span class="order-card-body"><strong>Hochwertig <span class="oc-price">ab +25 €</span></strong><span class="hint">dicker, edler Rahmen</span></span></label>
+									<label class="order-card"><input type="radio" name="Rahmen" value="Handgebaut mit Opa" data-price="130" data-price-a4="195" data-price-a3="390" data-price-a2="690" data-label="Rahmen handgebaut mit meinem Opa" data-frame-custom><span class="order-card-body"><strong>Handgebaut <span class="oc-price">ab +130 €</span></strong><span class="hint">von meinem Opa, Tischler</span></span></label>
 								</div>
 								<div class="field" data-frame-wish hidden>
 									<label for="o-frame-wish">Deine Wünsche für den Rahmen</label>
@@ -442,7 +422,10 @@
 									<label><input type="checkbox" name="Gold" value="Ja (+30 €)" data-extra data-price="30" data-label="Goldtinte / Blattgold"><span><strong>Goldtinte / Blattgold</strong> +30 €</span></label>
 									<label><input type="checkbox" name="Geschenkverpackung" value="Ja (+5 €)" data-extra data-price="5" data-label="Geschenkverpackung"><span><strong>Geschenkverpackung</strong> +5 €</span></label>
 									<label><input type="checkbox" name="Express" value="Ja (+20 €)" data-extra data-price="20" data-label="Expresslieferung (fertig in 3 Tagen)"><span><strong>Expresslieferung</strong> +20 € <span class="hint">fertig in 3 Tagen</span></span></label>
-									<label><input type="checkbox" name="Ueberarbeitung" value="Ja (+25 €, zurück wenn nicht nötig)" data-extra data-price="25" data-label="+1 Überarbeitung"><span><strong>+1 Überarbeitung</strong> +25 € <span class="info" tabindex="0" data-tip="Du kannst eine Änderung am fertigen Bild wünschen. Brauchst du sie nicht, bekommst du die 25 € zurück.">?</span></span></label>
+									<label><input type="checkbox" name="Ueberarbeitung" value="Ja (zurück, wenn nicht nötig)" data-extra data-price="25" data-price-a4="35" data-price-a3="60" data-price-a2="120" data-label="+1 Überarbeitung"><span><strong>+1 Überarbeitung</strong> +<span data-price-for="Ueberarbeitung">35 €</span> <span class="info" tabindex="0" data-tip="Du kannst eine Änderung am fertigen Bild wünschen. Der Preis richtet sich nach der Größe. Brauchst du sie nicht, bekommst du den Betrag zurück.">?</span></span></label>
+									<label><input type="checkbox" name="Zeitraffer" value="Ja (+39 €)" data-extra data-price="39" data-label="Zeitraffer-Video vom Malen"><span><strong>Zeitraffer-Video vom Malen</strong> +39 € <span class="info" tabindex="0" data-tip="Ich filme den ganzen Malprozess und schicke dir ein Video von 1–2 Minuten. Im Erbstück-Paket schon enthalten.">?</span></span></label>
+									<label><input type="checkbox" name="Ganzkoerper" value="Ja (+50 %)" data-extra data-pct="50" data-min="15" data-label="Ganzkörper statt Brustbild (+50 %)"><span><strong>Ganzkörper statt Brustbild</strong> +50 % <span class="hint">vom Porträtpreis</span></span></label>
+									<label><input type="checkbox" name="Museumsglas" value="Ja" data-extra data-needs-frame data-price="29" data-price-a4="45" data-price-a3="79" data-price-a2="129" data-label="Museumsglas"><span><strong>Museumsglas</strong> +<span data-price-for="Museumsglas">45 €</span> <span class="hint">nur mit Rahmen</span> <span class="info" tabindex="0" data-tip="Entspiegelt und mit UV-Schutz, damit die Farben über Jahre nicht verblassen.">?</span></span></label>
 									<!-- not in the price: printed on demand, the price depends on the size, so a quote follows by e-mail -->
 									<label><input type="checkbox" name="Leinwand / Druck" value="Ja – bitte Angebot (Größe + Adresse in die Notizen)"><span><strong>Zusätzlich als Leinwand / Druck</strong> <span class="info" tabindex="0" data-tip="Das Angebot kommt separat. Ideal für Fernbeziehungen: Der Druck geht direkt an deinen Lieblingsmenschen.">?</span></span></label>
 									<label class="extra-soon"><input type="checkbox" disabled><span><strong>Schmuck mit deinem Porträt</strong> <span class="hint">– bald</span> <span class="info" tabindex="0" data-tip="Bald kannst du hier aus 6 Schmuckstücken von Partner-Schmuckläden wählen, passend zu deinem Porträt.">?</span><br><span class="hint">Du hast einen Schmuckladen oder kennst einen? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Schmuck-Partnerschaft">Schreib mir →</a></span></span></label>
@@ -454,6 +437,7 @@
 								<div class="order-pills order-tiers">
 									<label><input type="radio" name="Rundum-Behandlung" value="Keine" checked> Keine</label>
 									<label><input type="radio" name="Rundum-Behandlung" value="Story-Paket (+100 €)" data-extra data-price="100" data-label="Story-Paket" data-tier-info="Story-Paket: Vor dem Malen sprechen wir kurz über deine Geschichte, damit das Bild genau dazu passt. Du bekommst Fortschrittsfotos und ein Kunstkauf-Zertifikat."> Story-Paket +100 € <span class="info" tabindex="0" data-tip="Vor dem Malen sprechen wir kurz über deine Geschichte, damit das Bild genau dazu passt. Du bekommst Fortschrittsfotos und ein Kunstkauf-Zertifikat.">?</span></label>
+									<label><input type="radio" name="Rundum-Behandlung" value="Erbstück-Paket (+290 €)" data-extra data-price="290" data-label="Erbstück-Paket" data-includes="Zeitraffer,Geschenkverpackung" data-tier-info="Erbstück-Paket: alles aus dem Story-Paket, dazu ein Zeitraffer-Video vom ganzen Malen, alle Vorskizzen im Original und eine Geschenkverpackung."> Erbstück-Paket +290 € <span class="info" tabindex="0" data-tip="Alles aus dem Story-Paket, dazu ein Zeitraffer-Video vom ganzen Malen, alle Vorskizzen im Original und eine Geschenkverpackung.">?</span></label>
 								</div>
 								<p class="tier-info" data-tier-box hidden></p><p class="hint">Größer, mit Tischler-Rahmen oder in mehreren Sitzungen? <a href="#grossformat">Großprojekt anfragen</a></p>
 
@@ -469,9 +453,10 @@
 										<label for="o-delivery">Lieferung <span class="info" tabindex="0" data-tip="Inklusive: stabiler Karton bzw. Versandrohr, Schutzfolie und Eckenschutz, Markierung „Nicht knicken“, Porto mit Sendungsnummer – und als Bonus eine handgeschriebene Karte von mir. Weltweit zusätzlich: Zollformulare und der Weg zur Post.">?</span></label>
 										<select id="o-delivery" name="Lieferung" required>
 											<option value="" selected disabled>Bitte wählen</option>
-											<option value="Versand in Deutschland" data-price="6.90" data-price-framed="8.90" data-price-a3="8.90" data-price-a3-framed="11.90" data-price-a2="12.90" data-price-a2-framed="17.90" data-label="Versand in Deutschland" data-address>Versand in Deutschland – ab 6,90 € (je nach Größe &amp; Rahmen)</option>
+											<option value="Versand in Deutschland" data-price="7.90" data-price-framed="8.90" data-price-a3="8.90" data-price-a3-framed="11.90" data-price-a2="12.90" data-price-a2-framed="17.90" data-label="Versand in Deutschland" data-free-from="150" data-address>Versand in Deutschland – ab 7,90 €, ab 150 € kostenlos</option>
 											<option value="Versand ins Ausland (EU)" data-price="12.90" data-price-framed="16.90" data-price-a3="16.90" data-price-a3-framed="22.90" data-price-a2="22.90" data-price-a2-framed="29.90" data-label="Versand ins Ausland (EU)" data-address>Versand ins Ausland (EU) – ab 12,90 € (je nach Größe &amp; Rahmen)</option>
 											<option value="Versand weltweit" data-price="33.90" data-price-framed="43.90" data-price-a3="38.90" data-price-a3-framed="53.90" data-price-a2="48.90" data-price-a2-framed="68.90" data-label="Versand weltweit (außerhalb der EU)" data-address>Versand weltweit (außerhalb der EU) – ab 33,90 € (je nach Größe &amp; Rahmen)</option>
+											<option value="Persönliche Übergabe" data-price="1000" data-label="Persönliche Übergabe durch mich" data-address>Persönliche Übergabe: ich bringe es dir vorbei, deutschlandweit – 1.000 €</option>
 											<option value="Abholung in Berlin" data-price="0" data-label="Abholung in Berlin">Abholung in Berlin oder samstags im Mauerpark – kostenlos</option>
 											<option value="Nur digital (Scan)" data-price="0" data-label="Nur digital (Scan per E-Mail)">Nur digital: Scan per E-Mail – kostenlos</option>
 										</select>
@@ -661,7 +646,7 @@
 								<label><input type="checkbox" data-mirror="Gold"> Goldtinte +30 €</label>
 								<label><input type="checkbox" data-mirror="Geschenkverpackung"> Geschenkverpackung +5 €</label>
 								<label><input type="checkbox" data-mirror="Express"> Express +20 €</label>
-								<label><input type="checkbox" data-mirror="Ueberarbeitung"> +1 Überarbeitung +25 €</label>
+								<label><input type="checkbox" data-mirror="Ueberarbeitung"> +1 Überarbeitung +<span data-price-for="Ueberarbeitung">35 €</span></label>
 							</div>
 						</aside>
 					</div>
@@ -714,10 +699,10 @@
 							<div class="field">
 								<label for="l-size">Größe &amp; Stil</label>
 								<select id="l-size" name="Groesse und Stil">
-									<option>A5 – 25 €, jeder Stil</option>
-									<option selected>A4 Tusche – 28 €</option>
-									<option>A4 Aquarell – 40 €</option>
-									<option>A4 Aquarell + Tusche – 50 €</option>
+									<option>A5 – 35 €, jeder Stil</option>
+									<option selected>A4 Tusche – 75 €</option>
+									<option>A4 Aquarell – 110 €</option>
+									<option>A4 Aquarell + Tusche – 135 €</option>
 									<option>Weiß ich noch nicht</option>
 								</select>
 							</div>

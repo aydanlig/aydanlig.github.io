@@ -22,9 +22,15 @@
 	if (!form) return;
 
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
+	// 1215 -> "1.215" (DE) / "1,215" (EN), cents only when there are any
+	function group(n, th, dec) {
+		var p = (n % 1 ? n.toFixed(2) : String(n)).split('.');
+		p[0] = p[0].replace(/\B(?=(\d{3})+$)/g, th);
+		return p.join(dec);
+	}
 	var T = EN ? {
 		next: 'Next', back: 'Back', step: 'Step', of: 'of',
-		finishQ: 'Finish your order first?', finishText: 'You already started filling in your portrait order. It stays saved here on the page.', finishYes: 'Yes, back to my order', finishLater: 'Later',
+		finishQ: 'Your order is waiting', finishText: 'your details stay saved.', finishYes: 'Continue order', finishLater: 'Close',
 		previewNote: '<strong>Preview</strong> – have a look around. To fill this in, tap any field and I’ll take you to the step that’s still open.',
 		pickSize: 'Please pick a size and style first.',
 		needPhoto: 'Please add at least one photo – I paint from it.',
@@ -44,10 +50,12 @@
 				'and before I send the portrait, a photo of the finished piece. ' +
 				'Questions? Just reply to this e-mail.\n\nAydan · SmileyFoxyPortraits';
 		},
-		thanks: '/en/bestellt.html', money: function (n) { return '€' + (n % 1 ? n.toFixed(2) : String(n)); }
+		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); },
+		freeShip: function (m) { return ' – free from ' + m; },
+		freeLeft: function (m) { return m + ' more and shipping within Germany is free'; }
 	} : {
 		next: 'Weiter', back: 'Zurück', step: 'Schritt', of: 'von',
-		finishQ: 'Erst fertig bestellen?', finishText: 'Du hast schon angefangen, dein Porträt zu bestellen. Deine Angaben bleiben hier auf der Seite stehen.', finishYes: 'Ja, zurück zur Bestellung', finishLater: 'Später',
+		finishQ: 'Deine Bestellung wartet', finishText: 'deine Angaben bleiben gespeichert.', finishYes: 'Weiter bestellen', finishLater: 'Schließen',
 		previewNote: '<strong>Vorschau</strong> – schau dich ruhig um. Zum Ausfüllen tippe einfach auf ein Feld, dann geht’s zum Schritt, der noch offen ist.',
 		pickSize: 'Bitte wähle zuerst Größe und Stil.',
 		needPhoto: 'Bitte lade mindestens ein Foto hoch – danach male ich.',
@@ -68,7 +76,9 @@
 				'Fragen? Antworte einfach auf diese E-Mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/bestellt.html',
-		money: function (n) { return (n % 1 ? n.toFixed(2).replace('.', ',') : String(n)) + ' €'; }
+		money: function (n) { return group(n, '.', ',') + ' €'; },
+		freeShip: function (m) { return ' – kostenlos ab ' + m; },
+		freeLeft: function (m) { return 'Noch ' + m + ', dann ist der Versand in Deutschland kostenlos'; }
 	};
 
 	var $ = function (sel, root) { return (root || form).querySelector(sel); };
@@ -115,8 +125,13 @@
 			total += priceOf(frame);
 		}
 
+		// a service package can include extras (data-includes = names): those are not charged twice
+		var tierPick = $('[name="Rundum-Behandlung"]:checked');
+		var included = ((tierPick && tierPick.getAttribute('data-includes')) || '').split(',');
 		$$('[data-extra]').forEach(function (box) {
 			if (!box.checked || box.disabled) return;
+			if (box.hasAttribute('data-needs-frame') && !framed) return;   // museum glass needs a frame
+			if (included.indexOf(box.name) > -1) return;
 			lines.push([box.getAttribute('data-label'), priceOf(box)]);
 			total += priceOf(box);
 		});
@@ -124,10 +139,18 @@
 		// delivery only counts once it is chosen (pick-up is free)
 		var del = $('[name="Lieferung"]');
 		var opt = del.selectedIndex > -1 ? del.options[del.selectedIndex] : null;
+		var freeLeft = 0;
 		if (opt && opt.value) {
 			var ship = num(opt.getAttribute('data-price-' + size + (framed ? '-framed' : '')) || (framed && opt.getAttribute('data-price-framed') ? opt.getAttribute('data-price-framed') : opt.getAttribute('data-price')));
-			lines.push([opt.getAttribute('data-label'), ship]);
-			total += ship;
+			// free shipping from data-free-from (portrait + frame + extras, before shipping)
+			var freeFrom = num(opt.getAttribute('data-free-from'));
+			if (freeFrom && total >= freeFrom) {
+				lines.push([opt.getAttribute('data-label') + T.freeShip(T.money(freeFrom)), 0]);
+			} else {
+				if (freeFrom) freeLeft = freeFrom - total;
+				lines.push([opt.getAttribute('data-label'), ship]);
+				total += ship;
+			}
 		}
 
 		var card = $('[name="Rabattkarte"]');
@@ -135,7 +158,7 @@
 			lines.push([T.discount, num(card.getAttribute('data-price'))]);
 			total += num(card.getAttribute('data-price'));
 		}
-		return { size: size, ready: true, lines: lines, total: Math.max(0, total), framed: framed, frame: frame,
+		return { size: size, ready: true, lines: lines, total: Math.max(0, total), framed: framed, frame: frame, freeLeft: freeLeft,
 			shipping: !!(opt && opt.hasAttribute('data-address')), scanOnly: !!(opt && /Scan/.test(opt.value)) };
 	}
 
@@ -154,11 +177,22 @@
 		// style price labels follow the size
 		$$('[name="Stil"]').forEach(function (r) {
 			var tag = r.closest('label').querySelector('[data-style-price]');
-			if (tag) tag.textContent = s.size ? T.money(num(r.getAttribute('data-' + s.size))).replace(/[.,]00/, '') : '';
+			if (tag) tag.textContent = s.size ? T.money(num(r.getAttribute('data-' + s.size))).replace(/[.,]00(?!\d)/, '') : '';
 		});
 		// extra-person price follows the size
 		var pp = $('[data-people-price]');
-		if (pp) pp.textContent = T.money(num($('[name="Personen pro Bild"]').getAttribute('data-' + (s.size || 'a4')))).replace(/[.,]00/, '');
+		if (pp) pp.textContent = T.money(num($('[name="Personen pro Bild"]').getAttribute('data-' + (s.size || 'a4')))).replace(/[.,]00(?!\d)/, '');
+		// prices that follow the size: <span data-price-for="Ueberarbeitung"> shows that input's price for the picked size
+		$$('[data-price-for]', document).forEach(function (el) {
+			var src = $('[name="' + el.getAttribute('data-price-for') + '"]');
+			if (src) el.textContent = T.money(num(src.getAttribute('data-price-' + (s.size || 'a4')) || src.getAttribute('data-price'))).replace(/[.,]00(?!\d)/, '');
+		});
+		// museum glass only with a frame
+		$$('[data-needs-frame]').forEach(function (box) {
+			box.disabled = !s.framed;
+			if (!s.framed) box.checked = false;
+			box.closest('label').classList.toggle('is-off', !s.framed);
+		});
 		// frame colour only with a frame
 		var colours = $('[data-frame-colours]');
 		var custom = !!(s.frame && s.frame.hasAttribute('data-frame-custom'));   // grandpa's frame: wishes instead of a colour
@@ -193,7 +227,7 @@
 
 		var html = s.ready ? s.lines.map(function (l) {
 			return '<li><span>' + esc(l[0]) + '</span><strong>' + (l[1] < 0 ? '− ' + T.money(-l[1]) : T.money(l[1])) + '</strong></li>';
-		}).join('') : '<li class="hint">' + T.pickSize + '</li>';
+		}).join('') + (s.freeLeft > 0 ? '<li class="hint free-left">' + esc(T.freeLeft(T.money(s.freeLeft))) + '</li>' : '') : '<li class="hint">' + T.pickSize + '</li>';
 		summaries.forEach(function (el) { el.innerHTML = html; });
 		totals.forEach(function (el) { el.textContent = s.ready ? T.money(s.total) : T.none; });
 
@@ -244,11 +278,15 @@
 		}
 	});
 
-	// "Bestellen" buttons on the price cards pre-pick the size: <a href="#bestellen" data-order-size="A5">
+	// Prices in the price sheet pre-pick size and style: <a href="#bestellen" data-order-size="A4" data-order-style="Aquarell">
 	$$('[data-order-size]', document).forEach(function (a) {
 		a.addEventListener('click', function () {
 			var r = $('[name="Groesse"][value="' + a.getAttribute('data-order-size') + '"]');
-			if (r) { r.checked = true; go(0); render(); }
+			var st = a.getAttribute('data-order-style');
+			var s = st && $('[name="Stil"][value="' + st + '"]');
+			if (s) s.checked = true;
+			if (r) r.checked = true;
+			if (r || s) { go(0); render(); }
 		});
 	});
 
@@ -495,41 +533,37 @@
 	if (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) {
 		$$('.order-sum').forEach(function (d) { d.open = false; });
 	}
-	/* ---------- "Finish your order first?" ----------
-	   Someone started filling in the form and scrolls on past it: ask once (per visit) whether they want to finish first. */
-	var touched = false, asked = false, sending = false, changedSince = false;
+	/* ---------- "Your order is waiting" ----------
+	   Someone started filling in the form and scrolls on past it (e.g. to read the extras): a small bar at the
+	   bottom offers the way back. No grey overlay and no focus grab, so the page stays usable; once per visit,
+	   and it goes away by itself when the form is back in view. */
+	var touched = false, asked = false, sending = false;
 	try { asked = sessionStorage.getItem('sfp-order-asked') === '1'; } catch (err) { /* private mode */ }
-	function markTouched(e) { if (e.isTrusted !== false && e.target.type !== 'hidden') { touched = true; if (asked) changedSince = true; } }
+	function markTouched(e) { if (e.isTrusted !== false && e.target.type !== 'hidden') touched = true; }
 	form.addEventListener('input', markTouched);
 	form.addEventListener('change', markTouched);
 	form.addEventListener('submit', function () { sending = true; });
+	function formInView() { var fr = form.getBoundingClientRect(); return fr.bottom > 0 && fr.top < window.innerHeight; }
 	function askFinish() {
-		if (!touched || (asked && !changedSince) || sending || document.getElementById('finish-pop')) return;
-		var fr = form.getBoundingClientRect();
-		if (fr.bottom > 0 && fr.top < window.innerHeight) return;   // form still in view
-		asked = true; changedSince = false;
+		var open = document.getElementById('finish-pop');
+		if (open) { if (formInView()) open.remove(); return; }
+		if (!touched || asked || sending || formInView()) return;
+		asked = true;
 		try { sessionStorage.setItem('sfp-order-asked', '1'); } catch (err) { /* ignore */ }
 		var pop = document.createElement('div');
 		pop.id = 'finish-pop';
-		pop.setAttribute('role', 'dialog');
-		pop.setAttribute('aria-modal', 'true');
-		pop.setAttribute('aria-labelledby', 'finish-pop-t');
-		pop.innerHTML = '<div class="finish-box"><p id="finish-pop-t"><strong>' + T.finishQ + '</strong></p><p>' + T.finishText + '</p>' +
-			'<div class="finish-btns"><button type="button" class="btn btn--fox" data-finish>' + T.finishYes + '</button>' +
-			'<button type="button" class="btn btn--ghost" data-later>' + T.finishLater + '</button></div></div>';
+		pop.className = 'finish-toast';
+		pop.setAttribute('role', 'status');
+		pop.innerHTML = '<p><strong>' + T.finishQ + '</strong> – ' + T.finishText + '</p>' +
+			'<button type="button" class="btn btn--small btn--fox" data-finish>' + T.finishYes + '</button>' +
+			'<button type="button" class="finish-x" data-later aria-label="' + T.finishLater + '">×</button>';
 		document.body.appendChild(pop);
-		var yes = pop.querySelector('[data-finish]');
-		yes.focus();
-		function close() { pop.remove(); document.removeEventListener('keydown', esc); }
-		function esc(e) { if (e.key === 'Escape') close(); }
-		document.addEventListener('keydown', esc);
-		yes.addEventListener('click', function () {
-			close();
+		pop.querySelector('[data-finish]').addEventListener('click', function () {
+			pop.remove();
 			var top = form.getBoundingClientRect().top + window.pageYOffset - 90;
 			window.scrollTo({ top: top, behavior: 'smooth' });
 		});
-		pop.querySelector('[data-later]').addEventListener('click', close);
-		pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+		pop.querySelector('[data-later]').addEventListener('click', function () { pop.remove(); });
 	}
 	var scrollTimer;
 	window.addEventListener('scroll', function () { clearTimeout(scrollTimer); scrollTimer = setTimeout(askFinish, 250); }, { passive: true });
