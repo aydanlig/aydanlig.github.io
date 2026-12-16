@@ -203,3 +203,8 @@ html body [data-order-summary] li.hint{display:block}
 	.ps-foot .btn, .ps-big .btn { width: 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .ps-table td a { transition: none; } }
+
+/* price sheet perk + "x more for free shipping" line in the price box */
+.ps-perk { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink); }
+.ps-perk strong { color: var(--accent); }
+[data-order-summary] .free-left { display: block; margin-top: 4px; font-size: 0.85rem; color: var(--accent); }
