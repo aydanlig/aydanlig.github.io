@@ -27,7 +27,7 @@
 		var P = EN ? "/en" : "";
 		var items = EN
 			? [["Request a private consultation", P + "/contact/"], ["Book live portraits for an event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Commission a portrait", P + "/commission.html"], ["Concert or festival venue? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Other questions: contact", P + "/contact/"]]
-			: [["Private Beratung anfragen", "/contact/"], ["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/events.html#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Du bist eine Konzert- oder Festival-Location? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Sonstiges: Kontakt", "/contact/"]];
+			: [["Private Beratung anfragen", "/contact/"], ["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Live-Porträts für deine Hochzeit", "/hochzeit/#anfrage-hochzeit"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Du bist eine Konzert- oder Festival-Location? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Sonstiges: Kontakt", "/contact/"]];
 		var wrap = document.createElement("div");
 		wrap.className = "nav-more enq-more";
 		var btn = document.createElement("button");
@@ -66,7 +66,7 @@
 			});
 		}
 		/* phone: the 3 offers (also under "Anfragen") fold into one "Angebote" row */
-		var offers = [].slice.call(nav.querySelectorAll(":scope > a")).filter(function (l) { return !l.classList.contains("nav-when") && !l.classList.contains("nav-when-sub"); });
+		var offers = [].slice.call(nav.querySelectorAll(":scope > a")).filter(function (l) { return !l.classList.contains("nav-when") && !l.classList.contains("nav-when-sub") && !l.classList.contains("nav-ref"); });
 		if (offers.length) {
 			var g = document.createElement("button");
 			g.type = "button"; g.className = "nav-group-toggle";
@@ -77,9 +77,9 @@
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
 				? { "live-events": ["Business & events", "Company parties, trade fairs, festivals, weddings, birthdays"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
-				: { "live-events": ["Firmen & Events", "Firmenfeiern, Messen, Festivals, Hochzeiten, Geburtstage"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
+				: { "live-events": ["Firmen & Events", "Firmenfeiern, Messen, Festivals, Bühne & ganzer Saal"], "hochzeit": ["Hochzeit", "Live-Porträts als Gastgeschenk für eure Gäste"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /hochzeit/.test(h) ? "hochzeit" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>");
 			});
@@ -211,14 +211,55 @@
 			.forEach(function (li) { list.appendChild(li); });
 	});
 
+	// NEWS – done dates as cards (newest first): drawing from that night on top, date, title, place, links.
+	// Cancelled and pending dates are left out. Cards without drawings get a coloured block with the kind of event.
+	var LONG_MONTHS = EN
+		? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+		: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+	var KIND_ICON = { markt: "🛍️", festival: "🎪", konzert: "🎸", event: "🎨" };
+	function newsCard(t) {
+		var p = t.date.split("-"), d = +p[2], m = LONG_MONTHS[+p[1] - 1];
+		var long = EN ? m + " " + d + ", " + p[0] : d + ". " + m + " " + p[0];
+		var kind = KIND[t.kind] || KIND.event, imgs = t.img || [];
+		var alt = EN ? "Live drawing – " : "Live-Zeichnung – ";
+		var media = imgs.length
+			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" loading="lazy" decoding="async"></a>'
+			: '<span class="news-media news-media--empty" aria-hidden="true"><span>' + (KIND_ICON[t.kind] || KIND_ICON.event) + "</span>" + esc(kind) + "</span>";
+		var place = esc(pick(t, "place"));
+		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + "</a>";
+		var info = pick(t, "info");
+		var more = imgs.length > 1 ? '<span class="news-pics">' + imgs.slice(1).map(function (n) {
+			return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" width="48" height="48" loading="lazy" decoding="async"></a>';
+		}).join("") + "</span>" : "";
+		var links = (t.links || []).map(function (l) {
+			var ext = /^https?:/.test(l[1]);
+			return '<a href="' + esc(l[1]) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l[0]) + (ext ? " ↗" : " →") + "</a>";
+		}).join("");
+		return '<article class="news-card news-card--' + esc(t.kind || "event") + " termin--" + esc(t.kind || "event") + '" id="' + t._id + '">' + media +
+			'<div class="news-body"><time class="news-date" datetime="' + t.date + '">' + esc(long) + '</time>' +
+			"<h3>" + esc(pick(t, "title")) + "</h3>" +
+			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" + more +
+			'<p class="news-foot"><span class="termin-kind">' + esc(kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" +
+			"</div></article>";
+	}
+	function newsSection() {
+		var done = past.filter(function (t) { return !t.cancelled && !t.pending; });
+		if (!done.length) return "";
+		return '<section class="news" id="vergangene" aria-labelledby="news-title"><h2 id="news-title">' + (EN ? "News: past events" : "News: vergangene Events") + "</h2>" +
+			'<p class="news-lead">' + (EN ? "Where I've been drawing lately – with drawings from the night where I have them." : "Wo ich zuletzt gezeichnet habe – mit Zeichnungen vom Abend, wo ich welche habe.") + "</p>" +
+			'<div class="news-grid">' + done.map(newsCard).join("") + "</div></section>";
+	}
+
 	// Full lists
 	document.querySelectorAll("[data-termine]").forEach(function (box) {
 		var limited = box.hasAttribute("data-limit");
 		if (!upcoming.length && (limited || !past.length)) return; // keep the fallback text inside the box
 		var limit = parseInt(box.getAttribute("data-limit"), 10) || upcoming.length;
 		var html = upcoming.length ? sortBar() + '<ol class="termin-rows">' + upcoming.slice(0, limit).map(row).join("") + "</ol>" : "";
-		// full list only: past dates folded away underneath
-		if (!limited && past.length) {
+		// full list only: past dates underneath – as news cards where the box has data-news (event calendar), folded elsewhere
+		if (!limited && past.length && box.hasAttribute("data-news")) {
+			html += newsSection();
+		} else if (!limited && past.length) {
 			html += '<details class="termine-past" id="vergangene"' + (location.hash === "#vergangene" ? " open" : "") + '><summary>' + (EN ? "Previous dates" : "Vergangene Events") + " (" + past.length + ")</summary>" +
 				'<ol class="termin-rows">' + past.map(row).join("") + "</ol></details>";
 		}

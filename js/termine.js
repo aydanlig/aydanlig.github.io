@@ -17,7 +17,8 @@
    links: band pages, e.g. [["Bandcamp", "https://…"], ["Instagram", "https://…"]] (optional) – promote the bands who invite me
    img:   past dates only – drawings from that night, e.g. ["band-41", "band-42"] (files img/musik/NAME.jpg + NAME-klein.jpg)
    pending: true → shows the "Angefragt / Pending" label (applied or asked, not confirmed yet). Delete the line once it's confirmed.
-   Done dates move to "Vergangene Events" (folded, under the list on Wo & wann) by themselves.
+   Done dates move by themselves into the "News: vergangene Events" cards on /eventkalender/ + /en/event-calendar/ (cancelled and pending ones are left out).
+   Add img: [...] to a done date and its card shows the first drawing on top.
    ========================================================= */
 window.TERMINE = [
 	{ date: "2026-10-02", time: "Fr bis So, 3 Tage", time_en: "Fri to Sun, 3 days", kind: "festival", title: "Live-Porträts auf dem Saunasplash-Festival", title_en: "Live portraits at the Saunasplash festival", place: "Saunasplash-Festival, Berlin", info: "50+ Aquarell- und Tusche-Porträts", info_en: "50+ watercolour and ink portraits", links: [["Mehr dazu", "/referenzen/#saunasplash"]] },
@@ -56,6 +57,9 @@ window.TERMINE = [
 	{ date: "2027-02-22", kind: "konzert", title: "Honig live gezeichnet", title_en: "Drawing Honig live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2027-03-01", time: "ab 20 Uhr", time_en: "from 8 pm", kind: "konzert", title: "The Overjoyed live gezeichnet", title_en: "Drawing The Overjoyed live", place: "Schokoladen, Ackerstr. 169", info: "ich zeichne Konzert-Skizzen", info_en: "drawing concert sketches", map: "https://maps.google.com/?q=Schokoladen+Ackerstra%C3%9Fe+169+Berlin" },
 	{ date: "2026-12-07", time: "ab 19 Uhr", time_en: "from 7 pm", kind: "event", title: "Live-Porträts bei einer Firmen-Weihnachtsfeier", title_en: "Live portraits at a company Christmas party", place: "Privates Event, Berlin-Mitte", place_en: "Private event, Berlin-Mitte" },
+	/* --- added 16.12.2026: Heissa Holzmarkt, last weekend of the winter festival (confirmed by Gaby 15.12.) – one line per day so the top bar and today popup work each day --- */
+	{ date: "2026-12-18", time: "16–22 Uhr", time_en: "4–10 pm", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", info: "Winterfestival an der Spree", info_en: "winter festival on the Spree", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
+	{ date: "2026-12-19", time: "12–22 Uhr", time_en: "noon – 10 pm", kind: "markt", title: "Live-Porträts beim Heissa Holzmarkt", title_en: "Live portraits at Heissa Holzmarkt", place: "Holzmarkt 25, Friedrichshain", info: "Winterfestival an der Spree", info_en: "winter festival on the Spree", map: "https://maps.google.com/?q=Holzmarkt+25+Berlin" },
 	/* --- PENDING (applied / asked, not confirmed yet) --- */
 	{ pending: true, date: "2026-12-17", time: "17.–18.12.", time_en: "17–18 Dec", kind: "markt", title: "Live-Porträts bei Weihnachten an der Spree", title_en: "Live portraits at Weihnachten an der Spree", place: "Weihnachten an der Spree, Berlin" },
 	{ pending: true, date: "2027-03-13", time: "9–14 Uhr", time_en: "9 am – 2 pm", kind: "markt", title: "Live-Porträts zum 4. Geburtstag des Wilhelmsmarkts", title_en: "Live portraits at Wilhelmsmarkt's 4th birthday", place: "Wilhelmsmarkt, Berlin" },

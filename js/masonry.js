@@ -54,7 +54,7 @@
 			t = setTimeout(function () { walls.forEach(layout); }, 120);
 		});
 		// "Mehr ansehen" buttons add .show-all → lay the wall out again
-		document.addEventListener('pf:more', function (e) { e.detail._dirty = true; layout(e.detail); });
+		document.addEventListener('pf:more', function (e) { if (!e.detail._items) return; e.detail._dirty = true; layout(e.detail); }); // .pf-grid (square tiles) needs no re-layout
 	}
 
 	// after js/gallery.js has bound the lightbox, so its order stays the original order

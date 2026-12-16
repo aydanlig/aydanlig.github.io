@@ -11,7 +11,7 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/termine.js?v=20261215c" defer></script>
-	<script src="/js/nav.js?v=20261215b" defer></script>
+	<script src="/js/nav.js?v=20261216news2" defer></script>
 	<script src="/js/ears.js" defer></script>
 
 	<title>Prints & Originale | SmileyFoxyPortraits</title>
@@ -35,7 +35,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Live-Porträts ab 1 € in Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261215b">
+	<link rel="stylesheet" href="/css/main.css?v=20261216news2">
 	<script src="/js/forms.js?v=20261215a" defer></script>
 </head>
 
@@ -52,14 +52,16 @@
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events"><span class="nav-long">Firmen &amp; </span>Events</a>
+				<a href="/hochzeit/">Hochzeit</a>
 				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
-				<a href="/events.html#kleckerkasten">Kleckerkasten</a>
+				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/eventkalender/" class="nav-when">Termine</a>
+				<a href="/referenzen/" class="nav-ref">Referenzen</a>
 				<div class="nav-more">
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
 						<a href="/labor/prints.html">Prints &amp; Originale</a>
-						<a href="/referenzen/">Referenzen</a>
+						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
 						<a href="/about/#bands">Bands, live gezeichnet</a>
 						<a href="/about/#blog">Blog</a>
 						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
@@ -69,7 +71,7 @@
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="en" title="Translate this page to English" href="https://smileyfoxyportraits-com.translate.goog/labor/prints.html?_x_tr_sl=de&_x_tr_tl=en&_x_tr_hl=en">EN</a>
-			<a class="btn btn--small" href="/events.html#anfrage-kleckerkasten">Anfragen</a>
+			<a class="btn btn--small" href="/kleckerkasten/#anfrage-kleckerkasten">Anfragen</a>
 		</div>
 	</header>
 
@@ -129,17 +131,110 @@
 			</div>
 		</section>
 
-		<section class="section">
+		<!-- FINE ART PRINTS: series gallery (idea from a Berlin photo-print shop: works grouped in series,
+		     one card per motif with a price range). Prices = the tiers above (A4 25 € / A3 limited 45 €).
+		     Only drawings of bands on stage – no private portraits as prints without the person's OK. -->
+		<section class="section" id="fine-art-prints">
 			<div class="wrap">
-				<h2>Motive</h2>
-				<p>Motiv 1–3 als Print. Lieber ein anderes Bild aus dem <a href="/portfolio.html">Portfolio</a>? Schreib es einfach ins Formular.</p>
-				<div class="gallery">
-					<a href="/img/portfolio/insta-3-gross.jpg"><img src="/img/portfolio/insta-3.jpg" alt="Motiv 1: oranges Aquarell mit Tusche, Gitarrist live" width="720" height="741" loading="lazy" decoding="async"></a>
-					<a href="/img/fotos/aquarell-gitarre-papier.jpg"><img src="/img/portfolio/aquarell-gitarre-papier.jpg" alt="Motiv 2: blaues Aquarell mit Fineliner, Gitarrist" width="690" height="1075" loading="lazy" decoding="async"></a>
-					<a href="/img/portfolio/insta-2-gross.jpg"><img src="/img/portfolio/insta-2.jpg" alt="Motiv 3: Tusche mit grau-blauem Aquarell, Bassist" width="660" height="883" loading="lazy" decoding="async"></a>
+				<span class="eyebrow">Fine Art Prints</span>
+				<h2>Motive nach Serien</h2>
+				<p class="lead">Jede Zeichnung ist live entstanden, in einem einzigen Durchgang – auf der Bühne, im Licht, im Lärm. Als Print auf mattem Fine-Art-Papier, signiert von mir.</p>
+				<ul class="fa-specs">
+					<li>Mattes Fine-Art-Papier</li>
+					<li>Von Hand signiert</li>
+					<li>A4 offen · A3 limitiert auf 50</li>
+					<li>Abholung in Berlin kostenlos</li>
+				</ul>
+
+				<div class="fa-series">
+					<header class="fa-series-head">
+						<h3>Bühnenlicht</h3>
+						<p class="fa-series-meta">Konzerte in Berlin · Aquarell &amp; Tusche</p>
+						<p>Farbe, die genauso schnell verläuft wie der Song. Gemalt, während die Band spielt.</p>
+					</header>
+					<div class="fa-grid">
+						<article class="fa-card">
+							<a class="fa-img" href="/img/portfolio/insta-3-gross.jpg"><img src="/img/portfolio/insta-3.jpg" alt="Oranges Aquarell mit Tusche: Gitarrist live" width="720" height="741" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 1</span>
+							<h4>Gitarrist in Orange</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 1 – Gitarrist in Orange">Bestellen</a>
+						</article>
+						<article class="fa-card">
+							<a class="fa-img" href="/img/fotos/aquarell-gitarre-papier.jpg"><img src="/img/portfolio/aquarell-gitarre-papier.jpg" alt="Blaues Aquarell mit Fineliner: Gitarrist" width="690" height="1075" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 2</span>
+							<h4>Blaue Gitarre</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 2 – Blaue Gitarre">Bestellen</a>
+						</article>
+						<article class="fa-card">
+							<a class="fa-img" href="/img/portfolio/band-42.jpg"><img src="/img/portfolio/band-42.jpg" alt="Gitarrist in Tusche auf pinkem Aquarell" width="720" height="1054" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 4</span>
+							<h4>Pinkes Riff</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 4 – Pinkes Riff">Bestellen</a>
+						</article>
+						<article class="fa-card">
+							<a class="fa-img" href="/img/portfolio/band-48.jpg"><img src="/img/portfolio/band-48.jpg" alt="Sängerin im Scheinwerferlicht, Tusche und Wasser" width="720" height="1279" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 5</span>
+							<h4>Im Scheinwerfer</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 5 – Im Scheinwerfer">Bestellen</a>
+						</article>
+					</div>
 				</div>
+
+				<div class="fa-series">
+					<header class="fa-series-head">
+						<h3>Schnelle Linien</h3>
+						<p class="fa-series-meta">Live-Skizzen · schwarze Tusche</p>
+						<p>Wenige Striche, keine Korrektur. Was in drei Minuten Musik aufs Papier passt.</p>
+					</header>
+					<div class="fa-grid">
+						<article class="fa-card">
+							<a class="fa-img" href="/img/portfolio/insta-2-gross.jpg"><img src="/img/portfolio/insta-2.jpg" alt="Tusche mit grau-blauem Aquarell: Bassist" width="660" height="883" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 3</span>
+							<h4>Der Bassist</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 3 – Der Bassist">Bestellen</a>
+						</article>
+						<article class="fa-card">
+							<a class="fa-img" href="/img/portfolio/band-44.jpg"><img src="/img/portfolio/band-44.jpg" alt="Schlagzeuger hinter der großen Trommel, Tusche" width="720" height="1035" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 6</span>
+							<h4>Große Trommel</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 6 – Große Trommel">Bestellen</a>
+						</article>
+						<article class="fa-card">
+							<a class="fa-img" href="/img/portfolio/band-49.jpg"><img src="/img/portfolio/band-49.jpg" alt="Gitarrist und Schlagzeuger in schnellen Tusche-Linien" width="720" height="514" loading="lazy" decoding="async"></a>
+							<span class="fa-no">Motiv 7</span>
+							<h4>Zwei im Takt</h4>
+							<p class="fa-price">25 € – 45 €</p>
+							<a class="btn btn--ghost btn--small" href="#reservieren" data-motiv="Motiv 7 – Zwei im Takt">Bestellen</a>
+						</article>
+					</div>
+				</div>
+
+				<div class="fa-series fa-series--teaser">
+					<header class="fa-series-head">
+						<h3>Berlin zwischen Tag und Nacht</h3>
+						<p class="fa-series-meta">Aquarell-Serie · Print on Demand</p>
+						<p>Meine Berlin-Motive als Poster, Museumsdruck oder gerahmt – gedruckt erst, wenn du bestellst.</p>
+					</header>
+					<a class="btn btn--fox" href="/labor/berlin-prints.html">Zur Berlin-Serie</a>
+				</div>
+
+				<p class="price-note">Lieber ein anderes Bild aus dem <a href="/portfolio.html">Portfolio</a>? Schreib es einfach ins Bestellformular.</p>
 			</div>
 		</section>
+		<script>
+			/* "Bestellen" on a print card: put the motif into the order form */
+			document.addEventListener('click', function (e) {
+				var b = e.target.closest('[data-motiv]');
+				var f = document.getElementById('p-motif');
+				if (b && f) f.value = b.getAttribute('data-motiv');
+			});
+		</script>
 
 		<!-- PREMIUM: looking for a jewellery artist to collab on luxury portrait jewellery (15.11.2026) -->
 		<section class="section" id="schmuck-kollaboration">
@@ -226,8 +321,8 @@
 				<div>
 					<h3>Kunst-Angebote</h3>
 					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
-					<p><a href="/events.html#kleckerkasten">Kleckerkasten-Workshop</a></p>
-					<p><a href="/events.html#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
+					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
+					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
 					<p><a href="/commission.html">Porträt-Auftrag</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>

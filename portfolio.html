@@ -30,18 +30,18 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="preload" href="/css/fonts/caveat-brush-latin.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="/css/main.css?v=20261215b">
-	<link rel="stylesheet" href="/css/portfolio.css">
+	<link rel="stylesheet" href="/css/main.css?v=20261216news2">
+	<link rel="stylesheet" href="/css/portfolio.css?v=20261216a">
 	<script src="/js/consent.js?v=20261209d" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/fade.js" defer></script>
 	<script src="/js/termine.js?v=20261215c" defer></script>
-	<script src="/js/nav.js?v=20261215b" defer></script>
+	<script src="/js/nav.js?v=20261216news2" defer></script>
 	<script src="/js/ears.js" defer></script>
 	<script src="/js/gallery.js?v=20261215b" defer></script>
-	<script src="/js/masonry.js" defer></script>
+	<script src="/js/masonry.js?v=20261216a" defer></script>
 </head>
 
 <body class="pf-page">
@@ -58,13 +58,15 @@
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events"><span class="nav-long">Firmen &amp; </span>Events</a>
+				<a href="/hochzeit/">Hochzeit</a>
 				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
-				<a href="/events.html#kleckerkasten">Kleckerkasten</a>
+				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/eventkalender/" class="nav-when">Termine</a>
+				<a href="/referenzen/" class="nav-ref">Referenzen</a>
 				<div class="nav-more">
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
-						<a href="/referenzen/">Referenzen</a>
+						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
 						<a href="/about/#bands">Bands, live gezeichnet</a>
 						<a href="/about/#blog">Blog</a>
 						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
@@ -74,7 +76,7 @@
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="en" title="Translate this page to English" href="https://smileyfoxyportraits-com.translate.goog/portfolio.html?_x_tr_sl=de&_x_tr_tl=en&_x_tr_hl=en">EN</a>
-			<a class="btn btn--small" href="/events.html#anfrage-kleckerkasten">Anfragen</a>
+			<a class="btn btn--small" href="/kleckerkasten/#anfrage-kleckerkasten">Anfragen</a>
 		</div>
 	</header>
 
@@ -91,12 +93,10 @@
 						Ich male schnell mit einem langsamen Medium: <strong>Aquarell und Tusche</strong>, live vor Ort, in wenigen Minuten.
 						In Zeiten von KI ist ein Bild, das jemand <strong>nur für dich von Hand</strong> gemalt hat, mehr wert denn je.
 					</p>
-					<ul class="pf-jump" aria-label="Zu den Serien springen">
-						<li><a href="#aquarell">Aquarell &amp; Tusche</a></li>
-						<li><a href="#tusche">Tusche</a></li>
+					<ul class="pf-jump" aria-label="Zu den Bereichen springen">
+						<li><a href="#highlights">Firmen &amp; Highlights</a></li>
+						<li><a href="#familie">Hochzeiten &amp; Familie</a></li>
 						<li><a href="#konzerte">Konzerte</a></li>
-						<li><a href="#skizzen">Live-Skizzen</a></li>
-						<li><a href="#auftraege">Aufträge</a></li>
 						<li><a href="#filme">Filme</a></li>
 						<li><a href="#referenzen">Referenzen</a></li>
 						<li><a href="#maerkte">Für Märkte</a></li>
@@ -117,145 +117,126 @@
 			</div>
 		</section>
 
-		<!-- ================= SERIES 1: WATERCOLOUR + INK ================= -->
-		<section class="pf-series section--alt" id="aquarell" aria-labelledby="aquarell-title">
+		<!-- ================= THE PORTFOLIO: three categories, each = small kicker, title, short intro, square grid =================
+		     Layout idea: 3 square tiles per row, caption bar on every picture, click = whole uncropped picture (js/gallery.js).
+		     Add a picture: copy one <a>…</a> line in a .pf-grid; href = original, src = small copy, <span> = caption.
+		     class="more-item" = hidden until "Mehr … ansehen" is clicked. Keep the visible ones a multiple of 3 so rows close.
+		     A face cut off by the square? add style="object-position:50% 20%" to the <img> (x% y%, smaller y = higher). -->
+
+		<!-- ================= 1. PROFESSIONAL & HIGHLIGHTS ================= -->
+		<section class="pf-series pf-cat" id="highlights" aria-labelledby="highlights-title">
 			<div class="wrap wrap--wide">
-				<div class="pf-series-head">
-					<h2 class="pf-title" id="aquarell-title">Aquarell &amp; Tusche</h2>
-					<p>Mein Herzstück: Tusche für den Ausdruck, Aquarell für das Gefühl. Live gemalt an meinem Stand, auf Festivals und im Konzert.</p>
+				<div class="pf-cat-head">
+					<span class="pf-kicker">Professionell</span>
+					<h2 class="pf-title" id="highlights-title">Firmen, Events &amp; Highlights</h2>
+					<p>Festivals, Team-Porträts und Ausstellungen: live gemalt in Aquarell und Tusche, gerahmt für die Wand oder als Serie für ein ganzes Team.</p>
 				</div>
-				<div class="pf-wall" data-lightbox>
-					<a href="/img/kunst/kunst-09a.jpg"><img src="/img/portfolio/kunst-09a.jpg" alt="Aquarell-Porträt in Orange und Blau: Paar unter Wimpelketten" width="600" height="848" loading="lazy" decoding="async"><span>Saunasplash-Festival</span></a>
-					<a href="/img/portfolio/insta-3-gross.jpg"><img src="/img/portfolio/insta-3.jpg" alt="Oranges Aquarell mit Tusche: Gitarrist von Revolte Tanzbein" width="720" height="741" loading="lazy" decoding="async"><span>Revolte Tanzbein, live</span></a>
-					<a href="/img/kunst/kunst-01.jpg"><img src="/img/portfolio/kunst-01.jpg" alt="Tusche-Porträt mit blauen Aquarell-Klecksen" width="720" height="720" loading="lazy" decoding="async"><span>Tusche &amp; Aquarell-Kleckse</span></a>
+				<div class="pf-grid" data-lightbox data-series="highlights">
+					<a href="/img/fotos/stand-saunasplash-nacht-4x5.jpg"><img src="/img/portfolio/stand-saunasplash-nacht-4x5.jpg" alt="Der beleuchtete Porträt-Stand bei Nacht auf dem Saunasplash-Festival" width="720" height="900" loading="lazy" decoding="async"><span>Saunasplash-Festival · 50+ Porträts</span></a>
+					<a href="/img/fotos/spaghettaria-1a.jpg"><img src="/img/portfolio/spaghettaria-1a.jpg" alt="Gerahmtes Mitarbeiter-Porträt in blauer Tusche" width="460" height="670" loading="lazy" decoding="async"><span>Spaghetteria · Team-Porträts</span></a>
+					<a href="/img/fotos/ausstellung-berlin-things-3x2.jpg"><img src="/img/fotos/ausstellung-berlin-things-3x2.jpg" alt="Aydan bei der Gruppenausstellung „Berlin Things“ neben der eigenen gerahmten Tusche-Zeichnung" width="1200" height="800" loading="lazy" decoding="async"><span>Ausstellung „Berlin Things“</span></a>
+					<a href="/img/kunst/kunst-01.jpg"><img src="/img/portfolio/kunst-01.jpg" alt="Tusche-Porträt mit blauen Aquarell-Klecksen" width="720" height="720" loading="lazy" decoding="async"><span>Tusche &amp; Aquarell</span></a>
 					<a href="/img/kunst/kunst-09b.jpg"><img src="/img/portfolio/kunst-09b.jpg" alt="Aquarell-Porträt in Pink und Orange: Frau mit Pony" width="600" height="848" loading="lazy" decoding="async"><span>Saunasplash-Festival</span></a>
-					<a href="/img/portfolio/insta-5-gross.jpg"><img src="/img/portfolio/insta-5.jpg" alt="Tusche und Aquarell: rotes Gesicht mit gelbem Leuchten" width="720" height="742" loading="lazy" decoding="async"><span>Tusche &amp; Aquarell</span></a>
-					<a href="/img/kunst/fine-6.jpg"><img src="/img/portfolio/fine-6.jpg" alt="Blaues Aquarell mit Fineliner: Gitarrist im Skizzenbuch" width="720" height="1123" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
-					<a href="/img/galerie/galerie-07.jpg"><img src="/img/portfolio/galerie-07.jpg" alt="A5-Aquarell von meinem Stand: Mann im orangen Pulli" width="720" height="960" loading="lazy" decoding="async"><span>A5, an meinem Stand</span></a>
-					<a href="/img/galerie/galerie-04.jpg"><img src="/img/portfolio/galerie-04.jpg" alt="A5-Skizze in Fineliner und Aquarell: Frau mit lila Haaren" width="720" height="1043" loading="lazy" decoding="async"><span>A5, an meinem Stand</span></a>
-					<a href="/img/galerie/galerie-10.jpg"><img src="/img/portfolio/galerie-10.jpg" alt="A5-Porträt in Fineliner, Aquarell und Marker: Person mit Mütze" width="720" height="987" loading="lazy" decoding="async"><span>A5, an meinem Stand</span></a>
-					<a href="/img/kunst/fine-7.jpg"><img src="/img/portfolio/fine-7.jpg" alt="Blaues Aquarell: Paar küsst sich vor Wellen" width="720" height="485" loading="lazy" decoding="async"><span>Tusche &amp; Aquarell, A4</span></a>
-				</div>
-			</div>
-		</section>
-
-		<!-- ================= SERIES 2: INK ================= -->
-		<section class="pf-series" id="tusche" aria-labelledby="tusche-title">
-			<div class="wrap wrap--wide">
-				<div class="pf-series-head">
-					<h2 class="pf-title" id="tusche-title">Tusche</h2>
-					<p>Schwarze Tusche mit dem Pinsel: große Flächen, harte Kanten, nichts zum Radieren.</p>
-				</div>
-				<div class="pf-wall" data-lightbox>
 					<a href="/img/kunst/tusche-mauerpark-1.jpg"><img src="/img/portfolio/tusche-mauerpark-1.jpg" alt="Tusche-Porträt im Skizzenbuch: Mann mit Brille im Profil" width="720" height="1095" loading="lazy" decoding="async"><span>Mauerpark, live</span></a>
-					<a href="/img/kunst/tusche-mauerpark-2.jpg"><img src="/img/portfolio/tusche-mauerpark-2.jpg" alt="Tusche-Porträt: Mann mit Glatze und Jacke" width="720" height="1080" loading="lazy" decoding="async"><span>Mauerpark, live</span></a>
-					<a href="/img/kunst/tusche-mauerpark-3.jpg"><img src="/img/portfolio/tusche-mauerpark-3.jpg" alt="Tusche-Porträt: Frau mit Kapuze, in schnellen Pinselstrichen" width="720" height="696" loading="lazy" decoding="async"><span>Mauerpark, live</span></a>
+					<a href="/img/fotos/spaghettaria-1b.jpg"><img src="/img/portfolio/spaghettaria-1b.jpg" alt="Gerahmtes Porträt in blauem Aquarell: Mann mit Locken und Bart" width="452" height="670" loading="lazy" decoding="async"><span>Spaghetteria · Team-Porträts</span></a>
+					<a href="/img/portfolio/insta-5-gross.jpg"><img src="/img/portfolio/insta-5.jpg" alt="Tusche und Aquarell: rotes Gesicht mit gelbem Leuchten" width="720" height="742" loading="lazy" decoding="async"><span>Tusche &amp; Aquarell</span></a>
+					<a href="/img/fotos/stand-zelt-3x2.jpg"><img src="/img/portfolio/stand-zelt-3x2.jpg" alt="Mein Porträt-Stand nachts beim Saunasplash-Festival" width="720" height="480" loading="lazy" decoding="async"><span>Mein Porträt-Stand</span></a>
+					<a href="/img/galerie/galerie-07.jpg"><img src="/img/portfolio/galerie-07.jpg" alt="A5-Aquarell von meinem Stand: Mann im orangen Pulli" width="720" height="960" loading="lazy" decoding="async"><span>A5, an meinem Stand</span></a>
 					<a href="/img/kunst/fine-4.jpg"><img src="/img/portfolio/fine-4.jpg" alt="Ausdrucksstarkes Porträt in schwarzer Tusche" width="720" height="959" loading="lazy" decoding="async"><span>Tusche, Pinsel</span></a>
-					<a href="/img/kunst/fine-5.jpg"><img src="/img/portfolio/fine-5.jpg" alt="Gruppenporträt in Tusche mit blauem Aquarell" width="720" height="1030" loading="lazy" decoding="async"><span>Gruppenporträt</span></a>
-					<a href="/img/fotos/tusche-portraet-2.jpg"><img src="/img/portfolio/tusche-portraet-2.jpg" alt="Ernstes Tusche-Porträt im Skizzenbuch" width="720" height="728" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
-					<a href="/img/kunst/skizze-07.jpg"><img src="/img/portfolio/skizze-07.jpg" alt="Aquarell: „Pavel the vampire“ mit roter Fliege" width="276" height="369" loading="lazy" decoding="async"><span>„Pavel the vampire“</span></a>
-					<a href="/img/fotos/goldig-tusche-1x1.jpg"><img src="/img/portfolio/goldig-tusche-1x1.jpg" alt="Tusche-Zeichnung einer Band auf der Bühne" width="720" height="720" loading="lazy" decoding="async"><span>Revolte Tanzbein</span></a>
-					<a href="/img/kunst/fine-8.jpg"><img src="/img/portfolio/fine-8.jpg" alt="Vier schnelle Tusche-Porträts aus dem Skizzenbuch" width="380" height="615" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
-				</div>
-			</div>
-		</section>
-
-		<!-- ================= SERIES 3: CONCERTS ================= -->
-		<section class="pf-series section--dark" id="konzerte" aria-labelledby="konzerte-title">
-			<div class="wrap wrap--wide">
-				<div class="pf-series-head">
-					<h2 class="pf-title" id="konzerte-title">Live auf der Bühne</h2>
-					<p>Musiker:innen beim Spielen, gemalt im Dunkeln, im Gedränge und im Takt.</p>
-				</div>
-				<div class="pf-wall" data-lightbox data-series="konzerte">
-					<a href="/img/musik/band-53.jpg"><img src="/img/portfolio/band-53.jpg" alt="Tusche und Wasser: Sänger von The Haare mit Kontrabass" width="720" height="1279" loading="lazy" decoding="async"><span>The Haare</span></a>
-					<a href="/img/musik/band-41.jpg"><img src="/img/portfolio/band-41.jpg" alt="Tusche auf pinkem Aquarell: Bassist mit Lockenkopf" width="720" height="1210" loading="lazy" decoding="async"><span>¡YUMNUT!WORLDWIDE!</span></a>
-					<a href="/img/musik/band-47.jpg"><img src="/img/portfolio/band-47.jpg" alt="Tusche und Aquarell: Gitarristin im orangen Kleid" width="720" height="1279" loading="lazy" decoding="async"><span>Bureau de Change</span></a>
-					<a href="/img/musik/band-3.jpg"><img src="/img/portfolio/band-3.jpg" alt="Live-Skizze der Band CEVIL im pinken Bühnenlicht" width="720" height="1559" loading="lazy" decoding="async"><span>CEVIL</span></a>
-					<a href="/img/kunst/fine-9.jpg"><img src="/img/portfolio/fine-9.jpg" alt="Tusche und Aquarell: Bassist mit Schlagzeug im Hintergrund" width="355" height="484" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
-					<a href="/img/musik/band-14.jpg"><img src="/img/portfolio/band-14.jpg" alt="Blaues Aquarell einer Musikerin" width="720" height="1559" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
-					<a href="/img/musik/band-25.jpg"><img src="/img/portfolio/band-25.jpg" alt="Tusche-Skizze: Gitarrist mit Brille" width="720" height="1093" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a href="/img/musik/band-17.jpg"><img src="/img/portfolio/band-17.jpg" alt="Tusche-Skizze einer Sängerin mit langen Haaren" width="720" height="960" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
-					<a href="/img/musik/band-34.jpg"><img src="/img/portfolio/band-34.jpg" alt="Tusche auf rotem Aquarell: Gitarrist im Gegenlicht" width="720" height="1190" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
-					<a href="/img/musik/band-24.jpg"><img src="/img/portfolio/band-24.jpg" alt="Rotbraune Pinselskizze einer Band" width="720" height="1000" loading="lazy" decoding="async"><span>Pinsel</span></a>
-					<a href="/img/musik/band-39.jpg"><img src="/img/portfolio/band-39.jpg" alt="Tusche im pinken Bühnenlicht: Musiker mit Brille" width="720" height="1029" loading="lazy" decoding="async"><span>Im Bühnenlicht</span></a>
-					<a href="/img/musik/band-36.jpg"><img src="/img/portfolio/band-36.jpg" alt="Tusche-Skizze eines Bassisten mit Hut" width="720" height="1081" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a href="/img/musik/band-10.jpg"><img src="/img/portfolio/band-10.jpg" alt="Blaues Aquarell einer ganzen Band" width="720" height="1559" loading="lazy" decoding="async"><span>Ganze Band</span></a>
-					<a href="/img/musik/band-20.jpg"><img src="/img/portfolio/band-20.jpg" alt="Drei Aquarelle im orangen Bühnenlicht" width="720" height="720" loading="lazy" decoding="async"><span>Ein Abend, drei Bilder</span></a>
-					<a class="more-item" href="/img/musik/band-42.jpg"><img src="/img/portfolio/band-42.jpg" alt="Tusche auf pinkem Aquarell: Gitarrist" width="720" height="1054" loading="lazy" decoding="async"><span>Im Bühnenlicht</span></a>
-					<a class="more-item" href="/img/musik/band-48.jpg"><img src="/img/portfolio/band-48.jpg" alt="Tusche und Wasser: Sängerin im Scheinwerferlicht" width="720" height="1279" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a class="more-item" href="/img/musik/band-57.jpg"><img src="/img/portfolio/band-57.jpg" alt="Brauner Marker: Gitarrist von Pat and the Pissers im Skizzenbuch" width="720" height="1008" loading="lazy" decoding="async"><span>Pat and the Pissers</span></a>
-					<a class="more-item" href="/img/musik/band-44.jpg"><img src="/img/portfolio/band-44.jpg" alt="Tusche auf pinkem Aquarell: Schlagzeuger" width="720" height="1035" loading="lazy" decoding="async"><span>Im Bühnenlicht</span></a>
-					<a class="more-item" href="/img/musik/band-49.jpg"><img src="/img/portfolio/band-49.jpg" alt="Schnelle Tusche-Linien: Gitarrist und Schlagzeuger" width="720" height="514" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a class="more-item" href="/img/musik/band-54.jpg"><img src="/img/portfolio/band-54.jpg" alt="Tusche-Skizze an der Bühne aufgehängt" width="720" height="1122" loading="lazy" decoding="async"><span>The Haare</span></a>
-					<a class="more-item" href="/img/musik/band-38.jpg"><img src="/img/portfolio/band-38.jpg" alt="Tusche im blauen Bühnenlicht" width="720" height="1003" loading="lazy" decoding="async"><span>Im Bühnenlicht</span></a>
-					<a class="more-item" href="/img/musik/band-26.jpg"><img src="/img/portfolio/band-26.jpg" alt="Rotbraune Pinselskizze: Schlagzeuger" width="720" height="1062" loading="lazy" decoding="async"><span>Pinsel</span></a>
-					<a class="more-item" href="/img/musik/band-33.jpg"><img src="/img/portfolio/band-33.jpg" alt="Tusche-Skizze eines Sängers" width="720" height="1210" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a class="more-item" href="/img/musik/band-40.jpg"><img src="/img/portfolio/band-40.jpg" alt="Tusche auf blauem Aquarell: Musiker im Scheinwerferlicht" width="720" height="439" loading="lazy" decoding="async"><span>Im Bühnenlicht</span></a>
-					<a class="more-item" href="/img/musik/band-9.jpg"><img src="/img/portfolio/band-9.jpg" alt="Tusche-Lettering „Ich bin da“ mit blauen Figuren" width="720" height="1559" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
-					<a class="more-item" href="/img/musik/band-11.jpg"><img src="/img/portfolio/band-11.jpg" alt="Zwei blaue Aquarell-Skizzen von Musikern" width="720" height="332" loading="lazy" decoding="async"><span>Aquarell</span></a>
-					<a class="more-item" href="/img/musik/band-19.jpg"><img src="/img/portfolio/band-19.jpg" alt="Aquarell-Skizzen von Musikern im Skizzenbuch" width="720" height="540" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
-					<a class="more-item" href="/img/musik/band-21.jpg"><img src="/img/portfolio/band-21.jpg" alt="Viele Konzert-Skizzen auf einem Tisch ausgebreitet" width="720" height="333" loading="lazy" decoding="async"><span>Ein Abend voller Skizzen</span></a>
-					<a class="more-item" href="/img/musik/band-27.jpg"><img src="/img/portfolio/band-27.jpg" alt="Expressive Tusche-Skizze einer Band" width="720" height="1019" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a class="more-item" href="/img/musik/band-32.jpg"><img src="/img/portfolio/band-32.jpg" alt="Tusche-Skizze einer Band auf der Bühne" width="720" height="519" loading="lazy" decoding="async"><span>Tusche</span></a>
-					<a class="more-item" href="/img/musik/band-37.jpg"><img src="/img/portfolio/band-37.jpg" alt="Blaues Aquarell eines Gitarristen" width="720" height="960" loading="lazy" decoding="async"><span>Aquarell</span></a>
-					<a class="more-item" href="/img/musik/band-6.jpg"><img src="/img/portfolio/band-6.jpg" alt="Drei Aquarell-Skizzen von Musikern nebeneinander" width="720" height="540" loading="lazy" decoding="async"><span>Aquarell</span></a>
-				</div>
-				<p class="pf-more"><button class="pf-more-btn" type="button" data-see-more="konzerte">Mehr Konzert-Bilder ansehen (+18)</button></p>
-				<p class="pf-link"><a href="/about/#bands">Die Geschichten zu den Konzert-Zeichnungen →</a></p>
-			</div>
-		</section>
-
-		<!-- ================= SERIES 4: LIVE SKETCHES ================= -->
-		<section class="pf-series" id="skizzen" aria-labelledby="skizzen-title">
-			<div class="wrap wrap--wide">
-				<div class="pf-series-head">
-					<h2 class="pf-title" id="skizzen-title">Live-Skizzen</h2>
-					<p>Fineliner, Marker und Tusche, oft in fünf bis fünfzehn Minuten: im Mauerpark, an meinem Stand und unterwegs.</p>
-				</div>
-				<div class="pf-wall" data-lightbox data-series="skizzen">
-					<a href="/img/kunst/tusche-mauerpark-4.jpg"><img src="/img/portfolio/tusche-mauerpark-4.jpg" alt="Fineliner-Skizze: Mann mit Brille, Schnurrbart und Ohrring – „Not the Fish Founder guy“" width="720" height="1279" loading="lazy" decoding="async"><span>„Not the Fish Founder guy“</span></a>
-					<a href="/img/galerie/galerie-09.jpg"><img src="/img/portfolio/galerie-09.jpg" alt="A5-Skizze in Fineliner, Tusche und gelbem Marker: Mann im Profil" width="720" height="980" loading="lazy" decoding="async"><span>Fineliner &amp; Marker</span></a>
-					<a href="/img/galerie/galerie-01.jpg"><img src="/img/portfolio/galerie-01.jpg" alt="A4-Porträt in Tusche: junge Frau mit Locken" width="720" height="1065" loading="lazy" decoding="async"><span>A4, Tusche</span></a>
-					<a href="/img/fotos/ein-euro-portraet-kuss.jpg"><img src="/img/portfolio/ein-euro-portraet-kuss.jpg" alt="Schnellskizze in schwarzem Marker: zwei Frauen küssen sich" width="720" height="540" loading="lazy" decoding="async"><span>Schnellskizze, ca. 5 Min.</span></a>
-					<a href="/img/galerie/galerie-08.jpg"><img src="/img/portfolio/galerie-08.jpg" alt="A5-Skizze in orangem Marker: sitzende Person" width="720" height="970" loading="lazy" decoding="async"><span>15 Min., Marker</span></a>
-					<a href="/img/kunst/skizze-05.jpg"><img src="/img/portfolio/skizze-05.jpg" alt="Wachsmalkreide-Porträt: Maxim im Profil" width="270" height="329" loading="lazy" decoding="async"><span>Wachsmalkreide</span></a>
-					<a href="/img/galerie/galerie-06.jpg"><img src="/img/portfolio/galerie-06.jpg" alt="A5-Skizze in Fineliner und Marker: Frau mit Brille im Profil" width="720" height="1032" loading="lazy" decoding="async"><span>Fineliner &amp; Marker</span></a>
-					<a href="/img/kunst/fine-1.jpg"><img src="/img/portfolio/fine-1.jpg" alt="Schnellskizze in Tusche: ein Paar, sie lehnt den Kopf an seine Schulter" width="706" height="887" loading="lazy" decoding="async"><span>Schnellskizze, ca. 5 Min.</span></a>
-					<a href="/img/kunst/fine-3.jpg"><img src="/img/portfolio/fine-3.jpg" alt="A5-Skizze in Tusche und rotem Fineliner: Person am Tisch" width="720" height="1077" loading="lazy" decoding="async"><span>Fineliner</span></a>
-					<a href="/img/fotos/aquarell-gitarre-2-papier.jpg"><img src="/img/portfolio/aquarell-gitarre-2-papier.jpg" alt="Fineliner-Skizze: Gitarrist mit zwei Gitarren" width="720" height="1116" loading="lazy" decoding="async"><span>„Bro has two guitars“</span></a>
-					<a class="more-item" href="/img/kunst/skizze-03.jpg"><img src="/img/portfolio/skizze-03.jpg" alt="Tusche-Skizze: Person mit Brille und lockigem Haar im Profil" width="275" height="369" loading="lazy" decoding="async"><span>Fineliner</span></a>
-					<a class="more-item" href="/img/galerie/galerie-03.jpg"><img src="/img/portfolio/galerie-03.jpg" alt="Fineliner-Skizzen von Menschen beim Konzert" width="720" height="1061" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
-					<a class="more-item" href="/img/kunst/skizze-01.jpg"><img src="/img/portfolio/skizze-01.jpg" alt="Blauer Fineliner mit gelbem Marker: Mann mit Schnurrbart" width="276" height="369" loading="lazy" decoding="async"><span>Fineliner &amp; Marker</span></a>
-					<a class="more-item" href="/img/kunst/skizze-08.jpg"><img src="/img/portfolio/skizze-08.jpg" alt="Skizzenbuchseite mit mehreren schnellen Tusche-Porträts" width="275" height="369" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
-					<a class="more-item" href="/img/fotos/ein-euro-portraet-skizzen.jpg"><img src="/img/portfolio/ein-euro-portraet-skizzen.jpg" alt="Drei Schnellskizzen in Tusche auf Skizzenbuchseiten" width="607" height="430" loading="lazy" decoding="async"><span>Schnellskizzen</span></a>
-					<a class="more-item" href="/img/kunst/skizze-06.jpg"><img src="/img/portfolio/skizze-06.jpg" alt="Fineliner-Skizze: Person mit Handy, sitzend" width="276" height="369" loading="lazy" decoding="async"><span>Fineliner</span></a>
-					<a class="more-item" href="/img/kunst/skizze-04.jpg"><img src="/img/portfolio/skizze-04.jpg" alt="Tusche-Skizze: Person mit langen Haaren von hinten" width="276" height="369" loading="lazy" decoding="async"><span>Fineliner</span></a>
+					<a href="/img/portrait-ausstellung-spaghetteria-berlin-aufbau.jpg"><img src="/img/portfolio/exhibition-wip.jpg" alt="Ein Porträt der Spaghetteria-Serie entsteht" width="720" height="715" loading="lazy" decoding="async"><span>Spaghetteria · in Arbeit</span></a>
+					<a class="more-item" href="/img/fotos/spaghettaria-2.jpg"><img src="/img/portfolio/spaghettaria-2.jpg" alt="Gerahmtes Porträt einer Person mit Locken" width="720" height="560" loading="lazy" decoding="async"><span>Spaghetteria · Team-Porträts</span></a>
+					<a class="more-item" href="/img/fotos/spaghettaria-3.jpg"><img src="/img/portfolio/spaghettaria-3.jpg" alt="Gerahmtes Porträt: junger Mann mit blauem Haar" width="720" height="560" loading="lazy" decoding="async"><span>Spaghetteria · Team-Porträts</span></a>
+					<a class="more-item" href="/img/fotos/zeichnen-2024-4.jpg?v=2"><img src="/img/portfolio/zeichnen-2024-4.jpg?v=2" alt="Aydan zeichnet mit Staffelei im Mauerpark" width="720" height="960" loading="lazy" decoding="async"><span>Mauerpark</span></a>
+					<a class="more-item" href="/img/kunst/tusche-mauerpark-2.jpg"><img src="/img/portfolio/tusche-mauerpark-2.jpg" alt="Tusche-Porträt: Mann mit Glatze und Jacke" width="720" height="1080" loading="lazy" decoding="async"><span>Mauerpark, live</span></a>
+					<a class="more-item" href="/img/kunst/tusche-mauerpark-3.jpg"><img src="/img/portfolio/tusche-mauerpark-3.jpg" alt="Tusche-Porträt: Frau mit Kapuze, in schnellen Pinselstrichen" width="720" height="696" loading="lazy" decoding="async"><span>Mauerpark, live</span></a>
+					<a class="more-item" href="/img/kunst/tusche-mauerpark-4.jpg"><img src="/img/portfolio/tusche-mauerpark-4.jpg" alt="Fineliner-Skizze: Mann mit Brille, Schnurrbart und Ohrring – „Not the Fish Founder guy“" width="720" height="1279" loading="lazy" decoding="async"><span>„Not the Fish Founder guy“</span></a>
+					<a class="more-item" href="/img/galerie/galerie-04.jpg"><img src="/img/portfolio/galerie-04.jpg" alt="A5-Skizze in Fineliner und Aquarell: Frau mit lila Haaren" width="720" height="1043" loading="lazy" decoding="async"><span>A5, an meinem Stand</span></a>
+					<a class="more-item" href="/img/galerie/galerie-10.jpg"><img src="/img/portfolio/galerie-10.jpg" alt="A5-Porträt in Fineliner, Aquarell und Marker: Person mit Mütze" width="720" height="987" loading="lazy" decoding="async"><span>A5, an meinem Stand</span></a>
+					<a class="more-item" href="/img/galerie/galerie-09.jpg"><img src="/img/portfolio/galerie-09.jpg" alt="A5-Skizze in Fineliner, Tusche und gelbem Marker: Mann im Profil" width="720" height="980" loading="lazy" decoding="async"><span>Fineliner &amp; Marker</span></a>
+					<a class="more-item" href="/img/galerie/galerie-01.jpg"><img src="/img/portfolio/galerie-01.jpg" alt="A4-Porträt in Tusche: junge Frau mit Locken" width="720" height="1065" loading="lazy" decoding="async"><span>A4, Tusche</span></a>
+					<a class="more-item" href="/img/fotos/tusche-portraet-2.jpg"><img src="/img/portfolio/tusche-portraet-2.jpg" alt="Ernstes Tusche-Porträt im Skizzenbuch" width="720" height="728" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
+					<a class="more-item" href="/img/kunst/fine-8.jpg"><img src="/img/portfolio/fine-8.jpg" alt="Vier schnelle Tusche-Porträts aus dem Skizzenbuch" width="380" height="615" loading="lazy" decoding="async"><span>Skizzenbuch</span></a>
+					<a class="more-item" href="/img/kunst/skizze-07.jpg"><img src="/img/portfolio/skizze-07.jpg" alt="Aquarell: „Pavel the vampire“ mit roter Fliege" width="276" height="369" loading="lazy" decoding="async"><span>„Pavel the vampire“</span></a>
+					<a class="more-item" href="/img/kunst/fine-3.jpg"><img src="/img/portfolio/fine-3.jpg" alt="A5-Skizze in Tusche und rotem Fineliner: Person am Tisch" width="720" height="1077" loading="lazy" decoding="async"><span>Fineliner</span></a>
+					<a class="more-item" href="/img/galerie/galerie-08.jpg"><img src="/img/portfolio/galerie-08.jpg" alt="A5-Skizze in orangem Marker: sitzende Person" width="720" height="970" loading="lazy" decoding="async"><span>15 Min., Marker</span></a>
+					<a class="more-item" href="/img/kunst/fine-5.jpg"><img src="/img/portfolio/fine-5.jpg" alt="Gruppenporträt in Tusche mit blauem Aquarell" width="720" height="1030" loading="lazy" decoding="async"><span>Gruppenporträt</span></a>
 					<a class="more-item" href="/img/kunst/tusche-figur.jpg"><img src="/img/portfolio/tusche-figur.jpg" alt="Expressive Tusche-Skizze einer Figur im Skizzenbuch" width="720" height="484" loading="lazy" decoding="async"><span>Tusche</span></a>
+					<a class="more-item" href="/img/fotos/ein-euro-portraet-skizzen.jpg"><img src="/img/portfolio/ein-euro-portraet-skizzen.jpg" alt="Drei Schnellskizzen in Tusche auf Skizzenbuchseiten" width="607" height="430" loading="lazy" decoding="async"><span>Schnellskizzen</span></a>
 				</div>
-				<p class="pf-more"><button class="pf-more-btn" type="button" data-see-more="skizzen">Mehr Skizzen ansehen (+8)</button></p>
+				<p class="pf-more"><button class="pf-more-btn" type="button" data-see-more="highlights">Mehr Highlights ansehen (+18)</button></p>
+				<div class="btn-row" style="justify-content:center">
+					<a class="btn" href="/events.html#live-events">Live-Porträts für dein Event</a>
+					<a class="btn btn--ghost" href="/mitarbeiter-portraets/">Team-Porträts</a>
+				</div>
 			</div>
 		</section>
 
-		<!-- ================= SERIES 5: COMMISSIONS ================= -->
-		<section class="pf-series section--alt" id="auftraege" aria-labelledby="auftraege-title">
+		<!-- ================= 2. WEDDINGS & FAMILY =================
+		     No wedding pictures yet: put the first ones at the TOP of this grid (and keep the total a multiple of 3). -->
+		<section class="pf-series pf-cat section--alt" id="familie" aria-labelledby="familie-title">
 			<div class="wrap wrap--wide">
-				<div class="pf-series-head">
-					<h2 class="pf-title" id="auftraege-title">Aufträge &amp; Team-Porträts</h2>
-					<p>Nach Foto, gerahmt, als Geschenk oder als einheitliche Serie für ein ganzes Team.</p>
+				<div class="pf-cat-head">
+					<span class="pf-kicker">Für die Liebsten</span>
+					<h2 class="pf-title" id="familie-title">Hochzeiten &amp; Familie</h2>
+					<p>Paare, Familien und Freundeskreise, live gezeichnet oder nach Foto. Auf eurer Hochzeit oder Familienfeier male ich eure Gäste, und jede:r nimmt ein Original mit nach Hause.</p>
 				</div>
-				<div class="pf-wall" data-lightbox>
-					<a href="/img/fotos/spaghettaria-1a.jpg"><img src="/img/portfolio/spaghettaria-1a.jpg" alt="Gerahmtes Mitarbeiter-Porträt in blauer Tusche" width="460" height="670" loading="lazy" decoding="async"><span>Spaghetteria-Team</span></a>
-					<a href="/img/fotos/gerahmtes-paar-4x5.jpg"><img src="/img/portfolio/gerahmtes-paar-4x5.jpg" alt="Gerahmtes Paar-Porträt mit Skizzen und Fotostreifen" width="720" height="900" loading="lazy" decoding="async"><span>Paar-Porträt nach Foto</span></a>
-					<a href="/img/fotos/spaghettaria-1b.jpg"><img src="/img/portfolio/spaghettaria-1b.jpg" alt="Gerahmtes Porträt in blauem Aquarell: Mann mit Locken und Bart" width="452" height="670" loading="lazy" decoding="async"><span>Spaghetteria-Team</span></a>
+				<div class="pf-grid" data-lightbox>
+					<a href="/img/fotos/paar-mit-tusche-portraet.jpg"><img src="/img/fotos/paar-mit-tusche-portraet.jpg" alt="Ein Paar hält lächelnd sein live gezeichnetes Tusche-Porträt" width="900" height="1547" style="object-position:50% 22%" loading="lazy" decoding="async"><span>Paar mit seinem Porträt, Mauerpark</span></a>
+					<a href="/img/fotos/gerahmtes-paar-4x5.jpg"><img src="/img/portfolio/gerahmtes-paar-4x5.jpg" alt="Gerahmtes Paar-Porträt mit Skizzen und Fotostreifen" width="720" height="900" loading="lazy" decoding="async"><span>Paar-Porträt, gerahmt</span></a>
 					<a href="/img/fotos/auftrag-familie-3x2.jpg"><img src="/img/portfolio/auftrag-familie-3x2.jpg" alt="Familien-Porträt in Tusche und blauem Aquarell" width="720" height="480" loading="lazy" decoding="async"><span>Familie nach Foto</span></a>
-					<a href="/img/fotos/spaghettaria-3.jpg"><img src="/img/portfolio/spaghettaria-3.jpg" alt="Gerahmtes Porträt: junger Mann mit blauem Haar" width="720" height="560" loading="lazy" decoding="async"><span>Spaghetteria-Team</span></a>
-					<a href="/img/fotos/spaghettaria-2.jpg"><img src="/img/portfolio/spaghettaria-2.jpg" alt="Gerahmtes Porträt einer Person mit Locken" width="720" height="560" loading="lazy" decoding="async"><span>Spaghetteria-Team</span></a>
-					<a href="/img/portrait-ausstellung-spaghetteria-berlin-aufbau.jpg"><img src="/img/portfolio/exhibition-wip.jpg" alt="Ein Porträt der Spaghetteria-Serie entsteht" width="720" height="715" loading="lazy" decoding="async"><span>In Arbeit</span></a>
+					<a href="/img/kunst/kunst-09a.jpg"><img src="/img/portfolio/kunst-09a.jpg" alt="Aquarell-Porträt in Orange und Blau: Paar unter Wimpelketten" width="600" height="848" loading="lazy" decoding="async"><span>Paar unter Wimpelketten</span></a>
+					<a href="/img/kunst/fine-7.jpg"><img src="/img/portfolio/fine-7.jpg" alt="Blaues Aquarell: Paar küsst sich vor Wellen" width="720" height="485" loading="lazy" decoding="async"><span>Der Kuss</span></a>
+					<a href="/img/kunst/fine-1.jpg"><img src="/img/portfolio/fine-1.jpg" alt="Schnellskizze in Tusche: ein Paar, sie lehnt den Kopf an seine Schulter" width="706" height="887" loading="lazy" decoding="async"><span>Paar, Schnellskizze</span></a>
 				</div>
 				<div class="btn-row" style="justify-content:center">
-					<a class="btn" href="/commission.html">Eigenes Porträt bestellen</a>
+					<a class="btn" href="/events.html#anfrage-event">Für eure Feier anfragen</a>
+					<a class="btn btn--ghost" href="/commission.html">Porträt nach Foto</a>
 				</div>
+			</div>
+		</section>
+
+		<!-- ================= 3. CONCERTS ================= -->
+		<section class="pf-series pf-cat section--dark" id="konzerte" aria-labelledby="konzerte-title">
+			<div class="wrap wrap--wide">
+				<div class="pf-cat-head">
+					<span class="pf-kicker">Live auf der Bühne</span>
+					<h2 class="pf-title" id="konzerte-title">Konzerte</h2>
+					<p>Musiker:innen beim Spielen, gemalt im Dunkeln, im Gedränge und im Takt. Am liebsten im Schokoladen in Berlin-Mitte.</p>
+				</div>
+				<div class="pf-grid" data-lightbox data-series="konzerte">
+					<a href="/img/musik/band-53.jpg"><img src="/img/musik/band-53-klein.jpg" alt="Tusche und Wasser: Sänger von The Haare mit Kontrabass" width="600" height="600" loading="lazy" decoding="async"><span>The Haare · Schokoladen</span></a>
+					<a href="/img/musik/band-41.jpg"><img src="/img/musik/band-41-klein.jpg" alt="Tusche auf pinkem Aquarell: Bassist mit Lockenkopf" width="600" height="600" loading="lazy" decoding="async"><span>¡YUMNUT!WORLDWIDE!</span></a>
+					<a href="/img/musik/band-47.jpg"><img src="/img/musik/band-47-klein.jpg" alt="Tusche und Aquarell: Gitarristin im orangen Kleid" width="600" height="600" loading="lazy" decoding="async"><span>Bureau de Change</span></a>
+					<a href="/img/musik/band-3.jpg"><img src="/img/musik/band-3-klein.jpg" alt="Live-Skizze der Band CEVIL im pinken Bühnenlicht" width="600" height="600" loading="lazy" decoding="async"><span>CEVIL</span></a>
+					<a href="/img/musik/band-61.jpg"><img src="/img/musik/band-61-klein.jpg" alt="Die ganze Band Soul Syndicate mit Bläsern in Tusche" width="600" height="600" loading="lazy" decoding="async"><span>Soul Syndicate · Junction Bar</span></a>
+					<a href="/img/musik/band-29.jpg"><img src="/img/musik/band-29-klein.jpg" alt="Tusche-Skizze des Bassisten von robber robber" width="600" height="600" loading="lazy" decoding="async"><span>robber robber</span></a>
+					<a href="/img/musik/band-36.jpg"><img src="/img/musik/band-36-klein.jpg" alt="Bassist von SOUL CLEAR in Tusche und Wasser, mit dem Schwamm verwischt" width="600" height="600" loading="lazy" decoding="async"><span>SOUL CLEAR</span></a>
+					<a href="/img/musik/band-39.jpg"><img src="/img/musik/band-39-klein.jpg" alt="Musiker von MOVING AS A GIANT mit Brille in Tusche, im pinken Bühnenlicht" width="600" height="600" loading="lazy" decoding="async"><span>MOVING AS A GIANT</span></a>
+					<a href="/img/musik/band-57.jpg"><img src="/img/musik/band-57-klein.jpg" alt="Gitarrist von Pat and the Pissers in braunem Marker" width="600" height="600" loading="lazy" decoding="async"><span>Pat and the Pissers</span></a>
+					<a href="/img/musik/band-62.jpg"><img src="/img/musik/band-62-klein.jpg" alt="Sänger von Soul Syndicate in Tusche und Orange" width="600" height="600" loading="lazy" decoding="async"><span>Soul Syndicate</span></a>
+					<a href="/img/musik/band-24.jpg"><img src="/img/musik/band-24-klein.jpg" alt="Konzertskizze von Studio 20 in orangem Sharpie" width="600" height="600" loading="lazy" decoding="async"><span>Studio 20</span></a>
+					<a href="/img/musik/band-34.jpg"><img src="/img/musik/band-34-klein.jpg" alt="Gitarrist von SOUL CLEAR in Tusche auf orange-braunem Grund" width="600" height="600" loading="lazy" decoding="async"><span>SOUL CLEAR</span></a>
+					<a class="more-item" href="/img/musik/band-42.jpg"><img src="/img/musik/band-42-klein.jpg" alt="Tusche auf pinkem Aquarell: Gitarrist" width="600" height="600" loading="lazy" decoding="async"><span>¡YUMNUT!WORLDWIDE!</span></a>
+					<a class="more-item" href="/img/musik/band-44.jpg"><img src="/img/musik/band-44-klein.jpg" alt="Tusche auf pinkem Aquarell: Schlagzeuger" width="600" height="600" loading="lazy" decoding="async"><span>¡YUMNUT!WORLDWIDE!</span></a>
+					<a class="more-item" href="/img/musik/band-48.jpg"><img src="/img/musik/band-48-klein.jpg" alt="Tusche und Wasser: Sängerin im Scheinwerferlicht" width="600" height="600" loading="lazy" decoding="async"><span>Tusche</span></a>
+					<a class="more-item" href="/img/musik/band-56.jpg"><img src="/img/musik/band-56-klein.jpg" alt="Schlagzeuger von Mad Kitten in Tusche, im Bühnenlicht" width="600" height="600" loading="lazy" decoding="async"><span>Mad Kitten</span></a>
+					<a class="more-item" href="/img/musik/band-54.jpg"><img src="/img/musik/band-54-klein.jpg" alt="Tusche-Skizze an der Bühne aufgehängt" width="600" height="600" loading="lazy" decoding="async"><span>The Haare</span></a>
+					<a class="more-item" href="/img/musik/band-33.jpg"><img src="/img/musik/band-33-klein.jpg" alt="Sänger von SOUL CLEAR in verwischter Tusche" width="600" height="600" loading="lazy" decoding="async"><span>SOUL CLEAR</span></a>
+					<a class="more-item" href="/img/musik/band-38.jpg"><img src="/img/musik/band-38-klein.jpg" alt="Gitarrist in verwischter Tusche, im blauen Licht" width="600" height="600" loading="lazy" decoding="async"><span>MOVING AS A GIANT</span></a>
+					<a class="more-item" href="/img/musik/band-40.jpg"><img src="/img/musik/band-40-klein.jpg" alt="Keyboarder in Tusche, auf dem Keyboard liegend" width="600" height="600" loading="lazy" decoding="async"><span>MOVING AS A GIANT</span></a>
+					<a class="more-item" href="/img/musik/band-25.jpg"><img src="/img/musik/band-25-klein.jpg" alt="Tusche und flüssige Tusche: Gitarrist von Studio 20" width="600" height="600" loading="lazy" decoding="async"><span>Studio 20</span></a>
+					<a class="more-item" href="/img/musik/band-26.jpg"><img src="/img/musik/band-26-klein.jpg" alt="Oranger Marker: Schlagzeuger von Studio 20" width="600" height="600" loading="lazy" decoding="async"><span>Studio 20</span></a>
+					<a class="more-item" href="/img/musik/band-27.jpg"><img src="/img/musik/band-27-klein.jpg" alt="Tusche und oranger Marker: robber robber auf der Bühne" width="600" height="600" loading="lazy" decoding="async"><span>robber robber</span></a>
+					<a class="more-item" href="/img/musik/band-63.jpg"><img src="/img/musik/band-63-klein.jpg" alt="Konzertskizzen in blauem Licht auf dem Verstärker ausgelegt" width="600" height="600" loading="lazy" decoding="async"><span>Ein Abend, viele Skizzen</span></a>
+					<a class="more-item" href="/img/musik/band-14.jpg"><img src="/img/musik/band-14-klein.jpg" alt="Blaues Aquarell einer Gitarristin" width="600" height="600" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
+					<a class="more-item" href="/img/musik/band-10.jpg"><img src="/img/musik/band-10-klein.jpg" alt="Blaues Aquarell einer ganzen Band" width="600" height="600" loading="lazy" decoding="async"><span>Ganze Band</span></a>
+					<a class="more-item" href="/img/musik/band-20.jpg"><img src="/img/musik/band-20-klein.jpg" alt="Drei Aquarelle im orangen Bühnenlicht" width="600" height="600" loading="lazy" decoding="async"><span>Ein Abend, drei Bilder</span></a>
+					<a class="more-item" href="/img/kunst/fine-6.jpg"><img src="/img/portfolio/fine-6.jpg" alt="Blaues Aquarell mit Fineliner: Gitarrist im Skizzenbuch" width="720" height="1123" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
+					<a class="more-item" href="/img/kunst/fine-9.jpg"><img src="/img/portfolio/fine-9.jpg" alt="Tusche und Aquarell: Bassist mit Schlagzeug im Hintergrund" width="355" height="484" loading="lazy" decoding="async"><span>Live im Konzert</span></a>
+					<a class="more-item" href="/img/fotos/aquarell-gitarre-2-papier.jpg"><img src="/img/portfolio/aquarell-gitarre-2-papier.jpg" alt="Fineliner-Skizze: Gitarrist mit zwei Gitarren" width="720" height="1116" loading="lazy" decoding="async"><span>„Bro has two guitars“</span></a>
+				</div>
+				<p class="pf-more"><button class="pf-more-btn" type="button" data-see-more="konzerte">Mehr Konzert-Bilder ansehen (+18)</button></p>
+				<p class="pf-link"><a href="/about/#bands">Die Geschichten zu den Konzert-Zeichnungen →</a> · <a href="#venues">Konzert-Location? Lad mich ein →</a></p>
 			</div>
 		</section>
 
@@ -616,8 +597,8 @@
 				<div>
 					<h3>Kunst-Angebote</h3>
 					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
-					<p><a href="/events.html#kleckerkasten">Kleckerkasten-Workshop</a></p>
-					<p><a href="/events.html#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
+					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
+					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
 					<p><a href="/commission.html">Porträt-Auftrag</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>

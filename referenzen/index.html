@@ -11,12 +11,12 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/termine.js?v=20261215c" defer></script>
-	<script src="/js/nav.js?v=20261215b" defer></script>
+	<script src="/js/nav.js?v=20261216news2" defer></script>
 	<script src="/js/ears.js" defer></script>
 	<script src="/js/gallery.js?v=20261215b" defer></script>
 	<script src="/js/confirm-link.js" defer></script>
 
-	<title>Referenzen: Ausstellung, Events & Porträt-Serien | SmileyFoxyPortraits</title>
+	<title>Referenzen: Kunden, Bands & Orte | SmileyFoxyPortraits</title>
 	<meta name="description" content="Referenzen von Aydan Lig'on (SmileyFoxyPortraits): Gruppenausstellung, drei Tage Live-Porträts beim Saunasplash-Festival und Mitarbeiter-Porträts als Kunst-Leistungskurs-Projekt – mit Infoblättern zum Download.">
 	<meta name="author" content="Aydan Lig'on">
 	<meta name="robots" content="index, follow">
@@ -39,7 +39,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261215b">
+	<link rel="stylesheet" href="/css/main.css?v=20261216news2">
+	<link rel="stylesheet" href="/css/navigator.css?v=20261216a">
 </head>
 
 <body>
@@ -55,14 +56,16 @@
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events"><span class="nav-long">Firmen &amp; </span>Events</a>
+				<a href="/hochzeit/">Hochzeit</a>
 				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
-				<a href="/events.html#kleckerkasten">Kleckerkasten</a>
+				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/eventkalender/" class="nav-when">Termine</a>
+				<a href="/referenzen/" class="nav-ref">Referenzen</a>
 				<div class="nav-more">
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
 						<a href="/labor/prints.html">Prints &amp; Originale</a>
-						<a href="/referenzen/">Referenzen</a>
+						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
 						<a href="/about/#bands">Bands, live gezeichnet</a>
 						<a href="/about/#blog">Blog</a>
 						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
@@ -72,7 +75,7 @@
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="/en/referenzen/">EN</a>
-			<a class="btn btn--small" href="/events.html#anfrage-kleckerkasten">Anfragen</a>
+			<a class="btn btn--small" href="/kleckerkasten/#anfrage-kleckerkasten">Anfragen</a>
 		</div>
 	</header>
 
@@ -86,15 +89,128 @@
 				<span class="eyebrow">Referenzen</span>
 				<h1>Erfahrung, die man sehen kann</h1>
 				<p class="lead">
-					Drei Projekte, die neuesten zuerst: 50+ Porträts auf einem Festival mit über 1.500 Besucher:innen, eine Gruppenausstellung und eine
-					Porträt-Serie fürs ganze Team. Zu jedem Angebot findest du hier den Beweis – und ein Infoblatt zum Mitnehmen.
+					Alle Firmen, Märkte, Clubs und Bands, bei denen ich gezeichnet habe – nach Namen und nach Orten. Dazu drei Projekte im Detail:
+					50+ Porträts auf einem Festival mit über 1.500 Besucher:innen, eine Gruppenausstellung und eine Porträt-Serie fürs ganze Team.
 				</p>
 				<nav class="toc" aria-label="Inhalt">
+					<a href="#kunden">Kunden &amp; Märkte</a>
+					<a href="#bands">Bands</a>
+					<a href="#orte">Nach Orten</a>
 					<a href="#saunasplash">Saunasplash-Festival 2026</a>
 					<a href="#ausstellung">Gruppenausstellung 2023</a>
 					<a href="#mitarbeiter-portraets">Mitarbeiter-Porträts 2023</a>
 					<a href="#infoblaetter">Alle Infoblätter</a>
 				</nav>
+			</div>
+		</section>
+
+		<!-- ================= KUNDEN, MÄRKTE, BANDS & ORTE (name lists) =================
+		     Clients / markets / venues: edit by hand. Only things that really happened (no pending or cancelled dates).
+		     Bands: the chips below are filled automatically from past concerts in js/termine.js (+ the EXTRA list in the script
+		     at the end of this section for bands that are only on /about/#bands). -->
+		<section class="section section--alt" id="kunden">
+			<div class="wrap">
+				<span class="eyebrow">Wen ich schon gezeichnet habe</span>
+				<h2>Kunden, Märkte &amp; Bühnen</h2>
+				<p class="lead">Firmen, Vereine, Märkte, Clubs und Ausstellungen: wer mich gebucht hat und wo ich schon gezeichnet habe – die neuesten oben.</p>
+				<div class="name-cols">
+					<div class="name-col">
+						<h3>Firmen &amp; Auftraggeber</h3>
+						<ul>
+							<li><a href="/mitarbeiter-portraets/">Architekturbüro in Potsdam</a><small>Team-Porträts beim Weihnachtsessen · Dez. 2026 · Name folgt mit Freigabe</small></li>
+							<li>Firmen-Weihnachtsfeier<small>Berlin-Mitte · Dez. 2026 · privates Event, Name vertraulich</small></li>
+							<li>Musicland Spandau<small>Live-Porträts beim Weihnachtstag · Dez. 2026</small></li>
+							<li>Café Mokka Milch<small>Live-Porträts im Café · Dez. 2026</small></li>
+							<li>Beta GmbH<small>Live-Porträts beim Firmen-BBQ · Okt. 2026</small></li>
+							<li><a href="#saunasplash">Mobile Saunakultur e.V.</a><small>Saunasplash-Festival · 3 Tage, 50+ Porträts · Okt. 2026</small></li>
+							<li><a href="#mitarbeiter-portraets">Spaghetteria Pasta-bar</a><small>Mitarbeiter-Porträts als Ausstellung im Restaurant · 2023</small></li>
+							<li><a href="#ausstellung">Creative Sessions</a><small>Gruppenausstellung „Berlin Things“ · Aug. 2023</small></li>
+							<li><a href="/kleckerkasten/">Sportsfreund Berlin</a><small>Kleckerkasten-Workshop · gebucht für Jan. 2027</small></li>
+						</ul>
+					</div>
+					<div class="name-col">
+						<h3>Märkte &amp; Festivals</h3>
+						<ul>
+							<li>Weihnachtsrodeo Designmarkt<small>Colosseum Berlin · Dez. 2026</small></li>
+							<li>Gütermarkt – Winterweihnachtsedition<small>ZK/U Moabit · Dez. 2026</small></li>
+							<li>Weihnachts-Kunstmarkt der Buchkantine<small>Dez. 2026</small></li>
+							<li>Winterbasar der Regenbogenfabrik<small>Kreuzberg · Dez. 2026</small></li>
+							<li>Heissa Holzmarkt<small>Friedrichshain · Nov. 2026</small></li>
+							<li><a href="#saunasplash">Saunasplash-Festival</a><small>1.500+ Besucher:innen · Okt. 2026</small></li>
+							<li><a href="/eventkalender/#kollwitzplatz">Ökomarkt am Kollwitzplatz</a><small>Prenzlauer Berg · an ausgewählten Donnerstagen</small></li>
+							<li><a href="/eventkalender/#mauerpark">Mauerpark</a><small>Prenzlauer Berg · jeden Samstag</small></li>
+						</ul>
+					</div>
+					<div class="name-col">
+						<h3>Clubs &amp; Bühnen</h3>
+						<ul>
+							<li><a href="/eventkalender/#schokoladen">Schokoladen</a><small>Mitte · mein Lieblings-Konzertort, die meisten Konzertabende</small></li>
+							<li>Junction Bar<small>Kreuzberg</small></li>
+							<li>Urban Spree<small>Friedrichshain</small></li>
+							<li>K19<small>Berlin</small></li>
+						</ul>
+					</div>
+				</div>
+
+				<h3 id="bands" style="margin-top:2.2em">Bands, live gezeichnet</h3>
+				<p>Jede dieser Bands habe ich während ihres Konzerts gezeichnet. <a href="/about/#bands">Die Skizzen ansehen →</a></p>
+				<ul class="band-names" data-band-names>
+					<li>¡YUMNUT!WORLDWIDE!</li><li>Bureau de Change</li><li>Mad Kitten</li><li>Pat and the Pissers</li><li>The Haare</li>
+					<li>Soul Syndicate</li><li>robber robber</li><li>Studio 20</li><li>SOUL CLEAR</li><li>MOVING AS A GIANT</li>
+					<li>CEVIL</li><li>Revolte Tanzbein</li><li>DOSIS</li><li>Marmor</li><li>Yetzt</li><li>Black Pope</li><li>Furie</li>
+					<li>Antillectual</li><li>Hey Erection</li>
+				</ul>
+				<p class="hint" style="margin-top:1em">Deine Band spielt bald in Berlin? <a href="/portfolio.html#venues">Lad mich ein</a> – ich zeichne das Konzert, die Skizzen gibt's für die Band.</p>
+				<script>
+				/* Band chips from js/termine.js: every past, not cancelled, not pending concert. Runs after termine.js (both deferred). */
+				document.addEventListener("DOMContentLoaded", function () {
+					var ul = document.querySelector("[data-band-names]"); if (!ul || !window.TERMINE) return;
+					var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+					/* bands only on /about/#bands (not in termine.js) */
+					var EXTRA = ["SOUL CLEAR", "MOVING AS A GIANT", "The Haare", "CEVIL", "Revolte Tanzbein"];
+					/* spellings differ between termine.js and the about page: show the about-page spelling */
+					var ALIAS = { "mad kittens": "Mad Kitten", "beraudechange": "Bureau de Change", "studio20": "Studio 20", "robber robber": "robber robber" };
+					var seen = {}, names = [];
+					function add(n) { n = n.trim(); if (!n) return; var k = n.toLowerCase(); n = ALIAS[k] || n; k = n.toLowerCase(); if (seen[k]) return; seen[k] = 1; names.push(n); }
+					window.TERMINE.filter(function (t) { return t.kind === "konzert" && !t.cancelled && !t.pending && t.date < today; })
+						.sort(function (a, b) { return a.date < b.date ? 1 : -1; })
+						.filter(function (t) { return !/Bands live gezeichnet/.test(t.title); }) /* e.g. "BE NOISE Live Battle – Bands …": names no band */
+						.forEach(function (t) { t.title.replace(/ live gezeichnet.*$/, "").replace(/\s*\(.*\)\s*$/, "").split(/\s*(?:&|,)\s*/).forEach(add); });
+					EXTRA.forEach(add);
+					ul.innerHTML = "";
+					names.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+				});
+				</script>
+			</div>
+		</section>
+
+		<!-- ================= REFERENZEN NACH ORTEN (navigator) =================
+		     One card per district. The navigator on /eventkalender/ links to the ids here (ort-…). -->
+		<section class="section" id="orte">
+			<div class="wrap center">
+				<span class="place-nav-compass" aria-hidden="true" style="font-size:2.2rem">🧭</span>
+				<h2>Referenzen nach Orten</h2>
+				<ul class="place-nav-list" style="margin-top:.6em">
+					<li class="pn-region"><a href="#orte">Berlin</a></li>
+					<li><a href="#ort-prenzlauer-berg">Prenzlauer Berg</a></li>
+					<li><a href="#ort-mitte">Mitte</a></li>
+					<li><a href="#ort-kreuzberg">Kreuzberg</a></li>
+					<li><a href="#ort-friedrichshain">Friedrichshain</a></li>
+					<li><a href="#ort-moabit">Moabit</a></li>
+					<li><a href="#ort-spandau">Spandau</a></li>
+					<li class="pn-region"><a href="#ort-potsdam">Potsdam</a></li>
+				</ul>
+				<div class="ort-grid">
+					<div class="ort" id="ort-prenzlauer-berg"><h3>Prenzlauer Berg</h3><ul><li>Mauerpark, jeden Samstag</li><li>Ökomarkt am Kollwitzplatz</li><li>Spaghetteria, Kollwitzstraße</li><li>Weihnachtsrodeo im Colosseum</li></ul></div>
+					<div class="ort" id="ort-mitte"><h3>Mitte</h3><ul><li>Schokoladen, Ackerstraße</li><li>Brandenburger Tor</li><li>Firmen-Weihnachtsfeier</li></ul></div>
+					<div class="ort" id="ort-kreuzberg"><h3>Kreuzberg</h3><ul><li>Junction Bar, Gneisenaustraße</li><li>Regenbogenfabrik</li></ul></div>
+					<div class="ort" id="ort-friedrichshain"><h3>Friedrichshain</h3><ul><li>Urban Spree, Revaler Straße</li><li>Café Mokka Milch, Karl-Marx-Allee</li><li>Heissa Holzmarkt</li></ul></div>
+					<div class="ort" id="ort-moabit"><h3>Moabit</h3><ul><li>Gütermarkt im ZK/U</li></ul></div>
+					<div class="ort" id="ort-spandau"><h3>Spandau</h3><ul><li>Musicland, Klosterstraße</li></ul></div>
+					<div class="ort" id="ort-potsdam"><h3>Potsdam</h3><ul><li>Architekturbüro: Team-Porträts</li></ul></div>
+					<div class="ort" id="ort-berlin"><h3>Berlin, weitere</h3><ul><li>Saunasplash-Festival</li><li>Beta GmbH, Firmen-BBQ</li><li>Buchkantine</li><li>K19</li><li>Creative Sessions, Ausstellung</li></ul></div>
+				</div>
+				<p class="hint" style="margin-top:1.4em">Dein Ort fehlt noch? Ich komme auch deutschlandweit und international. <a href="/eventkalender/#terminanfrage">Termin anfragen →</a></p>
 			</div>
 		</section>
 
@@ -257,8 +373,8 @@
 				<div>
 					<h3>Kunst-Angebote</h3>
 					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
-					<p><a href="/events.html#kleckerkasten">Kleckerkasten-Workshop</a></p>
-					<p><a href="/events.html#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
+					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
+					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
 					<p><a href="/commission.html">Porträt-Auftrag</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>
