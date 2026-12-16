@@ -30,7 +30,7 @@
 	}
 	var T = EN ? {
 		next: 'Next', back: 'Back', step: 'Step', of: 'of',
-		finishQ: 'Finish your order first?', finishText: 'You already started filling in your portrait order. It stays saved here on the page.', finishYes: 'Yes, back to my order', finishLater: 'Later',
+		finishQ: 'Your order is waiting', finishText: 'your details stay saved.', finishYes: 'Continue order', finishLater: 'Close',
 		previewNote: '<strong>Preview</strong> – have a look around. To fill this in, tap any field and I’ll take you to the step that’s still open.',
 		pickSize: 'Please pick a size and style first.',
 		needPhoto: 'Please add at least one photo – I paint from it.',
@@ -55,7 +55,7 @@
 		freeLeft: function (m) { return m + ' more and shipping within Germany is free'; }
 	} : {
 		next: 'Weiter', back: 'Zurück', step: 'Schritt', of: 'von',
-		finishQ: 'Erst fertig bestellen?', finishText: 'Du hast schon angefangen, dein Porträt zu bestellen. Deine Angaben bleiben hier auf der Seite stehen.', finishYes: 'Ja, zurück zur Bestellung', finishLater: 'Später',
+		finishQ: 'Deine Bestellung wartet', finishText: 'deine Angaben bleiben gespeichert.', finishYes: 'Weiter bestellen', finishLater: 'Schließen',
 		previewNote: '<strong>Vorschau</strong> – schau dich ruhig um. Zum Ausfüllen tippe einfach auf ein Feld, dann geht’s zum Schritt, der noch offen ist.',
 		pickSize: 'Bitte wähle zuerst Größe und Stil.',
 		needPhoto: 'Bitte lade mindestens ein Foto hoch – danach male ich.',
@@ -533,41 +533,37 @@
 	if (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) {
 		$$('.order-sum').forEach(function (d) { d.open = false; });
 	}
-	/* ---------- "Finish your order first?" ----------
-	   Someone started filling in the form and scrolls on past it: ask once (per visit) whether they want to finish first. */
-	var touched = false, asked = false, sending = false, changedSince = false;
+	/* ---------- "Your order is waiting" ----------
+	   Someone started filling in the form and scrolls on past it (e.g. to read the extras): a small bar at the
+	   bottom offers the way back. No grey overlay and no focus grab, so the page stays usable; once per visit,
+	   and it goes away by itself when the form is back in view. */
+	var touched = false, asked = false, sending = false;
 	try { asked = sessionStorage.getItem('sfp-order-asked') === '1'; } catch (err) { /* private mode */ }
-	function markTouched(e) { if (e.isTrusted !== false && e.target.type !== 'hidden') { touched = true; if (asked) changedSince = true; } }
+	function markTouched(e) { if (e.isTrusted !== false && e.target.type !== 'hidden') touched = true; }
 	form.addEventListener('input', markTouched);
 	form.addEventListener('change', markTouched);
 	form.addEventListener('submit', function () { sending = true; });
+	function formInView() { var fr = form.getBoundingClientRect(); return fr.bottom > 0 && fr.top < window.innerHeight; }
 	function askFinish() {
-		if (!touched || (asked && !changedSince) || sending || document.getElementById('finish-pop')) return;
-		var fr = form.getBoundingClientRect();
-		if (fr.bottom > 0 && fr.top < window.innerHeight) return;   // form still in view
-		asked = true; changedSince = false;
+		var open = document.getElementById('finish-pop');
+		if (open) { if (formInView()) open.remove(); return; }
+		if (!touched || asked || sending || formInView()) return;
+		asked = true;
 		try { sessionStorage.setItem('sfp-order-asked', '1'); } catch (err) { /* ignore */ }
 		var pop = document.createElement('div');
 		pop.id = 'finish-pop';
-		pop.setAttribute('role', 'dialog');
-		pop.setAttribute('aria-modal', 'true');
-		pop.setAttribute('aria-labelledby', 'finish-pop-t');
-		pop.innerHTML = '<div class="finish-box"><p id="finish-pop-t"><strong>' + T.finishQ + '</strong></p><p>' + T.finishText + '</p>' +
-			'<div class="finish-btns"><button type="button" class="btn btn--fox" data-finish>' + T.finishYes + '</button>' +
-			'<button type="button" class="btn btn--ghost" data-later>' + T.finishLater + '</button></div></div>';
+		pop.className = 'finish-toast';
+		pop.setAttribute('role', 'status');
+		pop.innerHTML = '<p><strong>' + T.finishQ + '</strong> – ' + T.finishText + '</p>' +
+			'<button type="button" class="btn btn--small btn--fox" data-finish>' + T.finishYes + '</button>' +
+			'<button type="button" class="finish-x" data-later aria-label="' + T.finishLater + '">×</button>';
 		document.body.appendChild(pop);
-		var yes = pop.querySelector('[data-finish]');
-		yes.focus();
-		function close() { pop.remove(); document.removeEventListener('keydown', esc); }
-		function esc(e) { if (e.key === 'Escape') close(); }
-		document.addEventListener('keydown', esc);
-		yes.addEventListener('click', function () {
-			close();
+		pop.querySelector('[data-finish]').addEventListener('click', function () {
+			pop.remove();
 			var top = form.getBoundingClientRect().top + window.pageYOffset - 90;
 			window.scrollTo({ top: top, behavior: 'smooth' });
 		});
-		pop.querySelector('[data-later]').addEventListener('click', close);
-		pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+		pop.querySelector('[data-later]').addEventListener('click', function () { pop.remove(); });
 	}
 	var scrollTimer;
 	window.addEventListener('scroll', function () { clearTimeout(scrollTimer); scrollTimer = setTimeout(askFinish, 250); }, { passive: true });

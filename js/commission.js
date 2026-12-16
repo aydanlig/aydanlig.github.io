@@ -2,6 +2,7 @@
    commission.js – small helpers for the commission form (DE + EN)
    1. data-feel-chips="input-id": clicking a word adds/removes it in the feeling field
    2. a[data-open-style-guide]: opens the style guide box before jumping to it
+   3. "?" bubbles stay on screen: shifted sideways, or shown below the "?" when there is no room above
    ========================================================= */
 document.addEventListener('DOMContentLoaded', function () {
 	document.querySelectorAll('[data-feel-chips]').forEach(function (box) {
@@ -35,5 +36,35 @@ document.addEventListener('DOMContentLoaded', function () {
 			guide.open = true;
 			guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		});
+	});
+
+	// 3. bubbles: measure before they show (tap = pointerdown, keyboard = focusin, mouse = mouseover)
+	function place(el) {
+		el.style.setProperty('--tip-x', '0px');
+		el.classList.remove('info--below');
+		var r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, pad = 8, w, h, left;
+		var pop = el.querySelector('.info-pop');
+		if (pop) {
+			var pr = pop.getBoundingClientRect();
+			w = pr.width; h = pr.height; left = pr.left;
+		} else {
+			var cs = getComputedStyle(el, '::after');
+			if (cs.content === 'none') return;
+			w = parseFloat(cs.width) || 0; h = parseFloat(cs.height) || 0;
+			left = r.left + r.width / 2 - w / 2;   // the text bubble is centred on the "?"
+		}
+		var dx = 0;
+		if (left < pad) dx = pad - left;
+		else if (left + w > vw - pad) dx = vw - pad - (left + w);
+		el.style.setProperty('--tip-x', Math.round(dx) + 'px');
+		var head = document.querySelector('.site-header');
+		var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+		if (r.top - 8 - h < top + 4) el.classList.add('info--below');
+	}
+	['pointerdown', 'focusin', 'mouseover'].forEach(function (type) {
+		document.addEventListener(type, function (e) {
+			var el = e.target.closest && e.target.closest('.info');
+			if (el) place(el);
+		}, { passive: true });
 	});
 });
