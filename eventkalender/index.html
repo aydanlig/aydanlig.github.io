@@ -11,8 +11,9 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/mini-cal.js?v=20261211a" defer></script>
-	<script src="/js/termine.js?v=20261216a" defer></script>
+	<script src="/js/termine.js?v=20261217" defer></script>
 	<script src="/js/nav.js?v=20261216news2" defer></script>
+	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<script src="/js/ears.js" defer></script>
 
 	<title>Eventkalender – Live-Porträts in Berlin | SmileyFoxyPortraits</title>
@@ -39,7 +40,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261216news2">
+	<link rel="stylesheet" href="/css/main.css?v=20261217">
 	<link rel="stylesheet" href="/css/navigator.css?v=20261216a">
 </head>
 
@@ -178,8 +179,25 @@
 
 		<!-- ================= PLACES – to add one: copy an <article class="place"> block ================= -->
 		<div class="wrap places">
-			<article class="place" id="mauerpark">
-				<img src="/img/fotos/aydan-mauerpark-1x1.jpg" alt="Aydan zeichnet draußen im Mauerpark" width="1000" height="1000" loading="lazy" decoding="async">
+			<!-- MAUERPARK: slideshow of a Saturday at the stand (img/fotos/samstag-stand-N.jpg 1200x900, tap = samstag-stand-N-gross.jpg).
+			     Photo of the price sign left out on purpose: it still shows the old prices. -->
+			<article class="place place--show" id="mauerpark">
+				<div class="stand-carousel" aria-roledescription="carousel" aria-label="So sieht mein Samstag im Mauerpark aus, in 10 Fotos">
+					<span class="sc-tag">Mein Samstag</span>
+					<figure class="sc-slide is-on"><img src="/img/fotos/samstag-stand-1.jpg" data-full="/img/fotos/samstag-stand-1-gross.jpg" alt="Aydan am Stand im Mauerpark, daneben das Whiteboard „nur samstags 1-€-Skizze“" width="1200" height="900" decoding="async"><figcaption>Samstags im Mauerpark, neben dem Photoautomaten</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-2.jpg" data-full="/img/fotos/samstag-stand-2-gross.jpg" alt="Aydan zeichnet einen Mann mit Mütze am Stand neben dem Photoautomaten" width="1200" height="900" decoding="async"><figcaption>Live gezeichnet, direkt am Stand</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-3.jpg" data-full="/img/fotos/samstag-stand-3-gross.jpg" alt="Ein Gast sitzt Modell, Aydan zeichnet am Stand" width="1200" height="900" decoding="async"><figcaption>Du sitzt, ich zeichne</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-4.jpg" data-full="/img/fotos/samstag-stand-4-gross.jpg" alt="Aydan zeichnet mit Mütze und rotem Schal neben dem Photoautomaten" width="1200" height="900" decoding="async"><figcaption>Zeichnen neben dem Photoautomaten</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-5.jpg" data-full="/img/fotos/samstag-stand-5-gross.jpg" alt="Nahaufnahme: eine Hand zeichnet eine kleine Skizze" width="1200" height="900" decoding="async"><figcaption>Eine kleine Skizze entsteht</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-6.jpg" data-full="/img/fotos/samstag-stand-6-gross.jpg" alt="Aydan zeichnet im Klappstuhl am Stand, dahinter der Photoautomat" width="1200" height="900" decoding="async"><figcaption>Mitten im Samstags-Trubel</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-7.jpg" data-full="/img/fotos/samstag-stand-7-gross.jpg" alt="Gerahmte Porträts auf dem Boden vor dem Stand" width="1200" height="900" decoding="async"><figcaption>Gerahmte Beispiele zum Anschauen</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-8.jpg" data-full="/img/fotos/samstag-stand-8-gross.jpg" alt="Zeichentisch mit roter Decke, Kasse, Skizzen und Nikolausmütze" width="1200" height="900" decoding="async"><figcaption>Mein Zeichentisch</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-9.jpg" data-full="/img/fotos/samstag-stand-9-gross.jpg" alt="Der Zeichentisch von oben mit Skizzen, Kasse und Material" width="1200" height="900" decoding="async"><figcaption>Von oben: alles, was ich dabeihabe</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-10.jpg" data-full="/img/fotos/samstag-stand-10-gross.jpg" alt="Visitenkarten von SmileyFoxyPortraits neben einer Aquarell-Farbkarte" width="1200" height="900" decoding="async"><figcaption>Visitenkarten und Aquarellfarben</figcaption></figure>
+					<button class="sc-btn sc-prev" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+					<button class="sc-btn sc-next" type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+					<span class="sc-count" aria-live="polite">1 / 10</span>
+				</div>
 				<div>
 					<h2>Mauerpark</h2>
 					<ul class="place-facts">
@@ -188,6 +206,7 @@
 						<li><strong>Anfahrt:</strong> U Eberswalder Straße oder S+U Gesundbrunnen</li>
 					</ul>
 					<p>Zwischen Flohmarkt, Karaoke und Straßenmusik gibt es hier samstags die 1-€-Schnellskizze – Kunst, die sich wirklich jede:r leisten kann.</p>
+					<p class="hint">So sieht ein Samstag an meinem Stand aus. Tipp auf ein Foto, um es groß zu sehen.</p>
 				</div>
 			</article>
 			<!-- STAND GALLERY -->
@@ -242,9 +261,17 @@
 
 			<article class="place place--compact" id="regentage">
 				<div>
-					<h2>Regentage: Ich suche einen Ort</h2>
-					<p>Bei Regen kann ich draußen nicht zeichnen. Du hast ein Café, Restaurant oder einen Raum, in dem ich an
-						Regentagen Porträts anbieten darf? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Ort%20f%C3%BCr%20Regentage">Schreib mir gern.</a></p>
+					<h2>Regentage: drinnen zeichnen</h2>
+					<p>Bei Regen kann ich draußen nicht zeichnen. Am 4. Dezember hatte mich das Café Mokka Milch an der Karl-Marx-Allee
+						zu Gast: Ich habe drinnen Gäste und Team gezeichnet und meine Porträts verkauft.</p>
+					<div class="band-grid place-pics" data-lightbox>
+						<a href="/img/musik/mokka-milch-2.jpg"><img src="/img/musik/mokka-milch-2-klein.jpg" alt="Meine Tusche-Zeichnung im Café Mokka Milch, dahinter das Café mit Weihnachtsbaum" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-1.jpg"><img src="/img/musik/mokka-milch-1-klein.jpg" alt="Tusche-Zeichnung: drei Gäste am Tisch im Café Mokka Milch" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-3.jpg"><img src="/img/musik/mokka-milch-3-klein.jpg" alt="Zwei Mitarbeiterinnen von Mokka Milch mit ihrer kleinen Tusche-Skizze" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-4.jpg"><img src="/img/musik/mokka-milch-4-klein.jpg" alt="Das Café Mokka Milch am Abend" width="600" height="600" loading="lazy" decoding="async"></a>
+					</div>
+					<p>Du hast auch ein Café, Restaurant oder einen Raum, in dem ich an Regentagen Porträts anbieten darf?
+						<a href="mailto:aydan@smileyfoxyportraits.com?subject=Ort%20f%C3%BCr%20Regentage">Schreib mir gern.</a></p>
 				</div>
 			</article>
 		</div>

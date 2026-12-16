@@ -3209,3 +3209,12 @@ html body .footer-grid .footer-sub { font-size: 12px !important; }
 /* With 7 items the long labels ("Firmen & Events", "Porträt-Auftrag") no longer fit on wide screens either (header is capped at --max). */
 @media (min-width: 721px) { .site-header .main-nav .nav-long { display: none; } }
 @media (max-width: 600px) { .news-media--empty { aspect-ratio: 16 / 7; } }
+
+/* /eventkalender/ (17.12.2026): photos inside a place card (#regentage) and the Saturday slideshow in #mauerpark.
+   .place img (rounded, max 320px on phones) must not hit the grid photos or the slides. */
+.place .place-pics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1em; }
+.place .place-pics img { max-width: none; border-radius: 0; }
+.place .stand-carousel { width: calc(100% - 16px); margin: 14px 0 22px 8px; }
+.place .sc-slide img { max-width: none; height: 100%; border-radius: 0; }
+@media (min-width: 721px) { .place--show { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 600px) { .place .place-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

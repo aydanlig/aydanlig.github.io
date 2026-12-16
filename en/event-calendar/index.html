@@ -11,8 +11,9 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261203" defer></script>
 	<script src="/js/mini-cal.js?v=20261211a" defer></script>
-	<script src="/js/termine.js?v=20261216a" defer></script>
+	<script src="/js/termine.js?v=20261217" defer></script>
 	<script src="/js/nav.js?v=20261216news2" defer></script>
+	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<script src="/js/ears.js" defer></script>
 
 	<title>Event calendar – live portraits in Berlin | SmileyFoxyPortraits</title>
@@ -40,7 +41,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261216news2">
+	<link rel="stylesheet" href="/css/main.css?v=20261217">
 </head>
 
 <body>
@@ -140,8 +141,24 @@
 
 		<!-- ================= PLACES ================= -->
 		<div class="wrap places">
-			<article class="place" id="mauerpark">
-				<img src="/img/fotos/aydan-mauerpark-1x1.jpg" alt="Aydan drawing outdoors at Mauerpark" width="1000" height="1000" loading="lazy" decoding="async">
+			<!-- MAUERPARK: slideshow of a Saturday at the stand (img/fotos/samstag-stand-N.jpg, tap = samstag-stand-N-gross.jpg) -->
+			<article class="place place--show" id="mauerpark">
+				<div class="stand-carousel" aria-roledescription="carousel" aria-label="What my Saturday at Mauerpark looks like, in 10 photos">
+					<span class="sc-tag">My Saturday</span>
+					<figure class="sc-slide is-on"><img src="/img/fotos/samstag-stand-1.jpg" data-full="/img/fotos/samstag-stand-1-gross.jpg" alt="Aydan at the stand at Mauerpark, next to the whiteboard saying “Saturdays only: €1 sketch”" width="1200" height="900" decoding="async"><figcaption>Saturdays at Mauerpark, next to the photo booth</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-2.jpg" data-full="/img/fotos/samstag-stand-2-gross.jpg" alt="Aydan drawing a man in a beanie at the stand next to the photo booth" width="1200" height="900" decoding="async"><figcaption>Drawn live, right at the stand</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-3.jpg" data-full="/img/fotos/samstag-stand-3-gross.jpg" alt="A guest sitting for a portrait while Aydan draws at the stand" width="1200" height="900" decoding="async"><figcaption>You sit, I draw</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-4.jpg" data-full="/img/fotos/samstag-stand-4-gross.jpg" alt="Aydan drawing in a cap and red scarf next to the photo booth" width="1200" height="900" decoding="async"><figcaption>Drawing next to the photo booth</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-5.jpg" data-full="/img/fotos/samstag-stand-5-gross.jpg" alt="Close-up: a hand drawing a small sketch" width="1200" height="900" decoding="async"><figcaption>A small sketch in the making</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-6.jpg" data-full="/img/fotos/samstag-stand-6-gross.jpg" alt="Aydan drawing in a folding chair at the stand, the photo booth behind" width="1200" height="900" decoding="async"><figcaption>In the middle of the Saturday bustle</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-7.jpg" data-full="/img/fotos/samstag-stand-7-gross.jpg" alt="Framed portraits on the ground in front of the stand" width="1200" height="900" decoding="async"><figcaption>Framed examples to look at</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-8.jpg" data-full="/img/fotos/samstag-stand-8-gross.jpg" alt="Drawing table with a red cloth, cash box, sketches and a Santa hat" width="1200" height="900" decoding="async"><figcaption>My drawing table</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-9.jpg" data-full="/img/fotos/samstag-stand-9-gross.jpg" alt="The drawing table from above with sketches, cash box and materials" width="1200" height="900" decoding="async"><figcaption>From above: everything I bring</figcaption></figure>
+					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-10.jpg" data-full="/img/fotos/samstag-stand-10-gross.jpg" alt="SmileyFoxyPortraits business cards next to a watercolour swatch card" width="1200" height="900" decoding="async"><figcaption>Business cards and watercolours</figcaption></figure>
+					<button class="sc-btn sc-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+					<button class="sc-btn sc-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+					<span class="sc-count" aria-live="polite">1 / 10</span>
+				</div>
 				<div>
 					<h2>Mauerpark</h2>
 					<ul class="place-facts">
@@ -150,6 +167,7 @@
 						<li><strong>Getting there:</strong> U Eberswalder Straße or S+U Gesundbrunnen</li>
 					</ul>
 					<p>Between the flea market, karaoke and street music, this is where my €1 quick sketch happens on Saturdays – art that really anyone can afford.</p>
+					<p class="hint">This is what a Saturday at my stand looks like. Tap a photo to see it large.</p>
 				</div>
 			</article>
 			<!-- STAND GALLERY -->
@@ -202,9 +220,17 @@
 
 			<article class="place place--compact" id="regentage">
 				<div>
-					<h2>Rainy days: I'm looking for a place</h2>
-					<p>When it rains, I can't draw outdoors. Do you have a café, restaurant or room where I could offer portraits
-						on rainy days? <a href="mailto:aydan@smileyfoxyportraits.com?subject=A%20place%20for%20rainy%20days">I'd love to hear from you.</a></p>
+					<h2>Rainy days: drawing indoors</h2>
+					<p>When it rains, I can't draw outdoors. On 4 December Café Mokka Milch on Karl-Marx-Allee had me over:
+						I drew guests and staff inside and sold my portraits.</p>
+					<div class="band-grid place-pics" data-lightbox>
+						<a href="/img/musik/mokka-milch-2.jpg"><img src="/img/musik/mokka-milch-2-klein.jpg" alt="My ink drawing in Café Mokka Milch, the café and its Christmas tree behind" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-1.jpg"><img src="/img/musik/mokka-milch-1-klein.jpg" alt="Ink drawing: three guests at a table in Café Mokka Milch" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-3.jpg"><img src="/img/musik/mokka-milch-3-klein.jpg" alt="Two Mokka Milch staff members with their small ink sketch" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-4.jpg"><img src="/img/musik/mokka-milch-4-klein.jpg" alt="Café Mokka Milch in the evening" width="600" height="600" loading="lazy" decoding="async"></a>
+					</div>
+					<p>Do you have a café, restaurant or room too where I could offer portraits on rainy days?
+						<a href="mailto:aydan@smileyfoxyportraits.com?subject=A%20place%20for%20rainy%20days">I'd love to hear from you.</a></p>
 				</div>
 			</article>
 		</div>
