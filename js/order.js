@@ -244,11 +244,15 @@
 		}
 	});
 
-	// "Bestellen" buttons on the price cards pre-pick the size: <a href="#bestellen" data-order-size="A5">
+	// Prices in the price sheet pre-pick size and style: <a href="#bestellen" data-order-size="A4" data-order-style="Aquarell">
 	$$('[data-order-size]', document).forEach(function (a) {
 		a.addEventListener('click', function () {
 			var r = $('[name="Groesse"][value="' + a.getAttribute('data-order-size') + '"]');
-			if (r) { r.checked = true; go(0); render(); }
+			var st = a.getAttribute('data-order-style');
+			var s = st && $('[name="Stil"][value="' + st + '"]');
+			if (s) s.checked = true;
+			if (r) r.checked = true;
+			if (r || s) { go(0); render(); }
 		});
 	});
 

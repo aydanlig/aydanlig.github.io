@@ -18,7 +18,7 @@
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/forms.js?v=20261215a" defer></script>
 	<script src="/js/commission.js" defer></script>
-	<script src="/js/order.js?v=20261130" defer></script>
+	<script src="/js/order.js?v=20261215a" defer></script>
 
 	<title>Commission a Portrait from Your Photo – Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
@@ -46,7 +46,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261215b">
-	<link rel="stylesheet" href="/css/commission.css?v=20261209e">
+	<link rel="stylesheet" href="/css/commission.css?v=20261215a">
 	<link rel="stylesheet" href="/css/order.css">
 </head>
 
@@ -147,52 +147,35 @@
 					<p class="hint">Still unsure? Just tell me in the form which feeling your picture should have – I'll pick the right style for you.</p>
 				</details>
 
-				<div class="cards">
-
-					<article class="card">
-						<div class="card-head">
-							<span class="tag">Order online</span>
-							<h3>A5</h3>
-							<p class="price">25 <small>2026 launch price · from 2027 regular 35</small></p>
-						</div>
-						<div class="card-main">
-							<p>The small portrait from your photo, €25 in every style. Ideal as a gift.</p>
-						</div>
-						<div class="card-foot">
-							<a class="btn btn--ghost" href="#bestellen" data-order-size="A5">Order</a>
-						</div>
-					</article>
-
-					<article class="card card--featured">
-						<div class="card-head">
-							<span class="tag">Order online</span>
-							<h3>A4</h3>
-							<p class="price">28–50 <small>2026 launch price · from 2027 regular from 75</small></p>
-						</div>
-						<div class="card-main">
-							<ul class="price-list">
-								<li><span>Fineliner + highlight <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/galerie/galerie-01.jpg" alt="Example: fineliner portrait of a young woman with curls" width="1082" height="1600" loading="lazy" decoding="async"></span></span></span><strong>28</strong></li>
-								<li><span>Brush ink <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/fotos/tusche-portraet-4x5.jpg" alt="Example: brush-ink portrait of a man" width="1080" height="1350" loading="lazy" decoding="async"></span></span></span><strong>35</strong></li>
-								<li><span>Watercolour <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/kunst/kunst-06.jpg" alt="Example: watercolour with fineliner lines, guitarist in blue" width="1200" height="1600" loading="lazy" decoding="async"></span></span></span><strong>40</strong></li>
-								<li><span>Watercolour + ink <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/kunst/kunst-02.jpg" alt="Example: fineliner and brush ink, man with glasses on a blue watercolour background" width="1478" height="1600" loading="lazy" decoding="async"></span></span></span><strong>50</strong></li>
-							</ul>
-						</div>
-						<div class="card-foot">
-							<a class="btn" href="#bestellen" data-order-size="A4">Order</a>
-						</div>
-					</article>
-				</div>
-
-				<div class="nego" id="grossformat">
-					<div class="nego-visual" aria-hidden="true"><span>A1</span><span>A0</span><span>?</span></div>
-					<div class="nego-text">
-						<span class="eyebrow">Large formats &amp; special requests</span>
-						<h3>Bigger, different, something really special? Let's talk.</h3>
-						<p>Bigger than A2 (A3 and A2 you can order directly), a family picture for the living-room wall or an idea that doesn't fit any box – the price is
-							<strong>quoted by size</strong>. Tell me about your idea, and together we'll find a way to art that's made to measure for you.</p>
+				<!-- PRICE SHEET: every size and style in one table (replaces the A5 card, the A4 card and the big-format box).
+				     Change a price here AND in the order form below (data-a5 / data-a4 / data-a3 / data-a2 on the "Stil" inputs).
+				     Tapping a price pre-picks size + style in the form (js/order.js: data-order-size, data-order-style).
+				     The "?" bubbles show an example picture (css/commission.css). -->
+				<article class="card card--featured price-sheet">
+					<div class="ps-head">
+						<span class="tag">Order online</span>
+						<h3>Prices by size and style</h3>
+						<p>In euros, painted from your photo. A5 is €25 in every style, ideal as a gift. Tap a price and it's already picked in the order form.</p>
 					</div>
-					<a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com?subject=Request%3A%20large%20format%20%2F%20special%20request">Write me your idea</a>
-				</div>
+					<table class="ps-table">
+						<caption class="sr-only">Prices in euros by style and size</caption>
+						<thead><tr><th scope="col">Style</th><th scope="col">A5<small>14.8 × 21 cm</small></th><th scope="col">A4<small>21 × 29.7 cm</small></th><th scope="col">A3<small>29.7 × 42 cm</small></th><th scope="col">A2<small>42 × 59.4 cm</small></th></tr></thead>
+						<tbody>
+							<tr><th scope="row">Fineliner + highlight <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/galerie/galerie-01.jpg" alt="Example: fineliner portrait of a young woman with curls" width="1082" height="1600" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Fineliner + Highlight" aria-label="Order A5 Fineliner + highlight for €25">25</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Fineliner + Highlight" aria-label="Order A4 Fineliner + highlight for €28">28</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Fineliner + Highlight" aria-label="Order A3 Fineliner + highlight for €112">112</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Fineliner + Highlight" aria-label="Order A2 Fineliner + highlight for €252">252</a></td></tr>
+							<tr><th scope="row">Brush ink <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/fotos/tusche-portraet-4x5.jpg" alt="Example: brush-ink portrait of a man" width="1080" height="1350" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Pinseltinte" aria-label="Order A5 Brush ink for €25">25</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Pinseltinte" aria-label="Order A4 Brush ink for €35">35</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Pinseltinte" aria-label="Order A3 Brush ink for €140">140</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Pinseltinte" aria-label="Order A2 Brush ink for €315">315</a></td></tr>
+							<tr><th scope="row">Watercolour <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/kunst/kunst-06.jpg" alt="Example: watercolour with fineliner lines, guitarist in blue" width="1200" height="1600" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Aquarell" aria-label="Order A5 Watercolour for €25">25</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Aquarell" aria-label="Order A4 Watercolour for €40">40</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Aquarell" aria-label="Order A3 Watercolour for €160">160</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Aquarell" aria-label="Order A2 Watercolour for €360">360</a></td></tr>
+							<tr><th scope="row">Watercolour + ink <span class="info info--img" tabindex="0" aria-label="See an example">?<span class="info-pop"><img src="/img/kunst/kunst-02.jpg" alt="Example: fineliner and brush ink, man with glasses on a blue watercolour background" width="1478" height="1600" loading="lazy" decoding="async"></span></span></th><td><a href="#bestellen" data-order-size="A5" data-order-style="Aquarell + Tusche" aria-label="Order A5 Watercolour + ink for €25">25</a></td><td><a href="#bestellen" data-order-size="A4" data-order-style="Aquarell + Tusche" aria-label="Order A4 Watercolour + ink for €50">50</a></td><td><a href="#bestellen" data-order-size="A3" data-order-style="Aquarell + Tusche" aria-label="Order A3 Watercolour + ink for €200">200</a></td><td><a href="#bestellen" data-order-size="A2" data-order-style="Aquarell + Tusche" aria-label="Order A2 Watercolour + ink for €450">450</a></td></tr>
+						</tbody>
+					</table>
+					<div class="ps-foot">
+						<p class="ps-note">2026 launch prices · from 2027 regular: A5 €35, A4 from €75</p>
+						<a class="btn" href="#bestellen">Order</a>
+					</div>
+					<div class="ps-big" id="grossformat">
+						<p><strong>Bigger than A2 or your own idea?</strong> A1, A0, a family picture for the wall: price quoted by size.</p>
+						<a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com?subject=Request%3A%20large%20format%20%2F%20special%20request">Write me your idea</a>
+					</div>
+				</article>
 
 				<p class="price-note">
 					Final prices, no VAT (§ 19 UStG) · Shipping from €6.90 · Made to order: no right of withdrawal.
