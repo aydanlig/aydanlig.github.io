@@ -50,7 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
 		} else {
 			var cs = getComputedStyle(el, '::after');
 			if (cs.content === 'none') return;
-			w = parseFloat(cs.width) || 0; h = parseFloat(cs.height) || 0;
+			var n = function (v) { return parseFloat(v) || 0; };
+			w = n(cs.width); h = n(cs.height);
+			if (cs.boxSizing !== 'border-box') {   // * { box-sizing } does not reach ::after
+				w += n(cs.paddingLeft) + n(cs.paddingRight) + n(cs.borderLeftWidth) + n(cs.borderRightWidth);
+				h += n(cs.paddingTop) + n(cs.paddingBottom) + n(cs.borderTopWidth) + n(cs.borderBottomWidth);
+			}
 			left = r.left + r.width / 2 - w / 2;   // the text bubble is centred on the "?"
 		}
 		var dx = 0;
