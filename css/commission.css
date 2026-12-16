@@ -199,6 +199,7 @@ html body [data-order-summary] li.hint{display:block}
 	.price-sheet { padding: 18px 14px; }
 	.ps-table thead th small { display: none; }
 	.ps-table thead th, .ps-table td a { padding-left: 4px; padding-right: 4px; }
+	.ps-table td a { min-width: 44px; }   /* 44 px tap target even for the short "35" */
 	.ps-table tbody th { font-size: 0.95rem; }
 	.ps-foot .btn, .ps-big .btn { width: 100%; text-align: center; }
 }
@@ -208,3 +209,6 @@ html body [data-order-summary] li.hint{display:block}
 .ps-perk { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink); }
 .ps-perk strong { color: var(--accent); }
 [data-order-summary] .free-left { display: block; margin-top: 4px; font-size: 0.85rem; color: var(--accent); }
+
+/* step 4: the review box sits below the floated step title (otherwise the price labels get squeezed to 0 px next to it) */
+.order-review { clear: both; }
