@@ -10,7 +10,7 @@
 		list.setAttribute('data-lightbox', ''); list.hidden = true;
 		box.querySelectorAll('.sc-slide img').forEach(function (im) {
 			var a = document.createElement('a');
-			a.href = im.getAttribute('src'); a.setAttribute('data-caption', im.alt);
+			a.href = im.getAttribute('data-full') || im.getAttribute('src'); a.setAttribute('data-caption', im.alt);
 			list.appendChild(a);
 		});
 		box.appendChild(list);
