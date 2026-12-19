@@ -3087,6 +3087,20 @@ html body .site-footer .footer-newsletter.nl-sub .newsletter-form:has(input:not(
 @media (max-width:600px){html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before{top:24px}html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{top:24px}}
 @media (prefers-reduced-motion:reduce){html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before,html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{animation:none}}
 html body .footer-newsletter .nl-sig{filter:none!important}
+/* ===== Newsletter v5 (clean): "Abonnieren zu Aydan" is one button (text + signature inside) that fills the bar edge to edge ===== */
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form{padding:0!important;border-radius:12px!important;overflow:hidden}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{padding:14px 18px!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn{flex:none;display:inline-flex!important;align-items:center;justify-content:center;gap:.4em;align-self:stretch;min-height:52px;margin:0!important;padding:0 22px!important;border:0!important;border-radius:0!important;background:var(--fox,#FF6B35)!important;color:#1f171c!important;font:400 1.3rem/1 "Aydan Hand","Segoe Print","Bradley Hand",cursive!important;white-space:nowrap;cursor:pointer;transition:background-color .15s}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn:hover{background:#ff8452!important;color:#1f171c!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn:focus-visible{outline:3px solid #f3e7dd;outline-offset:-6px}
+html body .footer-newsletter .nl-btn .nl-to{display:inline;align-self:auto;padding:0!important;background:none!important;color:inherit!important;font:inherit!important}
+html body .footer-newsletter .nl-btn .nl-sig{display:block;align-self:auto;width:auto;height:1.6em!important;max-height:none;padding:0!important;margin:0!important;background:none!important;object-fit:contain}
+@media (max-width:600px){
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn{flex:1 1 100%;min-height:48px;font-size:1.15rem!important}
+/* phone: tap hint at the right end of the field, not on the placeholder */
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form::before{left:auto;right:18%}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form::after{left:auto;right:calc(18% + 13px)}
+}
 html:root:root body .hero--jd .jd-art .next-dates{display:block!important;margin-top:14px}
 
 /* phone menu: Eventkalender sub-links + one-line description under each offer (see js/nav.js) */
