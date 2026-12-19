@@ -110,7 +110,7 @@
 		document.querySelectorAll('.art-grid .fade-stack, .swipe-track').forEach(addSwitcher);
 		bar = document.createElement('div');
 		bar.className = 'crop-bar';
-		bar.innerHTML = '<strong>✂ Zuschnitt</strong> <span class="crop-view"></span>' +
+		bar.innerHTML = '<strong>Zuschnitt</strong> <span class="crop-view"></span>' +
 			'<span class="crop-help">Bild antippen → ziehen = verschieben · Rad/Finger = zoomen · orange Kante ziehen = kürzer/länger</span>' +
 			'<button type="button" data-act="save">Speichern</button>' +
 			'<button type="button" data-act="download">Datei</button>' +
@@ -142,7 +142,7 @@
 		refreshBar();
 		say('Zuschnitt-Modus an – tippe ein Bild an.');
 	}
-	function refreshBar() { if (bar) bar.querySelector('.crop-view').textContent = view() === 'phone' ? '📱 Handy-Ansicht' : '🖥 Computer-Ansicht'; }
+	function refreshBar() { if (bar) bar.querySelector('.crop-view').textContent = view() === 'phone' ? 'Handy-Ansicht' : 'Computer-Ansicht'; }
 	function say(text) { if (!info) return; info.textContent = text; clearTimeout(say.t); say.t = setTimeout(function () { info.textContent = ''; }, 4000); }
 
 	function save(img, c) {

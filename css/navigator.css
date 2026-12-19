@@ -6,7 +6,7 @@
 
 /* ---------- Booking box: "Terminanfrage für Ihre Veranstaltung" ---------- */
 .book-box {
-	display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 24px; align-items: center;
+	display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 24px; align-items: center;
 	margin: 28px 0 8px; padding: clamp(18px, 3vw, 28px);
 	background: var(--night, #0F0C11); color: #F2EAE4; border-radius: var(--radius, 18px);
 	box-shadow: 0 14px 34px -22px rgba(0, 0, 0, .6);

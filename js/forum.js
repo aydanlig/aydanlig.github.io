@@ -130,7 +130,7 @@
 				'<span>' + escapeHtml(t.author) + ' · ' + when(t.created_at) + '</span></div>' +
 				'<h3>' + escapeHtml(t.title) + '</h3>' + bodyHtml(t.body) +
 				'<div class="thread-actions">' +
-				'<button class="link-btn" type="button" data-open aria-expanded="false">💬 ' + plural(t.comment_count, 'Kommentar', 'Kommentare') + ' · antworten</button>' +
+				'<button class="link-btn" type="button" data-open aria-expanded="false">' + plural(t.comment_count, 'Kommentar', 'Kommentare') + ' · antworten</button>' +
 				'<button class="link-btn" type="button" data-report="thread" data-id="' + escapeHtml(t.id) + '">Melden</button>' +
 				'</div><div data-comments hidden></div></article>';
 		}
@@ -215,7 +215,7 @@
 				var article = form.closest('.thread');
 				var count = Number(article.getAttribute('data-count')) + 1;     // keep the counter in sync
 				article.setAttribute('data-count', count);
-				article.querySelector('[data-open]').textContent = '💬 ' + plural(count, 'Kommentar', 'Kommentare') + ' · antworten';
+				article.querySelector('[data-open]').textContent = '' + plural(count, 'Kommentar', 'Kommentare') + ' · antworten';
 				openThread(article);
 			} catch (err) {
 				msg.textContent = friendly(err);

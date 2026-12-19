@@ -11,8 +11,8 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261217en" defer></script>
 	<script src="/js/mini-cal.js?v=20261211a" defer></script>
-	<script src="/js/termine.js?v=20261217b" defer></script>
-	<script src="/js/nav.js?v=20261217en" defer></script>
+	<script src="/js/termine.js?v=20261219" defer></script>
+	<script src="/js/nav.js?v=20261219" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<script src="/js/ears.js" defer></script>
 
@@ -40,8 +40,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261219">
-	<link rel="stylesheet" href="/css/navigator.css?v=20261216a">
+	<link rel="stylesheet" href="/css/main.css?v=20261219b">
+	<link rel="stylesheet" href="/css/navigator.css?v=20261219">
 </head>
 
 <body>
@@ -58,7 +58,6 @@
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events"><span class="nav-long">Firmen &amp; </span>Events</a>
-				<a href="/hochzeit/">Hochzeit</a>
 				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/eventkalender/" class="nav-when">Termine</a>
@@ -66,6 +65,7 @@
 				<div class="nav-more">
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
+						<a href="/hochzeit/">Hochzeiten</a>
 						<a href="/labor/prints.html">Prints &amp; Originale</a>
 						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
 						<a href="/about/#bands">Bands, live gezeichnet</a>
@@ -134,17 +134,16 @@
 			<div class="wrap">
 				<h2 id="kalender" style="margin-top:.6em">Kalender</h2>
 				<div data-mini-cal></div>
-				<p class="hint booked-note">📅 <strong>Euer Wunschtermin ist schon belegt oder „angefragt“?</strong> Fragt mich trotzdem gern an! Pläne ändern sich oft, und manchmal passen auch zwei Events an einen Tag. <a href="/events.html#live-events">Jetzt anfragen →</a></p>
+				<p class="hint booked-note"><strong>Euer Wunschtermin ist schon belegt oder „angefragt“?</strong> Fragt mich trotzdem gern an! Pläne ändern sich oft, und manchmal passen auch zwei Events an einen Tag. <a href="/events.html#live-events">Jetzt anfragen →</a></p>
 				<!-- BOOKING BOX ("Terminanfrage") – styles in /css/navigator.css. No phone number on purpose: email + forms only. -->
 				<aside class="book-box" id="terminanfrage" aria-labelledby="book-title">
-					<span class="book-box-icon" aria-hidden="true">📅</span>
 					<div>
 						<h2 id="book-title">Ist euer Datum noch frei?</h2>
 						<p>Schreibt mir Datum, Ort und Anlass – ich sage euch, ob es passt, und schicke ein festes Angebot zu meinen Paketpreisen. Meist noch am selben Werktag, kostenlos und ohne Verpflichtung.</p>
 						<p class="book-box-mail"><a href="mailto:aydan@smileyfoxyportraits.com?subject=Terminanfrage">aydan@smileyfoxyportraits.com</a></p>
 						<div class="btn-row">
 							<a class="btn btn--fox" href="/events.html#anfrage-event">Event anfragen</a>
-							<a class="btn btn--ghost" href="/hochzeit/#anfrage-hochzeit">Hochzeit anfragen</a>
+							<a class="btn btn--ghost" href="/contact/">Persönliche Beratung</a>
 							<a class="btn btn--ghost" href="/kleckerkasten/#anfrage-kleckerkasten">Kleckerkasten anfragen</a>
 						</div>
 					</div>
@@ -157,7 +156,6 @@
 				<!-- NAVIGATOR: places where I have already drawn – each links to its card on /referenzen/#orte.
 				     Only real places from past dates in js/termine.js and the Referenzen page. Add a district once you've drawn there. -->
 				<nav class="place-nav" aria-labelledby="pn-title">
-					<span class="place-nav-compass" aria-hidden="true">🧭</span>
 					<h2 id="pn-title">Navigator: Hier habe ich schon gezeichnet</h2>
 					<p class="lead">Am besten seht ihr mich einmal live zeichnen: bei einem Termin in eurer Nähe. Oder ihr schaut, wo ich schon war.</p>
 					<ul class="place-nav-list">
@@ -166,8 +164,6 @@
 						<li><a href="/referenzen/#ort-mitte">Mitte</a></li>
 						<li><a href="/referenzen/#ort-kreuzberg">Kreuzberg</a></li>
 						<li><a href="/referenzen/#ort-friedrichshain">Friedrichshain</a></li>
-						<li><a href="/referenzen/#ort-moabit">Moabit</a></li>
-						<li><a href="/referenzen/#ort-spandau">Spandau</a></li>
 						<li class="pn-region"><a href="/referenzen/#ort-potsdam">Potsdam</a></li>
 					</ul>
 					<p class="place-nav-foot">Auch deutschlandweit und international buchbar · <a href="/referenzen/">Alle Kunden, Bands &amp; Orte</a></p>

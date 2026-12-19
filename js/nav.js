@@ -26,8 +26,8 @@
 		if (!a) return;
 		var P = EN ? "/en" : "";
 		var items = EN
-			? [["Request a private consultation", P + "/contact/"], ["Book live portraits for an event", P + "/events.html#anfrage-event"], ["Live portraits for your wedding", "/en/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Commission a portrait", P + "/commission.html"], ["Concert or festival venue? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Other questions: contact", P + "/contact/"]]
-			: [["Private Beratung anfragen", "/contact/"], ["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Live-Porträts für deine Hochzeit", "/hochzeit/#anfrage-hochzeit"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Du bist eine Konzert- oder Festival-Location? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Sonstiges: Kontakt", "/contact/"]];
+			? [["Request a private consultation", P + "/contact/"], ["Book live portraits for an event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Commission a portrait", P + "/commission.html"], ["Concert or festival venue? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Other questions: contact", P + "/contact/"]]
+			: [["Private Beratung anfragen", "/contact/"], ["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Du bist eine Konzert- oder Festival-Location? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Sonstiges: Kontakt", "/contact/"]];
 		var wrap = document.createElement("div");
 		wrap.className = "nav-more enq-more";
 		var btn = document.createElement("button");
@@ -212,11 +212,10 @@
 	});
 
 	// NEWS – done dates as cards (newest first): drawing from that night on top, date, title, place, links.
-	// Cancelled and pending dates are left out. Cards without drawings get a coloured block with the kind of event.
+	// Cancelled and pending dates are left out. Cards without drawings get a coloured block with the kind of event in big bold letters (MARKT, KONZERT …).
 	var LONG_MONTHS = EN
 		? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 		: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-	var KIND_ICON = { markt: "🛍️", festival: "🎪", konzert: "🎸", event: "🎨" };
 	function newsCard(t) {
 		var p = t.date.split("-"), d = +p[2], m = LONG_MONTHS[+p[1] - 1];
 		var long = EN ? m + " " + d + ", " + p[0] : d + ". " + m + " " + p[0];
@@ -224,7 +223,7 @@
 		var alt = EN ? "Live drawing – " : "Live-Zeichnung – ";
 		var media = imgs.length
 			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" loading="lazy" decoding="async"></a>'
-			: '<span class="news-media news-media--empty" aria-hidden="true"><span>' + (KIND_ICON[t.kind] || KIND_ICON.event) + "</span>" + esc(kind) + "</span>";
+			: '<span class="news-media news-media--empty" aria-hidden="true"><span>' + esc(kind) + "</span></span>";
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + "</a>";
 		var info = pick(t, "info");

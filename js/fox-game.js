@@ -82,7 +82,7 @@
 	function updateHud() {
 		hud.score.textContent = score;
 		hud.combo.textContent = 'x' + multiplier();
-		hud.lives.textContent = lives > 0 ? new Array(lives + 1).join('❤️') : '–';
+		hud.lives.textContent = lives > 0 ? new Array(lives + 1).join('♥') : '–';
 		hud.time.textContent = Math.ceil(timeLeft);
 		hud.best.textContent = best;
 	}
@@ -111,7 +111,7 @@
 		if (type === 'name') {
 			it.text = names[Math.floor(Math.random() * names.length)];
 			ctx.font = '700 13px system-ui, sans-serif';
-			it.w = ctx.measureText('💛 ' + it.text).width + 18;
+			it.w = ctx.measureText(it.text).width + 22;
 			it.r = 12; it.vy *= 0.85;
 		}
 		if (type === 'life') livesSpawned++;
@@ -140,13 +140,13 @@
 			lives--; combo = 0; shake = reduceMotion ? 0 : 0.35;
 			burst(it.x, it.y, it.type === 'rain' ? '#60A5FA' : '#94A3B8', 14);
 			say(it.type === 'rain' ? 'Regen! Die Aquarellfarbe verläuft … −1 Leben.' : 'Eine freche Mauerpark-Taube hat deinen Pinsel geklaut! −1 Leben.');
-			floater(it.x, it.y - 10, '−1 ❤️', '#B91C1C');
+			floater(it.x, it.y - 10, '−1 ♥', '#B91C1C');
 			if (lives <= 0) end();
 			return;
 		}
 		if (it.type === 'life') {
 			lives = Math.min(MAX_LIVES, lives + 1);
-			burst(it.x, it.y, '#3B82F6', 16); floater(it.x, it.y - 10, '+1 💙', '#1D4ED8');
+			burst(it.x, it.y, '#3B82F6', 16); floater(it.x, it.y - 10, '+1 ♥', '#1D4ED8');
 			say('Blaues Herz! +1 Leben.');
 			return;
 		}
@@ -155,14 +155,14 @@
 		if (it.type === 'ink') { pts = 10; burst(it.x, it.y, '#1A1615', 10); splashOnPortrait('#1A1615'); }
 		if (it.type === 'paint') { pts = 15; burst(it.x, it.y, it.color, 14); splashOnPortrait(it.color); }
 		if (it.type === 'gold') { pts = 100; burst(it.x, it.y, '#D4A017', 26); splashOnPortrait('#D4A017'); say('Goldtusche! +' + 100 * mult); }
-		if (it.type === 'name') { pts = 50; burst(it.x, it.y, '#F472B6', 20); say('Danke, ' + it.text + '! 💛'); }
+		if (it.type === 'name') { pts = 50; burst(it.x, it.y, '#F472B6', 20); say('Danke, ' + it.text + '!'); }
 		score += pts * mult;
 		floater(it.x, it.y - 12, '+' + pts * mult, it.type === 'paint' ? it.color : '#7A5400');
 		if (combo > 0 && combo % 5 === 0 && mult > 1) say('Combo x' + mult + '! Weiter so – nichts fallen lassen.');
 		if (!won && score >= WIN) {
 			won = true;
 			for (var i = 0; i < 6; i++) burst(portrait.cx, portrait.cy, PAINTS[i], 14);
-			say('Porträt fertig! 🎉 Du hast den Preis gewonnen – spiel weiter für deinen Rekord.');
+			say('Porträt fertig! Du hast den Preis gewonnen – spiel weiter für deinen Rekord.');
 		}
 	}
 
@@ -280,10 +280,22 @@
 		if (ctx.roundRect) ctx.roundRect(x, y, w, h, rad); else ctx.rect(x, y, w, h);
 	}
 
-	function emoji(ch, x, y, size) {
-		ctx.font = size + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-		ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-		ctx.fillText(ch, x, y);
+	// the fox: a simple drawn head (orange face, white cheeks, dark ears, nose and eyes) – no emoji
+	function foxHead(x, y, size) {
+		var s = size / 34;
+		ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+		ctx.fillStyle = '#2A1A14';
+		ctx.beginPath(); ctx.moveTo(-15, -4); ctx.lineTo(-11, -19); ctx.lineTo(-3, -9); ctx.closePath(); ctx.fill();
+		ctx.beginPath(); ctx.moveTo(15, -4); ctx.lineTo(11, -19); ctx.lineTo(3, -9); ctx.closePath(); ctx.fill();
+		ctx.fillStyle = '#FF6B35';
+		ctx.beginPath(); ctx.moveTo(-16, -8); ctx.quadraticCurveTo(0, -16, 16, -8); ctx.lineTo(0, 14); ctx.closePath(); ctx.fill();
+		ctx.fillStyle = '#FFF4EC';
+		ctx.beginPath(); ctx.moveTo(-16, -8); ctx.quadraticCurveTo(-7, 0, 0, 14); ctx.quadraticCurveTo(-10, 6, -16, -8); ctx.fill();
+		ctx.beginPath(); ctx.moveTo(16, -8); ctx.quadraticCurveTo(7, 0, 0, 14); ctx.quadraticCurveTo(10, 6, 16, -8); ctx.fill();
+		ctx.fillStyle = '#1A1615';
+		ctx.beginPath(); ctx.arc(-6, -5, 1.9, 0, Math.PI * 2); ctx.arc(6, -5, 1.9, 0, Math.PI * 2); ctx.fill();
+		ctx.beginPath(); ctx.arc(0, 12, 2.6, 0, Math.PI * 2); ctx.fill();
+		ctx.restore();
 	}
 
 	function drawPortrait() {
@@ -350,7 +362,7 @@
 				pill(it.x - it.w / 2, it.y - 13, it.w, 26, 13);
 				ctx.fillStyle = '#FFF0FB'; ctx.fill(); ctx.strokeStyle = '#FF95DF'; ctx.lineWidth = 1.5; ctx.stroke();
 				ctx.fillStyle = '#9D1075'; ctx.font = '700 13px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-				ctx.fillText('💛 ' + it.text, it.x, it.y + 1);
+				ctx.fillText(it.text, it.x, it.y + 1);
 			}
 		});
 
@@ -360,7 +372,7 @@
 		for (var c = 0; c < 5; c++) {
 			ctx.beginPath(); ctx.arc(fox.x - 24 + c * 12, H - 22, 3.6, 0, Math.PI * 2); ctx.fillStyle = PAINTS[c]; ctx.fill();
 		}
-		emoji('🦊', fox.x, H - 46, 34);
+		foxHead(fox.x, H - 46, 34);
 
 		(particles || []).forEach(function (p) {
 			ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 0.5));
@@ -391,7 +403,7 @@
 		var newBest = score > best;
 		if (newBest) { best = score; saveBest(best); }
 		updateHud(); draw();
-		overlayTitle.textContent = won ? 'Porträt fertig! 🎉' : (lives <= 0 ? 'Oh nein, keine Leben mehr' : 'Zeit um!');
+		overlayTitle.textContent = won ? 'Porträt fertig!' : (lives <= 0 ? 'Oh nein, keine Leben mehr' : 'Zeit um!');
 		overlayText.textContent = score + ' Punkte' + (newBest ? ' – neuer Rekord!' : ' · Rekord: ' + best) +
 			(won ? '' : ' · Noch ' + Math.max(0, WIN - score) + ' bis zum fertigen Porträt.');
 		startBtn.textContent = 'Nochmal spielen';
