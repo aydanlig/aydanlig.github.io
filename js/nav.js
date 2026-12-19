@@ -26,7 +26,7 @@
 		if (!a) return;
 		var P = EN ? "/en" : "";
 		var items = EN
-			? [["Request a private consultation", P + "/contact/"], ["Book live portraits for an event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Commission a portrait", P + "/commission.html"], ["Concert or festival venue? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Other questions: contact", P + "/contact/"]]
+			? [["Request a private consultation", P + "/contact/"], ["Book live portraits for an event", P + "/events.html#anfrage-event"], ["Live portraits for your wedding", "/en/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Commission a portrait", P + "/commission.html"], ["Concert or festival venue? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Other questions: contact", P + "/contact/"]]
 			: [["Private Beratung anfragen", "/contact/"], ["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Live-Porträts für deine Hochzeit", "/hochzeit/#anfrage-hochzeit"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Du bist eine Konzert- oder Festival-Location? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Sonstiges: Kontakt", "/contact/"]];
 		var wrap = document.createElement("div");
 		wrap.className = "nav-more enq-more";
@@ -76,10 +76,10 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Business & events", "Company parties, trade fairs, festivals, weddings, birthdays"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
+				? { "live-events": ["Business & events", "Company parties, trade fairs, festivals, stage & the whole room"], "hochzeit": ["Wedding", "Live portraits as a guest gift for your guests"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
 				: { "live-events": ["Firmen & Events", "Firmenfeiern, Messen, Festivals, Bühne & ganzer Saal"], "hochzeit": ["Hochzeit", "Live-Porträts als Gastgeschenk für eure Gäste"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /hochzeit/.test(h) ? "hochzeit" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /hochzeit|wedding/.test(h) ? "hochzeit" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>");
 			});

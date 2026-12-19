@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- ENGLISH VERSION of /hochzeit/ – keep both in sync when the content changes.
+	     Form field names (name="…") stay German on purpose, so request e-mails look the same in both languages. -->
+	<script src="/js/consent.js?v=20261209d" defer></script>
+	<link rel="stylesheet" href="/css/hig.css?v=4">
+	<script src="/js/mail-reveal.js" defer></script>
+	<script src="/js/translate.js?v=20261217en" defer></script>
+	<script src="/js/termine.js?v=20261217b" defer></script>
+	<script src="/js/nav.js?v=20261217en" defer></script>
+	<script src="/js/ears.js" defer></script>
+	<!-- date picker (self-hosted flatpickr, MIT license) – English is built in, no language file needed -->
+	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
+	<script src="/js/vendor/flatpickr.min.js" defer></script>
+	<script src="/js/forms.js?v=20261215a" defer></script>
+
+	<title>Live Portrait Artist for Your Wedding in Berlin: Portraits as Guest Gifts | SmileyFoxyPortraits</title>
+	<meta name="description"
+		content="A live portrait artist for your wedding in Berlin and Brandenburg: I draw your guests live in ink or watercolour – a guest gift that lasts. From €287 for 2 hours, own light, no power needed.">
+	<meta name="author" content="Aydan Lig'on">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://smileyfoxyportraits.com/en/wedding/">
+	<link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/hochzeit/">
+	<link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/wedding/">
+	<link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/hochzeit/">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="en_GB">
+	<meta property="og:url" content="https://smileyfoxyportraits.com/en/wedding/">
+	<meta property="og:title" content="Live Portraits at Your Wedding | SmileyFoxyPortraits">
+	<meta property="og:description"
+		content="A guest gift that lasts: I draw your guests live in ink or watercolour.">
+	<meta property="og:image" content="https://smileyfoxyportraits.com/img/og-share.jpg?v=2">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="stylesheet" href="/css/main.css?v=20261217">
+	<link rel="stylesheet" href="/css/events.css?v=20261214a">
+	<link rel="stylesheet" href="/css/navigator.css?v=20261216a">
+	<script src="/js/ask-menu.js" defer></script>
+</head>
+
+<body>
+
+	<!-- ================= HEADER (same on every English page) ================= -->
+	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
+	<div class="live-bar">
+		<div class="wrap">
+			<a href="/en/event-calendar/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sat 2–10 pm Mauerpark · Thu Kollwitzplatz market · gigs &amp; events</span><span class="live-bar-more">Event calendar →</span></a>
+		</div>
+	</div>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="logo" href="/en/">SmileyFoxy<span>Portraits</span><small class="logo-since">Portraits since 2020</small></a>
+			<nav class="main-nav" aria-label="Main menu">
+				<a href="/en/events.html#live-events"><span class="nav-long">Business &amp; </span>Events</a>
+				<a href="/en/wedding/">Wedding</a>
+				<a href="/en/commission.html"><span class="nav-long">Commission a </span>Portrait</a>
+				<a href="/en/events.html#kleckerkasten">Kleckerkasten</a>
+				<a href="/en/event-calendar/" class="nav-when">Dates</a>
+				<a href="/en/referenzen/" class="nav-ref">References</a>
+				<div class="nav-more">
+					<a href="/en/about/">About me</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Show more: prints, bands, blog and more"><span aria-hidden="true">▾</span></button>
+					<div class="nav-more-menu">
+						<a href="/labor/prints.html" hreflang="de">Prints &amp; originals</a>
+						<a href="/en/about/#bands">Bands drawn live</a>
+						<a href="/en/about/#blog">Blog</a>
+						<a href="/en/commission.html#warteliste">Email list &amp; waitlist</a>
+						<a href="/en/faq/">Frequently asked questions</a>
+						<a href="/jobs/" hreflang="de">Jobs: join in (German)</a>
+					</div>
+				</div>
+			</nav>
+			<a class="lang-switch" data-translate lang="de" title="Deutsche Version dieser Seite" href="/hochzeit/">DE</a>
+			<!-- ENQUIRE DROPDOWN – styles in /css/events.css, closing logic in /js/ask-menu.js -->
+			<details class="ask-menu">
+				<summary class="btn btn--small">Enquire <span aria-hidden="true">▾</span></summary>
+				<div class="ask-menu-list">
+					<a href="/en/events.html#anfrage-event"><strong>Live portraits for your event</strong><small>Festival, company party, trade fair, birthday</small></a>
+					<a href="/en/wedding/#anfrage-hochzeit"><strong>Wedding</strong><small>Live portraits as a guest gift</small></a>
+					<a href="/en/events.html#anfrage-kleckerkasten"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
+					<a href="/en/event-calendar/"><strong>Live portrait stand</strong><small>Event calendar</small></a>
+					<a href="/en/commission.html"><strong>Commissioned portrait</strong><small>from your photo</small></a>
+					<a href="/en/auction/"><strong>Auction</strong><small>Bid on an original sketch</small></a>
+				</div>
+			</details>
+		</div>
+	</header>
+
+	<main>
+
+		<!-- ================= HERO ================= -->
+		<section class="hero">
+			<div class="wrap">
+				<div>
+					<span class="eyebrow">Wedding · for couples</span>
+					<h1>Live portraits at your wedding</h1>
+					<p class="lead">
+						A guest gift nobody forgets in a drawer: I draw your guests live, in ink or watercolour,
+						and everyone who gets drawn takes a real original home. Drawn with love, never mean – no caricatures.
+					</p>
+					<div class="btn-row">
+						<a class="btn btn--fox" href="#anfrage-hochzeit">Ask about your date</a>
+						<a class="btn btn--ghost" href="#preise">See prices</a>
+					</div>
+				</div>
+				<img src="/img/fotos/paar-mit-tusche-portraet.jpg" alt="A couple smiling and holding their live-drawn ink portrait" class="ph-img ph--natural photo-framed" width="900" height="1547" style="max-height:520px;object-fit:cover;object-position:50% 40%" fetchpriority="high" decoding="async">
+			</div>
+		</section>
+
+		<!-- ================= WHY ================= -->
+		<section class="section section--alt" id="warum">
+			<div class="wrap">
+				<h2 class="center">Why an artist at your wedding?</h2>
+				<div class="audience-grid live-audience">
+					<div class="audience">
+						<h3>For your guests</h3>
+						<ul class="checks">
+							<li><strong>A guest gift with meaning:</strong> a hand-drawn picture instead of sugared almonds in a tulle bag.</li>
+							<li><strong>For every generation:</strong> children queue up first, grandparents frame their picture.</li>
+							<li><strong>An icebreaker:</strong> while they watch, both families get talking.</li>
+						</ul>
+					</div>
+					<div class="audience">
+						<h3>For the two of you</h3>
+						<ul class="checks">
+							<li><strong>Runs alongside:</strong> not a programme item that interrupts the party – whoever wants to comes over.</li>
+							<li><strong>Fills the waiting time:</strong> while you're at the photo shoot, your guests have something to enjoy.</li>
+							<li><strong>Lasts:</strong> on request I draw the two of you as well – a keepsake of the day.</li>
+						</ul>
+					</div>
+				</div>
+				<p class="center hint" style="margin-top:1.4em">What I've learned at festivals, gigs and company parties I bring to you: drawing calmly, even when it gets busy. <a href="/en/referenzen/">Where I've drawn so far →</a></p>
+			</div>
+		</section>
+
+		<!-- ================= FLOW OF THE DAY ================= -->
+		<section class="section" id="ablauf">
+			<div class="wrap">
+				<h2 class="center">What your day could look like</h2>
+				<p class="center lead" style="max-width:44rem;margin-inline:auto">Usually from the drinks reception after the ceremony into the evening – you tell me when to be there. I fit into your schedule and never push myself on anyone.</p>
+				<div class="story-steps story-steps--4 flow">
+					<div>
+						<h3>Drinks reception</h3>
+						<p>After the ceremony, while you have your photos taken: I draw at my station, guests watch and happily queue.</p>
+					</div>
+					<div>
+						<h3>Coffee or dinner</h3>
+						<p>I go from table to table and draw guests mid-conversation. Nobody has to get up or sit still.</p>
+					</div>
+					<div>
+						<h3>First dance</h3>
+						<p>On request I draw your first dance live – or a large sketch of the whole room.</p>
+					</div>
+					<div>
+						<h3>A gallery to take home</h3>
+						<p>Finished pictures hang on a wall. At the end, everyone who was drawn takes their portrait home, wrapped.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= IDEAS / EXTRAS ================= -->
+		<section class="section section--alt" id="ideen">
+			<div class="wrap">
+				<h2 class="center">Ideas for your day</h2>
+				<p class="center hint" style="max-width:44rem;margin:0 auto 1.2em">Everything here costs nothing extra – except the large sketch of the room (price by size) and the portrait afterwards (prices as for a commission).</p>
+				<div class="cards cards--3">
+					<article class="card">
+						<h3>In your wedding colours</h3>
+						<p>Ink on a pre-painted watercolour ground – in the colours of your decorations. So every picture matches the day.</p>
+					</article>
+					<article class="card">
+						<h3>Your names on every picture</h3>
+						<p>On request I add your names and the date. Every portrait gets hand-lettered packaging.</p>
+					</article>
+					<article class="card">
+						<h3>A guestbook with faces</h3>
+						<p>I draw straight into your guestbook: the face next to each message. A book you'll actually open again.</p>
+					</article>
+					<article class="card">
+						<h3>The whole room</h3>
+						<p>A large sketch of your celebration: dance floor, tables, atmosphere. <a href="/en/events.html#live-events">More about live events</a></p>
+					</article>
+					<article class="card">
+						<h3>Your own light</h3>
+						<p>My stand has its own light and needs no power – in a barn, in the garden or after sunset.</p>
+					</article>
+					<article class="card">
+						<h3>Your portrait afterwards</h3>
+						<p>A detailed watercolour of you both from your favourite photo, framed for the living room. <a href="/en/commission.html">Commission a portrait</a></p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= PRICES – same packages as /en/events.html#pakete (change both!) ================= -->
+		<section class="section" id="preise">
+			<div class="wrap">
+				<h2 class="center">Prices for your wedding</h2>
+				<p class="hint center" style="margin:0 0 12px">Fixed final prices in euros. No VAT charged under § 19 UStG (small business).</p>
+				<div class="cards cards--3">
+					<article class="card">
+						<h3>Drinks reception · 2 h</h3>
+						<p class="price">287 <small>2 hours · minimum booking</small></p>
+						<ul>
+							<li>approx. 5–16 portraits</li>
+							<li>Hand-lettered packaging for every picture</li>
+							<li>Ideal for the reception or coffee &amp; cake</li>
+						</ul>
+					</article>
+					<article class="card">
+						<span class="tag tag--fox">My recommendation</span>
+						<h3>Afternoon · 4 h</h3>
+						<p class="price">456 <small>4 hours · 114/h</small></p>
+						<ul>
+							<li>approx. 20–32 portraits</li>
+							<li>Reception and dinner, with a round through the room</li>
+							<li>Live gallery on the wall</li>
+						</ul>
+					</article>
+					<article class="card">
+						<h3>Whole evening · 6 h</h3>
+						<p class="price">648 <small>6 hours · 108/h</small></p>
+						<ul>
+							<li>approx. 30–48 portraits</li>
+							<li>From the reception to the first dance</li>
+							<li>Stickers for your guests too</li>
+						</ul>
+					</article>
+				</div>
+				<!-- ALWAYS INCLUDED – keep in step with /hochzeit/ -->
+				<style>.incl-list{columns:2 20rem;column-gap:2.4rem;max-width:62rem;margin:1.2em auto 0}.incl-list li{break-inside:avoid}</style>
+				<h3 class="center live-subtitle" id="inklusive">Included in every package</h3>
+				<ul class="checks incl-list">
+					<li><strong>Couples together, children separately:</strong> I like to draw couples together on one sheet, children get their own picture.</li>
+					<li><strong>Quick or detailed:</strong> fineliner in about 5 minutes or watercolour in 10–25 minutes – you decide, even on the day.</li>
+					<li><strong>No caricatures:</strong> drawn with love, the way someone comes across in that moment.</li>
+					<li><strong>Your names and the date</strong> on every picture on request, handwritten.</li>
+					<li><strong>Well packed:</strong> every picture in a hand-lettered sleeve, stiffened with card – so it gets home in one piece.</li>
+					<li><strong>Live gallery:</strong> finished pictures hang on a wall or window, with removable adhesive putty that leaves no marks.</li>
+					<li><strong>Waiting numbers:</strong> whoever wants a picture gets a number and keeps celebrating instead of queueing.</li>
+					<li><strong>You and your family first,</strong> if you'd like.</li>
+					<li><strong>Own light, no power:</strong> indoors, outdoors and after sunset.</li>
+					<li><strong>Breaks to fit your schedule:</strong> during speeches, dinner and games I stay in the background.</li>
+					<li><strong>Dressed to fit:</strong> tell me your dress code and I'll stick to it.</li>
+					<li><strong>Date firmly reserved:</strong> written confirmation with time, place and package as soon as you say yes.</li>
+				</ul>
+				<dl class="price-facts">
+					<div><dt>Extending</dt><dd>Each extra hour +€114, even spontaneously on the day.</dd></div>
+					<div><dt>Outside Berlin</dt><dd>+25% on the total price, min. €60 travel costs.</dd></div>
+					<div><dt>Space</dt><dd>about 2–4 m² for my folding table (1.35 m) and a chair for your guests. I don't need power.</dd></div>
+					<div><dt>Filming</dt><dd>Only if you want it. Guests without <a href="/einwilligung.html" hreflang="de">consent</a> are made unrecognisable.</dd></div>
+				</dl>
+			</div>
+		</section>
+
+		<!-- ================= FAQ ================= -->
+		<section class="section section--alt" id="fragen">
+			<div class="wrap" style="max-width:820px">
+				<div class="faq faq-group" style="padding-top:0">
+					<h2>Frequently asked questions</h2>
+					<details><summary>How many guests can you draw?</summary><p>With quick fineliner portraits up to 12 an hour, with detailed watercolour 2–6. With lots of guests I recommend the quick style – then almost everyone gets a picture.</p></details>
+					<details><summary>Do you draw outdoors too?</summary><p>Yes, my stand is made for it – from Mauerpark to festivals. If it rains, I only need a roof over the table.</p></details>
+					<details><summary>Will the pictures be caricatures?</summary><p>No. I draw everyone the way they come across in that moment – with a smile, never to be laughed at. <a href="/portfolio.html">See examples</a></p></details>
+					<details><summary>Can we choose the style?</summary><p>Yes: fineliner with a colour accent, brush ink, ink on a colour ground, watercolour with ink or pure watercolour. You can fix a style in advance or let your guests choose.</p></details>
+					<details><summary>When should we ask?</summary><p>As soon as your date is set. I keep the date free for you as soon as you confirm. You can see whether it's still free in the <a href="/en/event-calendar/#kalender">calendar</a>.</p></details>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= WEDDING ENQUIRY FORM (formsubmit.co, same as the event form) ================= -->
+		<section class="section" id="anfrage">
+			<div class="wrap">
+				<div class="form-card" id="anfrage-hochzeit">
+					<h3>Ask about your wedding</h3>
+					<p class="hint">Free &amp; no obligation – I'll reply the same working day with a fixed offer.</p>
+					<form action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+						<input type="hidden" name="_subject" value="Neue Hochzeits-Anfrage – EN">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/en/danke.html">
+						<input type="hidden" name="Sprache" value="Englisch (englische Website)">
+						<input type="text" name="_honey" style="display:none">
+						<input type="hidden" name="_captcha" value="false">
+						<input type="hidden" name="Eventart" value="Hochzeit">
+						<div class="form-grid">
+							<div class="field">
+								<label for="hz-name">Your names *</label>
+								<input id="hz-name" name="Name" required autocomplete="name" placeholder="e.g. Lena &amp; Tom">
+							</div>
+							<div class="field">
+								<label for="hz-email">Email *</label>
+								<input id="hz-email" type="email" name="email" required autocomplete="email">
+							</div>
+							<div class="field">
+								<label for="hz-date">Wedding date *</label>
+								<input id="hz-date" type="text" name="Datum" placeholder="DD.MM.YYYY" autocomplete="off" required data-date-field data-booked data-min-days="2">
+							</div>
+							<div class="field">
+								<label for="hz-location">Venue / place *</label>
+								<input id="hz-location" name="Ort" required placeholder="e.g. Gut XY, Brandenburg">
+							</div>
+							<div class="field">
+								<label for="hz-guests">Number of guests</label>
+								<input id="hz-guests" type="number" name="Gaeste" min="1" placeholder="e.g. 80">
+							</div>
+							<div class="field">
+								<label for="hz-pack">Package</label>
+								<select id="hz-pack" name="Paket">
+									<option>Not sure yet – please advise</option>
+									<option>Drinks reception · 2 h (€287)</option>
+									<option>Afternoon · 4 h (€456)</option>
+									<option>Whole evening · 6 h (€648)</option>
+								</select>
+							</div>
+							<div class="field">
+								<label for="hz-time">Time</label>
+								<input id="hz-time" name="Uhrzeit" placeholder="e.g. 3–7 pm">
+							</div>
+							<div class="field">
+								<label for="hz-phone">Phone (optional)</label>
+								<input id="hz-phone" type="tel" name="Telefon" autocomplete="tel">
+							</div>
+							<div class="field full">
+								<label for="hz-msg">What would you like?</label>
+								<textarea id="hz-msg" name="Nachricht" rows="4" placeholder="Wedding colours, guestbook, first dance, indoors or outdoors …"></textarea>
+							</div>
+							<div class="field full">
+								<label class="choice">
+									<input type="checkbox" name="Rabattkarte" value="Ja – 25 € Rabatt">
+									<span>We got a card from Aydan (€25 off)</span>
+								</label>
+							</div>
+						</div>
+						<p class="form-legal">
+							By sending this form you agree that your details are used to handle your enquiry.
+							Details in the <a href="/ImpressumUndDatenschutz/Datenschutz.html">privacy policy</a> (German).
+						</p>
+						<button class="btn btn--fox" type="submit">Send wedding enquiry – no obligation</button>
+					</form>
+				</div>
+				<p class="faq-link">Rather write? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Wedding">aydan@smileyfoxyportraits.com</a> · For companies &amp; other celebrations: <a href="/en/events.html">Live events</a></p>
+			</div>
+		</section>
+
+	</main>
+
+
+	<!-- ================= FOOTER (same on every English page) ================= -->
+	<footer class="site-footer">
+		<div class="wrap">
+			<img class="footer-banner" src="/img/footer-aydan-fuchspfoten.jpg" alt="Ink drawing of Aydan with fox paws raised and fox-ear hat, drawn by a friend" width="800" height="362" loading="lazy" decoding="async">
+			<p class="footer-name">Aydan Jason Lig'on <span>speed portrait artist, Berlin</span></p>
+			<div class="footer-newsletter nl-sub">
+				<h3>Stay in touch</h3>
+				<p>New dates, originals &amp; prints – in your inbox first.</p>
+				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
+					<label class="sr-only" for="footer-email">Email address</label>
+					<input id="footer-email" type="email" name="email" placeholder="Your email" required autocomplete="email">
+					<button class="btn btn--fox" type="submit">Subscribe</button><span class="nl-to" aria-hidden="true">to</span><img class="nl-sig" src="/img/nl-signature-aydan.webp" alt="" width="182" height="56" loading="lazy" decoding="async">
+				</form>
+				<p class="nl-note">Free · max. 1 email a month · <a href="https://aydanligon.substack.com/archive">Read the archive</a></p>
+			</div>
+
+			<div class="footer-grid">
+				<div>
+					<h3>Art services</h3>
+					<p><a href="/en/events.html#live-events">Live portraits for events</a></p>
+					<p><a href="/en/events.html#kleckerkasten">Kleckerkasten workshop</a></p>
+					<p><a href="/en/events.html#partner">For libraries, schools &amp; youth clubs</a></p>
+					<p><a href="/en/commission.html">Commission a portrait</a></p>
+					<p><a href="/mitarbeiter-portraets/" hreflang="de">Staff portraits (German)</a></p>
+					<p><a href="/en/auction/">Art auction</a></p>
+				</div>
+
+				<div>
+					<h3>About me</h3>
+					<p><a href="/en/about/">My story</a></p>
+					<p><a href="/projects/index.html">Projects</a></p>
+					<!-- HIDDEN until the Dankbarkeitswand is finished: <p><a href="/thankyou/index.html">Gratitude wall &amp; reviews</a></p> -->
+					<p><a href="/en/event-calendar/#termine">Upcoming dates</a></p>
+					<p><a href="/en/event-calendar/">Event calendar</a></p>
+					<p><a href="/en/referenzen/">References</a></p>
+					<p><a href="/en/faq/">Frequently asked questions (FAQ)</a></p>
+					<p><a href="/jobs/" hreflang="de">Jobs: join in (German)</a></p>
+				</div>
+
+				<div>
+					<h3>Support</h3>
+					<p><a href="/en/spenden/">Donate</a></p>
+					<p><a href="/en/bezahlen.html">Pay on site</a></p>
+					<h4 class="footer-sub">For free</h4>
+					<p><a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Leave a review</a></p>
+					<p><a href="https://maps.app.goo.gl/RwXeujmtz1Rrzpx78" target="_blank" rel="noopener">Leave a Google review with a photo</a></p>
+					<p><a href="https://www.google.com/preferences/source?q=smileyfoxyportraits.com" target="_blank" rel="noopener">Pick me as a preferred source on Google</a></p>
+					<p><a href="/support-free/">More free ways</a></p>
+				</div>
+
+				<div>
+					<h3>Contact</h3>
+					<p><a href="/en/contact/">Contact page</a></p>
+					<p><a class="footer-pair" href="mailto:aydan@smileyfoxyportraits.com">Write me an email<br><span class="footer-mail">aydan@<wbr>smileyfoxyportraits.com</span></a></p>
+					<p><a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a></p>
+					<p><a href="https://discord.gg/pQaBQjBv4U">Discord</a><br><a class="footer-mail" href="https://discord.gg/pQaBQjBv4U">Aydan's Fox Den</a></p>
+					<p><a class="footer-pair" href="https://aydanligon.substack.com/subscribe">Email list<br><span class="footer-mail">max. 1 email a month</span></a></p>
+				</div>
+
+				<div class="footer-legal">
+					<h3>Legal</h3>
+					<p><a href="/ImpressumUndDatenschutz/Impressum.html">Legal notice</a></p>
+					<p><a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy policy</a></p>
+					<p><a href="/einwilligung.html">Photo &amp; video consent</a></p>
+					<p><a href="/en/about/#kontakt">Deletion requests</a></p>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<span>© SmileyFoxyPortraits · Aydan Lig'on · Berlin</span>
+				<a href="#">↑ back to top</a>
+			</div>
+
+		</div>
+	</footer>
+
+	<script src="/js/gallery.js?v=20261215b" defer></script>
+	<script src="/js/share-popup.js?v=20261209b" defer></script>
+</body>
+
+</html>
