@@ -82,7 +82,7 @@
 	function updateHud() {
 		hud.score.textContent = score;
 		hud.combo.textContent = 'x' + multiplier();
-		hud.lives.textContent = lives > 0 ? new Array(lives + 1).join('♥') : '–';
+		hud.lives.textContent = lives > 0 ? new Array(lives + 1).join('\u2665\uFE0E') : '–';
 		hud.time.textContent = Math.ceil(timeLeft);
 		hud.best.textContent = best;
 	}
@@ -140,13 +140,13 @@
 			lives--; combo = 0; shake = reduceMotion ? 0 : 0.35;
 			burst(it.x, it.y, it.type === 'rain' ? '#60A5FA' : '#94A3B8', 14);
 			say(it.type === 'rain' ? 'Regen! Die Aquarellfarbe verläuft … −1 Leben.' : 'Eine freche Mauerpark-Taube hat deinen Pinsel geklaut! −1 Leben.');
-			floater(it.x, it.y - 10, '−1 ♥', '#B91C1C');
+			floater(it.x, it.y - 10, '−1 \u2665\uFE0E', '#B91C1C');
 			if (lives <= 0) end();
 			return;
 		}
 		if (it.type === 'life') {
 			lives = Math.min(MAX_LIVES, lives + 1);
-			burst(it.x, it.y, '#3B82F6', 16); floater(it.x, it.y - 10, '+1 ♥', '#1D4ED8');
+			burst(it.x, it.y, '#3B82F6', 16); floater(it.x, it.y - 10, '+1 \u2665\uFE0E', '#1D4ED8');
 			say('Blaues Herz! +1 Leben.');
 			return;
 		}

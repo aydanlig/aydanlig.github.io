@@ -28,7 +28,7 @@
 			if (pack && pack.checked) lines.push([EN ? 'Packaging' : 'Verpackung', num(pack.getAttribute('data-price'))]);
 			var tt = typed('tip'), tip = on('tip'), tv = 0;
 			if (tt !== null) tv = tt; else if (tip) tv = Math.round(base * num(tip.getAttribute('data-pct'))) / 100;
-			if (tv > 0) lines.push([EN ? 'Donation ♥' : 'Spende ♥', tv]);
+			if (tv > 0) lines.push([EN ? 'Donation \u2665\uFE0E' : 'Spende \u2665\uFE0E', tv]);
 			list.innerHTML = lines.map(function (l) { return '<li><span>' + l[0] + '</span><span>' + eur(l[1]) + '</span></li>'; }).join('');
 			list.hidden = !lines.length;
 		}
