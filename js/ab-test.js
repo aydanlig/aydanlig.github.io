@@ -24,7 +24,7 @@
 	{ id: "insta-5", src: "/img/portfolio/insta-5.jpg", alt: "Tusche und Aquarell: rotes Gesicht mit gelbem Leuchten" },
 	{ id: "aquarell-gitarre-papier", src: "/img/portfolio/aquarell-gitarre-papier.jpg", alt: "Blaues Aquarell mit Fineliner: Gitarrist im Skizzenbuch" },
 	{ id: "galerie-07", src: "/img/portfolio/galerie-07.jpg", alt: "A5-Aquarell von meinem Stand: Mann im orangen Pulli" },
-	{ id: "insta-2", src: "/img/portfolio/insta-2.jpg", alt: "Tusche und blaues Aquarell: Bassist im Skizzenbuch" },
+	{ id: "insta-2", src: "/img/portfolio/insta-2.jpg", alt: "Tusche und blaues Aquarell: Gitarrist im Skizzenbuch" },
 	{ id: "galerie-04", src: "/img/portfolio/galerie-04.jpg", alt: "A5-Skizze in Fineliner und Aquarell: Frau mit lila Haaren" },
 	{ id: "galerie-10", src: "/img/portfolio/galerie-10.jpg", alt: "A5-Porträt in Fineliner, Aquarell und Marker: Person mit Mütze" },
 	{ id: "tusche-portraet-4x5", src: "/img/portfolio/tusche-portraet-4x5.jpg", alt: "Ausdrucksstarkes Porträt in schwarzer Tusche" },

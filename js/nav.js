@@ -35,6 +35,9 @@
 		btn.className = a.className + " nav-more-toggle enq-toggle";
 		btn.setAttribute("aria-expanded", "false");
 		btn.setAttribute("aria-haspopup", "true");
+		/* With a mouse the list already opens on hover, so a click on "Anfragen" goes straight to the event
+		   enquiry form (the most common request). Touch and keyboard: the click opens the list as before. */
+		btn.setAttribute("data-go", EN ? "/en/events.html#anfrage-event" : "/events.html#anfrage-event");
 		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
 		var menu = document.createElement("div");
 		menu.className = "nav-more-menu enq-menu";
@@ -119,6 +122,12 @@
 		if (!btn) return;
 		btn.addEventListener("click", function (e) {
 			e.stopPropagation();
+			var go = btn.getAttribute("data-go");
+			if (go && e.detail > 0 && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+				var here = location.pathname + location.hash, path = go.split("#")[0];
+				if (location.pathname === path) { var t = document.getElementById(go.split("#")[1]); if (t) { closeAll(); t.scrollIntoView({ behavior: "smooth" }); history.replaceState(null, "", go); return; } }
+				if (here !== go) { location.href = go; return; }
+			}
 			var open = !wrap.classList.contains("open");
 			closeAll(wrap);
 			wrap.classList.toggle("open", open);
@@ -221,8 +230,9 @@
 		var long = EN ? m + " " + d + ", " + p[0] : d + ". " + m + " " + p[0];
 		var kind = KIND[t.kind] || KIND.event, imgs = t.img || [];
 		var alt = EN ? "Live drawing – " : "Live-Zeichnung – ";
+		var altText = esc(pick(t, "imgAlt") || alt + pick(t, "title"));   // imgAlt: a photo of the place, not one of my drawings
 		var media = imgs.length
-			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" loading="lazy" decoding="async"></a>'
+			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + altText + '" loading="lazy" decoding="async"></a>'
 			: '<span class="news-media news-media--empty" aria-hidden="true"><span>' + esc(kind) + "</span></span>";
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + "</a>";
@@ -230,6 +240,9 @@
 		var more = imgs.length > 1 ? '<span class="news-pics">' + imgs.slice(1).map(function (n) {
 			return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" width="48" height="48" loading="lazy" decoding="async"></a>';
 		}).join("") + "</span>" : "";
+		/* credit: [text, link] for a photo that is not mine (e.g. a CC-licensed venue photo from Wikimedia Commons) */
+		var cr = (EN && t.credit_en) || t.credit;
+		var credit = cr ? '<p class="news-credit"><a href="' + esc(cr[1]) + '" target="_blank" rel="noopener">' + esc(cr[0]) + "</a></p>" : "";
 		var links = (t.links || []).map(function (l) {
 			var ext = /^https?:/.test(l[1]);
 			return '<a href="' + esc(l[1]) + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l[0]) + (ext ? " ↗" : " →") + "</a>";
@@ -238,7 +251,7 @@
 			'<div class="news-body"><time class="news-date" datetime="' + t.date + '">' + esc(long) + '</time>' +
 			"<h3>" + esc(pick(t, "title")) + "</h3>" +
 			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" + more +
-			'<p class="news-foot"><span class="termin-kind">' + esc(kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" +
+			'<p class="news-foot"><span class="termin-kind">' + esc(kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" + credit +
 			"</div></article>";
 	}
 	function newsSection() {

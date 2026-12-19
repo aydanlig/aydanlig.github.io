@@ -3232,3 +3232,66 @@ html body .footer-grid .footer-sub { font-size: 12px !important; }
 .place .sc-slide img { max-width: none; height: 100%; border-radius: 0; }
 @media (min-width: 721px) { .place--show { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 600px) { .place .place-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- 20.12.2026: dark-mode fixes ---------- */
+/* comparison table (Kleckerkasten): with border-collapse the orange right border sat half outside the rounded,
+   overflow-hidden table and was cut off – separate borders keep it inside */
+html body .compare { border-collapse: separate; border-spacing: 0; }
+/* pilot banner: on hover the global link colour turned the text orange on orange */
+html body .pilot-banner, html body .pilot-banner:hover, html body .pilot-banner:focus-visible,
+html body .pilot-banner *, html body .pilot-banner:hover * { color: #1f171c !important; }
+html body .pilot-banner:hover { background: #ff8452; }
+/* date picker (flatpickr) in dark mode: dark calendar, light numbers, soft orange hover (was white on white) */
+:root.theme-dark .flatpickr-calendar { background: #251e27; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 16px 40px -12px rgba(0,0,0,.7); }
+:root.theme-dark .flatpickr-calendar.arrowTop::after { border-bottom-color: #251e27; }
+:root.theme-dark .flatpickr-calendar.arrowBottom::after { border-top-color: #251e27; }
+:root.theme-dark .flatpickr-calendar.arrowTop::before { border-bottom-color: rgba(255,255,255,.12); }
+:root.theme-dark .flatpickr-calendar.arrowBottom::before { border-top-color: rgba(255,255,255,.12); }
+:root.theme-dark .flatpickr-months .flatpickr-month, :root.theme-dark .flatpickr-current-month,
+:root.theme-dark .flatpickr-current-month input.cur-year { color: #f3ece8; fill: #f3ece8; background: transparent; }
+:root.theme-dark .flatpickr-current-month .flatpickr-monthDropdown-months { background: transparent; color: #f3ece8; }
+:root.theme-dark .flatpickr-current-month .flatpickr-monthDropdown-months:hover,
+:root.theme-dark .numInputWrapper:hover { background: rgba(255,255,255,.08); }
+:root.theme-dark .flatpickr-monthDropdown-months option { background: #251e27; color: #f3ece8; }
+:root.theme-dark .flatpickr-months .flatpickr-prev-month, :root.theme-dark .flatpickr-months .flatpickr-next-month { color: #f3ece8; fill: #f3ece8; }
+:root.theme-dark .flatpickr-months .flatpickr-prev-month:hover svg, :root.theme-dark .flatpickr-months .flatpickr-next-month:hover svg { fill: var(--fox); }
+:root.theme-dark .numInputWrapper span.arrowUp::after { border-bottom-color: #f3ece8; }
+:root.theme-dark .numInputWrapper span.arrowDown::after { border-top-color: #f3ece8; }
+:root.theme-dark span.flatpickr-weekday { color: #bfb2b9; }
+:root.theme-dark .flatpickr-day { color: #f3ece8; }
+:root.theme-dark .flatpickr-day:hover, :root.theme-dark .flatpickr-day:focus { background: rgba(255,107,53,.22); border-color: rgba(255,107,53,.5); color: #fff; }
+:root.theme-dark .flatpickr-day.prevMonthDay, :root.theme-dark .flatpickr-day.nextMonthDay { color: rgba(243,236,232,.35); }
+:root.theme-dark .flatpickr-day.flatpickr-disabled, :root.theme-dark .flatpickr-day.flatpickr-disabled:hover { color: rgba(243,236,232,.25); background: transparent; border-color: transparent; }
+:root.theme-dark .flatpickr-day.today { border-color: var(--fox); }
+:root.theme-dark .flatpickr-day.today:hover { background: var(--fox); color: #1f171c; }
+:root.theme-dark .flatpickr-day.selected, :root.theme-dark .flatpickr-day.selected:hover { background: var(--fox); border-color: var(--fox); color: #1f171c; }
+:root.theme-dark .flatpickr-day.is-rush:not(.selected) { color: #ffb27a; background: rgba(217,118,43,.18); }
+:root.theme-dark .flatpickr-day.is-express:not(.selected) { background: rgba(255,255,255,.05); }
+:root.theme-dark .flatpickr-day.is-booked:not(.selected) { color: #8a8086; background: rgba(255,255,255,.05); text-decoration-color: rgba(255,255,255,.3); }
+/* event calendar: "?" at the top right of the schedule table – the Instagram-story note shows on hover / tap;
+   the stand prices sit folded under the table ("Preise am Stand") */
+.st-wrap { position: relative; }
+.st-help { position: absolute; right: 0; top: -42px; z-index: 6; width: 30px; height: 30px; display: grid; place-items: center;
+	border-radius: 50%; background: var(--fox); color: #1f171c; font-weight: 800; font-size: 1rem; cursor: help; }
+.st-help:focus-visible { outline: 3px solid #ffb38a; outline-offset: 2px; }
+.st-tip { position: absolute; right: 0; top: calc(100% + 10px); width: min(330px, 82vw); padding: 12px 14px; text-align: left;
+	background: #251e27; color: #f3ece8; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; box-shadow: 0 16px 36px -14px rgba(0,0,0,.7);
+	font-weight: 400; font-size: .9rem; line-height: 1.5; cursor: auto; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
+.st-tip::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.st-tip a { color: #ffb38a; }
+.st-help:hover .st-tip, .st-help:focus .st-tip, .st-help:focus-within .st-tip { opacity: 1; visibility: visible; }
+.st-prices { margin: .2em 0 .6em; }
+.st-prices summary { cursor: pointer; font-weight: 700; color: var(--accent, #ff6b35); width: fit-content; }
+.st-prices p { margin: .5em 0 0; max-width: 48rem; color: var(--ink-soft); }
+/* photo grids: a wide group photo spans the whole row and is shown uncropped (GELB group photo, 20.12.2026) */
+.band-grid a.tile-wide { grid-column: 1 / -1; }
+.band-grid a.tile-wide img { aspect-ratio: auto; height: auto; object-fit: contain; }
+/* prints page: the size ladder inside the "Große Formate" card */
+.tier-list { list-style: none; padding: 0; margin: .2em 0 .8em; display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
+.tier-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+/* news cards: credit line for a photo that isn't mine (CC licence) */
+.news-credit { margin: 6px 0 0; font-size: .72rem; line-height: 1.35; }
+.news-credit a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: rgba(127,127,127,.4); }
+@media (max-width: 760px) {   /* phones: the "?" sits on its own line above the table, not on top of the heading */
+	.st-help { position: relative; top: auto; right: auto; margin: 0 0 -10px auto; }
+}
