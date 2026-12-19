@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Info sheet: commissioned portraits, private & for teams</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; }
+body { background: #f1e9e4; color: #1a1615; font: 8.7pt/1.42 'Segoe UI', system-ui, sans-serif;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; display: flex; flex-direction: column; }
+h1, h2, h3, .brand, .name { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+.top { flex: none; background: #0f0c0e; height: 46pt; padding: 0 40pt; display: flex; align-items: center; justify-content: space-between; }
+.brand { color: #f2eae4; font-size: 15pt; letter-spacing: -.01em; }
+.brand span, .name { color: #ff6b35; }
+.top .what { color: #a88b98; font-size: 9pt; letter-spacing: .09em; text-transform: uppercase; }
+main { flex: 1; min-height: 0; padding: 0 40pt; display: flex; flex-direction: column; }
+.hero { display: flex; gap: 22pt; padding-top: 14pt; }
+.hero .txt { flex: 1; }
+.eyebrow { color: #c2410c; font-weight: 700; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; margin: 5pt 0 4pt; }
+h1 { font-size: 20pt; line-height: 1.16; letter-spacing: -.01em; }
+h1 em { font-style: normal; color: #c2410c; }
+.lead { color: #6b5560; font-size: 9.6pt; line-height: 1.45; margin-top: 7pt; }
+.hero img { width: 141pt; height: 142pt; object-fit: cover; border-radius: 9pt; flex: none; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin-top: 10pt; }
+.card { background: #f8f5f2; border: 1pt solid #e3d6cf; border-radius: 9pt; padding: 7pt 10pt 8pt; }
+.card h3 { font-size: 9.8pt; margin-bottom: 1pt; }
+h2 { font-size: 11.5pt; margin: 9pt 0 4pt; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: #f8f5f2; border-radius: 9pt; overflow: hidden; font-size: 8.2pt; }
+th { background: #e9ddd6; font-family: Georgia, serif; font-size: 9.5pt; text-align: left; padding: 4pt 7pt; }
+td { padding: 3.6pt 7pt; vertical-align: top; border-top: 1pt solid #ece2dc; line-height: 1.35; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.price { font-weight: 700; white-space: nowrap; }
+td.price small { font-weight: 400; font-size: 8pt; }
+tr.hl td { background: #fff1e8; }
+.note { color: #6b5560; margin-top: 5pt; line-height: 1.38; }
+.note b { color: #1a1615; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; margin-top: 2pt; }
+.cols h2 { margin-top: 8pt; }
+ul.checks { list-style: none; }
+ul.checks li { position: relative; padding-left: 14pt; margin-bottom: 2pt; line-height: 1.36; }
+ul.checks li::before { content: '\2713'; position: absolute; left: 0; color: #c2410c; font-weight: 700; }
+.exp { border-left: 2.5pt solid #ff6b35; padding-left: 11pt; color: #6b5560; font-size: 9pt; line-height: 1.45; }
+.exp b { color: #1a1615; }
+.pics { flex: 1; min-height: 60pt; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin: 10pt 0 13pt; }
+.pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 9pt; display: block; }
+footer { flex: none; background: #0f0c0e; color: #f2eae4; padding: 13pt 40pt 10pt; }
+footer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; }
+footer h3 { font-size: 12.5pt; line-height: 1.2; }
+footer .sub { color: #a88b98; margin-top: 4pt; }
+footer .name { font-size: 11pt; }
+footer .contact { font-size: 9pt; line-height: 1.55; margin-top: 2pt; }
+footer .legal { color: #a88b98; font-size: 7pt; border-top: 1pt solid #2a2226; margin-top: 10pt; padding-top: 7pt; }
+</style></head>
+<body>
+<header class="top"><div class="brand">SmileyFoxy<span>Portraits</span></div><div class="what">Commissioned portraits · Private &amp; for teams · Berlin</div></header>
+<main>
+  <section class="hero"><div class="txt"><p class="eyebrow">As a gift, for the wall or for the whole team</p><h1>Hand-painted portraits – <em>personal</em>, not off the shelf.</h1><p class="lead">From a photo or live on site, in fineliner, watercolour or both. I draw by feel: ink looks serious and clear, watercolour playful and cheerful, both together layered – every portrait one of a kind.</p></div>
+    <img src="img/portraits-hero.jpg" alt=""></section>
+  <div class="cards"><div class="card"><h3>As a gift</h3>For a birthday, anniversary or farewell: an original instead of a voucher. Framed and gift-wrapped on request.</div><div class="card"><h3>For the wall</h3>From a small A5 portrait to a large A2 for living room or office – with gold ink or a colourful watercolour background.</div><div class="card"><h3>For teams</h3>Staff portraits in a consistent style: for the team page, the office wall or as a farewell gift. Package price on request.</div></div>
+  <h2>Prices</h2>
+  <table><tr><th>Size</th><th>Style</th><th>Price</th></tr><tr><td>A5</td><td>every style at the same price</td><td class="price">€35</td></tr><tr class="hl"><td>A4</td><td>Fineliner + highlight €75 · Brush ink €95 · Watercolour €110 · Watercolour + ink €135</td><td class="price">€75–135</td></tr><tr><td>A3</td><td>Fineliner + highlight €300 · Brush ink €380 · Watercolour €440 · Watercolour + ink €540</td><td class="price">€300–540</td></tr><tr><td>A2</td><td>Fineliner + highlight €675 · Brush ink €855 · Watercolour €990 · Watercolour + ink €1,215</td><td class="price">€675–1,215</td></tr><tr><td>Staff portraits</td><td>several people in the same style, from photos or live in the office</td><td class="price">on request</td></tr></table>
+  <p class="note"><b>Extras:</b> each extra person or pet A5 +€10 · A4 +€25 · A3 +€55 · A2 +€120 · colourful watercolour background +€10 · gold ink or gold leaf +€30 · frame simple +€14 / premium +€25 · museum glass +€29 · express in 3 days +€20 · live at your place: surcharge by arrangement. <b>Image rights:</b> use with name credit (website, social media, internal) included, advertising +€150, total buyout +€400 flat – copyright stays with me.</p>
+  <div class="cols"><div><h2>How it works</h2><ul class="checks"><li><b>Send a photo:</b> via the form on the website or by email.</li><li><b>Offer &amp; invoice:</b> price and timeline before anything is paid.</li><li><b>Done:</b> by post (€7.90, framed €8.90, free from €150), pickup in Berlin or handed over live.</li></ul></div>
+    <div><h2>Experience</h2><p class="exp"><b>Portrait exhibition at the Berlin restaurant Spaghetteria</b>, team portraits for GELB Architekten, staff portraits as a project in an advanced art course and <b>hundreds of faces drawn live</b> in Mauerpark, at the Brandenburg Gate and at events with over 1,500 guests.</p></div></div>
+  <div class="pics"><img src="img/portraits-1.jpg" alt=""><img src="img/portraits-2.jpg" alt=""><img src="img/portraits-3.jpg" alt=""></div>
+</main>
+<footer><div class="row"><div><h3>Your portrait in 3 steps – write to me.</h3><p class="sub">No obligation: I get back to you within 48 hours with price and timeline.</p></div>
+  <div><p class="name">Aydan Lig'on</p><p class="contact">aydan@smileyfoxyportraits.com<br>smileyfoxyportraits.com · Instagram: @smileyfoxyportraits</p></div></div>
+  <p class="legal">SmileyFoxyPortraits · Aydan Lig'on · Berlin · As of December 2026 · Final prices, no VAT charged under § 19 UStG.</p></footer>
+</body></html>

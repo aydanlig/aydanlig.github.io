@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Infoblatt: Live-Porträts für Events</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; }
+body { background: #f1e9e4; color: #1a1615; font: 8.7pt/1.42 'Segoe UI', system-ui, sans-serif;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; display: flex; flex-direction: column; }
+h1, h2, h3, .brand, .name { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+.top { flex: none; background: #0f0c0e; height: 46pt; padding: 0 40pt; display: flex; align-items: center; justify-content: space-between; }
+.brand { color: #f2eae4; font-size: 15pt; letter-spacing: -.01em; }
+.brand span, .name { color: #ff6b35; }
+.top .what { color: #a88b98; font-size: 9pt; letter-spacing: .09em; text-transform: uppercase; }
+main { flex: 1; min-height: 0; padding: 0 40pt; display: flex; flex-direction: column; }
+.hero { display: flex; gap: 22pt; padding-top: 14pt; }
+.hero .txt { flex: 1; }
+.eyebrow { color: #c2410c; font-weight: 700; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; margin: 5pt 0 4pt; }
+h1 { font-size: 20pt; line-height: 1.16; letter-spacing: -.01em; }
+h1 em { font-style: normal; color: #c2410c; }
+.lead { color: #6b5560; font-size: 9.6pt; line-height: 1.45; margin-top: 7pt; }
+.hero img { width: 141pt; height: 142pt; object-fit: cover; border-radius: 9pt; flex: none; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin-top: 10pt; }
+.card { background: #f8f5f2; border: 1pt solid #e3d6cf; border-radius: 9pt; padding: 7pt 10pt 8pt; }
+.card h3 { font-size: 9.8pt; margin-bottom: 1pt; }
+h2 { font-size: 11.5pt; margin: 9pt 0 4pt; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: #f8f5f2; border-radius: 9pt; overflow: hidden; font-size: 8.2pt; }
+th { background: #e9ddd6; font-family: Georgia, serif; font-size: 9.5pt; text-align: left; padding: 4pt 7pt; }
+td { padding: 3.6pt 7pt; vertical-align: top; border-top: 1pt solid #ece2dc; line-height: 1.35; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.price { font-weight: 700; white-space: nowrap; }
+td.price small { font-weight: 400; font-size: 8pt; }
+tr.hl td { background: #fff1e8; }
+.note { color: #6b5560; margin-top: 5pt; line-height: 1.38; }
+.note b { color: #1a1615; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; margin-top: 2pt; }
+.cols h2 { margin-top: 8pt; }
+ul.checks { list-style: none; }
+ul.checks li { position: relative; padding-left: 14pt; margin-bottom: 2pt; line-height: 1.36; }
+ul.checks li::before { content: '\2713'; position: absolute; left: 0; color: #c2410c; font-weight: 700; }
+.exp { border-left: 2.5pt solid #ff6b35; padding-left: 11pt; color: #6b5560; font-size: 9pt; line-height: 1.45; }
+.exp b { color: #1a1615; }
+.pics { flex: 1; min-height: 60pt; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin: 10pt 0 13pt; }
+.pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 9pt; display: block; }
+footer { flex: none; background: #0f0c0e; color: #f2eae4; padding: 13pt 40pt 10pt; }
+footer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; }
+footer h3 { font-size: 12.5pt; line-height: 1.2; }
+footer .sub { color: #a88b98; margin-top: 4pt; }
+footer .name { font-size: 11pt; }
+footer .contact { font-size: 9pt; line-height: 1.55; margin-top: 2pt; }
+footer .legal { color: #a88b98; font-size: 7pt; border-top: 1pt solid #2a2226; margin-top: 10pt; padding-top: 7pt; }
+</style></head>
+<body>
+<header class="top"><div class="brand">SmileyFoxy<span>Portraits</span></div><div class="what">Live-Porträts für Events · Berlin</div></header>
+<main>
+  <section class="hero"><div class="txt"><p class="eyebrow">Für Firmenfeiern, Messen &amp; Jubiläen</p><h1>Das Highlight, über das Ihre Gäste noch <em>Wochen</em> reden.</h1><p class="lead">Ich zeichne Ihre Gäste live mit Fineliner und Aquarell: als Schnell-Porträt in ca. 5 Minuten oder ausführlich in ca. 10–25 Minuten (mit Aquarell am längsten). Jeder Gast nimmt ein handgezeichnetes Original mit nach Hause – ein persönliches Andenken statt eines weiteren Give-aways.</p></div>
+    <img src="img/events-hero.jpg" alt=""></section>
+  <div class="cards"><div class="card"><h3>Echte Begegnung</h3>Statt Fotobox: ein Moment echter Aufmerksamkeit für jeden Gast. Die Zeichenstation wird zum Treffpunkt und Gesprächsstarter.</div><div class="card"><h3>Bleibende Erinnerung</h3>Ein Original, das nicht im Handy verschwindet, sondern am Kühlschrank oder auf dem Schreibtisch landet – mit Ihrem Event im Kopf.</div><div class="card"><h3>Gutschein für alle Gäste</h3>Jeder Gast erhält eine Karte: 5 € Rabatt auf Porträts oder 25 € auf eine Event-Buchung bzw. den Kleckerkasten-Teamworkshop.</div></div>
+  <h2>Pakete</h2>
+  <table><tr><th>Paket</th><th>Umfang</th><th>Ideal für</th><th>Preis</th></tr><tr><td>Kompakt · 2 Std.</td><td>2 Stunden Live-Zeichnen · ca. 5–16 Porträts · Gutscheinkarten inklusive · Mindestbuchung</td><td>Firmenfeier, Sommerfest &amp; Empfang</td><td class="price">287 €</td></tr><tr><td>Kompakt · 4 Std.</td><td>4 Stunden Live-Zeichnen · ca. 20–32 Porträts · Gutscheinkarten inklusive</td><td>Geburtstage, Partys &amp; Empfänge</td><td class="price">456 €</td></tr><tr class="hl"><td>Event</td><td>6 Stunden · ca. 30–48 Porträts · alles aus Kompakt, plus Sticker für Ihre Gäste</td><td>Sommerfeste, Weihnachtsfeiern, Firmenfeiern</td><td class="price">648 €</td></tr><tr><td>Messe &amp; Festival</td><td>ganz- oder mehrtägig · ca. 40–64 Porträts pro Tag · Papier mit Ihrem Logo (Material zum Selbstkostenpreis +20 %)</td><td>Messestände als Besuchermagnet, Festivals, Konferenzen</td><td class="price">816 € <small>/Tag</small></td></tr></table>
+  <p class="note"><b>Preise</b> – feste Endpreise in Berlin, jede weitere Stunde +114 €, außerhalb Berlins +25 % (mind. 60 € Reisekosten). Gratis: handbeschriftete Verpackung für jedes Porträt; Tisch und Stühle bringe ich mit. <b>Bildrechte:</b> Nutzung mit Namensnennung inklusive, Werbung +150 €, Total Buyout +400 € pauschal. Kombinierbar mit dem Teamworkshop <i>Der Kleckerkasten</i>.</p>
+  <div class="cols"><div><h2>So einfach geht's</h2><ul class="checks"><li><b>Anfrage:</b> Datum, Ort, Gästezahl – per E-Mail oder über die Website.</li><li><b>Angebot:</b> Antwort am selben Werktag, transparent und unverbindlich.</li><li><b>Event:</b> Ich bringe alles mit, auch Tisch und Stühle, kein Strom nötig.</li></ul></div>
+    <div><h2>Erfahrung</h2><p class="exp"><b>Großveranstaltungen mit über 1.500 Gästen</b>, Firmenfeiern bei <b>cinnamon</b> und <b>GELB Architekten</b>, Live-Porträt-Aktionen für das Berliner Restaurant Spaghetteria und regelmäßig live im Mauerpark – hunderte gezeichnete Gesichter.</p></div></div>
+  <div class="pics"><img src="img/events-1.jpg" alt=""><img src="img/events-2.jpg" alt=""><img src="img/events-3.jpg" alt=""></div>
+</main>
+<footer><div class="row"><div><h3>Schreiben Sie mir – unverbindlich.</h3><p class="sub">Unverbindlich klären wir, ob Live-Porträts zu Ihrem Event passen – und was es kostet.</p></div>
+  <div><p class="name">Aydan Lig'on</p><p class="contact">aydan@smileyfoxyportraits.com<br>smileyfoxyportraits.com · Instagram: @smileyfoxyportraits</p></div></div>
+  <p class="legal">SmileyFoxyPortraits · Aydan Lig'on · Berlin · Stand Dezember 2026 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p></footer>
+</body></html>

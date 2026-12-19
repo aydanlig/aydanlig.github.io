@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Infoblatt: Auftrags-Porträts privat & für Teams</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; }
+body { background: #f1e9e4; color: #1a1615; font: 8.7pt/1.42 'Segoe UI', system-ui, sans-serif;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; display: flex; flex-direction: column; }
+h1, h2, h3, .brand, .name { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
+.top { flex: none; background: #0f0c0e; height: 46pt; padding: 0 40pt; display: flex; align-items: center; justify-content: space-between; }
+.brand { color: #f2eae4; font-size: 15pt; letter-spacing: -.01em; }
+.brand span, .name { color: #ff6b35; }
+.top .what { color: #a88b98; font-size: 9pt; letter-spacing: .09em; text-transform: uppercase; }
+main { flex: 1; min-height: 0; padding: 0 40pt; display: flex; flex-direction: column; }
+.hero { display: flex; gap: 22pt; padding-top: 14pt; }
+.hero .txt { flex: 1; }
+.eyebrow { color: #c2410c; font-weight: 700; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; margin: 5pt 0 4pt; }
+h1 { font-size: 20pt; line-height: 1.16; letter-spacing: -.01em; }
+h1 em { font-style: normal; color: #c2410c; }
+.lead { color: #6b5560; font-size: 9.6pt; line-height: 1.45; margin-top: 7pt; }
+.hero img { width: 141pt; height: 142pt; object-fit: cover; border-radius: 9pt; flex: none; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin-top: 10pt; }
+.card { background: #f8f5f2; border: 1pt solid #e3d6cf; border-radius: 9pt; padding: 7pt 10pt 8pt; }
+.card h3 { font-size: 9.8pt; margin-bottom: 1pt; }
+h2 { font-size: 11.5pt; margin: 9pt 0 4pt; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: #f8f5f2; border-radius: 9pt; overflow: hidden; font-size: 8.2pt; }
+th { background: #e9ddd6; font-family: Georgia, serif; font-size: 9.5pt; text-align: left; padding: 4pt 7pt; }
+td { padding: 3.6pt 7pt; vertical-align: top; border-top: 1pt solid #ece2dc; line-height: 1.35; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.price { font-weight: 700; white-space: nowrap; }
+td.price small { font-weight: 400; font-size: 8pt; }
+tr.hl td { background: #fff1e8; }
+.note { color: #6b5560; margin-top: 5pt; line-height: 1.38; }
+.note b { color: #1a1615; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; margin-top: 2pt; }
+.cols h2 { margin-top: 8pt; }
+ul.checks { list-style: none; }
+ul.checks li { position: relative; padding-left: 14pt; margin-bottom: 2pt; line-height: 1.36; }
+ul.checks li::before { content: '\2713'; position: absolute; left: 0; color: #c2410c; font-weight: 700; }
+.exp { border-left: 2.5pt solid #ff6b35; padding-left: 11pt; color: #6b5560; font-size: 9pt; line-height: 1.45; }
+.exp b { color: #1a1615; }
+.pics { flex: 1; min-height: 60pt; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin: 10pt 0 13pt; }
+.pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 9pt; display: block; }
+footer { flex: none; background: #0f0c0e; color: #f2eae4; padding: 13pt 40pt 10pt; }
+footer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; }
+footer h3 { font-size: 12.5pt; line-height: 1.2; }
+footer .sub { color: #a88b98; margin-top: 4pt; }
+footer .name { font-size: 11pt; }
+footer .contact { font-size: 9pt; line-height: 1.55; margin-top: 2pt; }
+footer .legal { color: #a88b98; font-size: 7pt; border-top: 1pt solid #2a2226; margin-top: 10pt; padding-top: 7pt; }
+</style></head>
+<body>
+<header class="top"><div class="brand">SmileyFoxy<span>Portraits</span></div><div class="what">Auftrags-Porträts · Privat &amp; für Teams · Berlin</div></header>
+<main>
+  <section class="hero"><div class="txt"><p class="eyebrow">Als Geschenk, für die Wand oder fürs ganze Team</p><h1>Handgemalte Porträts – <em>persönlich</em> statt von der Stange.</h1><p class="lead">Nach Foto oder live vor Ort, in Fineliner, Aquarell oder beidem. Ich zeichne nach Gefühl: Tusche wirkt ernst und klar, Aquarell verspielt und fröhlich, beides zusammen vielschichtig – jedes Porträt ein Unikat.</p></div>
+    <img src="img/portraits-hero.jpg" alt=""></section>
+  <div class="cards"><div class="card"><h3>Als Geschenk</h3>Zum Geburtstag, Jahrestag oder Abschied: ein Original statt eines Gutscheins. Auf Wunsch gerahmt und als Geschenk verpackt.</div><div class="card"><h3>Für die Wand</h3>Vom kleinen A5-Porträt bis zum Großformat A2 für Wohnzimmer oder Büro – mit Goldtinte oder buntem Aquarell-Hintergrund.</div><div class="card"><h3>Für Teams</h3>Mitarbeiter-Porträts im einheitlichen Stil: für die Team-Seite, die Bürowand oder als Abschiedsgeschenk. Paketpreis auf Anfrage.</div></div>
+  <h2>Preise</h2>
+  <table><tr><th>Format</th><th>Stil</th><th>Preis</th></tr><tr><td>A5</td><td>jeder Stil zum gleichen Preis</td><td class="price">35 €</td></tr><tr class="hl"><td>A4</td><td>Fineliner + Highlight 75 € · Pinseltinte 95 € · Aquarell 110 € · Aquarell + Tusche 135 €</td><td class="price">75–135 €</td></tr><tr><td>A3</td><td>Fineliner + Highlight 300 € · Pinseltinte 380 € · Aquarell 440 € · Aquarell + Tusche 540 €</td><td class="price">300–540 €</td></tr><tr><td>A2</td><td>Fineliner + Highlight 675 € · Pinseltinte 855 € · Aquarell 990 € · Aquarell + Tusche 1.215 €</td><td class="price">675–1.215 €</td></tr><tr><td>Mitarbeiter-Porträts</td><td>mehrere Personen im gleichen Stil, nach Foto oder live im Büro</td><td class="price">auf Anfrage</td></tr></table>
+  <p class="note"><b>Extras:</b> jede weitere Person oder jedes Haustier A5 +10 € · A4 +25 € · A3 +55 € · A2 +120 € · bunter Aquarell-Hintergrund +10 € · Goldtinte oder Blattgold +30 € · Rahmen einfach +14 € / hochwertig +25 € · Museumsglas +29 € · Express in 3 Tagen +20 € · live bei Ihnen vor Ort: Aufpreis nach Absprache. <b>Bildrechte:</b> Nutzung mit Namensnennung (Website, Social Media, intern) inklusive, Werbung +150 €, Total Buyout +400 € pauschal – das Urheberrecht bleibt bei mir.</p>
+  <div class="cols"><div><h2>So einfach geht's</h2><ul class="checks"><li><b>Foto schicken:</b> über das Formular auf der Website oder per E-Mail.</li><li><b>Angebot &amp; Rechnung:</b> Preis und Zeitplan, bevor etwas bezahlt wird.</li><li><b>Fertig:</b> per Post (7,90 €, mit Rahmen 8,90 €, ab 150 € kostenlos), Abholung in Berlin oder live übergeben.</li></ul></div>
+    <div><h2>Erfahrung</h2><p class="exp"><b>Porträt-Ausstellung im Berliner Restaurant Spaghetteria</b>, Team-Porträts für GELB Architekten, Mitarbeiter-Porträts als Projekt im Kunst-Leistungskurs und <b>hunderte live gezeichnete Gesichter</b> im Mauerpark, am Brandenburger Tor und auf Events mit über 1.500 Gästen.</p></div></div>
+  <div class="pics"><img src="img/portraits-1.jpg" alt=""><img src="img/portraits-2.jpg" alt=""><img src="img/portraits-3.jpg" alt=""></div>
+</main>
+<footer><div class="row"><div><h3>Ihr Porträt in 3 Schritten – schreiben Sie mir.</h3><p class="sub">Unverbindlich: Ich melde mich innerhalb von 48 Stunden mit Preis und Zeitplan.</p></div>
+  <div><p class="name">Aydan Lig'on</p><p class="contact">aydan@smileyfoxyportraits.com<br>smileyfoxyportraits.com · Instagram: @smileyfoxyportraits</p></div></div>
+  <p class="legal">SmileyFoxyPortraits · Aydan Lig'on · Berlin · Stand Dezember 2026 · Endpreise, gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p></footer>
+</body></html>
