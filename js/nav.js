@@ -35,9 +35,11 @@
 		btn.className = a.className + " nav-more-toggle enq-toggle";
 		btn.setAttribute("aria-expanded", "false");
 		btn.setAttribute("aria-haspopup", "true");
-		/* With a mouse the list already opens on hover, so a click on "Anfragen" goes straight to the event
-		   enquiry form (the most common request). Touch and keyboard: the click opens the list as before. */
-		btn.setAttribute("data-go", EN ? "/en/events.html#anfrage-event" : "/events.html#anfrage-event");
+		/* With a mouse the list already opens on hover, so a click on the button goes straight to a form:
+		   the page's own form when the header link points into the page (commission: "Bestellen" -> #bestellen),
+		   otherwise the event enquiry form (the most common request). Touch and keyboard: the click opens the list. */
+		var own = a.getAttribute("href") || "";
+		btn.setAttribute("data-go", own.charAt(0) === "#" ? own : (EN ? "/en/events.html#anfrage-event" : "/events.html#anfrage-event"));
 		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
 		var menu = document.createElement("div");
 		menu.className = "nav-more-menu enq-menu";
@@ -125,7 +127,7 @@
 			var go = btn.getAttribute("data-go");
 			if (go && e.detail > 0 && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
 				var here = location.pathname + location.hash, path = go.split("#")[0];
-				if (location.pathname === path) { var t = document.getElementById(go.split("#")[1]); if (t) { closeAll(); t.scrollIntoView({ behavior: "smooth" }); history.replaceState(null, "", go); return; } }
+				if (!path || location.pathname === path) { var t = document.getElementById(go.split("#")[1]); if (t) { closeAll(); t.scrollIntoView({ behavior: "smooth" }); history.replaceState(null, "", (path || location.pathname) + "#" + go.split("#")[1]); return; } }
 				if (here !== go) { location.href = go; return; }
 			}
 			var open = !wrap.classList.contains("open");
