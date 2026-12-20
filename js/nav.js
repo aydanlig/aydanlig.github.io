@@ -26,8 +26,9 @@
 		if (!a) return;
 		var P = EN ? "/en" : "";
 		var items = EN
-			? [["Request a private consultation", P + "/contact/"], ["Book live portraits for an event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Commission a portrait", P + "/commission.html"], ["Concert or festival venue? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Other questions: contact", P + "/contact/"]]
-			: [["Private Beratung anfragen", "/contact/"], ["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Du bist eine Konzert- oder Festival-Location? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Sonstiges: Kontakt", "/contact/"]];
+			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Personal consultation & contact", P + "/contact/"]]
+			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Persönliche Beratung & Kontakt", "/contact/"]];
+		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
 		var wrap = document.createElement("div");
 		wrap.className = "nav-more enq-more";
 		var btn = document.createElement("button");
@@ -134,14 +135,23 @@
 			closeAll(wrap);
 			wrap.classList.toggle("open", open);
 			btn.setAttribute("aria-expanded", open ? "true" : "false");
+			/* phone: "Anfragen" and the burger menu never lie on top of each other */
+			if (open && wrap.classList.contains("enq-more")) closeBurger();
 		});
 	});
 	document.addEventListener("click", function (e) {
 		if (!e.target.closest || !e.target.closest(".nav-more")) closeAll();
 	});
 	document.addEventListener("keydown", function (e) {
-		if (e.key === "Escape") closeAll();
+		if (e.key === "Escape") { closeAll(); closeBurger(); }
 	});
+	function closeBurger() {
+		var head = document.querySelector(".site-header.nav-open");
+		if (!head) return;
+		head.classList.remove("nav-open");
+		var b = head.querySelector(".nav-burger");
+		if (b) b.setAttribute("aria-expanded", "false");
+	}
 
 	/* ---------- 2 + 3. Upcoming appearances ---------- */
 	var list = window.TERMINE || [];
