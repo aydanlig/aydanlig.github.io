@@ -1,14 +1,18 @@
-# Builds the info-sheet PDFs in /downloads/ (events + portraits, DE + EN).
+# Builds the info-sheet PDFs in /downloads/ (events, portraits and Kleckerkasten, DE + EN).
 # This folder starts with "_" so GitHub Pages (Jekyll) does not publish it.
 #
 #   python build.py            -> writes the HTML next to this file and prints them to ../downloads/*.pdf
 #
 # Change a price: edit SHEETS below, then run the script again. Keep it in step with
 # events.html / en/events.html (Pakete) and commission.html / en/commission.html (Preise, Extras, Versand).
-# The Kleckerkasten sheets are older PDFs without a source here; their prices (79 € / 49 €, pilot 59 € / 29 €) are still current.
+# Kleckerkasten: keep it in step with kleckerkasten/index.html and the Kleckerkasten part of en/events.html
+# (comparison table, 79 € / 49 €, pilot 59 € / 29 €). Every sheet gets a QR code to its page (needs: pip install qrcode).
 import os
 import subprocess
 import sys
+
+import qrcode
+import qrcode.image.svg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'downloads')
@@ -62,7 +66,44 @@ footer .sub { color: #a88b98; margin-top: 4pt; }
 footer .name { font-size: 11pt; }
 footer .contact { font-size: 9pt; line-height: 1.55; margin-top: 2pt; }
 footer .legal { color: #a88b98; font-size: 7pt; border-top: 1pt solid #2a2226; margin-top: 10pt; padding-top: 7pt; }
+footer .row { grid-template-columns: 1fr 1.15fr auto; gap: 20pt; align-items: start; }
+footer .contact { font-size: 8.6pt; }
+.qr { width: 56pt; text-align: center; }
+.qr svg { display: block; width: 56pt; height: 56pt; background: #fff; border-radius: 6pt; padding: 4pt; }
+.qr span { display: block; color: #a88b98; font-size: 6.8pt; line-height: 1.25; margin-top: 3pt; }
+/* Kleckerkasten sheet */
+.villain { margin-top: 5pt; font-size: 9pt; line-height: 1.45; color: #1a1615; background: #fff1e8; border-radius: 7pt; padding: 5pt 9pt; }
+.villain b { color: #c2410c; white-space: nowrap; }
+.card .num { color: #c2410c; font-family: Georgia, serif; font-weight: 700; font-size: 9pt; margin-right: 3pt; }
+ul.checks.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22pt; }
+table.cmp td:first-child { width: 17%; }
+table.cmp th.hl, table.cmp td.hl { background: #fff1e8; font-weight: 700; }
+table.cmp th.hl { background: #ff6b35; color: #0f0c0e; }
+table.cmp th { font-size: 8.8pt; }
+table.cmp td { font-weight: 400; white-space: normal; }
+table.cmp td:first-child { font-weight: 700; }
+.deal { margin-top: 11pt; border: 1.5pt solid #ff6b35; border-radius: 10pt; background: #fffaf6; padding: 8pt 12pt 9pt; }
+.deal .badge { display: inline-block; background: #0f0c0e; color: #f2eae4; font-size: 7.4pt; font-weight: 700; border-radius: 99pt; padding: 1.5pt 8pt; }
+.deal .big { font-family: Georgia, serif; font-weight: 700; font-size: 15pt; line-height: 1.15; margin: 5pt 0 3pt; }
+.deal .big small { font-size: 9.5pt; color: #6b5560; font-weight: 400; }
+.deal p { line-height: 1.4; }
+.deal .pilot { margin-top: 5pt; color: #6b5560; }
+.deal .pilot b { color: #1a1615; }
+.kk-bottom { margin-top: auto; padding-bottom: 13pt; }
 """
+
+
+def qr_svg(url):
+    img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=0)
+    svg = img.to_string(encoding='unicode')
+    return svg[svg.find('<svg'):]
+
+
+def footer(s):
+    return f"""<footer><div class="row"><div><h3>{s['cta']}</h3><p class="sub">{s['cta_sub']}</p></div>
+  <div><p class="name">Aydan Lig'on</p><p class="contact">aydan@smileyfoxyportraits.com<br>smileyfoxyportraits.com · Instagram: @smileyfoxyportraits</p></div>
+  <div class="qr">{qr_svg(s['qr'])}<span>{s['qr_label']}</span></div></div>
+  <p class="legal">{s['legal']}</p></footer>"""
 
 
 def page(s):
@@ -88,9 +129,32 @@ def page(s):
     <div><h2>{s['exp_title']}</h2><p class="exp">{s['exp']}</p></div></div>
   <div class="pics">{pics}</div>
 </main>
-<footer><div class="row"><div><h3>{s['cta']}</h3><p class="sub">{s['cta_sub']}</p></div>
-  <div><p class="name">Aydan Lig'on</p><p class="contact">aydan@smileyfoxyportraits.com<br>smileyfoxyportraits.com · Instagram: @smileyfoxyportraits</p></div></div>
-  <p class="legal">{s['legal']}</p></footer>
+{footer(s)}
+</body></html>"""
+
+
+def page_kk(s):
+    steps = ''.join('<div class="card"><h3><span class="num">%s</span>%s</h3>%s</div>' % ('0%d' % (i + 1), t, x) for i, (t, x) in enumerate(s['steps3']))
+    good = ''.join('<li>%s</li>' % x for x in s['good'])
+    head = ''.join('<th%s>%s</th>' % (' class="hl"' if i == len(s['head']) - 1 else '', h) for i, h in enumerate(s['head']))
+    rows = ''.join('<tr>%s</tr>' % ''.join('<td%s>%s</td>' % (' class="hl"' if i == len(r) - 1 else '', c) for i, c in enumerate(r)) for r in s['rows'])
+    return f"""<!DOCTYPE html>
+<html lang="{s['lang']}"><head><meta charset="utf-8"><title>{s['title']}</title><style>{CSS}</style></head>
+<body>
+<header class="top"><div class="brand">SmileyFoxy<span>Portraits</span></div><div class="what">{s['what']}</div></header>
+<main>
+  <section class="hero"><div class="txt"><p class="eyebrow">{s['eyebrow']}</p><h1>{s['h1']}</h1><p class="lead">{s['lead']}</p>
+    <p class="villain">{s['villain']}</p></div>
+    <img src="img/{s['hero']}" alt=""></section>
+  <h2>{s['steps_title']}</h2>
+  <div class="cards" style="margin-top:0">{steps}</div>
+  <div class="cols"><div><h2>{s['good_title']}</h2><ul class="checks">{good}</ul><p class="exp" style="margin-top:8pt">{s['exp']}</p></div>
+    <div class="deal"><span class="badge">{s['deal_badge']}</span><p class="big">{s['deal_big']}</p><p>{s['deal_sub']}</p><p class="pilot">{s['pilot']}</p></div></div>
+  <h2>{s['table_title']}</h2>
+  <table class="cmp"><tr>{head}</tr>{rows}</table>
+  <p class="note">{s['note']}</p>
+</main>
+{footer(s)}
 </body></html>"""
 
 
@@ -99,6 +163,7 @@ PORTRAIT_PICS = ['portraits-1.jpg', 'portraits-2.jpg', 'portraits-3.jpg']
 
 SHEETS = {
     'infoblatt-live-portraits-events': dict(
+        qr='https://smileyfoxyportraits.com/events.html#anfrage-event', qr_label='Scannen &amp; Event anfragen',
         lang='de', title='Infoblatt: Live-Porträts für Events', what='Live-Porträts für Events · Berlin',
         eyebrow='Für Firmenfeiern, Messen &amp; Jubiläen',
         h1='Das Highlight, über das Ihre Gäste noch <em>Wochen</em> reden.',
@@ -124,6 +189,7 @@ SHEETS = {
         legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
 
     'info-sheet-live-portraits-events': dict(
+        qr='https://smileyfoxyportraits.com/en/events.html#anfrage-event', qr_label='Scan to enquire',
         lang='en', title='Info sheet: live portraits for events', what='Live portraits for events · Berlin',
         eyebrow='For company parties, trade fairs &amp; anniversaries',
         h1='The highlight your guests will talk about for <em>weeks</em>.',
@@ -149,6 +215,7 @@ SHEETS = {
         legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of December 2026 · No VAT is charged under § 19 UStG (small business).'),
 
     'infoblatt-portraets-privat-und-teams': dict(
+        qr='https://smileyfoxyportraits.com/commission.html', qr_label='Scannen &amp; Porträt bestellen',
         lang='de', title='Infoblatt: Auftrags-Porträts privat & für Teams', what='Auftrags-Porträts · Privat &amp; für Teams · Berlin',
         eyebrow='Als Geschenk, für die Wand oder fürs ganze Team',
         h1='Handgemalte Porträts – <em>persönlich</em> statt von der Stange.',
@@ -175,6 +242,7 @@ SHEETS = {
         legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Endpreise, gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
 
     'info-sheet-portraits-private-and-teams': dict(
+        qr='https://smileyfoxyportraits.com/en/commission.html', qr_label='Scan to order a portrait',
         lang='en', title='Info sheet: commissioned portraits, private & for teams', what='Commissioned portraits · Private &amp; for teams · Berlin',
         eyebrow='As a gift, for the wall or for the whole team',
         h1='Hand-painted portraits – <em>personal</em>, not off the shelf.',
@@ -199,6 +267,69 @@ SHEETS = {
         pics=PORTRAIT_PICS,
         cta='Your portrait in 3 steps – write to me.', cta_sub='No obligation: I get back to you within 48 hours with price and timeline.',
         legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of December 2026 · Final prices, no VAT charged under § 19 UStG.'),
+    'infoblatt-kleckerkasten-teamworkshop': dict(
+        kind='kk', qr='https://smileyfoxyportraits.com/kleckerkasten/#anfrage-kleckerkasten', qr_label='Scannen &amp; Workshop anfragen',
+        lang='de', title='Infoblatt: Der Kleckerkasten – Teambuilding-Workshop', what='Der Kleckerkasten · Teamworkshop · Berlin',
+        eyebrow='Teambuilding für Büros, Kanzleien &amp; Teams',
+        h1='Kopf aus, Hände an: einfach mal drauflos <em>klecksen</em>.',
+        lead='Der Kleckerkasten ist ein mobiler Kreativ-Workshop, inspiriert von Methoden der Kunsttherapie. Ich bringe Leinwände, Farben und Malutensilien direkt zu Ihnen. Ihr Team malt frei, ohne Leistungsdruck und ohne „richtig“ oder „falsch“ – am Ende steht ein großes, gemeinsames Kunstwerk für Ihre Räume.',
+        villain='Statt Kacheln im Video-Call: Im Kleckerkasten bleiben die Laptops zu: ein halber Tag mit Farbe an den Händen, nebeneinander statt in getrennten Fenstern. <b>Weg vom Bildschirm, hin zueinander.</b>',
+        hero='kleckerkasten-hero.jpg',
+        steps_title='Ablauf',
+        steps3=[('Ankommen', 'Kurze Lockerungsübungen mit Farbe, um das „Ich kann nicht malen“ loszulassen.'),
+                ('Ausdrücken', 'Jede Person malt intuitiv. Dann wandern die Bilder weiter und werden gemeinsam weitergemalt.'),
+                ('Verbinden', 'Alles fließt in eine große Teamleinwand. Kurze Reflexion: Was nehmen wir mit?')],
+        good_title='Was es Ihrem Team bringt',
+        good=['<b>Teamgeist:</b> Kolleg:innen erleben sich von einer neuen Seite.',
+              '<b>Spaß:</b> lachen, klecksen, gemeinsam etwas Verrücktes schaffen.',
+              '<b>Stressabbau:</b> Malen entschleunigt spürbar.',
+              '<b>Ohne Druck:</b> keine Vorkenntnisse, keine Bewertung, kein Talent nötig.',
+              '<b>Bleibendes Ergebnis:</b> eine gemeinsame Leinwand für Ihre Räume.'],
+        table_title='Kosten wie ein Team-Workshop – nur dass ich zu Ihnen komme',
+        head=['', 'Team-Coaching-Workshop', 'Kunsttherapeutischer Team-Workshop*', 'Der Kleckerkasten'],
+        rows=[['Ort', 'Seminarraum oder bei Ihnen', 'Praxis oder Atelier', 'Ich komme zu Ihnen – mit allem Material'],
+              ['Preis (½ Tag, ganzes Team)', 'ca. 800–1.800 € zzgl. MwSt.', 'ab ca. 600 € zzgl. MwSt.', '79 € pro Person · ab der 6. Person 49 €'],
+              ['Was bleibt?', 'Notizen &amp; Vereinbarungen', 'eigene Bilder', 'ein großes Team-Kunstwerk fürs Büro']],
+        note='* bei ausgebildeten Kunsttherapeut:innen, nicht mein Angebot. Typische Berliner Honorare, Stand Oktober 2026, ohne Gewähr.',
+        deal_badge='Preis · halber Tag', deal_big='79 € pro Person<br><small>ab der 6. Person 49 €</small>',
+        deal_sub='Endpreise für den ganzen Workshop: Material, Anfahrt und großformatiges Team-Kunstwerk inklusive. Optional: Live-Porträts Ihrer Mitarbeitenden zum Mitnehmen.',
+        pilot='<b>Pilot-Angebot für das erste Team:</b> 59 € pro Person, ab der 6. Person 29 € – im Gegenzug Fotos vom Workshop (mit Einverständnis aller) und, sofern Sie zufrieden sind, eine kurze Bewertung.',
+        exp_title='Erfahrung',
+        exp='<b>Erfahrung:</b> gebucht für Januar 2027 von <b>Sportsfreund Berlin</b>, Firmenfeiern bei <b>cinnamon</b> und <b>GELB Architekten</b>, Live-Kunst vor über 1.500 Gästen.',
+        cta='Passt das zu Ihrem Team? Schreiben Sie mir.', cta_sub='Start: ein kurzes, unverbindliches Telefonat (ca. 10 Minuten) – gern rufe ich Sie zurück.',
+        legal='Der Kleckerkasten ist ein kreatives Teamangebot, inspiriert von Methoden der Kunsttherapie, und ersetzt keine Therapie. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
+
+    'info-sheet-kleckerkasten-team-workshop': dict(
+        kind='kk', qr='https://smileyfoxyportraits.com/en/events.html#anfrage-kleckerkasten', qr_label='Scan to enquire',
+        lang='en', title='Info sheet: Der Kleckerkasten – team building workshop', what='Der Kleckerkasten · Team workshop · Berlin',
+        eyebrow='Team building for offices, law firms &amp; teams',
+        h1='Head off, hands on: just <em>splash</em> away.',
+        lead='The Kleckerkasten (German for “splash box”) is a mobile creative workshop inspired by methods of art therapy. I bring canvases, paints and painting supplies straight to you. Your team experiments freely – no pressure to perform, no “right” or “wrong” – and ends up with a large shared artwork for your offices.',
+        villain='Instead of tiles in a video call: in the Kleckerkasten the laptops stay shut: half a day with paint on your hands, side by side instead of in separate windows. <b>Off the screen, back to each other.</b>',
+        hero='kleckerkasten-hero.jpg',
+        steps_title='How it works',
+        steps3=[('Arrive', 'Short warm-up exercises with paint to let go of the “I can’t paint”.'),
+                ('Express', 'Everyone paints intuitively. Then the pictures move on and get painted further together.'),
+                ('Connect', 'Everything flows into one big team canvas. A short reflection: what do we take away?')],
+        good_title='What it gives your team',
+        good=['<b>Team spirit:</b> colleagues see a new side of each other.',
+              '<b>Fun:</b> laughing, splashing, creating something wild together.',
+              '<b>Stress relief:</b> painting noticeably slows things down.',
+              '<b>No pressure:</b> no experience, no judging, no talent needed.',
+              '<b>A lasting result:</b> a shared canvas for your rooms.'],
+        table_title='Costs like a team workshop – except that I come to you',
+        head=['', 'Team coaching workshop', 'Art-therapy team workshop*', 'The Kleckerkasten'],
+        rows=[['Place', 'Seminar room or at your place', 'Practice or studio', 'I come to you – with all materials'],
+              ['Price (½ day, whole team)', 'approx. €800–1,800 plus VAT', 'from approx. €600 plus VAT', '€79 per person · from the 6th person €49'],
+              ['What remains?', 'notes &amp; agreements', 'your own pictures', 'a large team artwork for the office']],
+        note='* run by qualified art therapists, not my offer. Market prices: typical Berlin fees, as of October 2026, without guarantee.',
+        deal_badge='Price · half a day', deal_big='€79 per person<br><small>from the 6th person €49</small>',
+        deal_sub='Final prices for the whole workshop: materials, travel and a large team artwork included. Optional: live portraits of your staff to take home.',
+        pilot='<b>Pilot offer for the first team:</b> €59 per person, €29 from the 6th person – in return for photos of the workshop (with everyone’s consent) and, if you’re happy, a short review.',
+        exp_title='Experience',
+        exp='<b>Experience:</b> booked for January 2027 by <b>Sportsfreund Berlin</b>, plus company parties at <b>cinnamon</b> and <b>GELB Architekten</b> and live art at large events with over 1,500 guests.',
+        cta='Right for your team? Write to me.', cta_sub='To start: a short call of about 10 minutes, no obligation – I’m happy to call you back.',
+        legal='Der Kleckerkasten is a creative team offer inspired by methods of art therapy and does not replace therapy. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of December 2026 · No VAT is charged under § 19 UStG (small business).'),
 }
 
 if __name__ == '__main__':
@@ -208,7 +339,7 @@ if __name__ == '__main__':
             continue
         html = os.path.join(HERE, name + '.html')
         with open(html, 'w', encoding='utf-8') as f:
-            f.write(page(s))
+            f.write(page_kk(s) if s.get('kind') == 'kk' else page(s))
         pdf = os.path.abspath(os.path.join(OUT, name + '.pdf'))
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--hide-scrollbars',
                         '--print-to-pdf=' + pdf, 'file:///' + html.replace('\\', '/')], check=True,
