@@ -224,3 +224,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .pf-grid img { transition: none; } }
 @media print { .pf-grid .more-item { display: none !important; } }
+
+/* Agenturen & Verlage: design pieces are shown whole on a light tile (no crop), caption bar stays at the bottom */
+.pf-grid--fit a { background: var(--card); }
+.pf-grid--fit img { object-fit: contain; object-position: 50% 40%; padding: 7% 7% 16%; }
+.pf-grid--fit a:hover img, .pf-grid--fit a:focus-visible img { transform: scale(1.03); }
+@media (max-width: 640px) { .pf-grid--fit img { padding: 6% 6% 20%; } }
+/* the categories have centred headings, so their buttons stay centred too (main.css left-aligns .btn-row site-wide) */
+html body main section.pf-cat > .wrap > .btn-row { justify-content: center !important; text-align: center !important; }
