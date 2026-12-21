@@ -68,8 +68,8 @@ footer .contact { font-size: 9pt; line-height: 1.55; margin-top: 2pt; }
 footer .legal { color: #a88b98; font-size: 7pt; border-top: 1pt solid #2a2226; margin-top: 10pt; padding-top: 7pt; }
 footer .row { grid-template-columns: 1fr 1.15fr auto; gap: 20pt; align-items: start; }
 footer .contact { font-size: 8.6pt; }
-.qr { width: 56pt; text-align: center; }
-.qr svg { display: block; width: 56pt; height: 56pt; background: #fff; border-radius: 6pt; padding: 4pt; }
+.qr { width: 58pt; text-align: center; }
+.qr svg { display: block; width: 58pt; height: 58pt; background: #fff; border-radius: 4pt; padding: 0; }
 .qr span { display: block; color: #a88b98; font-size: 6.8pt; line-height: 1.25; margin-top: 3pt; }
 /* Kleckerkasten sheet */
 .villain { margin-top: 5pt; font-size: 9pt; line-height: 1.45; color: #1a1615; background: #fff1e8; border-radius: 7pt; padding: 5pt 9pt; }
@@ -90,11 +90,13 @@ table.cmp td:first-child { font-weight: 700; }
 .deal .pilot { margin-top: 5pt; color: #6b5560; }
 .deal .pilot b { color: #1a1615; }
 .kk-bottom { margin-top: auto; padding-bottom: 13pt; }
+.kk h2 { margin: 6pt 0 3pt; }
+.kk .cols { grid-template-columns: 1.12fr 1fr; gap: 18pt; }
 """
 
 
 def qr_svg(url):
-    img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=0)
+    img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=4)
     svg = img.to_string(encoding='unicode')
     return svg[svg.find('<svg'):]
 
@@ -142,7 +144,7 @@ def page_kk(s):
 <html lang="{s['lang']}"><head><meta charset="utf-8"><title>{s['title']}</title><style>{CSS}</style></head>
 <body>
 <header class="top"><div class="brand">SmileyFoxy<span>Portraits</span></div><div class="what">{s['what']}</div></header>
-<main>
+<main class="kk">
   <section class="hero"><div class="txt"><p class="eyebrow">{s['eyebrow']}</p><h1>{s['h1']}</h1><p class="lead">{s['lead']}</p>
     <p class="villain">{s['villain']}</p></div>
     <img src="img/{s['hero']}" alt=""></section>
@@ -292,10 +294,10 @@ SHEETS = {
               ['Was bleibt?', 'Notizen &amp; Vereinbarungen', 'eigene Bilder', 'ein großes Team-Kunstwerk fürs Büro']],
         note='* bei ausgebildeten Kunsttherapeut:innen, nicht mein Angebot. Typische Berliner Honorare, Stand Oktober 2026, ohne Gewähr.',
         deal_badge='Preis · halber Tag', deal_big='79 € pro Person<br><small>ab der 6. Person 49 €</small>',
-        deal_sub='Endpreise für den ganzen Workshop: Material, Anfahrt und großformatiges Team-Kunstwerk inklusive. Optional: Live-Porträts Ihrer Mitarbeitenden zum Mitnehmen.',
+        deal_sub='Endpreise für den ganzen Workshop: keine Anreise, keine Raummiete, Material und großformatiges Team-Kunstwerk inklusive. Optional: Live-Porträts Ihrer Mitarbeitenden.',
         pilot='<b>Pilot-Angebot für das erste Team:</b> 59 € pro Person, ab der 6. Person 29 € – im Gegenzug Fotos vom Workshop (mit Einverständnis aller) und, sofern Sie zufrieden sind, eine kurze Bewertung.',
         exp_title='Erfahrung',
-        exp='<b>Erfahrung:</b> gebucht für Januar 2027 von <b>Sportsfreund Berlin</b>, Firmenfeiern bei <b>cinnamon</b> und <b>GELB Architekten</b>, Live-Kunst vor über 1.500 Gästen.',
+        exp='<b>Erfahrung:</b> gebucht für Januar 2027 von <b>Sportsfreund Berlin</b>, Firmenfeiern bei <b>cinnamon</b> und <b>GELB Architekten</b>, Live-Kunst bei Großveranstaltungen mit über 1.500 Gästen.',
         cta='Passt das zu Ihrem Team? Schreiben Sie mir.', cta_sub='Start: ein kurzes, unverbindliches Telefonat (ca. 10 Minuten) – gern rufe ich Sie zurück.',
         legal='Der Kleckerkasten ist ein kreatives Teamangebot, inspiriert von Methoden der Kunsttherapie, und ersetzt keine Therapie. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
 
@@ -324,7 +326,7 @@ SHEETS = {
               ['What remains?', 'notes &amp; agreements', 'your own pictures', 'a large team artwork for the office']],
         note='* run by qualified art therapists, not my offer. Market prices: typical Berlin fees, as of October 2026, without guarantee.',
         deal_badge='Price · half a day', deal_big='€79 per person<br><small>from the 6th person €49</small>',
-        deal_sub='Final prices for the whole workshop: materials, travel and a large team artwork included. Optional: live portraits of your staff to take home.',
+        deal_sub='Final prices for the whole workshop: no travel, no room hire, materials and a large team artwork included. Optional: live portraits of your staff.',
         pilot='<b>Pilot offer for the first team:</b> €59 per person, €29 from the 6th person – in return for photos of the workshop (with everyone’s consent) and, if you’re happy, a short review.',
         exp_title='Experience',
         exp='<b>Experience:</b> booked for January 2027 by <b>Sportsfreund Berlin</b>, plus company parties at <b>cinnamon</b> and <b>GELB Architekten</b> and live art at large events with over 1,500 guests.',
