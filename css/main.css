@@ -2416,7 +2416,7 @@ body .btn:active { transform: translateY(0); box-shadow: 1px 2px 0 var(--fox, #F
 .polaroid:nth-child(even){transform:rotate(1.5deg)}
 .polaroid:hover{transform:rotate(0) translateY(-4px)}
 .polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.polaroid--ph span{display:grid;place-items:center;aspect-ratio:1;background:#f1ece4;color:#7a6f63;font-size:.95rem;text-align:center;padding:1rem}
+.polaroid--ph span{display:grid;place-items:center;aspect-ratio:1;background:#f1ece4;color:#5f554b;font-size:.95rem;text-align:center;padding:1rem}
 @media (prefers-reduced-motion:reduce){.polaroid{transition:none}}
 .story-link { margin-top: .8em; padding-left: 17px; font-weight: 600; }
 .big-quote { font-style: italic; }
@@ -3323,3 +3323,14 @@ html body .pilot-banner:hover { background: #ff8452; }
 :root.theme-dark .villain-line { background: rgba(255,107,53,.08); }
 .villain-line strong { color: var(--accent, #ff6b35); white-space: nowrap; }
 @media (max-width: 760px) { .villain-grid { grid-template-columns: 1fr; } .villain-line strong { white-space: normal; } }
+
+/* Contrast (Dec 2026): calendar and date list stay readable, no faded or blurred text */
+.mc-dow { opacity: 1; color: var(--ink-soft); }
+.mc-day.is-past { opacity: 1; color: var(--ink-soft); }
+.mc-day.is-past.is-done { color: #1A1615; } /* done days keep their white cell, so their number stays dark in both themes */
+html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
+.termine-list.is-collapsed li.t-fade { display: none; }
+.termine-more { margin: 12px auto 24px; }
+:root:not(.theme-dark) .termin-day { color: var(--accent-dark); }
+.termin.is-pending > :not(.termin-kind) { opacity: .9; } /* the dashed "angefragt" badge still marks them */
+:root:not(.theme-dark) .venue-box a:not(.btn) { color: var(--accent-dark); }

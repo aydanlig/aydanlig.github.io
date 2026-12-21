@@ -224,3 +224,8 @@ html body .live-stats li{min-width:0;overflow-wrap:anywhere}
 .form-more > summary { cursor: pointer; font-weight: 700; color: var(--accent); }
 .form-more > summary .hint { font-weight: 400; color: inherit; opacity: .75; }
 .form-more[open] > summary { margin-bottom: 12px; }
+
+/* Contrast (Dec 2026) */
+:root:not(.theme-dark) .kk-bam { color: var(--accent); }
+html body .pw-credit { opacity: 1; }
+.form-more > summary .hint { opacity: 1; color: var(--ink-soft); }
