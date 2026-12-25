@@ -2,8 +2,10 @@
 # Outreach PDFs contain private contact info (phone) - never publish
 outreach/
 
-# local, not for the website
-.claude/
+# local, not for the website (.claude/skills is kept in git; the dot-folder is never published)
+.claude/*
+!.claude/skills/
+!.claude/CLAUDE.md
 Marktanfrage_Wilhelmsmarkt_SmileyFoxyPortraits.pdf
 wilhelmsmarkt/
 dl/Anmeldung.pdf
