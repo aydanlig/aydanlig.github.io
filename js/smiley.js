@@ -61,13 +61,15 @@
 				el.style.filter = '';
 			}
 
-			el.addEventListener('mouseenter', start);
-			el.addEventListener('mouseleave', stop);
+			if (!noHover) {
+				el.addEventListener('mouseenter', start);
+				el.addEventListener('mouseleave', stop);
+			}
 			// phones have no hover: tap toggles the spin
-			el.addEventListener('touchstart', function (e) {
-				e.preventDefault();
+			// (click, not touchstart: the page can still be scrolled with a finger that lands on the smiley)
+			if (noHover) el.addEventListener('click', function () {
 				if (frame) { stop(); } else { start(); }
-			}, { passive: false });
+			});
 		});
 	});
 })();

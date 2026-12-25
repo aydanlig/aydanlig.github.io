@@ -290,26 +290,6 @@ window.SFP_CROPS = {
 			"y": 50,
 			"z": 1.08
 		},
-		"/referenzen/|ausstellung-berlin-things-1.jpg": {
-			"x": 50,
-			"y": 50,
-			"z": 1
-		},
-		"/referenzen/|spaghettaria-2.jpg": {
-			"x": 55.162,
-			"y": 48.166,
-			"z": 1.36
-		},
-		"/referenzen/|spaghettaria-3.jpg": {
-			"x": 51.246,
-			"y": 56.744,
-			"z": 1.587
-		},
-		"/referenzen/|portrait-ausstellung-spaghetteria-berlin-aufbau.jpg": {
-			"x": 50,
-			"y": 50,
-			"z": 1
-		},
 		"/events.html|aydan-am-stand.jpg": {
 			"x": 0,
 			"y": 39.713,
@@ -352,11 +332,6 @@ window.SFP_CROPS = {
 			"x": 32.259,
 			"y": 54.71,
 			"z": 1.259
-		},
-		"/referenzen/|spaghettaria-1b.jpg": {
-			"x": 91.521,
-			"y": 30.302,
-			"z": 1.36
 		},
 		"/|aydan-am-stand.jpg": {
 			"x": 39.667,

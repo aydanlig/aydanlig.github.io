@@ -1,5 +1,5 @@
 {
-  "_howto": "Edit this file to run the auction. One entry per sketch. When a bid email arrives, set current_bid (number), current_bidder (first name) and bid_count. Set active to false to hide a lot. ends_at = end time (Berlin time, +01:00 in winter).",
+  "_howto": "Edit this file to run the auction. One entry per sketch. When a bid email arrives, set current_bid (number), current_bidder (first name) and bid_count. Set active to false to hide a lot. A lot without any bid at ends_at is destroyed (public rule on the auction page): the menu ticker and the auction page count down to it, so really do it and set active to false. ends_at = end time (Berlin time, +01:00 in winter).",
   "lots": [
     {
       "id": "robber-robber",
@@ -9,7 +9,7 @@
       "description": "Tusche-Skizze, live beim Konzert gezeichnet.",
       "description_en": "Ink sketch, drawn live at the gig.",
       "image_url": "/img/musik/band-29.jpg",
-      "ends_at": "2026-12-31T20:00:00+01:00",
+      "ends_at": "2027-01-22T20:00:00+01:00",
       "current_bid": null,
       "current_bidder": "",
       "bid_count": 0,
@@ -23,7 +23,7 @@
       "description": "Konzertskizze in orangem Sharpie.",
       "description_en": "Gig sketch in orange Sharpie.",
       "image_url": "/img/musik/band-24.jpg",
-      "ends_at": "2026-12-31T20:00:00+01:00",
+      "ends_at": "2027-01-25T20:00:00+01:00",
       "current_bid": null,
       "current_bidder": "",
       "bid_count": 0,
@@ -37,7 +37,7 @@
       "description": "Verwischte Tusche, live gezeichnet.",
       "description_en": "Smudged ink, drawn live.",
       "image_url": "/img/musik/band-36.jpg",
-      "ends_at": "2026-12-31T20:00:00+01:00",
+      "ends_at": "2027-01-28T20:00:00+01:00",
       "current_bid": null,
       "current_bidder": "",
       "bid_count": 0,
@@ -51,7 +51,7 @@
       "description": "Tusche-Skizze eines Musikers, live gezeichnet.",
       "description_en": "Ink sketch of a musician, drawn live.",
       "image_url": "/img/musik/band-39.jpg",
-      "ends_at": "2026-12-31T20:00:00+01:00",
+      "ends_at": "2027-01-31T20:00:00+01:00",
       "current_bid": null,
       "current_bidder": "",
       "bid_count": 0,

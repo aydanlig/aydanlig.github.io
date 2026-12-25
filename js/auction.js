@@ -50,7 +50,7 @@
 		var d = Math.floor(s / 86400); s -= d * 86400;
 		var h = Math.floor(s / 3600); s -= h * 3600;
 		var m = Math.floor(s / 60); s -= m * 60;
-		if (d > 0) return (EN ? '' + d + ' d ' + h + ' h left' : 'Noch ' + d + ' T ' + h + ' Std');
+		if (d > 0) return (EN ? '' + d + ' d ' + h + ' h ' + m + ' min ' + s + ' s left' : 'Noch ' + d + ' T ' + h + ' Std ' + m + ' Min ' + s + ' Sek');
 		if (h > 0) return (EN ? '' + h + ' h ' + m + ' min left' : 'Noch ' + h + ' Std ' + m + ' Min');
 		return (EN ? '' + m + ' min ' + s + ' s left' : 'Noch ' + m + ' Min ' + s + ' Sek');
 	}
@@ -87,6 +87,7 @@
 
 		function formHtml(lot) {
 			if (isOver(lot.ends_at)) {
+				if (lot.current_bid == null) return '';
 				return (EN ? '<p class="hint"><strong>Auction ended.</strong> The highest bidder gets an email within 48 hours.</p>' : '<p class="hint"><strong>Auktion beendet.</strong> Die höchstbietende Person bekommt innerhalb von 48 Stunden eine E-Mail.</p>');
 			}
 			var me = remembered();
@@ -126,6 +127,7 @@
 				bidLine +
 				'<div class="lot-meta"><span class="lot-countdown" data-ends="' + escapeHtml(lot.ends_at) + '">' + countdownText(lot.ends_at) + '</span>' +
 				(Number(lot.min_increment) >= 1 ? (EN ? '<span>Minimum step ' : '<span>Mindestschritt ') + euro(lot.min_increment) + '</span>' : (EN ? '<span>Any higher bid counts</span>' : '<span>Jedes höhere Gebot zählt</span>')) + '</div>' +
+				(lot.current_bid == null ? '<p class="lot-fate">' + (ended ? (EN ? 'Nobody wanted this sketch in time. Without a bid it is destroyed.' : 'Niemand wollte diese Skizze rechtzeitig. Ohne Gebot wird sie vernichtet.') : (EN ? 'No bid by then? I destroy the original.' : 'Kein Gebot bis dahin? Dann vernichte ich das Original.')) + '</p>' : '') +
 				historyHtml(lot) + formHtml(lot) + '</article>';
 		}
 

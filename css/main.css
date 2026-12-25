@@ -10,7 +10,7 @@
 :root {
 	/* Palette taken from the Bandcamp page (smileyfoxyportraits.bandcamp.com) */
 	--night: #0F0C11;        /* deepest plum-black: dark sections & footer */
-	--plum: #261E24;         /* dark plum: main buttons */
+	--plum: #242426;         /* dark grey (was plum): main buttons */
 	--mauve: #A88B98;        /* dusty mauve: soft text on dark backgrounds */
 	--fox: #FF6B35;          /* bright fox-orange: orange buttons & highlights */
 
@@ -3116,7 +3116,7 @@ html:root:root body .hero--jd .jd-art .next-dates{display:block!important;margin
 	.site-header.nav-open .main-nav .nav-when { border-bottom: 0 !important; }
 	.site-header.nav-open .main-nav .nav-when-sub { display: block !important; order: -1; padding: 6px 4px 6px 18px !important; font-size: .9rem !important; font-weight: 500 !important; border-bottom: 0 !important; }
 	.site-header.nav-open .main-nav .nav-when-sub:last-of-type { padding-bottom: 12px !important; border-bottom: 1px solid rgba(0, 0, 0, .08) !important; }
-	.site-header.nav-open .main-nav .nav-offer:has(.nav-phone-name) > :not(.nav-phone-name):not(.nav-desc) { display: none; }
+	.site-header.nav-open .main-nav .nav-offer:has(.nav-phone-name) > :not(.nav-phone-name):not(.nav-desc):not(.na-text):not(img) { display: none; }
 	.site-header.nav-open .main-nav .nav-offer:has(.nav-phone-name) { font-size: 0 !important; }
 	.site-header.nav-open .main-nav .nav-offer .nav-phone-name { display: block; font-size: .95rem; }
 }
@@ -3345,7 +3345,7 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 	.site-header .lang-switch, .site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn, .site-header .nav-burger { height: 36px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
 	.site-header .lang-switch { width: 36px; padding: 0; }
 	.site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn { padding: 0 13px; font-size: .82rem; }
-	.site-header .nav-burger { flex: none; flex-direction: row; gap: 3px; width: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
+	.site-header .nav-burger { flex: none; flex-direction: column; gap: 3px; width: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
 	.site-header .nav-burger span { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ink) !important; transition: transform .2s ease, width .2s ease; }
 	/* open: the dots turn into an X, which stays reachable while the menu scrolls */
 	.site-header.nav-open .nav-burger { position: sticky; top: 8px; z-index: 3; }
@@ -3429,31 +3429,82 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 .fd-panel .place-nav h3 { margin: 0 0 .3em; }
 
 /* ===== No more "black on black" buttons (12/2026) ===== */
-/* outline buttons in dark mode: a clearly lighter plum fill instead of see-through */
-:root.theme-dark main .btn--ghost:not(:hover), :root.theme-dark .site-footer .btn--ghost:not(:hover) { background: #4A3C54; border-color: #F2EAE4; color: #F2EAE4; }
+/* outline buttons in dark mode: dark grey fill (not purple), quiet grey border */
+:root.theme-dark main .btn--ghost:not(:hover), :root.theme-dark .site-footer .btn--ghost:not(:hover) { background: #323234; border-color: #8E8E93; color: #F5F5F7; box-shadow: none; }
 /* outline buttons on dark boxes, in both modes: solid cream */
 :root .book-box .btn--ghost:not(:hover), :root main .section--dark .btn--ghost:not(:hover) { background: #F2EAE4 !important; border-color: #F2EAE4 !important; color: #0F0C11 !important; }
 :root .book-box .btn--ghost:hover, :root main .section--dark .btn--ghost:hover { background: var(--fox); border-color: var(--fox); color: #0F0C11 !important; }
 :root .book-box .btn--fox { box-shadow: 3px 4px 0 rgba(242, 234, 228, .35); }
 /* the dark booking box stands out from the dark page */
-:root.theme-dark .book-box { background: #2A2330; border: 1px solid #4A3C54; }
+:root.theme-dark .book-box { background: #262628; border: 1px solid #48484A; }
 
-/* ===== Fox ears, one line (12/2026): js/ears.js draws divider + ears as one path, so they move together ===== */
+/* ===== Fox ears, one line (12/2026): js/ears.js: original ears and moves, the divider runs around them ===== */
 .has-ear-line::before, .has-ear-line::after { content: none !important; display: none !important; }
 .section--alt.has-ear-line { border-top-color: transparent !important; }
 .section--dark.has-ear-line, .site-footer.has-ear-line { border-top: 0 !important; }
 /* the band above has its own bottom line: hide it where an ear line follows, so there is only one */
 .section--alt:has(+ .has-ear-line), main:has(+ .site-footer.has-ear-line) > .section--alt:last-child, main:has(+ .site-footer.has-ear-line) > .section--alt:last-of-type { border-bottom-color: transparent; }
 .ear-line { position: absolute; left: 0; display: block; max-width: none; pointer-events: none; overflow: visible; }
-.ear-line .el-fill { fill: var(--card); }
-.ear-line .el-inner { fill: none; }
-.ear-line .el-line { fill: none; stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
-.section--dark > .ear-line .el-fill, .site-footer > .ear-line .el-fill { fill: var(--night); }
+.ear-line .el-shape { fill: var(--card); stroke: var(--line); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ear-line .el-line { fill: none; stroke: var(--line); stroke-width: 1; }
+.section--dark > .ear-line .el-shape, .site-footer > .ear-line .el-shape { fill: var(--night); }
 .section--dark > .ear-line .el-inner, .site-footer > .ear-line .el-inner { fill: var(--paper); }
 .section--alt + .section--dark > .ear-line .el-inner, main:has(> .section--alt:last-of-type) + .site-footer > .ear-line .el-inner { fill: var(--card); }
-:root:not(.theme-dark) .section--dark > .ear-line .el-line, :root:not(.theme-dark) .site-footer > .ear-line .el-line { stroke: none; }
+:root:not(.theme-dark) .section--dark > .ear-line :is(.el-line, .el-shape), :root:not(.theme-dark) .site-footer > .ear-line :is(.el-line, .el-shape) { stroke: none; }
 /* dark mode: a clearer line, so the black ears stand out from the dark page */
-:root.theme-dark .section--dark > .ear-line .el-line, :root.theme-dark .site-footer > .ear-line .el-line { stroke: #6A5872; }
+:root.theme-dark .section--dark > .ear-line :is(.el-line, .el-shape), :root.theme-dark .site-footer > .ear-line :is(.el-line, .el-shape) { stroke: #636366; }
+/* the original moves */
+.ears-wiggle > .ear-line .el-move { animation: ears-soft .9s ease-in-out 2; }
+.ears-wiggle-hard > .ear-line .el-move { animation: ears-perk .9s cubic-bezier(.3,1.4,.5,1) 1; }
+@media (prefers-reduced-motion: reduce) { .ear-line .el-move { animation: none !important; } }
 @media print { .ear-line { display: none; } }
 /* grey picture placeholders keep a light fill in dark mode, so their text stays dark */
 :root.theme-dark .ph { color: #4A3C44; }
+
+/* ---------- Clearer paths to an enquiry (26.12.2026) ---------- */
+.hero-facts { margin: 14px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+.villain-line { margin-top: 22px; }
+#pakete > .card { display: flex; flex-direction: column; }
+#pakete .pack-btn { margin-top: auto; text-align: center; }
+#pakete ul { margin-bottom: 20px; }
+.kk-split .btn-row { margin: 18px 0; }
+.kk-split .pilot-banner { margin-bottom: 1.5em; }
+@media (min-width: 901px) { .ct-cards { grid-template-columns: 1fr 1fr; } }
+/* one column: say what the workshop is first, pictures and list after it */
+@media (max-width: 900px) { .kk-split.split--reverse > .kk-media { order: 2; } }
+/* the stand photo is landscape: do not cut it into a tall strip on phones */
+@media (max-width: 760px) { .live-intro > img { min-height: 0; } }
+@media (max-width: 600px) { html body .hero--jd .hero-sec-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; } }
+/* order form on phones: the current step also shows its name */
+@media (max-width: 860px) {
+	.order--steps .order-progress { grid-template-columns: repeat(4, auto); }
+	.order--steps .order-progress li:has(.is-on) { min-width: 118px; }
+	.order-progress button.is-on { font-size: .875rem; gap: 6px; white-space: nowrap; }
+}
+.hero-facts a { display: inline-block; padding: 6px 0; }
+/* one strong button per screen: the pilot offer next to it is a calmer card */
+html body .kk-split .pilot-banner, html body .kk-split .pilot-banner:hover { background: #FFE3D3; border: 1.5px solid var(--fox); }
+
+/* Auction row in the menu: name + countdown, small picture of the sketch on the right */
+.nav-auction .na-name { display: block; }
+.nav-auction .na-desc { display: block; min-height: 2.7em; }
+.nav-auction .na-clock { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--accent); }
+.nav-auction img { flex: none; width: 52px; height: 52px; object-fit: cover; border-radius: 10px; }
+.nav-auction .na-text { flex: 1; min-width: 0; }
+.site-header .nav-more-menu .nav-desktop-only { display: flex; align-items: center; gap: 12px; min-width: 270px; }
+.site-header .nav-more-menu .na-desc { margin-top: 2px; font-size: .82rem; font-weight: 400; line-height: 1.35; white-space: normal; color: var(--ink-soft); }
+.site-header.nav-open .main-nav .nav-desktop-only { display: none !important; }
+.site-header.nav-open .main-nav.offers-open .nav-auction.nav-phone-only { display: flex !important; align-items: center; gap: 14px; }
+.lot-fate { margin: 0; font-size: .95rem; font-weight: 600; }
+/* references: links that jump down to example pictures say so */
+.to-pics { display: inline-block; padding: 8px 0; font-size: .95rem; font-weight: 600; }
+.name-col .to-pics { padding: 4px 0; font-size: .85rem; }
+#cinnamon-bilder { scroll-margin-top: 90px; }
+.name-col a:has(+ .to-pics) { margin-right: 8px; }
+.stand-note { margin-top: 16px; max-width: 62ch; }
+
+/* Spaghetteria portraits: slideshow instead of a long column; upright pictures stay whole on black */
+.spag-carousel { margin: 2em 0 1.5em 8px; }
+.spag-carousel .sc-slide { background: #000; }
+html body .spag-carousel .sc-slide img.is-whole { object-fit: contain !important; object-position: 50% 50% !important; width: 100% !important; height: 100% !important; transform: none !important; }
+html body .spag-carousel + .ref-note { aspect-ratio: auto; height: auto; min-height: 0; max-width: 640px; margin-bottom: 1.5em; padding: 16px 18px; }

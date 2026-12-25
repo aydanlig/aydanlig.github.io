@@ -26,8 +26,8 @@
 		if (!a) return;
 		var P = EN ? "/en" : "";
 		var items = EN
-			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Personal consultation & contact", P + "/contact/"]]
-			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Persönliche Beratung & Kontakt", "/contact/"]];
+			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Personal consultation & contact", P + "/contact/#beratung"]]
+			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Persönliche Beratung & Kontakt", "/contact/#beratung"]];
 		/* phones show only the 3 main offers + consultation (.enq-extra is hidden there; those two are in the "…" menu) */
 		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
 		var wrap = document.createElement("div");
@@ -60,18 +60,6 @@
 		b.setAttribute("aria-label", EN ? "Menu" : "Menü");
 		b.innerHTML = "<span></span><span></span><span></span>";
 		nav.parentNode.insertBefore(b, nav);
-		var when = nav.querySelector(".nav-when");
-		/* phone: the event calendar gets its own sub-links (each part of the page), like the offers group */
-		if (when) {
-			var base = when.getAttribute("href").split("#")[0], prev = when;
-			(EN ? [["Every Saturday · Mauerpark", "#jeden-samstag"], ["Concerts & events", "#kalender"]]
-			    : [["Jeden Samstag · Mauerpark", "#jeden-samstag"], ["Konzerte & Events", "#kalender"]]).forEach(function (it) {
-				var s = document.createElement("a");
-				s.href = base + it[1]; s.textContent = it[0];
-				s.className = "nav-when-sub nav-phone-only";
-				prev.parentNode.insertBefore(s, prev.nextSibling); prev = s;
-			});
-		}
 		/* phone: the 3 offers (also under "Anfragen") fold into one "Angebote" row */
 		var offers = [].slice.call(nav.querySelectorAll(":scope > a")).filter(function (l) { return !l.classList.contains("nav-when") && !l.classList.contains("nav-when-sub") && !l.classList.contains("nav-ref"); });
 		if (offers.length) {
@@ -474,4 +462,58 @@
 (function () {
 	function load(src, done) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = done || null; document.head.appendChild(s); }
 	load('/js/crop-data.js?v=' + Date.now().toString(36).slice(0, -4), function () { load('/js/crop.js'); });
+})();
+
+/* Package cards (events page): "2 Std. anfragen" jumps to the form with that package already chosen */
+document.addEventListener("click", function (e) {
+	var a = e.target.closest && e.target.closest("[data-paket]"), s = a && document.getElementById("ev-package");
+	if (!s) return;
+	s.value = a.getAttribute("data-paket");
+	s.dispatchEvent(new Event("change", { bubbles: true }));
+});
+
+/* Auction in the menu: next sketch without a bid + live countdown to its destruction.
+   Phone: last row of "Angebote" in the ⋮ menu. Computer: first row of the "Über mich" dropdown.
+   Data: /data/auction.json, loaded when the menu is first opened. */
+(function () {
+	var nav = document.querySelector(".site-header .main-nav"), head = document.querySelector(".site-header");
+	if (!nav) return;
+	var EN = (document.documentElement.lang || "").indexOf("en") === 0, rows = [], lots = null, timer = 0;
+	function add(cls, put) {
+		var a = document.createElement("a");
+		a.href = EN ? "/en/auction/" : "/labor/auktion.html";
+		a.className = "nav-auction " + cls;
+		a.innerHTML = '<span class="na-text"><span class="nav-phone-name na-name">' + (EN ? "Art auction" : "Kunst-Auktion") + '</span><small class="nav-desc na-desc">' + (EN ? "Bid on original sketches" : "Original-Skizzen ersteigern") + "</small></span>";
+		put(a); rows.push(a);
+	}
+	var offers = nav.querySelectorAll(":scope > .nav-offer"), last = offers[offers.length - 1], menu = nav.querySelector(".nav-more-menu");
+	if (last) add("nav-offer nav-phone-only", function (a) { last.parentNode.insertBefore(a, last.nextSibling); });
+	if (menu) add("nav-desktop-only", function (a) { menu.insertBefore(a, menu.firstChild); });
+	function two(n) { return (n < 10 ? "0" : "") + n; }
+	function next() { return (lots || []).filter(function (l) { return l.active !== false && l.current_bid == null && new Date(l.ends_at) > new Date(); }).sort(function (x, y) { return new Date(x.ends_at) - new Date(y.ends_at); })[0]; }
+	var shown = null;
+	function tick() {
+		var l = next();
+		rows.forEach(function (a) {
+			var d = a.querySelector(".na-desc"), img = a.querySelector("img");
+			if (!l) { if (shown) { d.textContent = EN ? "Bid on original sketches" : "Original-Skizzen ersteigern"; if (img) img.remove(); } return; }
+			if (l !== shown) {
+				if (img) img.remove();
+				img = document.createElement("img"); img.alt = ""; img.width = img.height = 52; img.src = l.image_url.replace(/\.jpg$/, "-klein.jpg");
+				a.appendChild(img);
+				d.innerHTML = (EN ? "No bid yet – destroyed in" : "Noch kein Gebot – wird vernichtet in") + ' <b class="na-clock"></b>';
+			}
+			var s = Math.max(0, Math.floor((new Date(l.ends_at) - new Date()) / 1000)), days = Math.floor(s / 86400);
+			a.querySelector(".na-clock").textContent = (days ? days + (EN ? " d " : " T ") : "") + two(Math.floor(s % 86400 / 3600)) + ":" + two(Math.floor(s % 3600 / 60)) + ":" + two(s % 60);
+		});
+		shown = l;
+	}
+	function start() {
+		if (timer) return;
+		timer = setInterval(function () { if (lots && !document.hidden) tick(); }, 1000);
+		fetch("/data/auction.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { lots = d.lots || []; tick(); }).catch(function () { });
+	}
+	var b = head.querySelector(".nav-burger");
+	if (b) b.addEventListener("click", start);
+	if (menu) ["mouseenter", "focusin", "click"].forEach(function (e) { menu.parentNode.addEventListener(e, start); });
 })();
