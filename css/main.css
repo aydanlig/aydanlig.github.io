@@ -3220,8 +3220,6 @@ html body .footer-grid .footer-sub { font-size: 12px !important; }
 .news-date { font-size: .78rem; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
 .news-body h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
 .news-where { font-size: .88rem; color: var(--ink-soft); margin: 0; }
-.news-pics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.news-pics img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }
 .news-foot { margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .85rem; }
 /* kind pill reuses .termin-kind + .termin--KIND colours (light + dark) */
 .news-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
@@ -3385,3 +3383,22 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 :root:root:root .lightbox.lb-single .lb-prev, :root:root:root .lightbox.lb-single .lb-next { display: none !important; }
 /* phone: no "Zurück", it sat under the two arrows; X, pulling down or the phone's back gesture close the picture */
 @media (max-width: 720px), (hover: none) and (pointer: coarse) { :root:root:root .lightbox .lb-back { display: none !important; } }
+
+/* Event cards: picture slider (js/nav.js slides/initSlides). Wide pictures fill the 4:3 frame, tall ones are shown whole on black. */
+.news-slides { position: relative; background: #000; }
+.ns-track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ns-track::-webkit-scrollbar { display: none; }
+.ns-slide { flex: 0 0 100%; min-width: 0; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: block; background: #000; cursor: zoom-in; }
+.ns-slide:focus-visible { outline-offset: -4px; }
+.news-card:hover .news-slides .ns-slide img { transform: none; }
+.ns-slide.is-tall img { object-fit: contain; }
+.news-slides:not(.is-open) .ns-slide:first-child img { object-fit: cover; }
+.ns-slide--video { cursor: default; }
+.ns-slide video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.ns-btn { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 0; border-radius: 50%; background: var(--arrow-bg); color: var(--arrow-fg); box-shadow: 0 0 0 1px var(--arrow-ring), 0 2px 10px rgba(0, 0, 0, .35); cursor: pointer; }
+.ns-btn[hidden] { display: none; }
+.ns-btn::before { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--chev-r) center / contain no-repeat; mask: var(--chev-r) center / contain no-repeat; }
+.ns-prev { left: 8px; } .ns-next { right: 8px; }
+.ns-prev::before { -webkit-mask-image: var(--chev-l); mask-image: var(--chev-l); }
+@media (hover: hover) { .ns-btn:hover { background: var(--fox); color: var(--night); } }
+.ns-count { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 5px 9px; border-radius: 999px; background: var(--arrow-bg); color: #fff; font-size: .72rem; font-weight: 600; line-height: 1; pointer-events: none; }

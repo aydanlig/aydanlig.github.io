@@ -238,6 +238,57 @@
 	var LONG_MONTHS = EN
 		? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 		: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+	/* Pictures (+ optional video) of one evening as a small slider. termine.js: img: ["name", …] (img/musik/name.jpg),
+	   optional video: "name" (name.mp4 + name-poster.jpg), pos: ["30%", …] = which part of a wide picture stays visible,
+	   imgAlts: ["…", …] = one description per picture. */
+	function slides(t, altText) {
+		var imgs = t.img || [], alts = pick(t, "imgAlts") || [], pos = t.pos || [], n = imgs.length + (t.video ? 1 : 0);
+		var out = imgs.map(function (name, i) {
+			var src = "/img/musik/" + name + ".jpg";
+			return '<a class="ns-slide" href="' + src + '"><img ' + (i ? "data-src" : "src") + '="' + src + '" alt="' + (alts[i] ? esc(alts[i]) : altText + (n > 1 ? " (" + (i + 1) + ")" : "")) + '"' +
+				(pos[i] ? ' style="object-position:' + esc(pos[i]) + ' 50%"' : "") + (i ? "" : ' loading="lazy"') + ' decoding="async"></a>';
+		}).join("");
+		if (t.video) out += '<div class="ns-slide ns-slide--video"><video controls playsinline preload="none" src="/img/musik/' + t.video + '.mp4" data-poster="/img/musik/' + t.video + '-poster.jpg" aria-label="Video: ' + esc(pick(t, "title")) + '"></video></div>';
+		return '<div class="news-media news-slides" data-lightbox><div class="ns-track">' + out + "</div>" + (n > 1
+			? '<button type="button" class="ns-btn ns-prev" hidden aria-label="' + (EN ? "Previous picture" : "Vorheriges Bild") + '"></button><button type="button" class="ns-btn ns-next" aria-label="' + (EN ? "Next picture" : "Nächstes Bild") + '"></button><span class="ns-count"><b>1</b> / ' + n + (t.video ? " · ▶ Video" : "") + "</span>"
+			: "") + "</div>";
+	}
+	/* The first picture stays locked in its crop until someone looks closer (arrow, swipe or tap).
+	   Wide pictures fill the frame; tall ones (.is-tall) are shown whole on black. A tap then opens the big view (js/gallery.js). */
+	function initSlides(box) {
+		var track = box.querySelector(".ns-track"), items = track.children, prev = box.querySelector(".ns-prev"), next = box.querySelector(".ns-next"), num = box.querySelector(".ns-count b"), at = 0;
+		box.querySelectorAll("img").forEach(function (im) {
+			function fit() { if (im.naturalWidth) im.parentNode.classList.toggle("is-tall", im.naturalWidth / im.naturalHeight < 1.1); }
+			im.addEventListener("load", fit); fit();
+		});
+		function load() {
+			box.querySelectorAll("[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+			box.querySelectorAll("[data-poster]").forEach(function (v) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); });
+		}
+		function look() { load(); box.classList.add("is-open"); }
+		["pointerenter", "touchstart", "focusin"].forEach(function (ev) { box.addEventListener(ev, load, { passive: true }); });
+		function go(i) {
+			look();
+			track.scrollTo({ left: i * track.clientWidth, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+		}
+		if (next) {
+			prev.addEventListener("click", function () { go(Math.max(0, at - 1)); });
+			next.addEventListener("click", function () { go(Math.min(items.length - 1, at + 1)); });
+			track.addEventListener("scroll", function () {
+				var i = Math.round(track.scrollLeft / track.clientWidth);
+				if (track.scrollLeft > 4) look();
+				if (i === at) return;
+				at = i; num.textContent = i + 1; prev.hidden = i === 0; next.hidden = i === items.length - 1;
+				box.querySelectorAll("video").forEach(function (v) { v.pause(); });
+			}, { passive: true });
+		}
+		track.addEventListener("click", function (e) {
+			var a = e.target.closest("a"), first = !box.classList.contains("is-open");
+			if (!a) return;
+			look();
+			if (first && a.classList.contains("is-tall")) { e.preventDefault(); e.stopPropagation(); }   // first tap: show the whole picture
+		}, true);
+	}
 	function newsCard(t) {
 		var p = t.date.split("-"), d = +p[2], m = LONG_MONTHS[+p[1] - 1];
 		var long = EN ? m + " " + d + ", " + p[0] : d + ". " + m + " " + p[0];
@@ -245,14 +296,11 @@
 		var alt = EN ? "Live drawing – " : "Live-Zeichnung – ";
 		var altText = esc(pick(t, "imgAlt") || alt + pick(t, "title"));   // imgAlt: a photo of the place, not one of my drawings
 		var media = imgs.length
-			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + altText + '" loading="lazy" decoding="async"></a>'
+			? slides(t, altText)
 			: '<span class="news-media news-media--empty" aria-hidden="true"><span style="--n:' + Math.max.apply(null, kind.split(" ").map(function (w) { return w.length; })) + '">' + esc(kind).replace(/ /g, "<br>") + "</span></span>";
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + "</a>";
 		var info = pick(t, "info");
-		var more = imgs.length > 1 ? '<span class="news-pics">' + imgs.slice(1).map(function (n) {
-			return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" width="48" height="48" loading="lazy" decoding="async"></a>';
-		}).join("") + "</span>" : "";
 		/* credit: [text, link] for a photo that is not mine (e.g. a CC-licensed venue photo from Wikimedia Commons) */
 		var cr = (EN && t.credit_en) || t.credit;
 		var credit = cr ? '<p class="news-credit"><a href="' + esc(cr[1]) + '" target="_blank" rel="noopener">' + esc(cr[0]) + "</a></p>" : "";
@@ -263,7 +311,7 @@
 		return '<article class="news-card news-card--' + esc(t.kind || "event") + " termin--" + esc(t.kind || "event") + '" id="' + t._id + '">' + media +
 			'<div class="news-body"><time class="news-date" datetime="' + t.date + '">' + esc(long) + '</time>' +
 			"<h3>" + esc(pick(t, "title")) + "</h3>" +
-			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" + more +
+			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" +
 			'<p class="news-foot"><span class="termin-kind">' + esc(kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" + credit +
 			"</div></article>";
 	}
@@ -293,6 +341,7 @@
 				(EN ? "All " + upcoming.length + " dates →" : "Alle " + upcoming.length + " Events →") + "</a></p>";
 		}
 		box.innerHTML = html;
+		box.querySelectorAll(".news-slides").forEach(initSlides);
 	});
 	// the list is built after the page loaded, so jump to a #termin-… link by hand
 	if (location.hash === "#vergangene") { var vp = document.getElementById("vergangene"); if (vp) vp.scrollIntoView({ block: "start" }); }
