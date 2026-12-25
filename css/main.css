@@ -2391,7 +2391,7 @@ a.door--light { background: transparent; color: inherit; border: 2px solid curre
 	.nd-roll ul.rolling { animation: none; }
 	.jd-photo, a.door, a.door b { transition: none; }
 }
-.next-dates .nd-roll ul.rolling { display: block; }
+.next-dates .nd-roll ul.rolling { display: flow-root; } /* keeps the last gap inside, so the endless loop has no jump */
 .next-dates .nd-roll ul.rolling li { margin-bottom: .35em; }
 
 /* ===== Portfolio buttons (from the redesign): brush-drawn edge + offset shadow that grows on hover ===== */
@@ -2985,7 +2985,7 @@ html body .site-footer .footer-newsletter.nl-sub h3,html body .site-footer .foot
 @media (max-width:900px){
 html body .site-header{-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 html body .site-header.nav-open{position:fixed!important;inset:0!important;height:100dvh;overflow-y:auto;overscroll-behavior:contain;z-index:1000;
-	background:var(--bg,#17131a)!important;-webkit-backdrop-filter:none;backdrop-filter:none;align-content:flex-start}
+	background:var(--paper)!important;-webkit-backdrop-filter:none;backdrop-filter:none;align-content:flex-start}
 html:has(.site-header.nav-open),html:has(.site-header.nav-open) body{overflow:hidden}
 html body .site-header.nav-open .main-nav{padding:18px 8px 40px!important;animation:navIn .28s ease-out both}
 html body .site-header.nav-open .main-nav > a,html body .site-header.nav-open .main-nav .nav-more > a,html body .site-header.nav-open .nav-group-toggle{
@@ -3333,3 +3333,55 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 :root:not(.theme-dark) .termin-day { color: var(--accent-dark); }
 .termin.is-pending > :not(.termin-kind) { opacity: .9; } /* the dashed "angefragt" badge still marks them */
 :root:not(.theme-dark) .venue-box a:not(.btn) { color: var(--accent-dark); }
+
+/* ===== Phone header (12/2026): EN · Anfragen · "…" as one matching set, all 36px high =====
+   "Anfragen" = the 3 main offers + consultation. "…" = all other pages (js/nav.js). Computer: unchanged. */
+@media (max-width: 720px) {
+	.enq-menu .enq-extra { display: none; }
+	/* bigger logo: two lines, as tall as the buttons next to it */
+	.site-header .logo { font-size: 1.25rem !important; line-height: 1; letter-spacing: -.02em; }
+	.site-header .logo > span { display: block; }
+	.site-header .wrap { gap: 8px; flex-wrap: nowrap; }
+	.site-header.nav-open .wrap { flex-wrap: wrap; }
+	.site-header .enq-more { margin-left: 0; }
+	.site-header .lang-switch, .site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn, .site-header .nav-burger { height: 36px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+	.site-header .lang-switch { width: 36px; padding: 0; }
+	.site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn { padding: 0 13px; font-size: .82rem; }
+	.site-header .nav-burger { flex: none; flex-direction: row; gap: 3px; width: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
+	.site-header .nav-burger span { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ink) !important; transition: transform .2s ease, width .2s ease; }
+	/* open: the dots turn into an X, which stays reachable while the menu scrolls */
+	.site-header.nav-open .nav-burger { position: sticky; top: 8px; z-index: 3; }
+	.site-header.nav-open .nav-burger span { position: absolute; width: 16px; height: 2px; border-radius: 2px; }
+	.site-header.nav-open .nav-burger span:nth-child(2) { display: none; }
+	.site-header.nav-open .nav-burger span:first-child { transform: rotate(45deg); }
+	.site-header.nav-open .nav-burger span:last-child { transform: rotate(-45deg); }
+
+	/* the open menu has exactly three text styles: section, entry, description */
+	html body .site-header.nav-open .main-nav { padding: 6px 4px 32px !important; }
+	html body .site-header.nav-open .main-nav > a:not(.nav-offer):not(.nav-when-sub), html body .site-header.nav-open .main-nav .nav-more > a, html body .site-header.nav-open .nav-group-toggle {
+		width: auto; padding: 18px 0 6px !important; font-size: 1.3rem !important; font-weight: 700 !important; line-height: 1.25; }
+	html body .site-header.nav-open .main-nav .nav-offer, html body .site-header.nav-open .main-nav .nav-when-sub, html body .site-header.nav-open .main-nav .nav-more-menu a {
+		margin: 0; padding: 9px 0 !important; border: 0 !important; border-radius: 0; font-size: 1rem !important; font-weight: 600 !important; line-height: 1.35; color: var(--ink) !important; }
+	html body .site-header.nav-open .main-nav .nav-offer .nav-phone-name { font-size: 1rem; }
+	html body .site-header.nav-open .main-nav .nav-desc { margin-top: 1px; font-size: .85rem; font-weight: 400; line-height: 1.35; color: var(--ink-soft); }
+	html body .site-header.nav-open .main-nav .nav-more-menu { padding: 0; }
+	.site-header.nav-open .main-nav .nav-when, .site-header.nav-open .main-nav .nav-when-sub { order: 0 !important; } /* offers first */
+	.site-header.nav-open .nav-group-toggle { grid-template-columns: auto auto !important; gap: 0; }
+	html body .site-header.nav-open .nav-group-toggle span, html body .site-header.nav-open .main-nav .nav-more-toggle span { margin-left: 8px; }
+	html body .site-header.nav-open .main-nav .nav-more-toggle { padding: 12px 8px 0 0 !important; }
+}
+@media (max-width: 400px) {
+	.site-header .to-top { display: none; } /* no room next to the three buttons */
+	.site-header .wrap { gap: 6px; }
+}
+@media (max-width: 350px) {
+	.site-header .logo { font-size: 1.1rem !important; }
+	.site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn { padding: 0 9px; font-size: .76rem; }
+	.site-header .wrap { gap: 5px; }
+}
+
+/* Picture viewer (12/2026) */
+/* only one picture: no arrows, just zoom and close (the shared arrow look above had switched them back on) */
+:root:root:root .lightbox.lb-single .lb-prev, :root:root:root .lightbox.lb-single .lb-next { display: none !important; }
+/* phone: no "Zurück", it sat under the two arrows; X, pulling down or the phone's back gesture close the picture */
+@media (max-width: 720px), (hover: none) and (pointer: coarse) { :root:root:root .lightbox .lb-back { display: none !important; } }

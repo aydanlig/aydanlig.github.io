@@ -28,6 +28,7 @@
 		var items = EN
 			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Personal consultation & contact", P + "/contact/"]]
 			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Persönliche Beratung & Kontakt", "/contact/"]];
+		/* phones show only the 3 main offers + consultation (.enq-extra is hidden there; those two are in the "…" menu) */
 		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
 		var wrap = document.createElement("div");
 		wrap.className = "nav-more enq-more";
@@ -44,12 +45,12 @@
 		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
 		var menu = document.createElement("div");
 		menu.className = "nav-more-menu enq-menu";
-		items.forEach(function (it) { var l = document.createElement("a"); l.href = it[1]; l.textContent = it[0]; menu.appendChild(l); });
+		items.forEach(function (it) { var l = document.createElement("a"); l.href = it[1]; l.textContent = it[0]; if (/#venues|websites/.test(it[1])) l.className = "enq-extra"; menu.appendChild(l); });
 		wrap.appendChild(btn); wrap.appendChild(menu);
 		a.parentNode.replaceChild(wrap, a);
 	})();
 
-	/* ---------- 1c. Phone menu: burger button opens the main menu as a list (Apple style) ---------- */
+	/* ---------- 1c. Phone menu: round "…" button opens the main menu as a list (Apple style) ---------- */
 	(function () {
 		var head = document.querySelector(".site-header"), nav = head && head.querySelector(".main-nav");
 		if (!nav) return;
@@ -57,7 +58,7 @@
 		b.type = "button"; b.className = "nav-burger";
 		b.setAttribute("aria-expanded", "false");
 		b.setAttribute("aria-label", EN ? "Menu" : "Menü");
-		b.innerHTML = "<span></span><span></span>";
+		b.innerHTML = "<span></span><span></span><span></span>";
 		nav.parentNode.insertBefore(b, nav);
 		var when = nav.querySelector(".nav-when");
 		/* phone: the event calendar gets its own sub-links (each part of the page), like the offers group */
@@ -82,20 +83,20 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Business & events", "Company parties, trade fairs, festivals, stage & the whole room"], "hochzeit": ["Wedding", "Live portraits as a guest gift for your guests"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
-				: { "live-events": ["Firmen & Events", "Firmenfeiern, Messen, Festivals, Bühne & ganzer Saal"], "hochzeit": ["Hochzeit", "Live-Porträts als Gastgeschenk für eure Gäste"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
+				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
+				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
+			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /hochzeit|wedding/.test(h) ? "hochzeit" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
-				l.insertAdjacentHTML("beforeend", '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>");
+				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});
-			/* auction + bands also count as offers on the phone: copy them into the group, hide them under "Über mich" */
+			/* two more offers that the phone's short "Anfragen" list leaves out */
 			var last = offers[offers.length - 1];
-			nav.querySelectorAll('.nav-more-menu a[href*="auktion"], .nav-more-menu a[href*="auction"], .nav-more-menu a[href*="#bands"]').forEach(function (l) {
-				var c = l.cloneNode(true); c.classList.add("nav-offer", "nav-phone-only");
-				l.classList.add("nav-desk-only");
-				if (/#bands/.test(l.getAttribute("href"))) { c.classList.add("nav-sub"); offers[0].parentNode.insertBefore(c, offers[0].nextSibling); }
-				else { last.parentNode.insertBefore(c, last.nextSibling); last = c; }
+			[["venues", EN ? "/en/#venues" : "/portfolio.html#venues"], ["websites", EN ? "/en/websites/" : "/websites/"]].forEach(function (it) {
+				var x = document.createElement("a");
+				x.href = it[1]; x.className = "nav-offer nav-phone-only"; x.innerHTML = nameAndDesc(it[0]);
+				last.parentNode.insertBefore(x, last.nextSibling); last = x;
 			});
 			g.addEventListener("click", function () {
 				var on = nav.classList.toggle("offers-open");
