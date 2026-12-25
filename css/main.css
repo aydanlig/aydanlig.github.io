@@ -3510,3 +3510,15 @@ html body .spag-carousel .sc-slide img.is-whole { object-fit: contain !important
 html body .spag-carousel + .ref-note { aspect-ratio: auto; height: auto; min-height: 0; max-width: 640px; margin-bottom: 1.5em; padding: 16px 18px; }
 /* phone menu: no collapse triangle next to "Über mich", its links are always shown */
 html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-toggle { display: none !important; }
+
+/* wedding page: example photo with credit, real couple portraits, real numbers */
+.hz-hero { margin: 0; }
+.hz-hero img { width: 100%; height: auto; }
+.hz-hero figcaption { margin-top: 22px; font-size: .8rem; color: var(--ink-soft); }
+.hz-pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; margin: 0 auto; }
+.hz-pics a { color: var(--ink); text-decoration: none; font-size: .85rem; line-height: 1.35; }
+.hz-pics img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; margin-bottom: 6px; }
+.hz-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; margin: 24px auto 16px; padding: 0; list-style: none; }
+.hz-facts li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: .92rem; line-height: 1.4; }
+.hz-facts strong { display: block; font-size: 1.25rem; }
+@media (max-width: 600px) { .hz-pics { gap: 8px; } .hz-pics a { font-size: .8rem; } .hz-facts { grid-template-columns: 1fr; gap: 8px; } .hz-facts strong { display: inline; font-size: 1.05rem; } }
