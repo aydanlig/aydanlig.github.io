@@ -246,7 +246,7 @@
 		var altText = esc(pick(t, "imgAlt") || alt + pick(t, "title"));   // imgAlt: a photo of the place, not one of my drawings
 		var media = imgs.length
 			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + altText + '" loading="lazy" decoding="async"></a>'
-			: '<span class="news-media news-media--empty" aria-hidden="true"><span>' + esc(kind) + "</span></span>";
+			: '<span class="news-media news-media--empty" aria-hidden="true"><span style="--n:' + Math.max.apply(null, kind.split(" ").map(function (w) { return w.length; })) + '">' + esc(kind).replace(/ /g, "<br>") + "</span></span>";
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + "</a>";
 		var info = pick(t, "info");

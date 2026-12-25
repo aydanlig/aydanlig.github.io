@@ -3212,10 +3212,10 @@ html body .footer-grid .footer-sub { font-size: 12px !important; }
 .news-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
 .news-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
 .news-card:hover .news-media img { transform: scale(1.04); }
-.news-media--empty { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); background: var(--tint, #FFF1EA); }
-.news-media--empty::before { content: ""; position: absolute; inset: 0; background: var(--splash-fox) center / 85% no-repeat; opacity: .3; }
-.news-card--konzert .news-media--empty::before { background-image: var(--splash-mauve); opacity: .45; }
-.news-media--empty span { position: relative; font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 800; letter-spacing: .1em; line-height: 1; color: var(--ink); }
+/* no drawing from that night: the kind of event in letters as wide as the card (--n = letters in the longest word, set by js/nav.js) */
+.news-media--empty { display: grid; place-items: center; container-type: inline-size; background: var(--fox); color: var(--night); }
+.news-card--konzert .news-media--empty { background: var(--night); color: var(--fox); }
+.news-media--empty span { font-family: var(--font-head); font-size: min(calc(118cqw / var(--n, 6)), 25cqw); font-weight: 800; letter-spacing: -.03em; line-height: .88; text-align: center; text-transform: uppercase; }
 .news-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
 .news-date { font-size: .78rem; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
 .news-body h3 { font-size: 1.1rem; line-height: 1.3; margin: 0; }
@@ -3229,7 +3229,7 @@ html body .footer-grid .footer-sub { font-size: 12px !important; }
 @media (prefers-reduced-motion: reduce) { .news-card, .news-media img { transition: none; } .news-card:hover { transform: none; } }
 /* With 7 items the long labels ("Firmen & Events", "Porträt-Auftrag") no longer fit on wide screens either (header is capped at --max). */
 @media (min-width: 721px) { .site-header .main-nav .nav-long { display: none; } }
-@media (max-width: 600px) { .news-media--empty { aspect-ratio: 16 / 7; } }
+@media (max-width: 600px) { .news-media--empty { aspect-ratio: 16 / 7; } .news-card--konzert .news-media--empty span { font-size: 19cqw; } } /* BAND / LIVE: two lines in the flatter phone format */
 
 /* /eventkalender/ (17.12.2026): photos inside a place card (#regentage) and the Saturday slideshow in #mauerpark.
    .place img (rounded, max 320px on phones) must not hit the grid photos or the slides. */
