@@ -3508,3 +3508,5 @@ html body .kk-split .pilot-banner, html body .kk-split .pilot-banner:hover { bac
 .spag-carousel .sc-slide { background: #000; }
 html body .spag-carousel .sc-slide img.is-whole { object-fit: contain !important; object-position: 50% 50% !important; width: 100% !important; height: 100% !important; transform: none !important; }
 html body .spag-carousel + .ref-note { aspect-ratio: auto; height: auto; min-height: 0; max-width: 640px; margin-bottom: 1.5em; padding: 16px 18px; }
+/* phone menu: no collapse triangle next to "Über mich", its links are always shown */
+html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-toggle { display: none !important; }
