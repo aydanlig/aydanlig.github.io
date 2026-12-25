@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Bewerte meine Kunst · SmileyFoxyPortraits</title>
+<!-- Rating page (DE/EN by browser language). Not in the menu, shared by link and QR code. Nothing is sent: visitors save a .txt.
+     To add a drawing: small JPG in /img/bewerten/, then one line in the "art" list below. f = picture path on the site, c = title, s = small JPG. -->
+<meta name="description" content="Gib meinen Live-Porträts und Konzertzeichnungen 1 bis 5 Punkte.">
+<link rel="canonical" href="https://smileyfoxyportraits.com/bewerten/">
+<meta property="og:title" content="Welche Zeichnungen gefallen dir am besten?"><meta property="og:description" content="Gib meinen Live-Porträts und Konzertzeichnungen 1 bis 5 Punkte.">
+<meta property="og:image" content="https://smileyfoxyportraits.com/img/bewerten/kunst-kunst-01.jpg"><meta property="og:url" content="https://smileyfoxyportraits.com/bewerten/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2EAE4,#141312);--card:light-dark(#fff,#232120);--ink:light-dark(#1A1615,#F5EFEA);--soft:light-dark(#655B56,#B5ABA5);--line:light-dark(#d9cec6,#3b3735);--fox:#FF6B35;--on:#1A1615}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:640px;min-height:100dvh;margin:auto;padding:12px 16px 20px;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+button{min-height:48px;padding:0 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;gap:10px}
+header a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+header button{min-height:44px;font-size:15px}
+h1{font-size:36px;line-height:1.05;margin:18px 0 8px;text-wrap:balance}
+p{margin:0 0 14px}.soft{color:var(--soft);font-size:15px}
+.pri{background:var(--fox);color:var(--on);border-color:var(--fox)}
+.stack{display:grid;gap:10px}
+#fan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+#fan img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+#rate{flex:1;display:flex;flex-direction:column}
+#bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 10px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--fox);transition:width .2s}
+#pic{flex:1;min-height:240px;position:relative;margin-bottom:10px}
+#pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;-webkit-touch-callout:none}
+#score{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#score button{min-height:60px;padding:0;font-size:23px;font-weight:700}
+#score [aria-pressed=true]{background:var(--fox);color:var(--on);border-color:var(--fox)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin:4px 2px 10px}
+.row{display:flex;gap:8px}.row button{flex:1}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;min-height:48px;padding:0 12px;margin-bottom:12px}
+textarea{width:100%;height:210px;padding:12px;font:14px/1.45 ui-monospace,Menlo,monospace;margin-top:12px;resize:vertical}
+#msg{min-height:24px;margin:8px 0 0;font-size:15px}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app">
+<header><a href="/">SmileyFoxyPortraits</a><button id="lang"></button></header>
+<main id="start"><h1 data-t="h"></h1><p data-t="intro"></p><div id="fan"></div><p class="soft" data-t="how"></p><div class="stack"><button id="go20" class="pri"></button><button id="goall"></button></div></main>
+<main id="rate" hidden><div id="bar"><i></i></div><div id="pic"></div>
+<div id="score" role="group"></div><div class="ends"><span data-t="low"></span><span data-t="high"></span></div>
+<div class="row"><button id="back" data-t="back"></button><button id="skip" data-t="skip"></button><button id="fin" data-t="fin"></button></div></main>
+<main id="end" hidden><h1 data-t="thanks"></h1><p id="sum"></p>
+<label for="name" data-t="name"></label><input id="name" autocomplete="off" maxlength="60">
+<div class="stack"><button id="save" class="pri" data-t="save"></button><button id="share" data-t="share" hidden></button><button id="copy" data-t="copy"></button></div>
+<p id="msg" role="status"></p><p class="soft"><span data-t="send"></span> <a href="mailto:aydan@smileyfoxyportraits.com">aydan@smileyfoxyportraits.com</a></p>
+<textarea id="txt" readonly aria-label="Result"></textarea>
+<div class="row" style="margin-top:10px"><button id="more" data-t="more"></button><button id="again" data-t="again"></button></div></main>
+<p class="soft" style="margin:22px 0 0;font-size:13px"><a href="/ImpressumUndDatenschutz/Impressum.html">Impressum</a> · <a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutz</a></p>
+</div>
+<script id="art" type="application/json">[
+{"f": "img/fotos/spaghettaria-1a.jpg", "c": "Spaghetteria · Team-Porträts", "s": "/img/bewerten/fotos-spaghettaria-1a.jpg"},
+{"f": "img/kunst/kunst-01.jpg", "c": "Tusche & Aquarell", "s": "/img/bewerten/kunst-kunst-01.jpg"},
+{"f": "img/kunst/kunst-09b.jpg", "c": "Saunasplash-Festival", "s": "/img/bewerten/kunst-kunst-09b.jpg"},
+{"f": "img/kunst/tusche-mauerpark-1.jpg", "c": "Mauerpark, live", "s": "/img/bewerten/kunst-tusche-mauerpark-1.jpg"},
+{"f": "img/fotos/spaghettaria-1b.jpg", "c": "Spaghetteria · Team-Porträts", "s": "/img/bewerten/fotos-spaghettaria-1b.jpg"},
+{"f": "img/portfolio/insta-5-gross.jpg", "c": "Tusche & Aquarell", "s": "/img/bewerten/portfolio-insta-5-gross.jpg"},
+{"f": "img/galerie/galerie-07.jpg", "c": "A5, an meinem Stand", "s": "/img/bewerten/galerie-galerie-07.jpg"},
+{"f": "img/kunst/fine-4.jpg", "c": "Tusche, Pinsel", "s": "/img/bewerten/kunst-fine-4.jpg"},
+{"f": "img/fotos/spaghettaria-2.jpg", "c": "Spaghetteria · Team-Porträts", "s": "/img/bewerten/fotos-spaghettaria-2.jpg"},
+{"f": "img/fotos/spaghettaria-3.jpg", "c": "Spaghetteria · Team-Porträts", "s": "/img/bewerten/fotos-spaghettaria-3.jpg"},
+{"f": "img/galerie/galerie-04.jpg", "c": "A5, an meinem Stand", "s": "/img/bewerten/galerie-galerie-04.jpg"},
+{"f": "img/fotos/tusche-portraet-2.jpg", "c": "Skizzenbuch", "s": "/img/bewerten/fotos-tusche-portraet-2.jpg"},
+{"f": "img/kunst/fine-5.jpg", "c": "Gruppenporträt", "s": "/img/bewerten/kunst-fine-5.jpg"},
+{"f": "img/kunst/kunst-09a.jpg", "c": "Paar unter Wimpelketten", "s": "/img/bewerten/kunst-kunst-09a.jpg"},
+{"f": "img/kunst/fine-7.jpg", "c": "Der Kuss", "s": "/img/bewerten/kunst-fine-7.jpg"},
+{"f": "img/kunst/fine-1.jpg", "c": "Paar, Schnellskizze", "s": "/img/bewerten/kunst-fine-1.jpg"},
+{"f": "img/kunst/tusche-mauerpark-4.jpg", "c": "„Not the Fish Founder guy“", "s": "/img/bewerten/kunst-tusche-mauerpark-4.jpg"},
+{"f": "img/galerie/galerie-09.jpg", "c": "Fineliner & Marker", "s": "/img/bewerten/galerie-galerie-09.jpg"},
+{"f": "img/galerie/galerie-08.jpg", "c": "15 Min., Marker", "s": "/img/bewerten/galerie-galerie-08.jpg"},
+{"f": "img/kunst/tusche-mauerpark-2.jpg", "c": "Mauerpark, live", "s": "/img/bewerten/kunst-tusche-mauerpark-2.jpg"},
+{"f": "img/fotos/crayon-portraet.jpg", "c": "Wachsmalkreide", "s": "/img/bewerten/fotos-crayon-portraet.jpg"},
+{"f": "img/galerie/galerie-06.jpg", "c": "Fineliner & Marker", "s": "/img/bewerten/galerie-galerie-06.jpg"},
+{"f": "img/kunst/fine-3.jpg", "c": "Fineliner", "s": "/img/bewerten/kunst-fine-3.jpg"},
+{"f": "img/fotos/ein-euro-portraet-skizzen.jpg", "c": "Drei Schnellskizzen", "s": "/img/bewerten/fotos-ein-euro-portraet-skizzen.jpg"},
+{"f": "img/kunst/tusche-mauerpark-3.jpg", "c": "Mauerpark, live", "s": "/img/bewerten/kunst-tusche-mauerpark-3.jpg"},
+{"f": "img/galerie/galerie-10.jpg", "c": "A5, Fineliner & Marker", "s": "/img/bewerten/galerie-galerie-10.jpg"},
+{"f": "img/galerie/galerie-01.jpg", "c": "A4, Tusche", "s": "/img/bewerten/galerie-galerie-01.jpg"},
+{"f": "img/galerie/galerie-03.jpg", "c": "Skizzenbuch", "s": "/img/bewerten/galerie-galerie-03.jpg"},
+{"f": "img/kunst/skizze-07.jpg", "c": "„Pavel the vampire“", "s": "/img/bewerten/kunst-skizze-07.jpg"},
+{"f": "img/kunst/skizze-01.jpg", "c": "Fineliner & Marker", "s": "/img/bewerten/kunst-skizze-01.jpg"},
+{"f": "img/kunst/skizze-03.jpg", "c": "Fineliner", "s": "/img/bewerten/kunst-skizze-03.jpg"},
+{"f": "img/kunst/skizze-04.jpg", "c": "Fineliner", "s": "/img/bewerten/kunst-skizze-04.jpg"},
+{"f": "img/kunst/skizze-06.jpg", "c": "Fineliner", "s": "/img/bewerten/kunst-skizze-06.jpg"},
+{"f": "img/kunst/tusche-figur.jpg", "c": "Tusche", "s": "/img/bewerten/kunst-tusche-figur.jpg"},
+{"f": "img/musik/band-53.jpg", "c": "The Haare · Schokoladen", "s": "/img/bewerten/musik-band-53.jpg"},
+{"f": "img/musik/band-41.jpg", "c": "¡YUMNUT!WORLDWIDE!", "s": "/img/bewerten/musik-band-41.jpg"},
+{"f": "img/musik/band-47.jpg", "c": "Bureau de Change", "s": "/img/bewerten/musik-band-47.jpg"},
+{"f": "img/musik/band-3.jpg", "c": "CEVIL", "s": "/img/bewerten/musik-band-3.jpg"},
+{"f": "img/musik/band-61.jpg", "c": "Soul Syndicate · Junction Bar", "s": "/img/bewerten/musik-band-61.jpg"},
+{"f": "img/musik/band-29.jpg", "c": "robber robber", "s": "/img/bewerten/musik-band-29.jpg"},
+{"f": "img/musik/band-36.jpg", "c": "SOUL CLEAR", "s": "/img/bewerten/musik-band-36.jpg"},
+{"f": "img/musik/band-39.jpg", "c": "MOVING AS A GIANT", "s": "/img/bewerten/musik-band-39.jpg"},
+{"f": "img/musik/band-57.jpg", "c": "Pat and the Pissers", "s": "/img/bewerten/musik-band-57.jpg"},
+{"f": "img/musik/band-62.jpg", "c": "Soul Syndicate", "s": "/img/bewerten/musik-band-62.jpg"},
+{"f": "img/musik/band-24.jpg", "c": "Studio 20", "s": "/img/bewerten/musik-band-24.jpg"},
+{"f": "img/musik/band-34.jpg", "c": "SOUL CLEAR", "s": "/img/bewerten/musik-band-34.jpg"},
+{"f": "img/musik/band-42.jpg", "c": "¡YUMNUT!WORLDWIDE!", "s": "/img/bewerten/musik-band-42.jpg"},
+{"f": "img/musik/band-44.jpg", "c": "¡YUMNUT!WORLDWIDE!", "s": "/img/bewerten/musik-band-44.jpg"},
+{"f": "img/musik/band-48.jpg", "c": "Tusche", "s": "/img/bewerten/musik-band-48.jpg"},
+{"f": "img/musik/band-56.jpg", "c": "Mad Kitten", "s": "/img/bewerten/musik-band-56.jpg"},
+{"f": "img/musik/band-33.jpg", "c": "SOUL CLEAR", "s": "/img/bewerten/musik-band-33.jpg"},
+{"f": "img/musik/band-38.jpg", "c": "MOVING AS A GIANT", "s": "/img/bewerten/musik-band-38.jpg"},
+{"f": "img/musik/band-40.jpg", "c": "MOVING AS A GIANT", "s": "/img/bewerten/musik-band-40.jpg"},
+{"f": "img/musik/band-25.jpg", "c": "Studio 20", "s": "/img/bewerten/musik-band-25.jpg"},
+{"f": "img/musik/band-26.jpg", "c": "Studio 20", "s": "/img/bewerten/musik-band-26.jpg"},
+{"f": "img/musik/band-27.jpg", "c": "robber robber", "s": "/img/bewerten/musik-band-27.jpg"},
+{"f": "img/musik/band-14.jpg", "c": "Live im Konzert", "s": "/img/bewerten/musik-band-14.jpg"},
+{"f": "img/musik/band-10.jpg", "c": "Ganze Band", "s": "/img/bewerten/musik-band-10.jpg"},
+{"f": "img/kunst/fine-6.jpg", "c": "Live im Konzert", "s": "/img/bewerten/kunst-fine-6.jpg"},
+{"f": "img/fotos/aquarell-gitarre-2-papier.jpg", "c": "„Bro has two guitars“", "s": "/img/bewerten/fotos-aquarell-gitarre-2-papier.jpg"},
+{"f": "img/bad-minecraft-album-cover-art-aydan-ligon.jpg", "c": "Cover · „Bad Minecraft“ (eigener Song)", "s": "/img/bewerten/bad-minecraft-album-cover-art-aydan-ligon.jpg"},
+{"f": "img/musik/band-9.jpg", "c": "Lettering „Ich bin da“", "s": "/img/bewerten/musik-band-9.jpg"},
+{"f": "img/first-cintiq-drawing-tablet-digital-art.png", "c": "Digital · Tiefsee", "s": "/img/bewerten/first-cintiq-drawing-tablet-digital-art.jpg"},
+{"f": "img/character-turnaround-animation-aydan-ligon.gif", "c": "Character Design · Turnaround", "s": "/img/bewerten/character-turnaround-animation-aydan-ligon.jpg"},
+{"f": "img/voxel-art-aydan-ligon.png", "c": "3D · Voxel-Art", "s": "/img/bewerten/voxel-art-aydan-ligon.jpg"},
+{"f": "img/fotos/aquarell-fineliner-detail-4x5.jpg", "c": "Mann mit Brille, Aquarell und Fineliner", "s": "/img/bewerten/fotos-aquarell-fineliner-detail-4x5.jpg"},
+{"f": "img/fotos/cinnamon-slide-3.jpg", "c": "cinnamon, Doppelporträt in Tusche", "s": "/img/bewerten/fotos-cinnamon-slide-3.jpg"},
+{"f": "img/fotos/goldig-aquarell-1x1.jpg", "c": "Revolte Tanzbein, Musiker in Aquarell", "s": "/img/bewerten/fotos-goldig-aquarell-1x1.jpg"},
+{"f": "img/fotos/goldig-tusche-1x1.jpg", "c": "Zwei an der Bar, Tusche", "s": "/img/bewerten/fotos-goldig-tusche-1x1.jpg"},
+{"f": "img/musik/band-17.jpg", "c": "Concert drawing 17", "s": "/img/bewerten/musik-band-17.jpg"},
+{"f": "img/musik/band-18.jpg", "c": "Concert drawing 18", "s": "/img/bewerten/musik-band-18.jpg"},
+{"f": "img/musik/band-28.jpg", "c": "Concert drawing 28", "s": "/img/bewerten/musik-band-28.jpg"},
+{"f": "img/musik/band-30.jpg", "c": "Concert drawing 30", "s": "/img/bewerten/musik-band-30.jpg"},
+{"f": "img/musik/band-32.jpg", "c": "Concert drawing 32", "s": "/img/bewerten/musik-band-32.jpg"},
+{"f": "img/musik/band-43.jpg", "c": "Concert drawing 43", "s": "/img/bewerten/musik-band-43.jpg"},
+{"f": "img/musik/band-45.jpg", "c": "Concert drawing 45", "s": "/img/bewerten/musik-band-45.jpg"},
+{"f": "img/musik/band-46.jpg", "c": "Concert drawing 46", "s": "/img/bewerten/musik-band-46.jpg"},
+{"f": "img/musik/band-49.jpg", "c": "Concert drawing 49", "s": "/img/bewerten/musik-band-49.jpg"},
+{"f": "img/musik/band-50.jpg", "c": "Concert drawing 50", "s": "/img/bewerten/musik-band-50.jpg"},
+{"f": "img/musik/band-51.jpg", "c": "Concert drawing 51", "s": "/img/bewerten/musik-band-51.jpg"},
+{"f": "img/musik/band-58.jpg", "c": "Concert drawing 58", "s": "/img/bewerten/musik-band-58.jpg"},
+{"f": "img/musik/band-66.jpg", "c": "Concert drawing 66", "s": "/img/bewerten/musik-band-66.jpg"},
+{"f": "img/musik/band-68.jpg", "c": "Concert drawing 68", "s": "/img/bewerten/musik-band-68.jpg"},
+{"f": "img/musik/band-69.jpg", "c": "Concert drawing 69", "s": "/img/bewerten/musik-band-69.jpg"},
+{"f": "img/musik/cinnamon-4.jpg", "c": "cinnamon, drei Gäste in Tusche", "s": "/img/bewerten/musik-cinnamon-4.jpg"},
+{"f": "img/musik/gelb-portraet-1.jpg", "c": "GELB, Mann im Hemd", "s": "/img/bewerten/musik-gelb-portraet-1.jpg"},
+{"f": "img/musik/gelb-portraet-2.jpg", "c": "GELB, Mann mit Bart", "s": "/img/bewerten/musik-gelb-portraet-2.jpg"},
+{"f": "img/musik/gelb-portraet-3.jpg", "c": "GELB, Frau mit langen Haaren", "s": "/img/bewerten/musik-gelb-portraet-3.jpg"},
+{"f": "img/musik/gelb-portraet-4.jpg", "c": "GELB, Person mit Brille", "s": "/img/bewerten/musik-gelb-portraet-4.jpg"},
+{"f": "img/musik/gelb-portraet-5.jpg", "c": "GELB, grünes Aquarell", "s": "/img/bewerten/musik-gelb-portraet-5.jpg"},
+{"f": "img/musik/heissa-1812-tusche-2.jpg", "c": "Holzmarkt, zwei Personen in Tusche", "s": "/img/bewerten/musik-heissa-1812-tusche-2.jpg"},
+{"f": "img/musik/heissa-1912-tusche.jpg", "c": "Holzmarkt, Gruppe in Tusche", "s": "/img/bewerten/musik-heissa-1912-tusche.jpg"},
+{"f": "img/musik/mokka-milch-1.jpg", "c": "Café Mokka Milch, drei Gäste", "s": "/img/bewerten/musik-mokka-milch-1.jpg"},
+{"f": "img/kunst/skizze-08.jpg", "c": "Skizzenbuchseite", "s": "/img/bewerten/kunst-skizze-08.jpg"}
+]</script>
+<script>
+{
+const ART=JSON.parse(document.getElementById('art').textContent),$=i=>document.getElementById(i),KEY='rate-art-v1';
+const T={en:{h:'Which drawings do you like best?',intro:'These are my live portraits and concert drawings. Give each one a score from 1 to 5.',how:'Go with your first feeling. You can stop at any time.',go20:'Rate 20 drawings',goall:'Rate all '+ART.length,low:'1 not for me',high:'5 love it',back:'Back',skip:'Skip',fin:'Finish',thanks:'Thank you!',name:'Your name (optional)',save:'Save as .txt',share:'Send the .txt',copy:'Copy the text',send:'Please send the result to Aydan:',more:'Rate more',again:'Start again',sum:(n,a)=>`You rated ${n} ${n===1?'drawing':'drawings'}. Average: ${a}`,none:'You have not rated a drawing yet.',copied:'Copied.',saved:'Saved. Look in your downloads.',fail:'That did not work here. Select the text below and copy it.',sure:'Tap again to delete your scores',other:'Deutsch',alt:'Drawing',sc:'Score'},
+de:{h:'Welche Zeichnungen gefallen dir am besten?',intro:'Das sind meine Live-Porträts und Konzertzeichnungen. Gib jeder 1 bis 5 Punkte.',how:'Hör auf dein erstes Gefühl. Du kannst jederzeit aufhören.',go20:'20 Zeichnungen bewerten',goall:'Alle '+ART.length+' bewerten',low:'1 nicht meins',high:'5 liebe ich',back:'Zurück',skip:'Weiter',fin:'Fertig',thanks:'Danke!',name:'Dein Name (freiwillig)',save:'Als .txt speichern',share:'.txt senden',copy:'Text kopieren',send:'Bitte schick das Ergebnis an Aydan:',more:'Mehr bewerten',again:'Neu anfangen',sum:(n,a)=>`Du hast ${n} ${n===1?'Zeichnung':'Zeichnungen'} bewertet. Schnitt: ${a.replace('.',',')}`,none:'Du hast noch keine Zeichnung bewertet.',copied:'Kopiert.',saved:'Gespeichert. Schau in deine Downloads.',fail:'Das geht hier nicht. Markiere den Text unten und kopiere ihn.',sure:'Nochmal tippen: Punkte löschen',other:'English',alt:'Zeichnung',sc:'Punkte'}};
+let L=/^de/i.test(navigator.language)?'de':'en',S={},Q=[],at=0,view='start',wait=0,sure=0;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,Q,at,view,L,name:$('name').value}))}catch{}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const img=x=>{const i=new Image;i.src=x.s;i.alt=T[L].alt;i.draggable=false;return i};
+const file=()=>{const n=$('name').value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');return 'art-ratings'+(n?'-'+n:'')+'.txt'};
+const day=()=>{const d=new Date,z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const rated=()=>ART.filter(x=>S[x.f]).sort((a,b)=>S[b.f]-S[a.f]);
+const avg=()=>{const r=rated();return (r.reduce((s,x)=>s+S[x.f],0)/(r.length||1)).toFixed(1)};
+function text(){const r=rated(),o=['# Art ratings: SmileyFoxyPortraits','','Rated by: '+($('name').value.trim()||'anonymous'),'Date: '+day(),`Rated: ${r.length} of ${ART.length} drawings`,'Average: '+avg()+' of 5','Scale: 1 = not for me, 5 = love it','Each line: score | title | image file on the website'];
+ for(let s=5;s;s--){const g=r.filter(x=>S[x.f]===s);if(g.length)o.push('','## Score '+s,...g.map(x=>`- ${s}/5 | ${x.c} | ${x.f}`))}
+ return o.join('\n')+'\n'}
+function show(v){view=v;clearTimeout(wait);wait=0;for(const i of['start','rate','end'])$(i).hidden=i!==v;draw();scrollTo(0,0)}
+function draw(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=t.other;$('go20').textContent=t.go20;$('goall').textContent=t.goall;
+ if(view==='rate'){if(at>=Q.length)return show('end');const x=ART.find(a=>a.f===Q[at]);if($('pic').dataset.f!==x.f){$('pic').dataset.f=x.f;$('pic').replaceChildren(img(x));for(const n of[1,2,3]){const y=ART.find(a=>a.f===Q[at+n]);if(y)new Image().src=y.s}}
+  $('bar').firstChild.style.width=at/Q.length*100+'%';$('back').disabled=!at;[...$('score').children].forEach((b,i)=>{b.setAttribute('aria-pressed',S[x.f]===i+1);b.setAttribute('aria-label',t.sc+' '+(i+1))})}
+ if(view==='end'){const n=rated().length;$('sum').textContent=n?t.sum(n,avg()):t.none;$('txt').value=text();for(const i of['save','share','copy'])$(i).disabled=!n;$('more').hidden=n>=ART.length;$('msg').textContent='';sure=0}
+ keep()}
+const begin=n=>{Q=mix(ART.filter(x=>!S[x.f]).map(x=>x.f)).slice(0,n);at=0;show('rate')};
+for(let s=1;s<6;s++){const b=document.createElement('button');b.textContent=s;b.onclick=()=>{if(wait)return;S[Q[at]]=s;draw();wait=setTimeout(()=>{wait=0;at++;draw()},230)};$('score').append(b)}
+$('go20').onclick=()=>begin(20);$('goall').onclick=()=>begin(1e9);
+$('back').onclick=()=>{if(!wait&&at){at--;draw()}};$('skip').onclick=()=>{if(!wait){at++;draw()}};$('fin').onclick=()=>show('end');
+$('more').onclick=()=>begin(20);
+$('again').onclick=()=>{if(!sure){sure=1;$('again').textContent=T[L].sure;return}S={};Q=[];at=0;show('start')};
+$('lang').onclick=()=>{L=L==='de'?'en':'de';draw()};
+$('name').oninput=()=>{$('txt').value=text();keep()};
+const blob=()=>new File(['\ufeff'+text()],file(),{type:'text/plain'});
+$('save').onclick=()=>{try{const u=URL.createObjectURL(blob()),a=document.createElement('a');a.href=u;a.download=file();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent=T[L].saved}catch{$('msg').textContent=T[L].fail}};
+$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text());ok=true}catch{$('txt').focus();$('txt').select();try{ok=document.execCommand('copy')}catch{}}$('msg').textContent=T[L][ok?'copied':'fail']};
+try{$('share').hidden=!navigator.canShare?.({files:[blob()]})}catch{}
+$('share').onclick=()=>navigator.share({files:[blob()]}).catch(e=>{if(e.name!=='AbortError')$('msg').textContent=T[L].fail});
+addEventListener('keydown',e=>{if(view!=='rate')return;if(e.key>='1'&&e.key<='5')$('score').children[e.key-1].click();else if(e.key==='ArrowRight')$('skip').click();else if(e.key==='ArrowLeft')$('back').click()});
+$('fan').append(...["img/kunst/kunst-01.jpg", "img/kunst/kunst-09b.jpg", "img/musik/band-41.jpg"].map(f=>img(ART.find(x=>x.f===f))));
+let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(o?.S){const ok=new Set(ART.map(x=>x.f));for(const f in o.S)if(ok.has(f))S[f]=o.S[f];Q=(o.Q||[]).filter(f=>ok.has(f));at=Math.min(o.at||0,Q.length);L=T[o.L]?o.L:L;$('name').value=o.name||'';view=o.view==='rate'&&at>=Q.length?'end':o.view||'start'}
+show(view);
+}
+</script></body></html>
