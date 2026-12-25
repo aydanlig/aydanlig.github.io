@@ -23,3 +23,12 @@ def grid(g):
 t = re.sub(r'<div class="pf-grid.*?\n\t*</div>', grid, t, flags=re.S)
 open('portfolio.html', 'w', encoding='utf-8', newline='').write(t)
 print(n, 'tiles written; without a name:', missing)
+
+# list for the hidden editing page /labor/namen/ (same order as the portfolio)
+L = []
+for sec, x in re.findall(r'<section class="pf-series[^>]*id="([^"]+)"(.*?)</section>', t, re.S):
+    for g in re.findall(r'<div class="pf-grid.*?\n\t*</div>', x, re.S):
+        for f, s in re.findall(r'<a[^>]*href="(/img/[^"]+)"[^>]*><span class="pf-pic"><img src="([^"]+)"', g):
+            f = f.split('?')[0].lstrip('/'); L.append({'f': f, 's': s, 'cat': sec, **D[f]})
+open('labor/namen/liste.json', 'w', encoding='utf-8').write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in L) + '\n]\n')
+print(len(L), 'in the list for /labor/namen/')
