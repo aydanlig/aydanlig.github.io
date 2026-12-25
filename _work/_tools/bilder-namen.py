@@ -1,5 +1,6 @@
 """Writes the picture names from data/bilder.json into the tiles (.pf-grid) of portfolio.html.
    data/bilder.json: "img/…": {name, context, media: [...], minutes: number or null}
+   On the page only the name shows (plus the minute counter); context and medium show in the big view (data-caption).
    Run from the repo root after a change:  python3 _work/_tools/bilder-namen.py"""
 import html, json, re
 esc = lambda s: html.escape(s, quote=True)
@@ -16,7 +17,7 @@ def tile(m):
     badge = f'<em class="pf-min" title="Zeichenzeit: {mins} Minuten">{mins} Min.</em>' if mins else ''
     n += 1
     return (f'<a{m.group(1)}href="{m.group(2)}" data-caption="{esc(full)}"><span class="pf-pic">{m.group(3)}{badge}</span>'
-            f'<span class="pf-cap"><strong>{esc(d["name"])}</strong>' + (f'<small>{esc(sub)}</small>' if sub else '') + '</span></a>')
+            f'<span class="pf-cap">{esc(d["name"])}</span></a>')
 def grid(g):
     return re.sub(r'<a((?: class="[^"]*")? )href="(/img/[^"]+)"[^>]*>(?:<span class="pf-pic">)?(<img [^>]*>).*?</a>', tile, g.group(0))
 t = re.sub(r'<div class="pf-grid.*?\n\t*</div>', grid, t, flags=re.S)
