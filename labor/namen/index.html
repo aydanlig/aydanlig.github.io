@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Picture names · SmileyFoxyPortraits</title>
+<!-- HIDDEN PAGE for Aydan: change name, context, minutes, medium and category of the portfolio pictures.
+     Not linked anywhere. Nothing is sent or changed on the site: changes stay in this browser and come out as a .txt for Claude.
+     The list is liste.json, written by _work/_tools/bilder-namen.py. -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2EAE4,#141312);--card:light-dark(#fff,#232120);--ink:light-dark(#1A1615,#F5EFEA);--soft:light-dark(#655B56,#B5ABA5);--line:light-dark(#d9cec6,#3b3735);--fox:#FF6B35;--on:#1A1615}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:640px;min-height:100dvh;margin:auto;padding:12px 16px 20px;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+button{min-height:48px;padding:0 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;gap:10px}
+header a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+header button{min-height:44px;font-size:15px}
+h1{font-size:36px;line-height:1.05;margin:18px 0 8px;text-wrap:balance}
+p{margin:0 0 14px}.soft{color:var(--soft);font-size:15px}
+.pri{background:var(--fox);color:var(--on);border-color:var(--fox)}
+.stack{display:grid;gap:10px}
+#fan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+#fan img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+#rate{flex:1;display:flex;flex-direction:column}
+#bar{height:6px;border-radius:3px;background:var(--line);margin:8px 0 10px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--fox);transition:width .2s}
+#pic{flex:1;min-height:240px;position:relative;margin-bottom:10px}
+#pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;-webkit-touch-callout:none}
+#score{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#score button{min-height:60px;padding:0;font-size:23px;font-weight:700}
+#score [aria-pressed=true]{background:var(--fox);color:var(--on);border-color:var(--fox)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin:4px 2px 10px}
+.row{display:flex;gap:8px}.row button{flex:1}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;min-height:48px;padding:0 12px;margin-bottom:12px}
+textarea{width:100%;height:210px;padding:12px;font:14px/1.45 ui-monospace,Menlo,monospace;margin-top:12px;resize:vertical}
+#msg{min-height:24px;margin:8px 0 0;font-size:15px}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#edit{flex:1}
+select{width:100%;min-height:48px;padding:0 12px;font:inherit;font-weight:600;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.top{display:flex;gap:10px;align-items:center;margin:8px 0 10px}.top select{flex:1}.top span{font-size:15px;color:var(--soft);white-space:nowrap}
+#shot{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+#shot img{display:block;max-width:100%;max-height:38dvh;width:auto;height:auto;min-height:150px;border-radius:10px}
+#badge{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:99px;background:#141211d0;color:#fff;font-size:14px;font-weight:600}
+#cap{text-align:center;margin:7px 0 12px;font-size:14px;color:var(--soft)}#cap b{display:block;font-size:16px;color:var(--ink)}
+.f{margin-bottom:14px}.in{display:flex;gap:6px}.in input{margin:0;flex:1}.in button{width:48px;padding:0;font-size:22px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:44px;font-size:15px;padding:0 13px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{display:grid;grid-template-columns:56px 1fr 56px;gap:6px;margin-bottom:6px}.step button{font-size:24px;padding:0}.step input{text-align:center;font-weight:700;margin:0}
+.nav{position:sticky;bottom:0;display:flex;gap:8px;background:var(--bg);padding:8px 0 10px}.nav button{flex:1}
+.lbl{font-weight:600;margin-bottom:6px}
+</style></head><body><div id="app">
+<header><a href="/">SmileyFoxyPortraits</a><span class="soft">Picture names</span></header>
+<main id="edit">
+<div class="top"><select id="filter" aria-label="Which pictures"></select><span id="count"></span></div>
+<div id="card"><div id="shot"></div><div id="cap"></div>
+<div class="f"><label for="nm">Name</label><div class="in"><input id="nm" autocomplete="off"><button type="button" id="nmx" aria-label="Clear the name">×</button></div></div>
+<div class="f"><label for="cx">Context: where, for whom</label><div class="in"><input id="cx" autocomplete="off"><button type="button" id="cxx" aria-label="Clear the context">×</button></div></div>
+<div class="f"><label for="mi">Minutes drawn</label><div class="step"><button type="button" id="less" aria-label="One minute less">−</button><input id="mi" inputmode="numeric" autocomplete="off" placeholder="not set"><button type="button" id="plus" aria-label="One minute more">+</button></div><div class="chips" id="mins"></div></div>
+<div class="f"><div class="lbl">Medium</div><div class="chips" id="media"></div><div class="in" style="margin-top:6px"><input id="own" autocomplete="off" aria-label="Another medium" placeholder="Another medium"><button type="button" id="add" aria-label="Add this medium">+</button></div></div>
+<div class="f"><div class="lbl">Category</div><div class="chips" id="cats"></div></div></div>
+<p id="none" hidden>Nothing left in this group. Pick another one above.</p>
+<div class="nav"><button type="button" id="back">Back</button><button type="button" id="next" class="pri">Next</button><button type="button" id="fin">Finish</button></div>
+</main>
+<main id="end" hidden><h1>Your changes</h1><p id="sum"></p>
+<div class="stack"><button type="button" id="save" class="pri">Save as .txt</button><button type="button" id="share" hidden>Send the .txt</button><button type="button" id="copy">Copy the text</button></div>
+<p id="msg" role="status"></p><p class="soft">Paste the text or attach the file in the chat with Claude. The website changes after that.</p>
+<textarea id="txt" readonly aria-label="Result"></textarea>
+<div class="row" style="margin-top:10px"><button type="button" id="more">Keep editing</button><button type="button" id="again">Undo all changes</button></div></main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='bild-namen-v1',el=(t,p)=>Object.assign(document.createElement(t),p);
+const CATS=[['highlights','Firmen & Events'],['familie','Hochzeiten & Familie'],['schnellzeichnung','Schnellzeichnung'],['konzerte','Konzerte'],['illustration','Agenturen & Verlage'],['','Not in the portfolio']];
+const MEDIA=['Tusche','Aquarell','Fineliner','Marker','Wachsmalkreide','Bleistift','Lettering','Digital'];
+let ALL=[],by={},C={},Q=[],at=0,filter='all',view='edit',sure=0;
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({C,filter,f:Q[at],view}))}catch{}};
+const get=f=>({name:by[f].name,context:by[f].context,media:by[f].media,minutes:by[f].minutes,cat:by[f].cat,...C[f]});
+const set=(f,o)=>{const n={...get(f),...o},w=by[f],same=['name','context','minutes','cat'].every(k=>n[k]===w[k])&&[...n.media].sort().join()===[...w.media].sort().join();if(same)delete C[f];else C[f]=n;keep();show()};
+const both=L=>L.length>1?L.slice(0,-1).join(', ')+' & '+L[L.length-1]:L[0]||'';
+const pick=()=>{Q=ALL.map(x=>x.f).filter(f=>filter==='all'||(filter==='time'?!get(f).minutes:filter==='changed'?C[f]:get(f).cat===filter))};
+/* show() never writes into the text fields, so typing and deleting is never disturbed; load() fills them for a new picture */
+function show(){const f=Q[at];if(!f)return;const n=get(f);
+ $('badge').hidden=!n.minutes;$('badge').textContent=n.minutes+' Min.';$('cap').replaceChildren(el('b',{textContent:n.name||'No name'}),[n.context,both(n.media)].filter(Boolean).join(' · '));
+ for(const b of $('mins').children)b.setAttribute('aria-pressed',(+b.dataset.m||null)===n.minutes);
+ for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.c===n.cat);
+ $('media').replaceChildren(...[...new Set([...MEDIA,...n.media])].map(v=>{const b=el('button',{type:'button',textContent:v,onclick(){set(f,{media:n.media.includes(v)?n.media.filter(x=>x!==v):[...n.media,v]})}});b.setAttribute('aria-pressed',n.media.includes(v));return b}))}
+function load(){const f=Q[at];$('card').hidden=!f;$('none').hidden=!!f;$('back').disabled=$('next').disabled=!f;$('count').textContent=f?at+1+' of '+Q.length:'';if(!f)return;const n=get(f);
+ $('shot').replaceChildren(el('img',{src:by[f].s,alt:n.name}),el('span',{id:'badge'}));$('nm').value=n.name;$('cx').value=n.context;$('mi').value=n.minutes||'';$('own').value='';
+ for(const d of[1,2]){const y=Q[at+d];if(y)new Image().src=by[y].s}show();keep()}
+const go=d=>{document.activeElement&&document.activeElement.blur();if(d>0&&at===Q.length-1)return page('end');at=(at+d+Q.length)%Q.length;load();scrollTo(0,0)};
+const cur=()=>Q[at];
+$('nm').addEventListener('input',()=>set(cur(),{name:$('nm').value.trim()}));$('cx').addEventListener('input',()=>set(cur(),{context:$('cx').value.trim()}));
+$('nmx').onclick=()=>{$('nm').value='';set(cur(),{name:''});$('nm').focus()};$('cxx').onclick=()=>{$('cx').value='';set(cur(),{context:''});$('cx').focus()};
+const min=(m,field)=>{m=m>0?Math.min(Math.round(m),999):null;if(!field)$('mi').value=m||'';set(cur(),{minutes:m})};
+$('mi').addEventListener('input',()=>min(parseInt($('mi').value.replace(/\D/g,''),10)||0,true));$('less').onclick=()=>min((get(cur()).minutes||0)-1);$('plus').onclick=()=>min((get(cur()).minutes||0)+1);
+for(const m of[0,5,10,15,20,25,30,45,60]){const b=el('button',{type:'button',textContent:m||'None',onclick:()=>min(m)});b.dataset.m=m||'';$('mins').append(b)}
+for(const[c,t]of CATS){const b=el('button',{type:'button',textContent:t,onclick:()=>set(cur(),{cat:c})});b.dataset.c=c;$('cats').append(b)}
+const own=()=>{const v=$('own').value.trim(),n=get(cur());$('own').value='';if(v&&!n.media.includes(v))set(cur(),{media:[...n.media,v]})};$('add').onclick=own;
+for(const i of['nm','cx','mi','own'])$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){if(i==='own')own();e.target.blur()}});
+$('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('fin').onclick=()=>page('end');
+for(const[v,t]of[['all','All pictures'],['time','Minutes still missing'],['changed','My changes'],...CATS])$('filter').append(el('option',{value:v||'none',textContent:t}));
+$('filter').onchange=()=>{filter=$('filter').value==='none'?'':$('filter').value;at=0;pick();load()};
+const line=f=>{const n=get(f),z=s=>String(s).replace(/\|/g,'/');return`- ${z(n.name)||'(no name)'} | ${z(n.context)||'-'} | ${z(n.media.join(', '))||'-'} | ${n.minutes?n.minutes+' min':'-'} | ${(CATS.find(c=>c[0]===n.cat)||[])[1]} | ${f}`};
+const changed=()=>ALL.map(x=>x.f).filter(f=>C[f]);
+const day=()=>{const d=new Date,z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const text=()=>['# Picture names: SmileyFoxyPortraits','','Date: '+day(),`Changed: ${changed().length} of ${ALL.length} pictures`,'Each line: name | context | medium | minutes drawn | category | image file on the website','','## Changes',...changed().map(line)].join('\n')+'\n';
+function page(v){view=v;$('edit').hidden=v!=='edit';$('end').hidden=v!=='end';if(v==='end'){const n=changed().length;$('sum').textContent=n?`You changed ${n} ${n===1?'picture':'pictures'}.`:'You have not changed anything yet.';$('txt').value=text();for(const i of['save','share','copy'])$(i).disabled=!n;$('again').disabled=!n;$('again').textContent='Undo all changes';$('msg').textContent='';sure=0}keep();scrollTo(0,0)}
+$('more').onclick=()=>{page('edit');load()};
+$('again').onclick=()=>{if(!sure){sure=1;$('again').textContent='Tap again to undo all';return}C={};pick();at=0;page('edit');load()};
+const file=()=>new File(['\ufeff'+text()],'picture-names.txt',{type:'text/plain'}),fail='That did not work here. Select the text below and copy it.';
+$('save').onclick=()=>{try{const u=URL.createObjectURL(file()),a=el('a',{href:u,download:'picture-names.txt'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('msg').textContent='Saved. Look in your downloads.'}catch{$('msg').textContent=fail}};
+$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text());ok=true}catch{$('txt').focus();$('txt').select();try{ok=document.execCommand('copy')}catch{}}$('msg').textContent=ok?'Copied.':fail};
+try{$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[file()]}))}catch{}
+$('share').onclick=()=>navigator.share({files:[file()]}).catch(e=>{if(e.name!=='AbortError')$('msg').textContent=fail});
+fetch('liste.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{ALL=L;for(const x of L)by[x.f]=x;let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(o){for(const f in o.C||{})if(by[f])C[f]=o.C[f];filter=o.filter??'all';$('filter').value=filter||'none'}pick();at=Math.max(0,Q.indexOf(o&&o.f));load();if(o&&o.view==='end')page('end')}).catch(()=>{$('card').hidden=true;$('none').hidden=false;$('none').textContent='The pictures could not load. Please open the page again.'});
+}
+</script></body></html>
