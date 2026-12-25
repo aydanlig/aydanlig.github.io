@@ -1574,14 +1574,14 @@ h1, h2, h3 { overflow-wrap: break-word; }
 	font-family: var(--font-body); font-size: .8rem; font-weight: 700; letter-spacing: .01em; line-height: 1; color: var(--night);
 	background: var(--surface, #fff); border: 2px solid var(--night); border-radius: 14px; padding: 7px 11px; box-shadow: 3px 3px 0 var(--fox);
 	animation: bubble-pop 2.6s ease-in-out 3; transition: opacity .3s ease; }
-.smiley-bubble::after { content: ""; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); border: 7px solid transparent; border-right-color: var(--night); }
+.smiley-bubble::after { content: ""; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); border: 7px solid transparent; border-right-color: currentColor; /* same colour as the bubble's outline, in light and dark mode */ }
 .smiley-wrap.is-spinning .smiley-bubble, .smiley-wrap.was-spun .smiley-bubble { opacity: 0; }
 @keyframes bubble-pop { 0%, 100% { transform: translateY(-50%) translateX(0) rotate(-3deg); } 50% { transform: translateY(-50%) translateX(5px) rotate(2deg); } }
 @media (max-width: 520px) { .smiley-bubble { font-size: .72rem; padding: 6px 9px; } }
 @media (max-width: 520px) {
 	/* phones: the bubble sits under the smiley, right-aligned, so it never sticks out of the screen */
 	.smiley-bubble { left: auto; right: -4px; top: calc(100% + 10px); transform: none; animation-name: bubble-pop-phone; }
-	.smiley-bubble::after { right: 12px; top: auto; bottom: 100%; transform: none; border-right-color: transparent; border-bottom-color: var(--night); }
+	.smiley-bubble::after { right: 12px; top: auto; bottom: 100%; transform: none; border-right-color: transparent; border-bottom-color: currentColor; }
 	/* room under the heading so the bubble doesn't cover the text below */
 	:is(h1, h2, h3, p):has(> .smiley-wrap) { margin-bottom: 1.6em; }
 }
@@ -2298,7 +2298,6 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 :root.theme-dark .footer-name { color: var(--ink); }
 /* pills, bubbles, boxes */
 :root.theme-dark .smiley-bubble { color: var(--ink); border-color: var(--ink); }
-:root.theme-dark .smiley-bubble::after { border-right-color: var(--ink); }
 :root.theme-dark .termin--konzert .termin-kind { background: var(--fox); border-color: var(--fox); color: var(--night); }
 :root.theme-dark .termin--markt .termin-kind { background: #1F3320; border-color: #2F5A22; color: #A8D69A; }
 :root.theme-dark .compare thead .highlight { color: var(--night); }
