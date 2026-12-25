@@ -3432,8 +3432,8 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 /* outline buttons in dark mode: a clearly lighter plum fill instead of see-through */
 :root.theme-dark main .btn--ghost:not(:hover), :root.theme-dark .site-footer .btn--ghost:not(:hover) { background: #4A3C54; border-color: #F2EAE4; color: #F2EAE4; }
 /* outline buttons on dark boxes, in both modes: solid cream */
-:root .book-box .btn--ghost:not(:hover), :root main .section--dark .btn--ghost:not(:hover) { background: #F2EAE4; border-color: #F2EAE4; color: #0F0C11; }
-:root .book-box .btn--ghost:hover, :root main .section--dark .btn--ghost:hover { background: var(--fox); border-color: var(--fox); color: #0F0C11; }
+:root .book-box .btn--ghost:not(:hover), :root main .section--dark .btn--ghost:not(:hover) { background: #F2EAE4; border-color: #F2EAE4; color: #0F0C11 !important; }
+:root .book-box .btn--ghost:hover, :root main .section--dark .btn--ghost:hover { background: var(--fox); border-color: var(--fox); color: #0F0C11 !important; }
 :root .book-box .btn--fox { box-shadow: 3px 4px 0 rgba(242, 234, 228, .35); }
 /* the dark booking box stands out from the dark page */
 :root.theme-dark .book-box { background: #2A2330; border: 1px solid #4A3C54; }
@@ -3455,3 +3455,5 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 /* dark mode: a clearer line, so the black ears stand out from the dark page */
 :root.theme-dark .section--dark > .ear-line .el-line, :root.theme-dark .site-footer > .ear-line .el-line { stroke: #6A5872; }
 @media print { .ear-line { display: none; } }
+/* grey picture placeholders keep a light fill in dark mode, so their text stays dark */
+:root.theme-dark .ph { color: #4A3C44; }
