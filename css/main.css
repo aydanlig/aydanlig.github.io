@@ -3525,3 +3525,8 @@ html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-t
 .ship-more { max-width: 34rem; margin-top: 6px; font-size: .92rem; }
 .ship-more summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--accent); }
 .ship-more p { margin: 0; line-height: 1.7; color: var(--ink-soft); }
+
+/* group photo: show everyone, do not crop to a square */
+.live-intro > img.ph-whole { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; align-self: center; }
+.live-strip > img { height: 100%; min-height: 0; }
+@media (max-width: 900px) { .live-strip > img, .live-strip > .crop-box { aspect-ratio: 4 / 5 !important; height: auto !important; } }
