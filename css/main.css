@@ -3432,7 +3432,7 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 /* outline buttons in dark mode: a clearly lighter plum fill instead of see-through */
 :root.theme-dark main .btn--ghost:not(:hover), :root.theme-dark .site-footer .btn--ghost:not(:hover) { background: #4A3C54; border-color: #F2EAE4; color: #F2EAE4; }
 /* outline buttons on dark boxes, in both modes: solid cream */
-:root .book-box .btn--ghost:not(:hover), :root main .section--dark .btn--ghost:not(:hover) { background: #F2EAE4; border-color: #F2EAE4; color: #0F0C11 !important; }
+:root .book-box .btn--ghost:not(:hover), :root main .section--dark .btn--ghost:not(:hover) { background: #F2EAE4 !important; border-color: #F2EAE4 !important; color: #0F0C11 !important; }
 :root .book-box .btn--ghost:hover, :root main .section--dark .btn--ghost:hover { background: var(--fox); border-color: var(--fox); color: #0F0C11 !important; }
 :root .book-box .btn--fox { box-shadow: 3px 4px 0 rgba(242, 234, 228, .35); }
 /* the dark booking box stands out from the dark page */
