@@ -3437,3 +3437,21 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 :root .book-box .btn--fox { box-shadow: 3px 4px 0 rgba(242, 234, 228, .35); }
 /* the dark booking box stands out from the dark page */
 :root.theme-dark .book-box { background: #2A2330; border: 1px solid #4A3C54; }
+
+/* ===== Fox ears, one line (12/2026): js/ears.js draws divider + ears as one path, so they move together ===== */
+.has-ear-line::before, .has-ear-line::after { content: none !important; display: none !important; }
+.section--alt.has-ear-line { border-top-color: transparent !important; }
+.section--dark.has-ear-line, .site-footer.has-ear-line { border-top: 0 !important; }
+/* the band above has its own bottom line: hide it where an ear line follows, so there is only one */
+.section--alt:has(+ .has-ear-line), main:has(+ .site-footer.has-ear-line) > .section--alt:last-child, main:has(+ .site-footer.has-ear-line) > .section--alt:last-of-type { border-bottom-color: transparent; }
+.ear-line { position: absolute; left: 0; display: block; max-width: none; pointer-events: none; overflow: visible; }
+.ear-line .el-fill { fill: var(--card); }
+.ear-line .el-inner { fill: none; }
+.ear-line .el-line { fill: none; stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
+.section--dark > .ear-line .el-fill, .site-footer > .ear-line .el-fill { fill: var(--night); }
+.section--dark > .ear-line .el-inner, .site-footer > .ear-line .el-inner { fill: var(--paper); }
+.section--alt + .section--dark > .ear-line .el-inner, main:has(> .section--alt:last-of-type) + .site-footer > .ear-line .el-inner { fill: var(--card); }
+:root:not(.theme-dark) .section--dark > .ear-line .el-line, :root:not(.theme-dark) .site-footer > .ear-line .el-line { stroke: none; }
+/* dark mode: a clearer line, so the black ears stand out from the dark page */
+:root.theme-dark .section--dark > .ear-line .el-line, :root.theme-dark .site-footer > .ear-line .el-line { stroke: #6A5872; }
+@media print { .ear-line { display: none; } }
