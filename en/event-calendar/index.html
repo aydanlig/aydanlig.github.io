@@ -86,7 +86,17 @@
 			<div class="wrap">
 				<span class="eyebrow">Live in Berlin</span>
 				<h1>Event calendar</h1>
-				<h2 style="margin-top:.4em">Every Saturday &amp; regular spots</h2>
+				<p class="lead fd-lead">Pick a weekday, a place or the calendar and see when and where I'm drawing.</p>
+				<!-- FINDER: weekday / place / calendar. Buttons and results come from js/termine.js (js/nav.js initFinder); without JavaScript all three parts are simply shown. -->
+				<div class="finder" data-finder>
+					<div class="fd-tabs" role="tablist" aria-label="Find dates by" hidden>
+						<button type="button" role="tab" id="fd-t-tag" aria-controls="fd-tag">Weekday</button>
+						<button type="button" role="tab" id="fd-t-ort" aria-controls="fd-ort">Place</button>
+						<button type="button" role="tab" id="fd-t-kal" aria-controls="kalender">Calendar</button>
+					</div>
+					<div class="fd-panel" id="fd-tag" role="tabpanel" aria-labelledby="fd-t-tag">
+						<div class="fd-pick" data-pick="day" data-q="Which day suits you?"></div>
+				<h2 class="fd-h">Every Saturday &amp; regular spots</h2>
 
 				<div class="st-wrap">
 				<span class="st-help" tabindex="0" role="button" aria-label="Important before you come by">?<span class="st-tip" role="tooltip"><strong>Before you come by, check my <a href="https://www.instagram.com/stories/smileyfoxyportraits/" target="_blank" rel="noopener">Instagram story</a>.</strong> If I have an event that day, I won’t be at these spots. I always post beforehand whether I’m there today or not.</span></span>
@@ -124,21 +134,29 @@
 				</div>
 				</div>
 				<details class="st-prices"><summary>Prices at my stand</summary><p>Live portraits: A6/A7 €5, A5 from €15, A4 from €28. Saturdays only at Mauerpark: the A6/A7 quick sketch for €1 – art for everyone. At gigs I often set lower prices so everyone can afford a portrait. In good weather; pay in cash, by card or with PayPal.</p></details>
+					</div>
+					<div class="fd-panel" id="fd-ort" role="tabpanel" aria-labelledby="fd-t-ort">
+						<div class="fd-pick" data-pick="place" data-q="Where would you like to meet me?"></div>
+				
+					</div>
+					<div class="fd-panel" id="kalender" role="tabpanel" aria-labelledby="fd-t-kal">
+						<div data-mini-cal></div>
+				<p class="hint booked-note"><strong>Your date is already booked or marked “pending”?</strong> Please get in touch anyway! Plans often change, and sometimes I can fit two events into one day. <a href="/en/events.html#live-events">Ask me →</a></p>
+					</div>
+				</div>
+				
 			</div>
 		</section>
 		<section class="section" id="termine" style="padding-block:16px 16px">
 			<div class="wrap">
-				<h2 id="kalender" style="margin-top:.6em">Calendar</h2>
-				<div data-mini-cal></div>
-				<p class="hint booked-note"><strong>Your date is already booked or marked “pending”?</strong> Please get in touch anyway! Plans often change, and sometimes I can fit two events into one day. <a href="/en/events.html#live-events">Ask me →</a></p>
-				<h2 style="margin-top:1.5em">Upcoming dates</h2>
+
+				<h2 style="margin-top:.4em">Upcoming dates</h2>
 				<p>Markets, events and bands I draw live – past dates move down into the news.</p>
 				<div data-termine data-news>
 					<p class="hint">Current dates are in my <a href="https://www.instagram.com/smileyfoxyportraits">Instagram story</a>.</p>
 				</div>
 			</div>
 		</section>
-		
 
 		<!-- ================= UPCOMING DATES – edit the list in js/termine.js ================= -->
 
@@ -153,14 +171,13 @@
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-3.jpg" data-full="/img/fotos/samstag-stand-3-gross.jpg" alt="A guest sitting for a portrait while Aydan draws at the stand" width="1200" height="900" decoding="async"><figcaption>You sit, I draw</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-4.jpg" data-full="/img/fotos/samstag-stand-4-gross.jpg" alt="Aydan drawing in a cap and red scarf next to the photo booth" width="1200" height="900" decoding="async"><figcaption>Drawing next to the photo booth</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-5.jpg" data-full="/img/fotos/samstag-stand-5-gross.jpg" alt="Close-up: a hand drawing a small sketch" width="1200" height="900" decoding="async"><figcaption>A small sketch in the making</figcaption></figure>
-					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-6.jpg" data-full="/img/fotos/samstag-stand-6-gross.jpg" alt="Aydan drawing in a folding chair at the stand, the photo booth behind" width="1200" height="900" decoding="async"><figcaption>In the middle of the Saturday bustle</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-7.jpg" data-full="/img/fotos/samstag-stand-7-gross.jpg" alt="Framed portraits on the ground in front of the stand" width="1200" height="900" decoding="async"><figcaption>Framed examples to look at</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-8.jpg" data-full="/img/fotos/samstag-stand-8-gross.jpg" alt="Drawing table with a red cloth, cash box, sketches and a Santa hat" width="1200" height="900" decoding="async"><figcaption>My drawing table</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-9.jpg" data-full="/img/fotos/samstag-stand-9-gross.jpg" alt="The drawing table from above with sketches, cash box and materials" width="1200" height="900" decoding="async"><figcaption>From above: everything I bring</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-10.jpg" data-full="/img/fotos/samstag-stand-10-gross.jpg" alt="SmileyFoxyPortraits business cards next to a watercolour swatch card" width="1200" height="900" decoding="async"><figcaption>Business cards and watercolours</figcaption></figure>
 					<button class="sc-btn sc-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 					<button class="sc-btn sc-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-					<span class="sc-count" aria-live="polite">1 / 10</span>
+					<span class="sc-count" aria-live="polite">1 / 9</span>
 				</div>
 				<div>
 					<h2>Mauerpark</h2>
@@ -186,7 +203,6 @@
 					<li><a class="offer-card" href="/en/commission.html"><img src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="Framed portraits on a wall" loading="lazy" decoding="async"><span class="oc-body"><strong>Portrait commission</strong><span>From a photo or live at your place, framed for your wall.</span></span></a></li>
 				</ul>
 			</section>
-
 
 			<article class="place place--compact" id="kollwitzplatz">
 				<div>
@@ -228,9 +244,9 @@
 						I drew guests and staff inside and sold my portraits.</p>
 					<div class="band-grid place-pics" data-lightbox>
 						<a href="/img/musik/mokka-milch-2.jpg"><img src="/img/musik/mokka-milch-2-klein.jpg" alt="My ink drawing in Café Mokka Milch, the café and its Christmas tree behind" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-4.jpg"><img src="/img/musik/mokka-milch-4-klein.jpg" alt="Café Mokka Milch in the evening" width="600" height="600" loading="lazy" decoding="async"></a>
 						<a href="/img/musik/mokka-milch-1.jpg"><img src="/img/musik/mokka-milch-1-klein.jpg" alt="Ink drawing: three guests at a table in Café Mokka Milch" width="600" height="600" loading="lazy" decoding="async"></a>
 						<a href="/img/musik/mokka-milch-3.jpg"><img src="/img/musik/mokka-milch-3-klein.jpg" alt="Two Mokka Milch staff members with their small ink sketch" width="600" height="600" loading="lazy" decoding="async"></a>
-						<a href="/img/musik/mokka-milch-4.jpg"><img src="/img/musik/mokka-milch-4-klein.jpg" alt="Café Mokka Milch in the evening" width="600" height="600" loading="lazy" decoding="async"></a>
 					</div>
 					<p>Do you have a café, restaurant or room too where I could offer portraits on rainy days?
 						<a href="mailto:aydan@smileyfoxyportraits.com?subject=A%20place%20for%20rainy%20days">I'd love to hear from you.</a></p>
@@ -350,7 +366,7 @@
 		</div>
 	</footer>
 
-	<script src="/js/gallery.js?v=20261215b" defer></script>
+	<script src="/js/gallery.js?v=20261225a" defer></script>
 </body>
 
 </html>

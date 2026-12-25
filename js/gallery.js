@@ -6,7 +6,7 @@
    - ← / → keys, the arrow buttons or swiping on phones go to the previous/next image
    - Esc, the ✕ button or a click on the dark background closes it
    - Zoom: click the picture / 🔍 button / mouse wheel / + − keys on a computer,
-     pinch or double-tap on phones; drag to look around while zoomed
+     pinch or double-tap on phones; drag to look around while zoomed; one tap closes on phones
    - Without JavaScript the links simply open the large image
    ========================================================= */
 (function () {
@@ -280,7 +280,7 @@
 		});
 
 		// ----- phones: pinch = zoom, double-tap = zoom in/out, one finger moves the zoomed picture -----
-		var pinch = null, pan = null, tap = { t: 0, x: 0, y: 0 }, moved = false;
+		var pinch = null, pan = null, tap = { t: 0, x: 0, y: 0 }, moved = false, single = 0;
 		function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
 		function mid(t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; }
 		function cancelSwipe() {
@@ -330,8 +330,17 @@
 			// double-tap: two short taps close together
 			var t = e.changedTouches[0], now = Date.now();
 			if (now - tap.t < 320 && Math.abs(t.clientX - tap.x) < 40 && Math.abs(t.clientY - tap.y) < 40) {
-				tap.t = 0; cancelSwipe(); toggleZoom(t.clientX, t.clientY);
-			} else tap = { t: now, x: t.clientX, y: t.clientY };
+				clearTimeout(single); tap.t = 0; cancelSwipe(); toggleZoom(t.clientX, t.clientY);
+			} else {
+				tap = { t: now, x: t.clientX, y: t.clientY };
+				// one tap on the picture or its text closes it (zoomed in: goes back to the whole picture).
+				// Short wait, because a second tap means zoom. Taps beside the picture are handled by the click above.
+				clearTimeout(single);
+				if (e.target !== box) single = setTimeout(function () {
+					if (box.hidden) return;
+					if (Z.s > 1) { Z.s = 1; applyZoom(true); } else close();
+				}, 330);
+			}
 		});
 		// iPhone: stop Safari from zooming the whole page behind the picture
 		box.addEventListener('gesturestart', function (e) { e.preventDefault(); });

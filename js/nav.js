@@ -209,7 +209,7 @@
 			(p.year !== now.getFullYear() ? " " + p.year : "") + "</span>" +
 			'<span class="termin-what"><strong>' + esc(pick(t, "title")) + "</strong>" +
 			'<span class="termin-where">' + (time ? esc(time) + " · " : "") + place + (info ? " · " + esc(info) : "") + (t.links || []).map(function (l) { return ' · <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + " ↗</a>"; }).join("") + "</span>" +
-			(t.date < today && t.img ? '<span class="termin-pics">' + t.img.map(function (n) { return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(EN ? "Drawing from this night" : "Zeichnung von diesem Abend") + '" width="64" height="64" loading="lazy" decoding="async"></a>'; }).join("") + "</span>" : "") +
+			(t.date < today && t.img ? '<span class="termin-pics">' + t.img.map(function (n) { return '<a href="' + pic(n) + '" target="_blank" rel="noopener"><img src="' + (n.charAt(0) === "/" ? n : "/img/musik/" + n + "-klein.jpg") + '" alt="' + esc(EN ? "Drawing from this night" : "Zeichnung von diesem Abend") + '" width="64" height="64" loading="lazy" decoding="async"></a>'; }).join("") + "</span>" : "") +
 			"</span>" +
 			'<span class="termin-kind">' + esc(t.cancelled ? (EN ? "Cancelled" : "Abgesagt") : t.pending ? (EN ? "Pending" : "Angefragt") : (KIND[t.kind] || KIND.event)) + "</span></li>";
 	}
@@ -241,10 +241,11 @@
 	/* Pictures (+ optional video) of one evening as a small slider. termine.js: img: ["name", …] (img/musik/name.jpg),
 	   optional video: "name" (name.mp4 + name-poster.jpg), pos: ["30%", …] = which part of a wide picture stays visible,
 	   imgAlts: ["…", …] = one description per picture. */
+	function pic(n) { return n.charAt(0) === "/" ? n : "/img/musik/" + n + ".jpg"; }   // a name from img/musik or a full path
 	function slides(t, altText) {
 		var imgs = t.img || [], alts = pick(t, "imgAlts") || [], pos = t.pos || [], n = imgs.length + (t.video ? 1 : 0);
 		var out = imgs.map(function (name, i) {
-			var src = "/img/musik/" + name + ".jpg";
+			var src = pic(name);
 			return '<a class="ns-slide" href="' + src + '"><img ' + (i ? "data-src" : "src") + '="' + src + '" alt="' + (alts[i] ? esc(alts[i]) : altText + (n > 1 ? " (" + (i + 1) + ")" : "")) + '"' +
 				(pos[i] ? ' style="object-position:' + esc(pos[i]) + ' 50%"' : "") + (i ? "" : ' loading="lazy"') + ' decoding="async"></a>';
 		}).join("");
@@ -342,6 +343,59 @@
 		}
 		box.innerHTML = html;
 		box.querySelectorAll(".news-slides").forEach(initSlides);
+	});
+	/* Event calendar: finder at the top (weekday / place / calendar) */
+	document.querySelectorAll("[data-finder]").forEach(function (box) {
+		var FULL = EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+		var bar = box.querySelector(".fd-tabs"), tabs = [].slice.call(bar.children), open = upcoming.filter(function (t) { return !t.cancelled; });
+		function select(tab, focus) {
+			tabs.forEach(function (b) {
+				var on = b === tab;
+				b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
+				document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+			});
+			if (focus) tab.focus();
+		}
+		bar.hidden = false; select(tabs[0]);
+		tabs.forEach(function (b, i) {
+			b.addEventListener("click", function () { select(b); });
+			b.addEventListener("keydown", function (e) {
+				var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+				if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+			});
+		});
+		function venue(t) { return pick(t, "place").split(/,| · /)[0].trim(); }
+		function wday(t) { var p = t.date.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+		box.querySelectorAll("[data-pick]").forEach(function (el) {
+			var byDay = el.getAttribute("data-pick") === "day", keys = [1, 2, 3, 4, 5, 6, 0], of = byDay ? wday : venue;
+			if (!byDay) { keys = []; open.forEach(function (t) { if (keys.indexOf(venue(t)) < 0) keys.push(venue(t)); }); }
+			var count = function (k) { return open.filter(function (t) { return of(t) === k; }).length; };
+			if (!byDay) keys.sort(function (a, b) { return count(b) - count(a); });
+			el.innerHTML = '<p class="fd-q">' + esc(el.getAttribute("data-q")) + '</p><div class="fd-chips' + (byDay ? " fd-chips--days" : "") + '">' + keys.map(function (k, i) {
+				return '<button type="button" class="fd-chip" aria-pressed="false" data-i="' + i + '"' + (byDay ? ' aria-label="' + FULL[k] + '"' : "") + (count(k) ? "" : " disabled") + ">" + esc(byDay ? DAYS[k] : k) + (byDay ? "" : " <small>" + count(k) + "</small>") + "</button>";
+			}).join("") + '</div><div class="fd-hits" aria-live="polite"></div>';
+			var hits = el.querySelector(".fd-hits");
+			el.addEventListener("click", function (e) {
+				var b = e.target.closest(".fd-chip"), more = e.target.closest(".fd-more");
+				if (more) { hits.classList.add("is-all"); more.remove(); return; }
+				if (!b) return;
+				var on = b.getAttribute("aria-pressed") !== "true", k = keys[+b.getAttribute("data-i")];
+				el.querySelectorAll(".fd-chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b && on ? "true" : "false"); });
+				hits.classList.remove("is-all");
+				if (!on) { hits.innerHTML = ""; return; }
+				var list = open.filter(function (t) { return of(t) === k; });
+				hits.innerHTML = '<ol class="termin-rows">' + list.map(function (t) { return row(t).replace(/ id="[^"]*"/, ""); }).join("") + "</ol>" +
+					(list.length > 4 ? '<button type="button" class="fd-more">' + (EN ? "Show all " + list.length : "Alle " + list.length + " anzeigen") + "</button>" : "");
+			});
+		});
+		// links to something inside a closed tab (#kalender …) open that tab first
+		function fromHash() {
+			var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))), p = t && t.closest(".fd-panel");
+			if (!p) return;
+			select(tabs.filter(function (b) { return b.getAttribute("aria-controls") === p.id; })[0]);
+			box.scrollIntoView({ block: "start" });
+		}
+		window.addEventListener("hashchange", fromHash); fromHash();
 	});
 	// the list is built after the page loaded, so jump to a #termin-… link by hand
 	if (location.hash === "#vergangene") { var vp = document.getElementById("vergangene"); if (vp) vp.scrollIntoView({ block: "start" }); }
