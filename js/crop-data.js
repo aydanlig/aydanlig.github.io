@@ -290,17 +290,6 @@ window.SFP_CROPS = {
 			"y": 50,
 			"z": 1.08
 		},
-		"/events.html|aydan-am-stand.jpg": {
-			"x": 0,
-			"y": 39.713,
-			"z": 1
-		},
-		"/events.html|stand-saunasplash-nacht-4x5.jpg": {
-			"x": 50,
-			"y": 50,
-			"z": 1,
-			"r": 0.735
-		},
 		"/events.html|aquarell-gitarre-4x5.jpg": {
 			"x": 39.123,
 			"y": 75.444,
