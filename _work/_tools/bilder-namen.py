@@ -1,6 +1,7 @@
 """Writes the picture names from data/bilder.json into the tiles (.pf-grid) of portfolio.html.
    data/bilder.json: "img/…": {name, context, media: [...], minutes: number or null}
    On the page only the name shows (plus the minute counter); context and medium show in the big view (data-caption).
+   All names, contexts and media are in English (Aydan's wish). An empty name is fine: then only the picture shows.
    Run from the repo root after a change:  python3 _work/_tools/bilder-namen.py"""
 import html, json, re
 esc = lambda s: html.escape(s, quote=True)
@@ -13,11 +14,11 @@ def tile(m):
     p = m.group(2).split('?')[0].lstrip('/'); d = D.get(p)
     if not d: missing.append(p); return m.group(0)
     sub = ' · '.join(x for x in [d['context'], both(d['media'])] if x)
-    mins = d['minutes']; full = ' · '.join(x for x in [d['name'], sub, f'in {mins} Minuten gezeichnet' if mins else ''] if x)
-    badge = f'<em class="pf-min" title="Zeichenzeit: {mins} Minuten">{mins} Min.</em>' if mins else ''
+    mins = d['minutes']; full = ' · '.join(x for x in [d['name'], sub, f'drawn in {mins} minutes' if mins else ''] if x)
+    badge = f'<em class="pf-min" title="Drawn in {mins} minutes">{mins} min</em>' if mins else ''
     n += 1
     return (f'<a{m.group(1)}href="{m.group(2)}" data-caption="{esc(full)}"><span class="pf-pic">{m.group(3)}{badge}</span>'
-            f'<span class="pf-cap">{esc(d["name"])}</span></a>')
+            f'' + (f'<span class="pf-cap" lang="en">{esc(d["name"])}</span>' if d['name'] else '') + '</a>')
 def grid(g):
     return re.sub(r'<a((?: class="[^"]*")? )href="(/img/[^"]+)"[^>]*>(?:<span class="pf-pic">)?(<img [^>]*>).*?</a>', tile, g.group(0))
 t = re.sub(r'<div class="pf-grid.*?\n\t*</div>', grid, t, flags=re.S)

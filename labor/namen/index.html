@@ -75,9 +75,10 @@ select{width:100%;min-height:48px;padding:0 12px;font:inherit;font-weight:600;co
 </div>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='bild-namen-v1',el=(t,p)=>Object.assign(document.createElement(t),p);
+const $=i=>document.getElementById(i),KEY='bild-namen-v2',el=(t,p)=>Object.assign(document.createElement(t),p);
 const CATS=[['highlights','Firmen & Events'],['familie','Hochzeiten & Familie'],['schnellzeichnung','Schnellzeichnung'],['konzerte','Konzerte'],['illustration','Agenturen & Verlage'],['','Not in the portfolio']];
-const MEDIA=['Tusche','Aquarell','Fineliner','Marker','Wachsmalkreide','Bleistift','Lettering','Digital'];
+const MEDIA=['Ink','Watercolour','Fineliner','Marker','Wax crayon','Pencil','Lettering','Digital'];
+const DONE=["img/fotos/cinnamon-slide-3.jpg", "img/kunst/fine-4.jpg", "img/fotos/goldig-aquarell-1x1.jpg", "img/musik/gelb-portraet-1.jpg", "img/fotos/aquarell-fineliner-detail-4x5.jpg", "img/musik/mokka-milch-1.jpg", "img/galerie/galerie-04.jpg", "img/galerie/galerie-07.jpg", "img/kunst/kunst-09b.jpg", "img/fotos/spaghettaria-1a.jpg", "img/musik/cinnamon-4.jpg", "img/fotos/goldig-tusche-1x1.jpg", "img/kunst/kunst-01.jpg", "img/portfolio/insta-5-gross.jpg", "img/musik/gelb-portraet-2.jpg", "img/fotos/spaghettaria-3.jpg", "img/kunst/fine-7.jpg", "img/kunst/fine-1.jpg", "img/kunst/fine-5.jpg", "img/fotos/paar-mit-tusche-portraet.jpg", "img/fotos/gerahmtes-paar-4x5.jpg", "img/fotos/crayon-portraet.jpg", "img/kunst/fine-3.jpg", "img/galerie/galerie-03.jpg", "img/galerie/galerie-09.jpg", "img/kunst/tusche-mauerpark-3.jpg", "img/galerie/galerie-01.jpg", "img/galerie/galerie-10.jpg", "img/galerie/galerie-08.jpg", "img/kunst/tusche-mauerpark-1.jpg", "img/galerie/galerie-06.jpg", "img/fotos/stand-mauerpark-skizzenbuch.jpg", "img/kunst/skizze-06.jpg", "img/kunst/skizze-03.jpg", "img/kunst/skizze-07.jpg"];
 let ALL=[],by={},C={},Q=[],at=0,filter='all',view='edit',sure=0;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({C,filter,f:Q[at],view}))}catch{}};
 const get=f=>({name:by[f].name,context:by[f].context,media:by[f].media,minutes:by[f].minutes,cat:by[f].cat,...C[f]});
@@ -86,7 +87,7 @@ const both=L=>L.length>1?L.slice(0,-1).join(', ')+' & '+L[L.length-1]:L[0]||'';
 const pick=()=>{Q=ALL.map(x=>x.f).filter(f=>filter==='all'||(filter==='time'?!get(f).minutes:filter==='changed'?C[f]:get(f).cat===filter))};
 /* show() never writes into the text fields, so typing and deleting is never disturbed; load() fills them for a new picture */
 function show(){const f=Q[at];if(!f)return;const n=get(f);
- $('badge').hidden=!n.minutes;$('badge').textContent=n.minutes+' Min.';$('cap').replaceChildren(el('b',{textContent:n.name||'No name'}),[n.context,both(n.media)].filter(Boolean).join(' · '));
+ $('badge').hidden=!n.minutes;$('badge').textContent=n.minutes+' min';$('cap').replaceChildren(el('b',{textContent:n.name||'No name'}),[n.context,both(n.media)].filter(Boolean).join(' · '));
  for(const b of $('mins').children)b.setAttribute('aria-pressed',(+b.dataset.m||null)===n.minutes);
  for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.c===n.cat);
  $('media').replaceChildren(...[...new Set([...MEDIA,...n.media])].map(v=>{const b=el('button',{type:'button',textContent:v,onclick(){set(f,{media:n.media.includes(v)?n.media.filter(x=>x!==v):[...n.media,v]})}});b.setAttribute('aria-pressed',n.media.includes(v));return b}))}
@@ -118,7 +119,7 @@ $('save').onclick=()=>{try{const u=URL.createObjectURL(file()),a=el('a',{href:u,
 $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text());ok=true}catch{$('txt').focus();$('txt').select();try{ok=document.execCommand('copy')}catch{}}$('msg').textContent=ok?'Copied.':fail};
 try{$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[file()]}))}catch{}
 $('share').onclick=()=>navigator.share({files:[file()]}).catch(e=>{if(e.name!=='AbortError')$('msg').textContent=fail});
-fetch('liste.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{ALL=L;for(const x of L)by[x.f]=x;let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+fetch('liste.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{ALL=L;for(const x of L)by[x.f]=x;let o=null;try{o=JSON.parse(localStorage.getItem(KEY));if(!o){/* first visit after the 25.12. update: keep only edits that are not on the site yet */o=JSON.parse(localStorage.getItem('bild-namen-v1'));if(o){for(const f of DONE)delete o.C[f];o.view='edit'}}}catch{}
  if(o){for(const f in o.C||{})if(by[f])C[f]=o.C[f];filter=o.filter??'all';$('filter').value=filter||'none'}pick();at=Math.max(0,Q.indexOf(o&&o.f));load();if(o&&o.view==='end')page('end')}).catch(()=>{$('card').hidden=true;$('none').hidden=false;$('none').textContent='The pictures could not load. Please open the page again.'});
 }
 </script></body></html>
