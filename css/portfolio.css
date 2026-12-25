@@ -234,7 +234,9 @@
 @media (prefers-reduced-motion: reduce) { .pf-grid img { transition: none; } }
 @media print { .pf-grid .more-item { display: none !important; } }
 
+.pf-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 /* Agenturen & Verlage: design pieces are shown whole on a light tile (no crop) */
 .pf-grid--fit img { aspect-ratio: 4 / 3; object-fit: contain; padding: 5%; background: var(--card); }
+.pf-grid--two img { object-fit: cover; padding: 0; }
 /* the categories have centred headings, so their buttons stay centred too (main.css left-aligns .btn-row site-wide) */
 html body main section.pf-cat > .wrap > .btn-row { justify-content: center !important; text-align: center !important; }
