@@ -3522,3 +3522,6 @@ html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-t
 .hz-facts li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: .92rem; line-height: 1.4; }
 .hz-facts strong { display: block; font-size: 1.25rem; }
 @media (max-width: 600px) { .hz-pics { gap: 8px; } .hz-pics a { font-size: .8rem; } .hz-facts { grid-template-columns: 1fr; gap: 8px; } .hz-facts strong { display: inline; font-size: 1.05rem; } }
+.ship-more { max-width: 34rem; margin-top: 6px; font-size: .92rem; }
+.ship-more summary { cursor: pointer; padding: 10px 0; font-weight: 600; color: var(--accent); }
+.ship-more p { margin: 0; line-height: 1.7; color: var(--ink-soft); }
