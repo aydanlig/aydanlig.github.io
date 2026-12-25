@@ -28,6 +28,7 @@
 		var items = EN
 			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Personal consultation & contact", P + "/contact/"]]
 			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Persönliche Beratung & Kontakt", "/contact/"]];
+		/* phones show only the 3 main offers + consultation (.enq-extra is hidden there; those two are in the "…" menu) */
 		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
 		var wrap = document.createElement("div");
 		wrap.className = "nav-more enq-more";
@@ -44,12 +45,12 @@
 		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
 		var menu = document.createElement("div");
 		menu.className = "nav-more-menu enq-menu";
-		items.forEach(function (it) { var l = document.createElement("a"); l.href = it[1]; l.textContent = it[0]; menu.appendChild(l); });
+		items.forEach(function (it) { var l = document.createElement("a"); l.href = it[1]; l.textContent = it[0]; if (/#venues|websites/.test(it[1])) l.className = "enq-extra"; menu.appendChild(l); });
 		wrap.appendChild(btn); wrap.appendChild(menu);
 		a.parentNode.replaceChild(wrap, a);
 	})();
 
-	/* ---------- 1c. Phone menu: burger button opens the main menu as a list (Apple style) ---------- */
+	/* ---------- 1c. Phone menu: round "…" button opens the main menu as a list (Apple style) ---------- */
 	(function () {
 		var head = document.querySelector(".site-header"), nav = head && head.querySelector(".main-nav");
 		if (!nav) return;
@@ -57,7 +58,7 @@
 		b.type = "button"; b.className = "nav-burger";
 		b.setAttribute("aria-expanded", "false");
 		b.setAttribute("aria-label", EN ? "Menu" : "Menü");
-		b.innerHTML = "<span></span><span></span>";
+		b.innerHTML = "<span></span><span></span><span></span>";
 		nav.parentNode.insertBefore(b, nav);
 		var when = nav.querySelector(".nav-when");
 		/* phone: the event calendar gets its own sub-links (each part of the page), like the offers group */
@@ -82,20 +83,20 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Business & events", "Company parties, trade fairs, festivals, stage & the whole room"], "hochzeit": ["Wedding", "Live portraits as a guest gift for your guests"], "kleckerkasten": ["Kleckerkasten", "Team-building workshop for companies"], "commission": ["Portrait commission", "Send me a photo or idea, I'll draw it"] }
-				: { "live-events": ["Firmen & Events", "Firmenfeiern, Messen, Festivals, Bühne & ganzer Saal"], "hochzeit": ["Hochzeit", "Live-Porträts als Gastgeschenk für eure Gäste"], "kleckerkasten": ["Kleckerkasten", "Teambuilding-Workshop für Firmen"], "commission": ["Porträt-Auftrag", "Schick mir ein Foto oder eine Idee, ich zeichne es"] };
+				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
+				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
+			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /hochzeit|wedding/.test(h) ? "hochzeit" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
-				l.insertAdjacentHTML("beforeend", '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>");
+				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});
-			/* auction + bands also count as offers on the phone: copy them into the group, hide them under "Über mich" */
+			/* two more offers that the phone's short "Anfragen" list leaves out */
 			var last = offers[offers.length - 1];
-			nav.querySelectorAll('.nav-more-menu a[href*="auktion"], .nav-more-menu a[href*="auction"], .nav-more-menu a[href*="#bands"]').forEach(function (l) {
-				var c = l.cloneNode(true); c.classList.add("nav-offer", "nav-phone-only");
-				l.classList.add("nav-desk-only");
-				if (/#bands/.test(l.getAttribute("href"))) { c.classList.add("nav-sub"); offers[0].parentNode.insertBefore(c, offers[0].nextSibling); }
-				else { last.parentNode.insertBefore(c, last.nextSibling); last = c; }
+			[["venues", EN ? "/en/#venues" : "/portfolio.html#venues"], ["websites", EN ? "/en/websites/" : "/websites/"]].forEach(function (it) {
+				var x = document.createElement("a");
+				x.href = it[1]; x.className = "nav-offer nav-phone-only"; x.innerHTML = nameAndDesc(it[0]);
+				last.parentNode.insertBefore(x, last.nextSibling); last = x;
 			});
 			g.addEventListener("click", function () {
 				var on = nav.classList.toggle("offers-open");
@@ -208,7 +209,7 @@
 			(p.year !== now.getFullYear() ? " " + p.year : "") + "</span>" +
 			'<span class="termin-what"><strong>' + esc(pick(t, "title")) + "</strong>" +
 			'<span class="termin-where">' + (time ? esc(time) + " · " : "") + place + (info ? " · " + esc(info) : "") + (t.links || []).map(function (l) { return ' · <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + " ↗</a>"; }).join("") + "</span>" +
-			(t.date < today && t.img ? '<span class="termin-pics">' + t.img.map(function (n) { return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(EN ? "Drawing from this night" : "Zeichnung von diesem Abend") + '" width="64" height="64" loading="lazy" decoding="async"></a>'; }).join("") + "</span>" : "") +
+			(t.date < today && t.img ? '<span class="termin-pics">' + t.img.map(function (n) { return '<a href="' + pic(n) + '" target="_blank" rel="noopener"><img src="' + (n.charAt(0) === "/" ? n : "/img/musik/" + n + "-klein.jpg") + '" alt="' + esc(EN ? "Drawing from this night" : "Zeichnung von diesem Abend") + '" width="64" height="64" loading="lazy" decoding="async"></a>'; }).join("") + "</span>" : "") +
 			"</span>" +
 			'<span class="termin-kind">' + esc(t.cancelled ? (EN ? "Cancelled" : "Abgesagt") : t.pending ? (EN ? "Pending" : "Angefragt") : (KIND[t.kind] || KIND.event)) + "</span></li>";
 	}
@@ -237,6 +238,58 @@
 	var LONG_MONTHS = EN
 		? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 		: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+	/* Pictures (+ optional video) of one evening as a small slider. termine.js: img: ["name", …] (img/musik/name.jpg),
+	   optional video: "name" (name.mp4 + name-poster.jpg), pos: ["30%", …] = which part of a wide picture stays visible,
+	   imgAlts: ["…", …] = one description per picture. */
+	function pic(n) { return n.charAt(0) === "/" ? n : "/img/musik/" + n + ".jpg"; }   // a name from img/musik or a full path
+	function slides(t, altText) {
+		var imgs = t.img || [], alts = pick(t, "imgAlts") || [], pos = t.pos || [], n = imgs.length + (t.video ? 1 : 0);
+		var out = imgs.map(function (name, i) {
+			var src = pic(name);
+			return '<a class="ns-slide" href="' + src + '"><img ' + (i ? "data-src" : "src") + '="' + src + '" alt="' + (alts[i] ? esc(alts[i]) : altText + (n > 1 ? " (" + (i + 1) + ")" : "")) + '"' +
+				(pos[i] ? ' style="object-position:' + esc(pos[i]) + ' 50%"' : "") + (i ? "" : ' loading="lazy"') + ' decoding="async"></a>';
+		}).join("");
+		if (t.video) out += '<div class="ns-slide ns-slide--video"><video controls playsinline preload="none" src="/img/musik/' + t.video + '.mp4" data-poster="/img/musik/' + t.video + '-poster.jpg" aria-label="Video: ' + esc(pick(t, "title")) + '"></video></div>';
+		return '<div class="news-media news-slides" data-lightbox><div class="ns-track">' + out + "</div>" + (n > 1
+			? '<button type="button" class="ns-btn ns-prev" hidden aria-label="' + (EN ? "Previous picture" : "Vorheriges Bild") + '"></button><button type="button" class="ns-btn ns-next" aria-label="' + (EN ? "Next picture" : "Nächstes Bild") + '"></button><span class="ns-count"><b>1</b> / ' + n + (t.video ? " · ▶ Video" : "") + "</span>"
+			: "") + "</div>";
+	}
+	/* The first picture stays locked in its crop until someone looks closer (arrow, swipe or tap).
+	   Wide pictures fill the frame; tall ones (.is-tall) are shown whole on black. A tap then opens the big view (js/gallery.js). */
+	function initSlides(box) {
+		var track = box.querySelector(".ns-track"), items = track.children, prev = box.querySelector(".ns-prev"), next = box.querySelector(".ns-next"), num = box.querySelector(".ns-count b"), at = 0;
+		box.querySelectorAll("img").forEach(function (im) {
+			function fit() { if (im.naturalWidth) im.parentNode.classList.toggle("is-tall", im.naturalWidth / im.naturalHeight < 1.1); }
+			im.addEventListener("load", fit); fit();
+		});
+		function load() {
+			box.querySelectorAll("[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+			box.querySelectorAll("[data-poster]").forEach(function (v) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); });
+		}
+		function look() { load(); box.classList.add("is-open"); }
+		["pointerenter", "touchstart", "focusin"].forEach(function (ev) { box.addEventListener(ev, load, { passive: true }); });
+		function go(i) {
+			look();
+			track.scrollTo({ left: i * track.clientWidth, behavior: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+		}
+		if (next) {
+			prev.addEventListener("click", function () { go(Math.max(0, at - 1)); });
+			next.addEventListener("click", function () { go(Math.min(items.length - 1, at + 1)); });
+			track.addEventListener("scroll", function () {
+				var i = Math.round(track.scrollLeft / track.clientWidth);
+				if (track.scrollLeft > 4) look();
+				if (i === at) return;
+				at = i; num.textContent = i + 1; prev.hidden = i === 0; next.hidden = i === items.length - 1;
+				box.querySelectorAll("video").forEach(function (v) { v.pause(); });
+			}, { passive: true });
+		}
+		track.addEventListener("click", function (e) {
+			var a = e.target.closest("a"), first = !box.classList.contains("is-open");
+			if (!a) return;
+			look();
+			if (first && a.classList.contains("is-tall")) { e.preventDefault(); e.stopPropagation(); }   // first tap: show the whole picture
+		}, true);
+	}
 	function newsCard(t) {
 		var p = t.date.split("-"), d = +p[2], m = LONG_MONTHS[+p[1] - 1];
 		var long = EN ? m + " " + d + ", " + p[0] : d + ". " + m + " " + p[0];
@@ -244,14 +297,11 @@
 		var alt = EN ? "Live drawing – " : "Live-Zeichnung – ";
 		var altText = esc(pick(t, "imgAlt") || alt + pick(t, "title"));   // imgAlt: a photo of the place, not one of my drawings
 		var media = imgs.length
-			? '<a class="news-media" href="/img/musik/' + imgs[0] + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + imgs[0] + '-klein.jpg" alt="' + altText + '" loading="lazy" decoding="async"></a>'
-			: '<span class="news-media news-media--empty" aria-hidden="true"><span>' + esc(kind) + "</span></span>";
+			? slides(t, altText)
+			: '<span class="news-media news-media--empty" aria-hidden="true"><span style="--n:' + Math.max.apply(null, kind.split(" ").map(function (w) { return w.length; })) + '">' + esc(kind).replace(/ /g, "<br>") + "</span></span>";
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + "</a>";
 		var info = pick(t, "info");
-		var more = imgs.length > 1 ? '<span class="news-pics">' + imgs.slice(1).map(function (n) {
-			return '<a href="/img/musik/' + n + '.jpg" target="_blank" rel="noopener"><img src="/img/musik/' + n + '-klein.jpg" alt="' + esc(alt + pick(t, "title")) + '" width="48" height="48" loading="lazy" decoding="async"></a>';
-		}).join("") + "</span>" : "";
 		/* credit: [text, link] for a photo that is not mine (e.g. a CC-licensed venue photo from Wikimedia Commons) */
 		var cr = (EN && t.credit_en) || t.credit;
 		var credit = cr ? '<p class="news-credit"><a href="' + esc(cr[1]) + '" target="_blank" rel="noopener">' + esc(cr[0]) + "</a></p>" : "";
@@ -262,7 +312,7 @@
 		return '<article class="news-card news-card--' + esc(t.kind || "event") + " termin--" + esc(t.kind || "event") + '" id="' + t._id + '">' + media +
 			'<div class="news-body"><time class="news-date" datetime="' + t.date + '">' + esc(long) + '</time>' +
 			"<h3>" + esc(pick(t, "title")) + "</h3>" +
-			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" + more +
+			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" +
 			'<p class="news-foot"><span class="termin-kind">' + esc(kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" + credit +
 			"</div></article>";
 	}
@@ -292,6 +342,60 @@
 				(EN ? "All " + upcoming.length + " dates →" : "Alle " + upcoming.length + " Events →") + "</a></p>";
 		}
 		box.innerHTML = html;
+		box.querySelectorAll(".news-slides").forEach(initSlides);
+	});
+	/* Event calendar: finder at the top (weekday / place / calendar) */
+	document.querySelectorAll("[data-finder]").forEach(function (box) {
+		var FULL = EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+		var bar = box.querySelector(".fd-tabs"), tabs = [].slice.call(bar.children), open = upcoming.filter(function (t) { return !t.cancelled; });
+		function select(tab, focus) {
+			tabs.forEach(function (b) {
+				var on = b === tab;
+				b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1;
+				document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+			});
+			if (focus) tab.focus();
+		}
+		bar.hidden = false; select(tabs[0]);
+		tabs.forEach(function (b, i) {
+			b.addEventListener("click", function () { select(b); });
+			b.addEventListener("keydown", function (e) {
+				var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+				if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+			});
+		});
+		function venue(t) { return pick(t, "place").split(/,| · /)[0].trim(); }
+		function wday(t) { var p = t.date.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+		box.querySelectorAll("[data-pick]").forEach(function (el) {
+			var byDay = el.getAttribute("data-pick") === "day", keys = [1, 2, 3, 4, 5, 6, 0], of = byDay ? wday : venue;
+			if (!byDay) { keys = []; open.forEach(function (t) { if (keys.indexOf(venue(t)) < 0) keys.push(venue(t)); }); }
+			var count = function (k) { return open.filter(function (t) { return of(t) === k; }).length; };
+			if (!byDay) keys.sort(function (a, b) { return count(b) - count(a); });
+			el.innerHTML = '<p class="fd-q">' + esc(el.getAttribute("data-q")) + '</p><div class="fd-chips' + (byDay ? " fd-chips--days" : "") + '">' + keys.map(function (k, i) {
+				return '<button type="button" class="fd-chip" aria-pressed="false" data-i="' + i + '"' + (byDay ? ' aria-label="' + FULL[k] + '"' : "") + (count(k) ? "" : " disabled") + ">" + esc(byDay ? DAYS[k] : k) + (byDay ? "" : " <small>" + count(k) + "</small>") + "</button>";
+			}).join("") + '</div><div class="fd-hits" aria-live="polite"></div>';
+			var hits = el.querySelector(".fd-hits");
+			el.addEventListener("click", function (e) {
+				var b = e.target.closest(".fd-chip"), more = e.target.closest(".fd-more");
+				if (more) { hits.classList.add("is-all"); more.remove(); return; }
+				if (!b) return;
+				var on = b.getAttribute("aria-pressed") !== "true", k = keys[+b.getAttribute("data-i")];
+				el.querySelectorAll(".fd-chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b && on ? "true" : "false"); });
+				hits.classList.remove("is-all");
+				if (!on) { hits.innerHTML = ""; return; }
+				var list = open.filter(function (t) { return of(t) === k; });
+				hits.innerHTML = '<ol class="termin-rows">' + list.map(function (t) { return row(t).replace(/ id="[^"]*"/, ""); }).join("") + "</ol>" +
+					(list.length > 4 ? '<button type="button" class="fd-more">' + (EN ? "Show all " + list.length : "Alle " + list.length + " anzeigen") + "</button>" : "");
+			});
+		});
+		// links to something inside a closed tab (#kalender …) open that tab first
+		function fromHash() {
+			var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))), p = t && t.closest(".fd-panel");
+			if (!p) return;
+			select(tabs.filter(function (b) { return b.getAttribute("aria-controls") === p.id; })[0]);
+			box.scrollIntoView({ block: "start" });
+		}
+		window.addEventListener("hashchange", fromHash); fromHash();
 	});
 	// the list is built after the page loaded, so jump to a #termin-… link by hand
 	if (location.hash === "#vergangene") { var vp = document.getElementById("vergangene"); if (vp) vp.scrollIntoView({ block: "start" }); }

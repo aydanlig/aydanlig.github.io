@@ -11,10 +11,10 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261217en" defer></script>
 	<script src="/js/mini-cal.js?v=20261211a" defer></script>
-	<script src="/js/termine.js?v=20261220" defer></script>
-	<script src="/js/nav.js?v=20261220c" defer></script>
+	<script src="/js/termine.js?v=20261225a" defer></script>
+	<script src="/js/nav.js?v=20261225a" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
-	<script src="/js/ears.js" defer></script>
+	<script src="/js/ears.js?v=20261225a" defer></script>
 
 	<title>Eventkalender – Live-Porträts in Berlin | SmileyFoxyPortraits</title>
 	<meta name="description"
@@ -40,8 +40,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261220ua">
-	<link rel="stylesheet" href="/css/navigator.css?v=20261219">
+	<link rel="stylesheet" href="/css/main.css?v=20261225a">
+	<link rel="stylesheet" href="/css/navigator.css?v=20261225a">
 </head>
 
 <body>
@@ -81,8 +81,6 @@
 		</div>
 	</header>
 	<!-- PHOTO NOTE – delete this block once all grey placeholders are replaced by real photos -->
-	
-
 
 	<main>
 
@@ -91,7 +89,17 @@
 			<div class="wrap">
 				<span class="eyebrow">Live in Berlin</span>
 				<h1>Eventkalender</h1>
-				<h2 style="margin-top:.4em">Jeden Samstag &amp; feste Orte</h2>
+				<p class="lead fd-lead">Wähl einen Wochentag, einen Ort oder den Kalender – und sieh sofort, wann und wo ich zeichne.</p>
+				<!-- FINDER: weekday / place / calendar. Buttons and results come from js/termine.js (js/nav.js initFinder); without JavaScript all three parts are simply shown. -->
+				<div class="finder" data-finder>
+					<div class="fd-tabs" role="tablist" aria-label="Termine finden nach" hidden>
+						<button type="button" role="tab" id="fd-t-tag" aria-controls="fd-tag">Wochentag</button>
+						<button type="button" role="tab" id="fd-t-ort" aria-controls="fd-ort">Ort</button>
+						<button type="button" role="tab" id="fd-t-kal" aria-controls="kalender">Kalender</button>
+					</div>
+					<div class="fd-panel" id="fd-tag" role="tabpanel" aria-labelledby="fd-t-tag">
+						<div class="fd-pick" data-pick="day" data-q="An welchem Tag passt es dir?"></div>
+				<h2 class="fd-h">Jeden Samstag &amp; feste Orte</h2>
 
 				<!-- SCHEDULE: one row per time slot – edit here -->
 				<div class="st-wrap">
@@ -130,13 +138,30 @@
 				</div>
 				</div>
 				<details class="st-prices"><summary>Preise am Stand</summary><p>Live-Porträts: A6/A7 5 €, A5 ab 15 €, A4 ab 28 €. Nur samstags im Mauerpark: die A6/A7-Schnellskizze für 1 € – Kunst für alle. An Konzertabenden mache ich die Preise oft günstiger, damit sich alle ein Porträt leisten können. Bei gutem Wetter, bezahlt wird bar, mit Karte oder PayPal.</p></details>
-			</div>
-		</section>
-		<section class="section" id="termine" style="padding-block:16px 16px">
-			<div class="wrap">
-				<h2 id="kalender" style="margin-top:.6em">Kalender</h2>
-				<div data-mini-cal></div>
+					</div>
+					<div class="fd-panel" id="fd-ort" role="tabpanel" aria-labelledby="fd-t-ort">
+						<div class="fd-pick" data-pick="place" data-q="Wo möchtest du mich treffen?"></div>
+				<!-- NAVIGATOR: places where I have already drawn – each links to its card on /referenzen/#orte.
+				     Only real places from past dates in js/termine.js and the Referenzen page. Add a district once you've drawn there. -->
+				<nav class="place-nav" aria-labelledby="pn-title">
+					<h3 id="pn-title">Navigator: Hier habe ich schon gezeichnet</h3>
+					<p class="lead">Am besten seht ihr mich einmal live zeichnen: bei einem Termin in eurer Nähe. Oder ihr schaut, wo ich schon war.</p>
+					<ul class="place-nav-list">
+						<li class="pn-region"><a href="/referenzen/#orte">Berlin</a></li>
+						<li><a href="/referenzen/#ort-prenzlauer-berg">Prenzlauer Berg</a></li>
+						<li><a href="/referenzen/#ort-mitte">Mitte</a></li>
+						<li><a href="/referenzen/#ort-kreuzberg">Kreuzberg</a></li>
+						<li><a href="/referenzen/#ort-friedrichshain">Friedrichshain</a></li>
+						<li class="pn-region"><a href="/referenzen/#ort-potsdam">Potsdam</a></li>
+					</ul>
+					<p class="place-nav-foot">Auch deutschlandweit und international buchbar · <a href="/referenzen/">Alle Kunden, Bands &amp; Orte</a></p>
+				</nav>
+					</div>
+					<div class="fd-panel" id="kalender" role="tabpanel" aria-labelledby="fd-t-kal">
+						<div data-mini-cal></div>
 				<p class="hint booked-note"><strong>Euer Wunschtermin ist schon belegt oder „angefragt“?</strong> Fragt mich trotzdem gern an! Pläne ändern sich oft, und manchmal passen auch zwei Events an einen Tag. <a href="/events.html#live-events">Jetzt anfragen →</a></p>
+					</div>
+				</div>
 				<!-- BOOKING BOX ("Terminanfrage") – styles in /css/navigator.css. No phone number on purpose: email + forms only. -->
 				<aside class="book-box" id="terminanfrage" aria-labelledby="book-title">
 					<div>
@@ -150,30 +175,19 @@
 						</div>
 					</div>
 				</aside>
-				<h2 style="margin-top:1.5em">Nächste Events</h2>
+			</div>
+		</section>
+		<section class="section" id="termine" style="padding-block:16px 16px">
+			<div class="wrap">
+
+				<h2 style="margin-top:.4em">Nächste Events</h2>
 				<p>Märkte, Events und Bands, die ich live zeichne – vergangene Events landen unten als News.</p>
 				<div data-termine data-news>
 					<p class="hint">Die aktuellen Events stehen in meiner <a href="https://www.instagram.com/smileyfoxyportraits">Instagram-Story</a>.</p>
 				</div>
-				<!-- NAVIGATOR: places where I have already drawn – each links to its card on /referenzen/#orte.
-				     Only real places from past dates in js/termine.js and the Referenzen page. Add a district once you've drawn there. -->
-				<nav class="place-nav" aria-labelledby="pn-title">
-					<h2 id="pn-title">Navigator: Hier habe ich schon gezeichnet</h2>
-					<p class="lead">Am besten seht ihr mich einmal live zeichnen: bei einem Termin in eurer Nähe. Oder ihr schaut, wo ich schon war.</p>
-					<ul class="place-nav-list">
-						<li class="pn-region"><a href="/referenzen/#orte">Berlin</a></li>
-						<li><a href="/referenzen/#ort-prenzlauer-berg">Prenzlauer Berg</a></li>
-						<li><a href="/referenzen/#ort-mitte">Mitte</a></li>
-						<li><a href="/referenzen/#ort-kreuzberg">Kreuzberg</a></li>
-						<li><a href="/referenzen/#ort-friedrichshain">Friedrichshain</a></li>
-						<li class="pn-region"><a href="/referenzen/#ort-potsdam">Potsdam</a></li>
-					</ul>
-					<p class="place-nav-foot">Auch deutschlandweit und international buchbar · <a href="/referenzen/">Alle Kunden, Bands &amp; Orte</a></p>
-				</nav>
+				
 			</div>
 		</section>
-		
-
 
 		<!-- ================= PLACES – to add one: copy an <article class="place"> block ================= -->
 		<div class="wrap places">
@@ -187,14 +201,13 @@
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-3.jpg" data-full="/img/fotos/samstag-stand-3-gross.jpg" alt="Ein Gast sitzt Modell, Aydan zeichnet am Stand" width="1200" height="900" decoding="async"><figcaption>Du sitzt, ich zeichne</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-4.jpg" data-full="/img/fotos/samstag-stand-4-gross.jpg" alt="Aydan zeichnet mit Mütze und rotem Schal neben dem Photoautomaten" width="1200" height="900" decoding="async"><figcaption>Zeichnen neben dem Photoautomaten</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-5.jpg" data-full="/img/fotos/samstag-stand-5-gross.jpg" alt="Nahaufnahme: eine Hand zeichnet eine kleine Skizze" width="1200" height="900" decoding="async"><figcaption>Eine kleine Skizze entsteht</figcaption></figure>
-					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-6.jpg" data-full="/img/fotos/samstag-stand-6-gross.jpg" alt="Aydan zeichnet im Klappstuhl am Stand, dahinter der Photoautomat" width="1200" height="900" decoding="async"><figcaption>Mitten im Samstags-Trubel</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-7.jpg" data-full="/img/fotos/samstag-stand-7-gross.jpg" alt="Gerahmte Porträts auf dem Boden vor dem Stand" width="1200" height="900" decoding="async"><figcaption>Gerahmte Beispiele zum Anschauen</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-8.jpg" data-full="/img/fotos/samstag-stand-8-gross.jpg" alt="Zeichentisch mit roter Decke, Kasse, Skizzen und Nikolausmütze" width="1200" height="900" decoding="async"><figcaption>Mein Zeichentisch</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-9.jpg" data-full="/img/fotos/samstag-stand-9-gross.jpg" alt="Der Zeichentisch von oben mit Skizzen, Kasse und Material" width="1200" height="900" decoding="async"><figcaption>Von oben: alles, was ich dabeihabe</figcaption></figure>
 					<figure class="sc-slide"><img loading="lazy" src="/img/fotos/samstag-stand-10.jpg" data-full="/img/fotos/samstag-stand-10-gross.jpg" alt="Visitenkarten von SmileyFoxyPortraits neben einer Aquarell-Farbkarte" width="1200" height="900" decoding="async"><figcaption>Visitenkarten und Aquarellfarben</figcaption></figure>
 					<button class="sc-btn sc-prev" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 					<button class="sc-btn sc-next" type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-					<span class="sc-count" aria-live="polite">1 / 10</span>
+					<span class="sc-count" aria-live="polite">1 / 9</span>
 				</div>
 				<div>
 					<h2>Mauerpark</h2>
@@ -220,7 +233,6 @@
 					<li><a class="offer-card" href="/commission.html"><img src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="Gerahmte Porträts an der Wand" loading="lazy" decoding="async"><span class="oc-body"><strong>Porträt-Auftrag</strong><span>Nach Foto oder live bei dir, gerahmt fürs Wohnzimmer.</span></span></a></li>
 				</ul>
 			</section>
-
 
 			<article class="place place--compact" id="kollwitzplatz">
 				<div>
@@ -264,9 +276,9 @@
 						zu Gast: Ich habe drinnen Gäste und Team gezeichnet und meine Porträts verkauft.</p>
 					<div class="band-grid place-pics" data-lightbox>
 						<a href="/img/musik/mokka-milch-2.jpg"><img src="/img/musik/mokka-milch-2-klein.jpg" alt="Meine Tusche-Zeichnung im Café Mokka Milch, dahinter das Café mit Weihnachtsbaum" width="600" height="600" loading="lazy" decoding="async"></a>
+						<a href="/img/musik/mokka-milch-4.jpg"><img src="/img/musik/mokka-milch-4-klein.jpg" alt="Das Café Mokka Milch am Abend" width="600" height="600" loading="lazy" decoding="async"></a>
 						<a href="/img/musik/mokka-milch-1.jpg"><img src="/img/musik/mokka-milch-1-klein.jpg" alt="Tusche-Zeichnung: drei Gäste am Tisch im Café Mokka Milch" width="600" height="600" loading="lazy" decoding="async"></a>
 						<a href="/img/musik/mokka-milch-3.jpg"><img src="/img/musik/mokka-milch-3-klein.jpg" alt="Zwei Mitarbeiterinnen von Mokka Milch mit ihrer kleinen Tusche-Skizze" width="600" height="600" loading="lazy" decoding="async"></a>
-						<a href="/img/musik/mokka-milch-4.jpg"><img src="/img/musik/mokka-milch-4-klein.jpg" alt="Das Café Mokka Milch am Abend" width="600" height="600" loading="lazy" decoding="async"></a>
 					</div>
 					<p>Du hast auch ein Café, Restaurant oder einen Raum, in dem ich an Regentagen Porträts anbieten darf?
 						<a href="mailto:aydan@smileyfoxyportraits.com?subject=Ort%20f%C3%BCr%20Regentage">Schreib mir gern.</a></p>
@@ -396,7 +408,7 @@
 		</div>
 	</footer>
 
-	<script src="/js/gallery.js?v=20261215b" defer></script>
+	<script src="/js/gallery.js?v=20261225a" defer></script>
 </body>
 
 </html>
