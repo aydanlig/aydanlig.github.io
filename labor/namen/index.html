@@ -75,9 +75,9 @@ select{width:100%;min-height:48px;padding:0 12px;font:inherit;font-weight:600;co
 </div>
 <script>
 {
-const $=i=>document.getElementById(i),KEY='bild-namen-v4',el=(t,p)=>Object.assign(document.createElement(t),p);
+const $=i=>document.getElementById(i),KEY='bild-namen-v5',el=(t,p)=>Object.assign(document.createElement(t),p);
 const CATS=[['highlights','Firmen & Events'],['familie','Hochzeiten & Familie'],['schnellzeichnung','Schnellzeichnung'],['konzerte','Konzerte'],['illustration','Agenturen & Verlage'],['','Not in the portfolio']];
-const MEDIA=['Ink','Watercolour','Fineliner','Marker','Wax crayon','Pencil','Lettering','Digital'];
+const MEDIA=['Ink','Watercolour','Fineliner','Marker','Wax Crayon','Pencil','Lettering','Digital'];
 const DONE=["img/musik/heissa-1912-tusche.jpg", "img/musik/gelb-portraet-4.jpg", "img/musik/gelb-portraet-3.jpg", "img/musik/holzmarkt-1.jpg", "img/galerie/galerie-04.jpg", "img/musik/band-41.jpg", "img/musik/band-20.jpg"];
 let ALL=[],by={},C={},Q=[],at=0,filter='all',view='edit',sure=0;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({C,filter,f:Q[at],view}))}catch{}};
@@ -119,7 +119,7 @@ $('save').onclick=()=>{try{const u=URL.createObjectURL(file()),a=el('a',{href:u,
 $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text());ok=true}catch{$('txt').focus();$('txt').select();try{ok=document.execCommand('copy')}catch{}}$('msg').textContent=ok?'Copied.':fail};
 try{$('share').hidden=!(navigator.canShare&&navigator.canShare({files:[file()]}))}catch{}
 $('share').onclick=()=>navigator.share({files:[file()]}).catch(e=>{if(e.name!=='AbortError')$('msg').textContent=fail});
-fetch('liste.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{ALL=L;for(const x of L)by[x.f]=x;let o=null;try{o=JSON.parse(localStorage.getItem(KEY));if(!o){/* first visit after the 25.12. update: keep only edits that are not on the site yet */o=JSON.parse(localStorage.getItem('bild-namen-v3'));if(o){for(const f of DONE)delete o.C[f];o.view='edit'}}}catch{}
+fetch('liste.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{ALL=L;for(const x of L)by[x.f]=x;let o=null;try{o=JSON.parse(localStorage.getItem(KEY));if(!o){/* first visit after the 25.12. update: keep only edits that are not on the site yet */o=JSON.parse(localStorage.getItem('bild-namen-v4'));if(o){for(const f of DONE)delete o.C[f];o.view='edit'}}}catch{}
  if(o){for(const f in o.C||{})if(by[f])C[f]=o.C[f];filter=o.filter??'all';$('filter').value=filter||'none'}pick();at=Math.max(0,Q.indexOf(o&&o.f));load();if(o&&o.view==='end')page('end')}).catch(()=>{$('card').hidden=true;$('none').hidden=false;$('none').textContent='The pictures could not load. Please open the page again.'});
 }
 </script></body></html>

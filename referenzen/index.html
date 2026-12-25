@@ -10,7 +10,7 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261217en" defer></script>
-	<script src="/js/termine.js?v=20261226b" defer></script>
+	<script src="/js/termine.js?v=20261227a" defer></script>
 	<script src="/js/nav.js?v=20261226b" defer></script>
 	<script src="/js/ears.js?v=20261226b" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
@@ -151,7 +151,7 @@
 				<p>Jede dieser Bands habe ich während ihres Konzerts gezeichnet. <a href="/about/#bands">Die Skizzen ansehen →</a></p>
 				<ul class="band-names" data-band-names>
 					<li>¡YUMNUT!WORLDWIDE!</li><li>Bureau de Change</li><li>Mad Kitten</li><li>Pat and the Pissers</li><li>The Haare</li>
-					<li>Soul Syndicate</li><li>robber robber</li><li>Studio 20</li><li>SOUL CLEAR</li><li>MOVING AS A GIANT</li>
+					<li>Soul Syndicate</li><li>Robber Robber</li><li>Studio 20</li><li>Soul Clear</li><li>Moving as a Giant</li>
 					<li>CEVIL</li><li>Revolte Tanzbein</li><li>Yetzt</li><li>Black Pope</li>
 				</ul>
 				<p class="hint" style="margin-top:1em">Deine Band spielt bald in Berlin? <a href="/portfolio.html#venues">Lad mich ein</a> – ich zeichne das Konzert, die Skizzen gibt's für die Band.</p>
@@ -161,9 +161,9 @@
 					var ul = document.querySelector("[data-band-names]"); if (!ul || !window.TERMINE) return;
 					var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 					/* bands only on /about/#bands (not in termine.js) */
-					var EXTRA = ["SOUL CLEAR", "MOVING AS A GIANT", "The Haare", "CEVIL", "Revolte Tanzbein"];
+					var EXTRA = ["Soul Clear", "Moving as a Giant", "The Haare", "CEVIL", "Revolte Tanzbein"];
 					/* spellings differ between termine.js and the about page: show the about-page spelling */
-					var ALIAS = { "mad kittens": "Mad Kitten", "beraudechange": "Bureau de Change", "studio20": "Studio 20", "robber robber": "robber robber" };
+					var ALIAS = { "mad kittens": "Mad Kitten", "beraudechange": "Bureau de Change", "studio20": "Studio 20", "Robber Robber": "Robber Robber" };
 					var seen = {}, names = [];
 					function add(n) { n = n.trim(); if (!n) return; var k = n.toLowerCase(); n = ALIAS[k] || n; k = n.toLowerCase(); if (seen[k]) return; seen[k] = 1; names.push(n); }
 					window.TERMINE.filter(function (t) { return t.kind === "konzert" && !t.cancelled && !t.pending && t.date < today; })

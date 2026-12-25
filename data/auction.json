@@ -4,8 +4,8 @@
     {
       "id": "robber-robber",
       "active": true,
-      "title": "robber robber im Schokoladen",
-      "title_en": "robber robber at Schokoladen",
+      "title": "Robber Robber im Schokoladen",
+      "title_en": "Robber Robber at Schokoladen",
       "description": "Tusche-Skizze, live beim Konzert gezeichnet.",
       "description_en": "Ink sketch, drawn live at the gig.",
       "image_url": "/img/musik/band-29.jpg",
@@ -32,8 +32,8 @@
     {
       "id": "soul-clear",
       "active": true,
-      "title": "SOUL CLEAR – Bassist",
-      "title_en": "SOUL CLEAR – bassist",
+      "title": "Soul Clear – Bassist",
+      "title_en": "Soul Clear – bassist",
       "description": "Verwischte Tusche, live gezeichnet.",
       "description_en": "Smudged ink, drawn live.",
       "image_url": "/img/musik/band-36.jpg",
@@ -46,8 +46,8 @@
     {
       "id": "moving-as-a-giant",
       "active": true,
-      "title": "MOVING AS A GIANT",
-      "title_en": "MOVING AS A GIANT",
+      "title": "Moving as a Giant",
+      "title_en": "Moving as a Giant",
       "description": "Tusche-Skizze eines Musikers, live gezeichnet.",
       "description_en": "Ink sketch of a musician, drawn live.",
       "image_url": "/img/musik/band-39.jpg",
