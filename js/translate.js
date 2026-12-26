@@ -18,13 +18,15 @@
 	// When adding an English page: copy the German one to /en/…, translate it, add its path here.
 	var EN_PAGES = ['/', '/events.html', '/commission.html', '/about/', '/contact/', '/eventkalender/',
 		'/bezahlen.html', '/referenzen/', '/hallo/', '/danke.html', '/spenden/', '/hochzeit/', '/faq/',
-		'/infoblatt/', '/websites/', '/webdesign/', '/bestellt.html', '/labor/auktion.html'];
+		'/infoblatt/', '/websites/', '/webdesign/', '/bestellt.html', '/labor/auktion.html',
+		'/gutschein/', '/gutschein/widerruf.html'];
 	// German pages whose English content is a section of another English page (no page of their own yet)
 	var EN_SECTION = { '/kleckerkasten/': '/en/events.html#kleckerkasten' };
 
 	function clean(path) { return path.replace(/index\.html$/, ''); }
 	// Pages whose German and English paths differ (German path → English path, without /en)
-	var RENAMED = { '/eventkalender/': '/event-calendar/', '/hochzeit/': '/wedding/', '/labor/auktion.html': '/auction/' };
+	var RENAMED = { '/eventkalender/': '/event-calendar/', '/hochzeit/': '/wedding/', '/labor/auktion.html': '/auction/',
+		'/gutschein/': '/voucher/', '/gutschein/widerruf.html': '/voucher/withdrawal.html' };
 	function toEN(p) { return RENAMED[p] || p; }
 	function toDE(p) { for (var k in RENAMED) if (RENAMED[k] === p) return k; return p; }
 
