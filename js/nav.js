@@ -26,8 +26,8 @@
 		if (!a) return;
 		var P = EN ? "/en" : "";
 		var items = EN
-			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/#venues"], ["A website for you", "/en/websites/"], ["Personal consultation & contact", P + "/contact/#beratung"]]
-			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Website für dich", "/websites/"], ["Persönliche Beratung & Kontakt", "/contact/#beratung"]];
+			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Your wedding", P + "/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/more/#venues"], ["Personal consultation & contact", P + "/contact/#beratung"]]
+			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Eure Hochzeit", "/hochzeit/#anfrage-hochzeit"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Persönliche Beratung & Kontakt", "/contact/#beratung"]];
 		/* phones show only the 3 main offers + consultation (.enq-extra is hidden there; those two are in the "…" menu) */
 		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
 		var wrap = document.createElement("div");
@@ -71,17 +71,17 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
-				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
+				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "wedding": ["Weddings", "A portrait for every guest"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
+				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "wedding": ["Hochzeiten", "Ein Porträt für jeden Gast"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
 			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /hochzeit|wedding/.test(h) ? "wedding" : /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});
 			/* two more offers that the phone's short "Anfragen" list leaves out */
 			var last = offers[offers.length - 1];
-			[["venues", EN ? "/en/#venues" : "/portfolio.html#venues"], ["websites", EN ? "/en/websites/" : "/websites/"]].forEach(function (it) {
+			[["venues", EN ? "/en/more/#venues" : "/portfolio.html#venues"]].forEach(function (it) {
 				var x = document.createElement("a");
 				x.href = it[1]; x.className = "nav-offer nav-phone-only"; x.innerHTML = nameAndDesc(it[0]);
 				last.parentNode.insertBefore(x, last.nextSibling); last = x;
@@ -477,7 +477,8 @@ document.addEventListener("click", function (e) {
    Data: /data/auction.json, loaded when the menu is first opened. */
 (function () {
 	var nav = document.querySelector(".site-header .main-nav"), head = document.querySelector(".site-header");
-	if (!nav) return;
+	var SHOW = false;   // simple menu: the auction is linked on /mehr/ only. true = show it in the menu again
+	if (!nav || !SHOW) return;
 	var EN = (document.documentElement.lang || "").indexOf("en") === 0, rows = [], lots = null, timer = 0;
 	function add(cls, put) {
 		var a = document.createElement("a");
