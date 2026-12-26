@@ -40,9 +40,9 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261226b">
 	<link rel="stylesheet" href="/css/order.css">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
-	<script src="/js/gifts.js?v=20261226j" defer></script>
-	<script src="/js/voucher.js?v=20261226j" defer></script>
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226k">
+	<script src="/js/gifts.js?v=20261226k" defer></script>
+	<script src="/js/voucher.js?v=20261226k" defer></script>
 </head>
 
 <body>
@@ -98,7 +98,7 @@
 		<!-- HOLIDAY STRIP: the next holidays scroll by, dates come from /js/gifts.js (nothing to update by hand) -->
 		<div class="gift-strip" data-gift-strip data-href="/en/voucher/">
 			<div class="wrap gift-strip-head">
-				<p><strong>A good gift for the upcoming holidays</strong> A voucher for a hand-painted portrait or a workshop, from €35. €15 bonus if it is redeemed within 90 days.</p>
+				<p><strong>A good gift for the upcoming holidays</strong> A voucher for a hand-painted portrait or a workshop, from €35. From €55 there is a €15 bonus if it is redeemed within 90 days.</p>
 				<a class="btn btn--small btn--fox" href="/en/voucher/#bestellen">Give a voucher</a>
 			</div>
 		</div>
@@ -222,8 +222,8 @@
 							</div>
 							<ul class="price-list gift-sum" id="abschluss">
 								<li><span>Voucher value</span><strong data-v="sum"></strong></li>
-								<li><span>Bonus until <span data-v="bonus-date"></span></span><strong>+ €15</strong></li>
-								<li><span>Worth in total</span><strong data-v="worth"></strong></li>
+								<li data-bonus><span>Bonus until <span data-v="bonus-date"></span></span><strong>+ €15</strong></li>
+								<li data-bonus><span>Worth in total</span><strong data-v="worth"></strong></li>
 								<li data-fee-row hidden><span>Printed card by post</span><strong>€8.90</strong></li>
 							</ul>
 							<p class="order-total" aria-live="polite">You pay: <strong data-v="pay">€125</strong></p>
@@ -240,7 +240,7 @@
 								<p class="v-to" data-v="to"></p>
 								<p class="v-from" data-v="from"></p>
 								<p class="v-text" data-v="text"></p>
-								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus">+ €15 bonus until <span data-v="bonus-date"></span></span><span class="v-foot">Redeem at smileyfoxyportraits.com<br>Valid until <span data-v="until"></span></span></div>
+								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus" data-bonus>+ €15 bonus until <span data-v="bonus-date"></span></span><span class="v-foot">Redeem at smileyfoxyportraits.com<br>Valid until <span data-v="until"></span></span></div>
 							</div>
 						</div></div>
 						<p class="hint">This is your voucher. I add the code after payment.</p>
@@ -253,7 +253,7 @@
 				</div>
 			</div>
 		</section>
-		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Voucher <strong data-v="sum"></strong> <small>+ €15 bonus</small></span><b>Continue</b></a>
+		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Voucher <strong data-v="sum"></strong> <small data-bonus>+ €15 bonus</small></span><b>Continue</b></a>
 
 		<!-- PROOF: a real commission and a real reaction (same quote as on the homepage) -->
 		<section class="section" aria-labelledby="proof-title">
@@ -278,7 +278,7 @@
 					<li>The amount can be used for portraits and for the Kleckerkasten, whatever the voucher says.</li>
 					<li>Anything left over stays as credit. If it is not enough, you pay the difference.</li>
 					<li>You can pass it on. No cash is paid out when it is redeemed.</li>
-					<li><strong>Bonus:</strong> If it is redeemed within 90 days, I add €15 once. The day of the portrait order or workshop enquiry counts. The exact date is on the voucher. After that the full amount paid stays valid, just without the bonus.</li>
+					<li><strong>Bonus for vouchers from €55:</strong> If it is redeemed within 90 days, I add €15 once. The day of the portrait order or workshop enquiry counts. The exact date is on the voucher. After that the full amount paid stays valid, just without the bonus.</li>
 					<li>It becomes valid once I have received the payment.</li>
 				</ul>
 				<h2 style="margin-top:2em">Questions</h2>

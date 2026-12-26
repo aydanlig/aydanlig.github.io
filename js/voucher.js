@@ -2,7 +2,7 @@
    voucher.js – gift voucher order (/gutschein/ + /en/voucher/) and the card tool (/labor/gutschein-karte.html)
    The card next to the form shows the voucher live. On "Zahlungspflichtig bestellen" the order is e-mailed
    (formsubmit.co, sent by forms.js) and the buyer lands on the pay page with the amount filled in.
-   PRICES: portrait amounts = data-amount in the HTML. Lowest amount = min on the own-amount field. BONUS / BONUS_DAYS below.
+   PRICES: portrait amounts = data-amount in the HTML. Lowest amount = min on the own-amount field. BONUS / BONUS_DAYS / BONUS_FROM below.
    Workshop = data-first / data-more on the people field
    (79 € per person, 49 € from the 6th person on, as on /kleckerkasten/).
    ========================================================= */
@@ -21,20 +21,22 @@
 	function val(name) { var f = $('[name="' + name + '"]:checked') || $('[name="' + name + '"]:not([type="radio"])'); return f ? f.value.trim() : ''; }
 	function put(key, text) { $$('[data-v="' + key + '"]', document).forEach(function (el) { el.textContent = text; }); }
 
-	var own = $('[name="Wunschbetrag"]'), BONUS = 15, BONUS_DAYS = 90;
+	var own = $('[name="Wunschbetrag"]'), BONUS = 15, BONUS_DAYS = 90, BONUS_FROM = 55;
 	// what a portrait voucher pays for (prices of /commission.html incl. gift wrapping 5 € and shipping 9,79 €, free from 150 €)
 	var COVERS = EN ? [
 		[300, 'Enough for an A3 portrait, shipping within Germany included.'],
 		[179, 'Enough for A4 watercolour + ink in a premium frame, gift-wrapped, shipping within Germany included.'],
 		[125, 'Enough for an A4 watercolour, gift-wrapped, shipping within Germany included.'],
 		[75, 'Enough for an A4 portrait in fineliner + highlight. The bonus also covers gift wrapping and shipping within Germany.'],
-		[35, 'Enough for an A5 portrait in any style. The bonus also covers gift wrapping and shipping within Germany.']
+		[50, 'Enough for an A5 portrait in any style, gift-wrapped, shipping within Germany included.'],
+		[35, 'Enough for an A5 portrait in any style.']
 	] : [
 		[300, 'Reicht für ein A3-Porträt, Versand in Deutschland inklusive.'],
 		[179, 'Reicht für A4 Aquarell + Tusche im hochwertigen Rahmen, als Geschenk verpackt, Versand in Deutschland inklusive.'],
 		[125, 'Reicht für ein A4-Aquarell, als Geschenk verpackt, Versand in Deutschland inklusive.'],
 		[75, 'Reicht für ein A4-Porträt in Fineliner + Highlight. Mit dem Bonus sind auch Geschenkverpackung und Versand in Deutschland drin.'],
-		[35, 'Reicht für ein A5-Porträt in jedem Stil. Mit dem Bonus sind auch Geschenkverpackung und Versand in Deutschland drin.']
+		[50, 'Reicht für ein A5-Porträt in jedem Stil, als Geschenk verpackt, Versand in Deutschland inklusive.'],
+		[35, 'Reicht für ein A5-Porträt in jedem Stil.']
 	];
 	// what the voucher is worth right now (0 = not filled in yet)
 	function state() {
@@ -63,7 +65,10 @@
 		if (!own.required) own.setCustomValidity('');
 		var c = COVERS.filter(function (r) { return s.sum >= r[0]; })[0];
 		$('[data-covers]').textContent = s.shop ? '' : c ? c[1] : (EN ? 'Your own amount starts at €35.' : 'Dein eigener Betrag geht ab 35 € los.');
-		put('worth', s.shop && s.sum || s.sum >= +own.min ? money(s.sum + BONUS) : '–');
+		s.bonus = s.sum >= BONUS_FROM ? BONUS : 0;
+		if (!s.shop && c && !s.bonus) $('[data-covers]').textContent += EN ? ' From €' + BONUS_FROM + ' you get a €' + BONUS + ' bonus on top.' : ' Ab ' + BONUS_FROM + ' € gibt es ' + BONUS + ' € Bonus dazu.';
+		$$('[data-bonus]', document).forEach(function (el) { el.hidden = !s.bonus; });
+		put('worth', money(s.sum + s.bonus));
 		var day = $('[name="Anlass"]'), opt = day.options[day.selectedIndex];
 		var greet = opt && opt.getAttribute('data-card');   // DE "Gutschein zum Muttertag", EN "Gift voucher: Merry Christmas"
 		put('occasion', EN ? 'Gift voucher' + (greet ? ': ' + greet : '') : 'Gutschein' + (greet ? ' ' + greet.charAt(0).toLowerCase() + greet.slice(1) : ''));
@@ -162,8 +167,8 @@
 		$('[data-new-code]').addEventListener('click', fresh);
 		$('[data-print]').addEventListener('click', function () { window.print(); });
 		$('[data-copy]').addEventListener('click', function () {
-			var s = state(), b = this, old = b.textContent;
-			navigator.clipboard.writeText([val('Code'), money(s.sum), s.what, val('Fuer'), val('Bestellnummer'), 'gültig bis 31.12.' + year, '15 € Bonus bis ' + lastText].filter(Boolean).join(' | '))
+			var s = render(), b = this, old = b.textContent;
+			navigator.clipboard.writeText([val('Code'), money(s.sum), s.what, val('Fuer'), val('Bestellnummer'), 'gültig bis 31.12.' + year, s.bonus ? '15 € Bonus bis ' + lastText : ''].filter(Boolean).join(' | '))
 				.then(function () { b.textContent = 'Kopiert'; setTimeout(function () { b.textContent = old; }, 1500); });
 		});
 	} else {
@@ -178,7 +183,7 @@
 			set('Gutscheinwert', money(s.sum) + ' - ' + s.what);
 			set('_subject', 'Neue GUTSCHEIN-Bestellung ' + nr + ' – ' + money(s.pay));
 			set('Zu zahlen', money(s.pay));
-			set('Bonus bis', lastText);
+			set('Bonus bis', s.bonus ? lastText : EN ? 'no bonus' : 'kein Bonus');
 			try { sessionStorage.setItem('sfp-gift', JSON.stringify({ nr: nr, html: document.querySelector('.voucher').outerHTML })); } catch (err) { /* private mode: no card to print early */ }
 			set('_next', link);
 			var by = val('Lieferung'), date = val('Versanddatum'), sent = EN
@@ -187,10 +192,10 @@
 			set('_autoresponse', EN
 				? 'Thank you for your voucher order! Order number: ' + nr + ' · Amount: ' + money(s.pay) + '\n\nPay here: ' + link +
 				'\n\nOnce your payment is in, ' + sent +
-				'It is valid until 31 December ' + year + '. If it is redeemed by ' + lastText + ', I add a €15 bonus.\n\nAydan Lig\'on · SmileyFoxyPortraits'
+				'It is valid until 31 December ' + year + '.' + (s.bonus ? ' If it is redeemed by ' + lastText + ', I add a €15 bonus.' : '') + '\n\nAydan Lig\'on · SmileyFoxyPortraits'
 				: 'Danke für deine Gutschein-Bestellung! Bestellnummer: ' + nr + ' · Betrag: ' + money(s.pay) + '\n\nHier bezahlen: ' + link +
 				'\n\nSobald deine Zahlung da ist, ' + sent +
-				'Er ist gültig bis 31.12.' + year + '. Wird er bis ' + lastText + ' eingelöst, lege ich 15 € Bonus drauf.\n\nAydan Lig\'on · SmileyFoxyPortraits');
+				'Er ist gültig bis 31.12.' + year + '.' + (s.bonus ? ' Wird er bis ' + lastText + ' eingelöst, lege ich 15 € Bonus drauf.' : '') + '\n\nAydan Lig\'on · SmileyFoxyPortraits');
 		});
 	}
 

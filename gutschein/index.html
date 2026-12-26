@@ -40,9 +40,9 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261226b">
 	<link rel="stylesheet" href="/css/order.css">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
-	<script src="/js/gifts.js?v=20261226j" defer></script>
-	<script src="/js/voucher.js?v=20261226j" defer></script>
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226k">
+	<script src="/js/gifts.js?v=20261226k" defer></script>
+	<script src="/js/voucher.js?v=20261226k" defer></script>
 </head>
 
 <body>
@@ -100,7 +100,7 @@
 		<!-- HOLIDAY STRIP: the next holidays scroll by, dates come from /js/gifts.js (nothing to update by hand) -->
 		<div class="gift-strip" data-gift-strip data-href="/gutschein/">
 			<div class="wrap gift-strip-head">
-				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
+				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. Ab 55 € gibt es 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
 				<a class="btn btn--small btn--fox" href="/gutschein/#bestellen">Gutschein verschenken</a>
 			</div>
 		</div>
@@ -224,8 +224,8 @@
 							</div>
 							<ul class="price-list gift-sum" id="abschluss">
 								<li><span>Gutscheinwert</span><strong data-v="sum"></strong></li>
-								<li><span>Bonus bis <span data-v="bonus-date"></span></span><strong>+ 15 €</strong></li>
-								<li><span>Damit ist er wert</span><strong data-v="worth"></strong></li>
+								<li data-bonus><span>Bonus bis <span data-v="bonus-date"></span></span><strong>+ 15 €</strong></li>
+								<li data-bonus><span>Damit ist er wert</span><strong data-v="worth"></strong></li>
 								<li data-fee-row hidden><span>Gedruckte Karte per Post</span><strong>8,90 €</strong></li>
 							</ul>
 							<p class="order-total" aria-live="polite">Du zahlst: <strong data-v="pay">125 €</strong></p>
@@ -242,7 +242,7 @@
 								<p class="v-to" data-v="to"></p>
 								<p class="v-from" data-v="from"></p>
 								<p class="v-text" data-v="text"></p>
-								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus">+ 15 € Bonus bis <span data-v="bonus-date"></span></span><span class="v-foot">Einlösen auf smileyfoxyportraits.com<br>Gültig bis <span data-v="until"></span></span></div>
+								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus" data-bonus>+ 15 € Bonus bis <span data-v="bonus-date"></span></span><span class="v-foot">Einlösen auf smileyfoxyportraits.com<br>Gültig bis <span data-v="until"></span></span></div>
 							</div>
 						</div></div>
 						<p class="hint">So sieht dein Gutschein aus. Den Code trage ich nach der Zahlung ein.</p>
@@ -255,7 +255,7 @@
 				</div>
 			</div>
 		</section>
-		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Gutschein <strong data-v="sum"></strong> <small>+ 15 € Bonus</small></span><b>Weiter</b></a>
+		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Gutschein <strong data-v="sum"></strong> <small data-bonus>+ 15 € Bonus</small></span><b>Weiter</b></a>
 
 		<!-- PROOF: a real commission and a real reaction (same quote as on the homepage) -->
 		<section class="section" aria-labelledby="proof-title">
@@ -280,7 +280,7 @@
 					<li>Der Betrag gilt für Porträts und für den Kleckerkasten, egal was auf dem Gutschein steht.</li>
 					<li>Bleibt etwas übrig, behältst du den Rest als Guthaben. Reicht er nicht, zahlst du die Differenz.</li>
 					<li>Du kannst ihn weitergeben. Beim Einlösen wird kein Bargeld ausgezahlt.</li>
-					<li><strong>Bonus:</strong> Wird er innerhalb von 90 Tagen eingelöst, lege ich einmalig 15 € drauf. Es zählt der Tag der Porträt-Bestellung oder Workshop-Anfrage. Das genaue Datum steht auf dem Gutschein. Danach gilt der volle bezahlte Betrag weiter, nur ohne Bonus.</li>
+					<li><strong>Bonus für Gutscheine ab 55 €:</strong> Wird er innerhalb von 90 Tagen eingelöst, lege ich einmalig 15 € drauf. Es zählt der Tag der Porträt-Bestellung oder Workshop-Anfrage. Das genaue Datum steht auf dem Gutschein. Danach gilt der volle bezahlte Betrag weiter, nur ohne Bonus.</li>
 					<li>Er gilt erst, wenn die Zahlung bei mir angekommen ist.</li>
 				</ul>
 				<h2 style="margin-top:2em">Häufige Fragen</h2>
