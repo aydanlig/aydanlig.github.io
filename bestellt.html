@@ -11,7 +11,7 @@
 	<script src="/js/translate.js?v=20261217en" defer></script>
 	<script src="/js/smiley.js?v=20261226b" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
-	<script src="/js/bestellt.js" defer></script>
+	<script src="/js/bestellt.js?v=20261226j" defer></script>
 
 	<!-- ORDER RECEIVED + PAY: the order form on commission.html sends people here
 	     (bestellt.html?nr=SFP-…&sum=63.90). The same link is in their confirmation e-mail,
@@ -27,6 +27,7 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261226b">
 	<link rel="stylesheet" href="/css/order.css">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
 </head>
 
 <body>
@@ -59,7 +60,15 @@
 					<p class="hint">Später bezahlen? Kein Problem, der Link steht auch in deiner Bestätigungs-E-Mail.</p>
 				</div>
 
-				<ol class="order-after" style="text-align:left;max-width:520px;margin-inline:auto">
+				<ol class="order-after" data-gift-only hidden style="text-align:left;max-width:520px;margin-inline:auto"><li><strong>Zahlung kommt an</strong> – dann erstelle ich deinen Gutschein.</li><li><strong>Gutschein unterwegs</strong> – meist innerhalb von 48 Stunden fertig, auf dem Weg, den du gewählt hast.</li></ol>
+			<p class="hint" data-gift-only hidden>15 € Bonus: gibt es obendrauf, wenn der Gutschein innerhalb von 90 Tagen eingelöst wird. Das genaue Datum steht auf der Karte.</p>
+			<div class="gift-now" data-gift-now hidden>
+				<h2>Brauchst du ihn heute noch?</h2>
+				<p>Druck deine Karte schon jetzt aus, noch ohne Code. Der Code folgt mit dem fertigen Gutschein.</p>
+				<div class="gift-aside" data-gift-card></div>
+				<button class="btn btn--ghost" type="button" onclick="window.print()">Karte ausdrucken</button>
+			</div>
+			<ol class="order-after" data-portrait-only style="text-align:left;max-width:520px;margin-inline:auto">
 					<li><strong>Zahlung kommt an</strong> – dann fange ich an zu malen.</li>
 					<li><strong>Foto vorab</strong> – bevor es verschickt wird, bekommst du ein Foto vom fertigen Bild per E-Mail.</li>
 					<li><strong>Ab zu dir</strong> – per Post, zur Abholung in Berlin oder als Scan.</li>

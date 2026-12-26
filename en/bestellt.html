@@ -11,7 +11,7 @@
 	<script src="/js/translate.js?v=20261217en" defer></script>
 	<script src="/js/smiley.js?v=20261226b" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
-	<script src="/js/bestellt.js" defer></script>
+	<script src="/js/bestellt.js?v=20261226j" defer></script>
 
 	<!-- ORDER RECEIVED + PAY: the order form on commission.html sends people here
 	     (en/bestellt.html?nr=SFP-…&sum=63.90). The same link is in their confirmation e-mail,
@@ -27,6 +27,7 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261226b">
 	<link rel="stylesheet" href="/css/order.css">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
 </head>
 
 <body>
@@ -59,7 +60,15 @@
 					<p class="hint">Want to pay later? No problem, the link is also in your confirmation e-mail.</p>
 				</div>
 
-				<ol class="order-after" style="text-align:left;max-width:520px;margin-inline:auto">
+				<ol class="order-after" data-gift-only hidden style="text-align:left;max-width:520px;margin-inline:auto"><li><strong>Your payment arrives</strong> – then I make your voucher.</li><li><strong>Voucher on its way</strong> – usually ready within 48 hours, sent the way you chose.</li></ol>
+			<p class="hint" data-gift-only hidden>€15 bonus: it is added if the voucher is redeemed within 90 days. The exact date is on the card.</p>
+			<div class="gift-now" data-gift-now hidden>
+				<h2>Need it today?</h2>
+				<p>Print your card now, without the code. The code follows with the finished voucher.</p>
+				<div class="gift-aside" data-gift-card></div>
+				<button class="btn btn--ghost" type="button" onclick="window.print()">Print card</button>
+			</div>
+			<ol class="order-after" data-portrait-only style="text-align:left;max-width:520px;margin-inline:auto">
 					<li><strong>Payment arrives</strong> – then I start painting.</li>
 					<li><strong>Sneak peek</strong> – before it's sent, you get a photo of the finished piece by e-mail.</li>
 					<li><strong>On its way</strong> – by post, for pick-up in Berlin or as a scan.</li>

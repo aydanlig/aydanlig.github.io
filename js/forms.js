@@ -216,7 +216,9 @@
 			// the dots are added automatically (12122026 -> 12.12.2026) and a full date is handed to the calendar.
 			input.setAttribute('inputmode', 'numeric');
 			{
+				var setting = false;   // setDate() fires "input" itself: without this the listener would call itself forever
 				input.addEventListener('input', function (e) {
+					if (setting) return;
 					if (e.inputType && e.inputType.indexOf('delete') === 0) return;   // let backspace work normally
 					// "3.12.2026": a 1-digit day/month the visitor ended with a dot gets a leading 0
 					var p = input.value.split(/\D/);
@@ -225,7 +227,7 @@
 					var out = d.slice(0, 2) + (d.length > 2 ? '.' + d.slice(2, 4) : '') + (d.length > 4 ? '.' + d.slice(4) : '');
 					if (d.length === 2 || d.length === 4) out += '.';
 					input.value = out;
-					if (d.length === 8) picker.setDate(out, true, 'd.m.Y');
+					if (d.length === 8) { setting = true; picker.setDate(out, true, 'd.m.Y'); setting = false; }
 				});
 			}
 

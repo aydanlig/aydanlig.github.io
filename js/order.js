@@ -40,14 +40,15 @@
 		photoBusy: 'Preparing photo …',
 		base: 'Portrait', people: 'extra person/pet', peopleN: 'extra people/pets',
 		ship: 'Shipping', pickup: 'Pick-up in Berlin', digital: 'Digital only (scan)',
-		discount: 'Discount card', total: 'Total', none: '–',
+		discount: 'Discount card', gift: 'Gift voucher', total: 'Total', none: '–',
 		subject: 'New ORDER',
 		now: 'now', afterSketch: 'after the sketch', afterLines: 'after the linework', payNow: 'Due now',
-		auto: function (nr, sum, plan) {
+		auto: function (nr, sum, plan, gift) {
 			return 'Thank you for your order! Order number: ' + nr + ' · Total: ' + sum +
 				'\n\nYour payments:\n' + plan +
 				'\n\nI start painting as soon as the first payment is in. Before each next payment you get a photo of the sketch or linework, ' +
 				'and before I send the portrait, a photo of the finished piece. ' +
+				(gift ? '\n\nYour gift voucher (' + gift + ') comes as a PDF by e-mail, usually within 48 hours of the first payment.\n\n' : '') +
 				'Questions? Just reply to this e-mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); },
@@ -65,14 +66,15 @@
 		photoBusy: 'Foto wird vorbereitet …',
 		base: 'Porträt', people: 'weitere Person/Tier', peopleN: 'weitere Personen/Tiere',
 		ship: 'Versand', pickup: 'Abholung in Berlin', digital: 'Nur digital (Scan)',
-		discount: 'Rabattkarte', total: 'Gesamt', none: '–',
+		discount: 'Rabattkarte', gift: 'Gutschein zum Verschenken', total: 'Gesamt', none: '–',
 		subject: 'Neue BESTELLUNG',
 		now: 'jetzt', afterSketch: 'nach der Skizze', afterLines: 'nach der Linework', payNow: 'Jetzt zu zahlen',
-		auto: function (nr, sum, plan) {
+		auto: function (nr, sum, plan, gift) {
 			return 'Danke für deine Bestellung! Bestellnummer: ' + nr + ' · Gesamt: ' + sum +
 				'\n\nDeine Zahlungen:\n' + plan +
 				'\n\nSobald die erste Zahlung da ist, fange ich an zu malen. Vor jeder weiteren Zahlung bekommst du ein Foto von der Skizze bzw. der Linework, ' +
 				'und bevor ich das Porträt verschicke, ein Foto vom fertigen Bild. ' +
+				(gift ? '\n\nDein Gutschein zum Verschenken (' + gift + ') kommt als PDF per E-Mail, meist innerhalb von 48 Stunden nach der ersten Zahlung.\n\n' : '') +
 				'Fragen? Antworte einfach auf diese E-Mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/bestellt.html',
@@ -86,6 +88,12 @@
 	var num = function (v) { return parseFloat(v) || 0; };
 
 	/* ---------------- price ---------------- */
+	var GIFT_MIN = 35;
+	function giftSum() {
+		var on = $('[name="Gutschein dazu"]'), f = $('[name="Gutschein dazu: Betrag"]');
+		var v = on && on.checked && f ? num(f.value) : 0;
+		return v >= GIFT_MIN ? Math.round(v * 100) / 100 : 0;
+	}
 	function state() {
 		var size = (($('[name="Groesse"]:checked') || {}).value || '').toLowerCase() || null;   // a5 / a4 / a3 / a2
 		var style = $('[name="Stil"]:checked');
@@ -158,7 +166,10 @@
 			lines.push([T.discount, num(card.getAttribute('data-price'))]);
 			total += num(card.getAttribute('data-price'));
 		}
-		return { size: size, ready: true, lines: lines, total: Math.max(0, total), framed: framed, frame: frame, freeLeft: freeLeft,
+		// gift voucher for someone else: added after the free-shipping check, always paid with the first payment
+		var gift = giftSum();
+		if (gift) { lines.push([T.gift, gift]); total = Math.max(0, total) + gift; }
+		return { size: size, ready: true, lines: lines, total: Math.max(0, total), gift: gift, framed: framed, frame: frame, freeLeft: freeLeft,
 			shipping: !!(opt && opt.hasAttribute('data-address')), scanOnly: !!(opt && /Scan/.test(opt.value)) };
 	}
 
@@ -213,6 +224,13 @@
 			tbox.hidden = !info;
 			tbox.textContent = info || '';
 		}
+		// gift voucher fields only when ticked
+		var addon = $('[data-gift-addon]'), giftOn = $('[name="Gutschein dazu"]');
+		if (addon && giftOn) {
+			addon.hidden = !giftOn.checked;
+			$$('input', addon).forEach(function (i) { i.disabled = !giftOn.checked; });
+			$$('[data-gift-price]', document).forEach(function (el) { el.textContent = T.money(giftOn.checked && s.gift ? s.gift : num($('[name="Gutschein dazu: Betrag"]').value) || GIFT_MIN); });
+		}
 		// quick extras under the price box mirror the real checkboxes in step 2
 		$$('[data-mirror]', document).forEach(function (m) {
 			var real = $('input[name="' + m.getAttribute('data-mirror') + '"]');
@@ -232,10 +250,10 @@
 		totals.forEach(function (el) { el.textContent = s.ready ? T.money(s.total) : T.none; });
 
 		// payment plan: each card shows its own amounts, the price box shows what is due now
-		s.parts = parts(s.total, planShare());
+		s.parts = parts(s.total, planShare(), s.gift);
 		$$('[name="Zahlungsweise"]').forEach(function (r) {
 			var out = r.closest('label').querySelector('[data-plan-amount]');
-			if (out) out.textContent = s.ready ? parts(s.total, num(r.getAttribute('data-share'))).map(function (p) { return T.money(p[0]) + ' ' + p[1]; }).join(' · ') : '';
+			if (out) out.textContent = s.ready ? parts(s.total, num(r.getAttribute('data-share')), s.gift).map(function (p) { return T.money(p[0]) + ' ' + p[1]; }).join(' · ') : '';
 		});
 		$$('[data-order-now]', document).forEach(function (el) {
 			el.textContent = s.ready ? T.money(s.parts[0][0]) : T.none;
@@ -250,7 +268,8 @@
 		var r = $('[name="Zahlungsweise"]:checked');
 		return r ? num(r.getAttribute('data-share')) : 100;
 	}
-	function parts(total, share) {
+	function parts(total, share, gift) {
+		if (gift) { var p = parts(total - gift, share); p[0][0] = Math.round((p[0][0] + gift) * 100) / 100; return p; }
 		var cents = Math.round(total * 100), at = function (p) { return Math.round(cents * p / 100); };
 		if (share === 20) return [[at(20) / 100, T.now], [(at(50) - at(20)) / 100, T.afterSketch], [(cents - at(50)) / 100, T.afterLines]];
 		if (share === 50) return [[at(50) / 100, T.now], [(cents - at(50)) / 100, T.afterLines]];
@@ -517,9 +536,9 @@
 		set('Jetzt zu zahlen', T.money(s.parts[0][0]));
 		set('Zahlungsplan', plan.replace(/\n/g, ' | '));
 		set('Preisaufstellung', s.lines.map(function (l) { return l[0] + ': ' + T.money(l[1]); }).join(' | '));
-		set('_subject', T.subject + ' ' + nr + ' – ' + sum + (s.parts.length > 1 ? ' (' + planShare() + ' % vorab)' : ''));
+		set('_subject', T.subject + (s.gift ? ' + GUTSCHEIN' : '') + ' ' + nr + ' – ' + sum + (s.parts.length > 1 ? ' (' + planShare() + ' % vorab)' : ''));
 		set('_next', links[0]);
-		set('_autoresponse', T.auto(nr, sum, plan));
+		set('_autoresponse', T.auto(nr, sum, plan, s.gift ? T.money(s.gift) : ''));
 		set('_replyto', ($('[name="email"]') || {}).value || '');
 		try { sessionStorage.setItem('sfp-order', JSON.stringify({ nr: nr, sum: s.total, lines: s.lines })); } catch (err) { /* private mode: page still works from the link */ }
 	});

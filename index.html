@@ -102,6 +102,8 @@
 	</script>
 
 	<link rel="stylesheet" href="/css/main.css?v=20261226b">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
+	<script src="/js/gifts.js?v=20261226j" defer></script>
 </head>
 
 <body>
@@ -127,6 +129,7 @@
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
 						<a href="/hochzeit/">Hochzeiten</a>
+						<a href="/gutschein/">Gutscheine</a>
 						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
 						<a href="/about/#bands">Bands, live gezeichnet</a>
 						<a href="/about/#blog">Blog</a>
@@ -243,6 +246,14 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 		</section>
 
 
+		<!-- HOLIDAY STRIP: the next holidays scroll by, dates come from /js/gifts.js (nothing to update by hand) -->
+		<div class="gift-strip" data-gift-strip data-href="/gutschein/">
+			<div class="wrap gift-strip-head">
+				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
+				<a class="btn btn--small btn--fox" href="/gutschein/#bestellen">Gutschein verschenken</a>
+			</div>
+		</div>
+
 		<!-- ================= DER GEGNER (20.12.2026): Bildschirmzeit und die Verbindung, die dabei verloren geht.
 		     Same phrase on every page: "Weg vom Bildschirm, hin zueinander." (EN: "Off the screen, back to each other.") ================= -->
 		<section class="section villain-sec" id="gegner" aria-labelledby="villain-title">
@@ -287,6 +298,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 						<p>Nach deinem Foto oder live gezeichnet – als Geschenk oder einfach für dich.</p>
 						<ul>
 							<li><a href="/commission.html">Porträt-Auftrag</a> ab 35 € (A5)</li>
+							<li><a href="/gutschein/">Gutschein</a> für ein Porträt oder einen Workshop</li>
 							<li><a href="#mauerpark">Samstags im Mauerpark</a>: 1-€-Skizze</li>
 							<li><a href="#termine">Konzerte &amp; Märkte</a>, wo du mich triffst</li>
 						</ul>
@@ -758,6 +770,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
 					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
 					<p><a href="/commission.html">Porträt-Auftrag</a></p>
+					<p><a href="/gutschein/">Gutscheine</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>
 				</div>

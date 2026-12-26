@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<script src="/js/consent.js?v=20261209d" defer></script>
+	<link rel="stylesheet" href="/css/hig.css?v=4">
+	<script src="/js/mail-reveal.js" defer></script>
+	<script src="/js/translate.js?v=20261217en" defer></script>
+	<script src="/js/termine.js?v=20261227a" defer></script>
+	<script src="/js/nav.js?v=20261226b" defer></script>
+	<script src="/js/ears.js?v=20261226b" defer></script>
+	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
+	<script src="/js/vendor/flatpickr.min.js" defer></script>
+	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
+	<script src="/js/forms.js?v=20261215a" defer></script>
+	<!-- GIFT VOUCHER. German: /gutschein/ · English: /en/voucher/ (keep both in sync).
+	     Live card, price and sending: /js/voucher.js · look: /css/gifts.css, /css/order.css
+	     After payment: make the PDF with /labor/gutschein-karte.html -->
+	<title>Gift voucher for a portrait or workshop | SmileyFoxyPortraits</title>
+	<meta name="description" content="Gift voucher for a hand-painted portrait from €35 or the Kleckerkasten painting workshop. As a PDF or printed card, valid for 3 years, by Aydan Lig'on in Berlin.">
+	<meta name="author" content="Aydan Lig'on">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://smileyfoxyportraits.com/en/voucher/">
+	<link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/gutschein/">
+	<link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voucher/">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="en_GB">
+	<meta property="og:url" content="https://smileyfoxyportraits.com/en/voucher/">
+	<meta property="og:title" content="Gift voucher for a portrait or workshop | SmileyFoxyPortraits">
+	<meta property="og:description" content="Gift voucher for a hand-painted portrait from €35 or the Kleckerkasten painting workshop. As a PDF or printed card, valid for 3 years, by Aydan Lig'on in Berlin.">
+	<meta property="og:image" content="https://smileyfoxyportraits.com/img/og-share.jpg?v=2">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="stylesheet" href="/css/main.css?v=20261226b">
+	<link rel="stylesheet" href="/css/order.css">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
+	<script src="/js/gifts.js?v=20261226j" defer></script>
+	<script src="/js/voucher.js?v=20261226j" defer></script>
+</head>
+
+<body>
+
+	<!-- ================= HEADER (same on every English page) ================= -->
+	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
+	<div class="live-bar">
+		<div class="wrap">
+			<a href="/en/event-calendar/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sat 2–10 pm Mauerpark · Thu Kollwitzplatz market · gigs &amp; events</span><span class="live-bar-more">Event calendar →</span></a>
+		</div>
+	</div>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="logo" href="/en/">SmileyFoxy<span>Portraits</span><small class="logo-since">Portraits since 2020</small></a>
+			<nav class="main-nav" aria-label="Main menu">
+				<a href="/en/events.html#live-events"><span class="nav-long">Business &amp; </span>Events</a>
+				<a href="/en/commission.html"><span class="nav-long">Commission a </span>Portrait</a>
+				<a href="/en/events.html#kleckerkasten">Kleckerkasten</a>
+				<a href="/en/event-calendar/" class="nav-when">Event calendar</a>
+				<a href="/en/referenzen/" class="nav-ref">References</a>
+				<div class="nav-more">
+					<a href="/en/about/">About me</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Show more: prints, bands, blog and more"><span aria-hidden="true">▾</span></button>
+					<div class="nav-more-menu">
+						<a href="/en/wedding/">Weddings</a>
+						<a href="/en/voucher/">Gift vouchers</a>
+						<a href="/labor/prints.html" hreflang="de">Prints &amp; originals</a>
+						<a href="/en/about/#bands">Bands drawn live</a>
+						<a href="/en/about/#blog">Blog</a>
+						<a href="/en/commission.html#warteliste">Email list &amp; waitlist</a>
+						<a href="/en/faq/">Frequently asked questions</a>
+						<a href="/jobs/" hreflang="de">Jobs: join in (German)</a>
+					</div>
+				</div>
+			</nav>
+			<a class="lang-switch" data-translate lang="de" title="Deutsche Version dieser Seite" href="/gutschein/">DE</a>
+			<a class="btn btn--small" href="#bestellen">Order</a>
+		</div>
+	</header>
+
+		<main>
+		<section class="section" style="padding-bottom:28px">
+			<div class="wrap">
+				<h1 style="max-width:18ch">Give a portrait or a workshop</h1>
+				<p class="lead" style="max-width:56ch">You don’t need a photo and you don’t have to guess their taste.</p>
+				<ol class="gift-steps">
+					<li><strong>You design the voucher:</strong> artwork, amount and message.</li>
+					<li><strong>It arrives:</strong> as a PDF or a printed card.</li>
+					<li><strong>They pick their favourite photo</strong> and I paint it.</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- HOLIDAY STRIP: the next holidays scroll by, dates come from /js/gifts.js (nothing to update by hand) -->
+		<div class="gift-strip" data-gift-strip data-href="/en/voucher/">
+			<div class="wrap gift-strip-head">
+				<p><strong>A good gift for the upcoming holidays</strong> A voucher for a hand-painted portrait or a workshop, from €35. €15 bonus if it is redeemed within 90 days.</p>
+				<a class="btn btn--small btn--fox" href="/en/voucher/#bestellen">Give a voucher</a>
+			</div>
+		</div>
+
+		<section class="section order-section" id="bestellen" aria-labelledby="form-title">
+			<div class="wrap">
+				<h2 id="form-title">Order a voucher</h2>
+				<div class="gift-layout">
+				<form class="gift-form" data-voucher action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+					<input type="hidden" name="_subject" value="Neue GUTSCHEIN-Bestellung">
+					<input type="hidden" name="_template" value="table">
+					<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/en/bestellt.html">
+					<input type="hidden" name="_captcha" value="false">
+					<input type="hidden" name="_autoresponse" value="">
+					<input type="hidden" name="Sprache" value="Englisch">
+					<input type="hidden" name="Bestellnummer" value="">
+					<input type="hidden" name="Gutscheinwert" value="">
+					<input type="hidden" name="Zu zahlen" value="">
+					<input type="hidden" name="Bonus bis" value="">
+					<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+							<div class="order-step">
+								<p class="order-label">What is the voucher for?</p>
+								<div class="order-choices order-choices--2">
+									<label class="order-card"><input type="radio" name="Gutschein fuer" value="Portraet" checked><span class="order-card-body"><strong>Portrait</strong><span class="hint">painted from a photo</span></span></label>
+									<label class="order-card"><input type="radio" name="Gutschein fuer" value="Kleckerkasten" ><span class="order-card-body"><strong>Kleckerkasten</strong><span class="hint">painting workshop, I bring everything</span></span></label>
+								</div>
+								<div data-if="portrait">
+									<p class="order-label">Amount</p>
+									<div class="order-choices order-choices--2">
+									<label class="order-card"><input type="radio" name="Betrag" value="75" data-amount="75"><span class="order-card-body"><strong>€75</strong><span class="hint">A4 portrait in fineliner + highlight</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="125" data-amount="125" checked><span class="order-card-body"><strong>€125 <em>my pick</em></strong><span class="hint">A4 watercolour, gift-wrapped, shipping within Germany included</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="180" data-amount="180"><span class="order-card-body"><strong>€180</strong><span class="hint">A4 watercolour + ink in a premium frame, wrapped, shipping included</span></span></label>
+									<div class="order-card gift-own">
+										<label class="gift-own-pick"><input type="radio" name="Betrag" value="Wunschbetrag"><strong>Your own amount</strong></label>
+										<span class="gift-own-field"><input id="g-own" name="Wunschbetrag" type="number" min="35" step="1" inputmode="numeric" placeholder="from 35" aria-label="Your own amount in euros, from 35"> €</span>
+									</div>
+									</div>
+									<p class="gift-covers" data-covers aria-live="polite"></p>
+								</div>
+								<div data-if="workshop" hidden>
+									<div class="field" style="margin-top:1.3em;max-width:260px">
+										<label for="g-people">How many people?</label>
+										<input id="g-people" name="Personen" type="number" min="1" step="1" value="5" inputmode="numeric" data-first="79" data-more="49" required disabled>
+									</div>
+									<p class="hint" style="margin-top:12px">€79 per person, €49 from the 6th person on. Materials included. We agree on the date after redeeming. <a href="/en/events.html#kleckerkasten">How the workshop works</a></p>
+								</div>
+							</div>
+							<div class="order-step">
+							<h3 style="margin-top:0">What should it say? <small class="hint">(optional)</small></h3>
+							<p class="order-label">Design</p>
+							<div class="gift-motifs"><label class="gift-motif gift-motif--mann"><input type="radio" name="Motiv" value="mann" checked><span></span>Watercolour + ink</label><label class="gift-motif gift-motif--fineliner"><input type="radio" name="Motiv" value="fineliner"><span></span>Fineliner</label><label class="gift-motif gift-motif--gitarre"><input type="radio" name="Motiv" value="gitarre"><span></span>Watercolour</label><label class="gift-motif gift-motif--klecks"><input type="radio" name="Motiv" value="klecks"><span></span>Splash</label></div>
+							<div class="form-grid">
+								<div class="field">
+									<label for="g-to">Who is it for?</label>
+									<input id="g-to" name="Fuer" maxlength="40" autocomplete="off">
+								</div>
+								<div class="field">
+									<label for="g-from">Who is it from?</label>
+									<input id="g-from" name="Von" maxlength="40" autocomplete="off">
+								</div>
+								<div class="field full">
+									<label for="g-day">Occasion</label>
+									<select id="g-day" name="Anlass"><option value="">No occasion</option><option data-id="geburtstag" data-card="Happy birthday" value="Geburtstag">Birthday</option><option data-id="neujahr" data-card="Happy New Year" value="Neujahr">New Year</option><option data-id="valentinstag" data-card="For Valentine’s Day" value="Valentinstag">Valentine’s Day</option><option data-id="frauentag" data-card="For Women’s Day" value="Frauentag">Women’s Day</option><option data-id="ostern" data-card="Happy Easter" value="Ostern">Easter</option><option data-id="muttertag" data-card="For Mother’s Day" value="Muttertag">Mother’s Day</option><option data-id="vatertag" data-card="For Father’s Day" value="Vatertag">Father’s Day</option><option data-id="freundschaft" data-card="For Friendship Day" value="Tag der Freundschaft">Friendship Day</option><option data-id="nikolaus" data-card="For St Nicholas Day" value="Nikolaus">St Nicholas Day</option><option data-id="weihnachten" data-card="Merry Christmas" value="Weihnachten">Christmas</option><option data-id="hochzeit" data-card="For your big day" value="Hochzeit oder Jahrestag">Wedding or anniversary</option><option data-id="danke" data-card="Thank you" value="Dankeschön">Thank you</option></select>
+								</div>
+								<div class="field full">
+									<label for="g-text">Your message</label>
+									<textarea id="g-text" name="Grusstext" rows="2" maxlength="120"></textarea>
+								</div>
+								<label class="gift-check full"><input type="checkbox" name="Betrag verstecken" value="Ja"> <span>Don’t show the amount on the card</span></label>
+							</div>
+							</div>
+							<div class="order-step">
+							<h3 style="margin-top:0">How should it arrive?</h3>
+							<div class="order-choices gift-delivery">
+								<label class="order-card"><input type="radio" name="Lieferung" value="PDF an mich" checked><span class="order-card-body"><strong>PDF to me</strong><span class="hint">free, to forward or print</span></span></label>
+								<label class="order-card"><input type="radio" name="Lieferung" value="PDF direkt an beschenkte Person" ><span class="order-card-body"><strong>PDF straight to them</strong><span class="hint">free, on the day you choose</span></span></label>
+								<label class="order-card"><input type="radio" name="Lieferung" value="Karte per Post" data-fee="8.9"><span class="order-card-body"><strong>Printed card by post <em>+€8.90</em></strong><span class="hint">printing, envelope and postage within Germany included, you get the PDF too</span></span></label>
+							</div>
+							<div class="form-grid" data-delivery="PDF direkt an beschenkte Person" hidden>
+								<div class="field full">
+									<label for="g-rmail">Their email *</label>
+									<input id="g-rmail" name="Empfaenger-E-Mail" type="email" required autocomplete="off">
+								</div>
+							</div>
+							<div class="form-grid" data-delivery="Karte per Post" hidden>
+								<div class="field full">
+									<label for="g-pname">Name on the envelope *</label>
+									<input id="g-pname" name="Post-Name" required autocomplete="off">
+								</div>
+								<div class="field full">
+									<label for="g-street">Street + number *</label>
+									<input id="g-street" name="Post-Strasse" required autocomplete="off">
+								</div>
+								<div class="field">
+									<label for="g-zip">Postcode *</label>
+									<input id="g-zip" name="Post-PLZ" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="off">
+								</div>
+								<div class="field">
+									<label for="g-city">City *</label>
+									<input id="g-city" name="Post-Ort" required autocomplete="off">
+								</div>
+							</div>
+							<div data-delivery-date hidden>
+								<div class="field" style="max-width:300px;margin-top:16px">
+									<label for="g-date">When should I send it? <span class="hint">(optional)</span></label>
+									<input id="g-date" type="text" name="Versanddatum" placeholder="TT.MM.JJJJ" autocomplete="off" data-date-field data-min-days="2">
+								</div>
+								<p class="hint">Without a date it goes out as soon as it is ready. For a card, please allow a few days for the post.</p>
+							</div>
+							<h3>Your details</h3>
+							<div class="form-grid">
+								<div class="field">
+									<label for="g-name">Your name *</label>
+									<input id="g-name" name="Name" required autocomplete="name">
+								</div>
+								<div class="field">
+									<label for="g-email">Your email *</label>
+									<input id="g-email" name="email" type="email" required autocomplete="email">
+								</div>
+							</div>
+							<ul class="price-list gift-sum" id="abschluss">
+								<li><span>Voucher value</span><strong data-v="sum"></strong></li>
+								<li><span>Bonus until <span data-v="bonus-date"></span></span><strong>+ €15</strong></li>
+								<li><span>Worth in total</span><strong data-v="worth"></strong></li>
+								<li data-fee-row hidden><span>Printed card by post</span><strong>€8.90</strong></li>
+							</ul>
+							<p class="order-total" aria-live="polite">You pay: <strong data-v="pay">€125</strong></p>
+							<p class="hint">Final price, no VAT charged (§ 19 UStG). In the next step you pay by PayPal or card. The voucher is usually ready within 48 hours of your payment.</p>
+							<p class="hint">The <a href="#bedingungen">voucher terms</a>&nbsp;apply. <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy</a></p>
+							<div class="order-submit"><button class="btn btn--fox" type="submit">Order with obligation to pay</button></div>
+							</div>
+				</form>
+				<aside class="gift-aside" aria-label="Preview of your voucher">
+						<div class="voucher"><div class="voucher-in">
+							<div class="voucher-art"></div>
+							<div class="voucher-body">
+								<p class="v-occasion" data-v="occasion">Gift voucher</p>
+								<p class="v-to" data-v="to"></p>
+								<p class="v-from" data-v="from"></p>
+								<p class="v-text" data-v="text"></p>
+								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus">+ €15 bonus until <span data-v="bonus-date"></span></span><span class="v-foot">Redeem at smileyfoxyportraits.com<br>Valid until <span data-v="until"></span></span></div>
+							</div>
+						</div></div>
+						<p class="hint">This is your voucher. I add the code after payment.</p>
+						<ul class="checks gift-checks">
+							<li>No photo needed: the person you give it to picks one later.</li>
+							<li>As a PDF by email or as a printed card by post.</li>
+							<li>Valid for 3 years, for portraits and workshops.</li>
+						</ul>
+				</aside>
+				</div>
+			</div>
+		</section>
+		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Voucher <strong data-v="sum"></strong> <small>+ €15 bonus</small></span><b>Continue</b></a>
+
+		<!-- PROOF: a real commission and a real reaction (same quote as on the homepage) -->
+		<section class="section" aria-labelledby="proof-title">
+			<div class="wrap split">
+				<img src="/img/fotos/auftrag-leitstern-1.jpg?v=20261219" alt="Ready to go: “Leitstern”, gift-wrapped with a card" class="ph-img" width="1200" height="900" loading="lazy" decoding="async">
+				<div>
+					<h2 id="proof-title">The voucher turns into an original</h2>
+					<p>This is a real order from this website: painted, signed, gift-wrapped, with a handwritten card. <a href="/en/commission.html#beispiel-auftrag">See all photos</a></p>
+					<p>“Goldig” (adorable) ❤️ ❤️ ❤️<br><small class="hint">Barbara about the portrait of her husband, on Instagram</small></p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--alt" id="einloesen">
+			<div class="wrap gift-terms">
+				<h2>How to redeem the voucher</h2>
+				<p><strong>Portrait:</strong> in the last step of the <a href="/en/commission.html#bestellen">portrait order</a>, open “I have a voucher” and enter the code.</p>
+				<p><strong>Workshop:</strong> add the code to the <a href="/en/events.html#anfrage-kleckerkasten">Kleckerkasten enquiry</a> and we agree on a date.</p>
+				<h3 id="bedingungen">Voucher terms</h3>
+				<ul>
+					<li>Valid for 3 years, counted from the end of the year in which you buy it.</li>
+					<li>The amount can be used for portraits and for the Kleckerkasten, whatever the voucher says.</li>
+					<li>Anything left over stays as credit. If it is not enough, you pay the difference.</li>
+					<li>You can pass it on. No cash is paid out when it is redeemed.</li>
+					<li><strong>Bonus:</strong> If it is redeemed within 90 days, I add €15 once. The day of the portrait order or workshop enquiry counts. The exact date is on the voucher. After that the full amount paid stays valid, just without the bonus.</li>
+					<li>It becomes valid once I have received the payment.</li>
+				</ul>
+				<h2 style="margin-top:2em">Questions</h2>
+				<div class="faq">
+					<details><summary>I need the present today. Is that possible?</summary><p>Yes. Right after ordering you can print your card without the code. I send the finished voucher with the code afterwards.</p></details>
+					<details><summary>What if the portrait costs more than the voucher?</summary><p>Then they only pay the difference, for example for a larger size or a frame.</p></details>
+					<details><summary>Can several people or pets be in the picture?</summary><p>Yes. Each extra person or pet costs a little more, €25 for A4. Just pick a higher amount.</p></details>
+					<details><summary>Which photos work?</summary><p>A sharp photo that shows the face clearly. Up to three photos can be uploaded when redeeming.</p></details>
+				</div>
+				<p class="hint" style="margin-top:2em"><a href="/en/voucher/withdrawal.html">Withdraw from contract</a></p>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= FOOTER (same on every English page) ================= -->
+	<footer class="site-footer">
+		<div class="wrap">
+			<img class="footer-banner" src="/img/footer-aydan-fuchspfoten.jpg" alt="Ink drawing of Aydan with fox paws raised and fox-ear hat, drawn by a friend" width="800" height="362" loading="lazy" decoding="async">
+			<p class="footer-name">Aydan Jason Lig'on <span>speed portrait artist, Berlin</span></p>
+			<div class="footer-newsletter nl-sub">
+				<h3>Stay in touch</h3>
+				<p>New dates, originals &amp; prints – in your inbox first.</p>
+				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
+					<label class="sr-only" for="footer-email">Email address</label>
+					<input id="footer-email" type="email" name="email" placeholder="Your email" required autocomplete="email">
+					<button class="btn btn--fox nl-btn" type="submit">Subscribe <span class="nl-to">to</span> <img class="nl-sig" src="/img/nl-signature-aydan.webp" alt="Aydan" width="182" height="56" loading="lazy" decoding="async"></button>
+				</form>
+				<p class="nl-note">Free · max. 1 email a month · <a href="https://aydanligon.substack.com/archive">Read the archive</a></p>
+			</div>
+
+			<div class="footer-grid">
+				<div>
+					<h3>Art services</h3>
+					<p><a href="/en/events.html#live-events">Live portraits for events</a></p>
+					<p><a href="/en/events.html#kleckerkasten">Kleckerkasten workshop</a></p>
+					<p><a href="/en/events.html#partner">For libraries, schools &amp; youth clubs</a></p>
+					<p><a href="/en/commission.html">Commission a portrait</a></p>
+					<p><a href="/en/voucher/">Gift vouchers</a></p>
+					<p><a href="/mitarbeiter-portraets/" hreflang="de">Staff portraits (German)</a></p>
+					<p><a href="/en/auction/">Art auction</a></p>
+				</div>
+
+				<div>
+					<h3>About me</h3>
+					<p><a href="/en/about/">My story</a></p>
+					<p><a href="/projects/index.html">Projects</a></p>
+					<!-- HIDDEN until the Dankbarkeitswand is finished: <p><a href="/thankyou/index.html">Gratitude wall &amp; reviews</a></p> -->
+					<p><a href="/en/event-calendar/#termine">Upcoming dates</a></p>
+					<p><a href="/en/event-calendar/">Event calendar</a></p>
+					<p><a href="/en/referenzen/">References</a></p>
+					<p><a href="/en/faq/">Frequently asked questions (FAQ)</a></p>
+					<p><a href="/jobs/" hreflang="de">Jobs: join in (German)</a></p>
+				</div>
+
+				<div>
+					<h3>Support</h3>
+					<p><a href="/en/spenden/">Donate</a></p>
+					<p><a href="/en/bezahlen.html">Pay on site</a></p>
+					<h4 class="footer-sub">For free</h4>
+					<p><a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Leave a review</a></p>
+					<p><a href="https://maps.app.goo.gl/RwXeujmtz1Rrzpx78" target="_blank" rel="noopener">Leave a Google review with a photo</a></p>
+					<p><a href="https://www.google.com/preferences/source?q=smileyfoxyportraits.com" target="_blank" rel="noopener">Pick me as a preferred source on Google</a></p>
+					<p><a href="/support-free/">More free ways</a></p>
+				</div>
+
+				<div>
+					<h3>Contact</h3>
+					<p><a href="/en/contact/">Contact page</a></p>
+					<p><a class="footer-pair" href="mailto:aydan@smileyfoxyportraits.com">Write me an email<br><span class="footer-mail">aydan@<wbr>smileyfoxyportraits.com</span></a></p>
+					<p><a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a></p>
+					<p><a href="https://discord.gg/pQaBQjBv4U">Discord</a><br><a class="footer-mail" href="https://discord.gg/pQaBQjBv4U">Aydan's Fox Den</a></p>
+					<p><a class="footer-pair" href="https://aydanligon.substack.com/subscribe">Email list<br><span class="footer-mail">max. 1 email a month</span></a></p>
+				</div>
+
+				<div class="footer-legal">
+					<h3>Legal</h3>
+					<p><a href="/ImpressumUndDatenschutz/Impressum.html">Legal notice</a></p>
+					<p><a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy policy</a></p>
+					<p><a href="/einwilligung.html">Photo &amp; video consent</a></p>
+					<p><a href="/en/about/#kontakt">Deletion requests</a></p>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<span>© SmileyFoxyPortraits · Aydan Lig'on · Berlin</span>
+				<a href="#">↑ back to top</a>
+			</div>
+
+		</div>
+	</footer>
+
+	<script src="/js/share-popup.js?v=20261209b" defer></script>
+</body>
+
+</html>

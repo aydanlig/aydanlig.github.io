@@ -19,7 +19,7 @@
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261215a" defer></script>
 	<script src="/js/commission.js?v=20261216b" defer></script>
-	<script src="/js/order.js?v=20261216b" defer></script>
+	<script src="/js/order.js?v=20261226j" defer></script>
 	<script src="/js/stand-carousel.js?v=20261216" defer></script>
 
 	<title>Porträt nach Foto malen lassen – Berlin | SmileyFoxyPortraits</title>
@@ -49,6 +49,8 @@
 	<link rel="stylesheet" href="/css/main.css?v=20261226b">
 	<link rel="stylesheet" href="/css/commission.css?v=20261219">
 	<link rel="stylesheet" href="/css/order.css">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
+	<script src="/js/gifts.js?v=20261226j" defer></script>
 </head>
 
 <body>
@@ -73,6 +75,7 @@
 					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
 						<a href="/hochzeit/">Hochzeiten</a>
+						<a href="/gutschein/">Gutscheine</a>
 						<a href="/labor/prints.html">Prints &amp; Originale</a>
 						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
 						<a href="/about/#bands">Bands, live gezeichnet</a>
@@ -116,6 +119,14 @@
 				</figure>
 			</div>
 		</section>
+
+		<!-- HOLIDAY STRIP: the next holidays scroll by, dates come from /js/gifts.js (nothing to update by hand) -->
+		<div class="gift-strip" data-gift-strip data-href="/gutschein/">
+			<div class="wrap gift-strip-head">
+				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
+				<a class="btn btn--small btn--fox" href="/gutschein/#bestellen">Gutschein verschenken</a>
+			</div>
+		</div>
 
 		<!-- ================= PRICES =================
 		     To change a price: edit the number inside <p class="price">. -->
@@ -461,6 +472,23 @@
 								</div>
 								<p class="tier-info" data-tier-box hidden></p><p class="hint">Größer, mit Tischler-Rahmen oder in mehreren Sitzungen? <a href="#grossformat">Großprojekt anfragen</a></p>
 
+								<!-- EXTRA: a gift voucher for someone else. Logic: /js/order.js (gift) · always paid with the first payment -->
+								<p class="order-label">Noch jemanden beschenken?</p>
+								<div class="order-extras gift-addon">
+									<label><input type="checkbox" name="Gutschein dazu" value="Ja"><span><strong>Gutschein dazu kaufen</strong> <span class="hint">ab 35 €, für ein Porträt oder einen Workshop, mit 15 € Bonus beim Einlösen innerhalb von 90 Tagen</span></span></label>
+								</div>
+								<div class="form-grid" data-gift-addon hidden>
+									<div class="field">
+										<label for="o-gift-sum">Betrag in €, ab 35</label>
+										<input id="o-gift-sum" name="Gutschein dazu: Betrag" type="number" min="35" step="1" value="75" inputmode="numeric" required disabled>
+									</div>
+									<div class="field">
+										<label for="o-gift-to">Für wen? <span class="hint">(optional)</span></label>
+										<input id="o-gift-to" name="Gutschein dazu: Fuer" maxlength="40" autocomplete="off" disabled>
+									</div>
+									<p class="hint full" style="margin:0">Kommt als PDF per E-Mail, meist innerhalb von 48 Stunden nach deiner ersten Zahlung. <a href="/gutschein/#bedingungen" target="_blank" rel="noopener">Gutschein-Bedingungen</a></p>
+								</div>
+
 								<details class="order-q order-rights">
 									<summary class="order-label">Bild für Werbung oder eine Firma nutzen? <span class="hint">Für dich privat oder als Geschenk: nichts tun, ist schon inklusive.</span></summary>
 									<label><input type="radio" name="Bildrechte Nutzung" value="Privat" checked> Nur privat / als Geschenk – inklusive, 0 €</label>
@@ -629,11 +657,15 @@
 								<summary>Ich habe einen Gutschein / Rabatt</summary>
 								<div class="form-grid" style="margin-top:8px">
 									<div class="field">
+										<label for="o-voucher-code">Gutschein-Code</label>
+										<input id="o-voucher-code" name="Gutschein-Code" placeholder="steht auf dem Gutschein" autocomplete="off" maxlength="30">
+									</div>
+									<div class="field">
 										<label for="o-voucher-sum">Betrag in €</label>
-										<input id="o-voucher-sum" name="Gutschein-Betrag" type="number" min="0" max="500" step="0.5" inputmode="decimal" placeholder="z. B. 30">
+										<input id="o-voucher-sum" name="Gutschein-Betrag" type="number" min="0" step="0.5" inputmode="decimal" placeholder="z. B. 30">
 									</div>
 								</div>
-								<p class="hint">Trag einfach den Betrag deines Guthabens oder Gutscheins ein – ich ziehe ihn von deiner Zahlung ab und schicke dir den neuen Betrag per E-Mail. Noch kein Guthaben? <a href="/konto.html">30 € Startguthaben sichern</a></p>
+								<p class="hint">Trag den Code und den Betrag deines Gutscheins oder Guthabens ein (den 15-€-Bonus rechne ich selbst dazu) – ich ziehe ihn von deiner Zahlung ab und schicke dir den neuen Betrag per E-Mail. Noch kein Guthaben? <a href="/konto.html">30 € Startguthaben sichern</a></p>
 							</details>
 							<ol class="order-after">
 									<li><strong>Bestellen</strong> – du bekommst sofort eine Bestätigung per E-Mail.</li>
@@ -667,6 +699,7 @@
 								<label><input type="checkbox" data-mirror="Geschenkverpackung"> Geschenkverpackung +5 €</label>
 								<label><input type="checkbox" data-mirror="Express"> Express +20 €</label>
 								<label><input type="checkbox" data-mirror="Ueberarbeitung"> +1 Überarbeitung +<span data-price-for="Ueberarbeitung">35 €</span></label>
+								<label><input type="checkbox" data-mirror="Gutschein dazu"> Gutschein dazu +<span data-gift-price>75 €</span></label>
 							</div>
 						</aside>
 					</div>
@@ -868,6 +901,7 @@
 					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
 					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
 					<p><a href="/commission.html">Porträt-Auftrag</a></p>
+					<p><a href="/gutschein/">Gutscheine</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>
 				</div>

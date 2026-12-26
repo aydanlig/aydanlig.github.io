@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- TOOL FOR AYDAN: turns a paid voucher order into a PDF (A5 landscape). Nothing is saved or sent. -->
+	<title>Gutschein-Karte erstellen | SmileyFoxyPortraits</title>
+	<meta name="robots" content="noindex, nofollow">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="stylesheet" href="/css/hig.css?v=4">
+	<link rel="stylesheet" href="/css/main.css?v=20261226b">
+	<link rel="stylesheet" href="/css/order.css">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
+	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
+	<script src="/js/vendor/flatpickr.min.js" defer></script>
+	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
+	<script src="/js/forms.js?v=20261215a" defer></script>
+	<script src="/js/voucher.js?v=20261226j" defer></script>
+</head>
+<body class="prints-voucher">
+	<main><section class="section"><div class="wrap">
+		<h1>Gutschein-Karte erstellen</h1>
+		<p class="lead">Erst wenn die Zahlung da ist: Angaben aus der Bestell-E-Mail eintragen, Code notieren, als PDF speichern und verschicken.</p>
+		<div class="gift-layout">
+		<form class="gift-form" data-voucher data-voucher-tool onsubmit="return false">
+			<div class="order-step">
+								<p class="order-label">Wofür ist der Gutschein?</p>
+								<div class="order-choices order-choices--2">
+									<label class="order-card"><input type="radio" name="Gutschein fuer" value="Portraet" checked><span class="order-card-body"><strong>Porträt</strong><span class="hint">gemalt nach einem Foto</span></span></label>
+									<label class="order-card"><input type="radio" name="Gutschein fuer" value="Kleckerkasten" ><span class="order-card-body"><strong>Kleckerkasten</strong><span class="hint">Malworkshop, ich bringe alles mit</span></span></label>
+								</div>
+								<div data-if="portrait">
+									<p class="order-label">Betrag</p>
+									<div class="order-choices order-choices--2">
+									<label class="order-card"><input type="radio" name="Betrag" value="75" data-amount="75"><span class="order-card-body"><strong>75 €</strong><span class="hint">A4-Porträt in Fineliner + Highlight</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="125" data-amount="125" checked><span class="order-card-body"><strong>125 € <em>meine Empfehlung</em></strong><span class="hint">A4-Aquarell, als Geschenk verpackt, Versand in Deutschland drin</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="180" data-amount="180"><span class="order-card-body"><strong>180 €</strong><span class="hint">A4 Aquarell + Tusche im hochwertigen Rahmen, verpackt, Versand drin</span></span></label>
+									<div class="order-card gift-own">
+										<label class="gift-own-pick"><input type="radio" name="Betrag" value="Wunschbetrag"><strong>Eigener Betrag</strong></label>
+										<span class="gift-own-field"><input id="g-own" name="Wunschbetrag" type="number" min="35" step="1" inputmode="numeric" placeholder="ab 35" aria-label="Eigener Betrag in Euro, ab 35"> €</span>
+									</div>
+									</div>
+									<p class="gift-covers" data-covers aria-live="polite"></p>
+								</div>
+								<div data-if="workshop" hidden>
+									<div class="field" style="margin-top:1.3em;max-width:260px">
+										<label for="g-people">Wie viele Personen?</label>
+										<input id="g-people" name="Personen" type="number" min="1" step="1" value="5" inputmode="numeric" data-first="79" data-more="49" required disabled>
+									</div>
+									<p class="hint" style="margin-top:12px">79 € pro Person, ab der 6. Person 49 €. Material inklusive. Den Termin machen wir nach dem Einlösen aus. <a href="/kleckerkasten/">So läuft der Workshop ab</a></p>
+								</div>
+			</div>
+			<div class="order-step">
+							<p class="order-label">Motiv</p>
+							<div class="gift-motifs"><label class="gift-motif gift-motif--mann"><input type="radio" name="Motiv" value="mann" checked><span></span>Aquarell + Tusche</label><label class="gift-motif gift-motif--fineliner"><input type="radio" name="Motiv" value="fineliner"><span></span>Fineliner</label><label class="gift-motif gift-motif--gitarre"><input type="radio" name="Motiv" value="gitarre"><span></span>Aquarell</label><label class="gift-motif gift-motif--klecks"><input type="radio" name="Motiv" value="klecks"><span></span>Klecks</label></div>
+							<div class="form-grid">
+								<div class="field">
+									<label for="g-to">Für wen?</label>
+									<input id="g-to" name="Fuer" maxlength="40" autocomplete="off">
+								</div>
+								<div class="field">
+									<label for="g-from">Von wem?</label>
+									<input id="g-from" name="Von" maxlength="40" autocomplete="off">
+								</div>
+								<div class="field full">
+									<label for="g-day">Anlass</label>
+									<select id="g-day" name="Anlass"><option value="">Ohne Anlass</option><option data-id="geburtstag" data-card="Zum Geburtstag" value="Geburtstag">Geburtstag</option><option data-id="neujahr" data-card="Zum neuen Jahr" value="Neujahr">Neujahr</option><option data-id="valentinstag" data-card="Zum Valentinstag" value="Valentinstag">Valentinstag</option><option data-id="frauentag" data-card="Zum Frauentag" value="Frauentag">Frauentag</option><option data-id="ostern" data-card="Zu Ostern" value="Ostern">Ostern</option><option data-id="muttertag" data-card="Zum Muttertag" value="Muttertag">Muttertag</option><option data-id="vatertag" data-card="Zum Vatertag" value="Vatertag">Vatertag</option><option data-id="freundschaft" data-card="Zum Tag der Freundschaft" value="Tag der Freundschaft">Tag der Freundschaft</option><option data-id="nikolaus" data-card="Zum Nikolaus" value="Nikolaus">Nikolaus</option><option data-id="weihnachten" data-card="Zu Weihnachten" value="Weihnachten">Weihnachten</option><option data-id="hochzeit" data-card="Zu eurem großen Tag" value="Hochzeit oder Jahrestag">Hochzeit oder Jahrestag</option><option data-id="danke" data-card="Als Dankeschön" value="Dankeschön">Dankeschön</option></select>
+								</div>
+								<div class="field full">
+									<label for="g-text">Dein Gruß</label>
+									<textarea id="g-text" name="Grusstext" rows="2" maxlength="120"></textarea>
+								</div>
+								<label class="gift-check full"><input type="checkbox" name="Betrag verstecken" value="Ja"> <span>Betrag nicht auf die Karte schreiben</span></label>
+							</div>
+				<div class="form-grid">
+								<div class="field full">
+									<label for="g-date">Versanddatum (falls gewünscht, für die Bonus-Frist)</label>
+									<input id="g-date" name="Versanddatum" type="text" placeholder="TT.MM.JJJJ" autocomplete="off" data-date-field data-min-days="0">
+								</div>
+								<div class="field">
+									<label for="g-nr">Bestellnummer (nur für deine Liste)</label>
+									<input id="g-nr" name="Bestellnummer" placeholder="GS-…" autocomplete="off">
+								</div>
+								<div class="field">
+									<label for="g-code">Code</label>
+									<input id="g-code" name="Code" autocomplete="off">
+								</div>
+				</div>
+				<p class="hint">Der Code steht nur auf dieser Karte. Kopier die Zeile in deine Notion-Liste, damit du ihn beim Einlösen prüfen kannst.</p>
+				<div class="btn-row">
+					<button class="btn btn--fox" type="button" data-print>Als PDF speichern</button>
+					<button class="btn btn--ghost" type="button" data-copy>Zeile für Notion kopieren</button>
+					<button class="btn btn--ghost" type="button" data-new-code>Neuer Code</button>
+				</div>
+			</div>
+		</form>
+		<aside class="gift-aside"><div class="voucher"><div class="voucher-in">
+							<div class="voucher-art"></div>
+							<div class="voucher-body">
+								<p class="v-occasion" data-v="occasion">Gutschein</p>
+								<p class="v-to" data-v="to"></p>
+								<p class="v-from" data-v="from"></p>
+								<p class="v-text" data-v="text"></p>
+								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus">+ 15 € Bonus bis <span data-v="bonus-date"></span></span><p class="v-code" data-v="code"></p><span class="v-foot">Einlösen auf smileyfoxyportraits.com<br>Gültig bis <span data-v="until"></span></span></div>
+							</div>
+						</div></div></aside>
+		</div>
+	</div></section></main>
+</body>
+</html>

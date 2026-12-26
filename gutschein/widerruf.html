@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<script src="/js/consent.js?v=20261209d" defer></script>
+	<link rel="stylesheet" href="/css/hig.css?v=4">
+	<script src="/js/mail-reveal.js" defer></script>
+	<script src="/js/translate.js?v=20261217en" defer></script>
+	<script src="/js/termine.js?v=20261227a" defer></script>
+	<script src="/js/nav.js?v=20261226b" defer></script>
+	<script src="/js/ears.js?v=20261226b" defer></script>
+	<script src="/js/forms.js?v=20261215a" defer></script>
+	<!-- GIFT VOUCHER. German: /gutschein/ · English: /en/voucher/ (keep both in sync).
+	     Live card, price and sending: /js/voucher.js · look: /css/gifts.css, /css/order.css
+	     After payment: make the PDF with /labor/gutschein-karte.html -->
+	<title>Vertrag widerrufen (Gutschein) | SmileyFoxyPortraits</title>
+	<meta name="author" content="Aydan Lig'on">
+	<meta name="robots" content="noindex, follow">
+	<link rel="canonical" href="https://smileyfoxyportraits.com/gutschein/widerruf.html">
+	<link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/gutschein/widerruf.html">
+	<link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voucher/withdrawal.html">
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+	<link rel="stylesheet" href="/css/main.css?v=20261226b">
+	<link rel="stylesheet" href="/css/order.css">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226j">
+	<script src="/js/widerruf.js?v=20261226j" defer></script>
+</head>
+
+<body>
+
+	<!-- ================= HEADER ================= -->
+	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
+	<div class="live-bar">
+		<div class="wrap">
+			<a href="/eventkalender/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Konzerte &amp; Events</span><span class="live-bar-more">Eventkalender →</span></a>
+		</div>
+	</div>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
+			<nav class="main-nav" aria-label="Hauptmenü">
+				<a href="/events.html#live-events"><span class="nav-long">Firmen &amp; </span>Events</a>
+				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
+				<a href="/kleckerkasten/">Kleckerkasten</a>
+				<a href="/eventkalender/" class="nav-when">Eventkalender</a>
+				<a href="/referenzen/" class="nav-ref">Referenzen</a>
+				<div class="nav-more">
+					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
+					<div class="nav-more-menu">
+						<a href="/hochzeit/">Hochzeiten</a>
+						<a href="/gutschein/">Gutscheine</a>
+						<a href="/labor/prints.html">Prints &amp; Originale</a>
+						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
+						<a href="/about/#bands">Bands, live gezeichnet</a>
+						<a href="/about/#blog">Blog</a>
+						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
+						<a href="/faq/">Häufig gestellte Fragen</a>
+						<a href="/jobs/">Jobs: Mach mit</a>
+					</div>
+				</div>
+			</nav>
+			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="/en/voucher/withdrawal.html">EN</a>
+			<a class="btn btn--small" href="/gutschein/#bestellen">Bestellen</a>
+		</div>
+	</header>
+
+
+		<main>
+		<section class="section"><div class="wrap gift-terms">
+				<h1>Widerrufsbelehrung für Gutscheine</h1>
+				<p>Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Frist beträgt vierzehn Tage ab dem Tag, an dem du den Gutschein erhalten hast.</p>
+				<p>Um dein Widerrufsrecht auszuüben, informiere mich (Aydan Lig'on, SmileyFoxyPortraits, Abajstraße 7, 13158 Berlin, aydan@smileyfoxyportraits.com) mit einer eindeutigen Erklärung, zum Beispiel per E-Mail, Brief oder mit dem Formular hier unten. Es reicht, wenn du die Mitteilung vor Ablauf der Frist absendest.</p>
+				<p>Wenn du widerrufst, zahle ich dir alle Zahlungen unverzüglich und spätestens binnen vierzehn Tagen ab Eingang deines Widerrufs zurück, mit demselben Zahlungsmittel und ohne Gebühren. Der Gutschein-Code wird dann ungültig.</p>
+				<p class="hint">Für das Porträt selbst, das später extra für dich gemalt wird, gilt das Widerrufsrecht nicht (§ 312g Abs. 2 Nr. 1 BGB).</p>
+				<form class="gift-withdraw order-step" id="widerruf-form" data-withdraw action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+					<input type="hidden" name="_subject" value="WIDERRUF Gutschein">
+					<input type="hidden" name="_template" value="table">
+					<input type="hidden" name="_captcha" value="false">
+					<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/danke.html">
+					<input type="hidden" name="_autoresponse" value="">
+					<input type="hidden" name="Eingegangen am" value="">
+					<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+					<h2 style="margin-top:0">Vertrag widerrufen</h2>
+					<p>Hiermit widerrufe ich den Vertrag über den Kauf dieses Gutscheins:</p>
+					<div class="form-grid">
+								<div class="field">
+									<label for="w-name">Name *</label>
+									<input id="w-name" name="Name" required autocomplete="name">
+								</div>
+								<div class="field">
+									<label for="w-nr">Bestellnummer *</label>
+									<input id="w-nr" name="Bestellnummer" required autocomplete="off">
+								</div>
+								<div class="field full">
+									<label for="w-mail">E-Mail für die Bestätigung *</label>
+									<input id="w-mail" name="email" type="email" required autocomplete="email">
+								</div>
+					</div>
+					<div class="order-submit"><button class="btn" type="submit">Widerruf bestätigen</button></div>
+				</form>
+		</div></section>
+	</main>
+
+	<!-- ================= FOOTER ================= -->
+	<footer class="site-footer">
+		<div class="wrap">
+			<img class="footer-banner" src="/img/footer-aydan-fuchspfoten.jpg" alt="Tuschezeichnung von Aydan mit erhobenen Fuchspfoten und Fuchsohren-Mütze, gezeichnet von jemandem aus meinem Freundeskreis" width="800" height="362" loading="lazy" decoding="async">
+			<p class="footer-name">Aydan Jason Lig'on <span>Schnellzeichner aus Berlin</span></p>
+			<!-- NEWSLETTER BAND: the email field opens Substack with the address already filled in -->
+			<div class="footer-newsletter nl-sub">
+				<h3>Bleib in Kontakt</h3>
+				<p>Neue Termine, Originale &amp; Prints – zuerst in deinem Postfach.</p>
+				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
+					<label class="sr-only" for="footer-email">E-Mail-Adresse</label>
+					<input id="footer-email" type="email" name="email" placeholder="Deine E-Mail" required autocomplete="email">
+					<button class="btn btn--fox nl-btn" type="submit">Abonnieren <span class="nl-to">zu</span> <img class="nl-sig" src="/img/nl-signature-aydan.webp" alt="Aydan" width="182" height="56" loading="lazy" decoding="async"></button>
+				</form>
+				<p class="nl-note">Kostenlos · max. 1 E-Mail im Monat · <a href="https://aydanligon.substack.com/archive">Archiv lesen</a></p>
+			</div>
+
+			<!-- LINK COLUMNS: offers · about me · support · contact · legal -->
+			<div class="footer-grid">
+				<div>
+					<h3>Kunst-Angebote</h3>
+					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
+					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
+					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
+					<p><a href="/commission.html">Porträt-Auftrag</a></p>
+					<p><a href="/gutschein/">Gutscheine</a></p>
+					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
+					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>
+				</div>
+
+				<div>
+					<h3>Über mich</h3>
+					<p><a href="/about/">Meine Geschichte</a></p>
+					<p><a href="/projects/index.html">Projekte</a></p>
+					<!-- HIDDEN until the Dankbarkeitswand is finished: <p><a href="/thankyou/index.html">Dankbarkeitswand &amp; Bewertungen</a></p> -->
+					<p><a href="/eventkalender/#termine">Nächste Events</a></p>
+					<p><a href="/eventkalender/">Eventkalender</a></p>
+					<p><a href="/referenzen/">Referenzen</a></p>
+					<p><a href="/faq/">Häufig gestellte Fragen (FAQ)</a></p>
+					<p><a href="/jobs/">Jobs: Mach mit</a></p>
+				</div>
+
+				<div>
+					<h3>Unterstützen</h3>
+					<p><a href="/spenden/">Spenden</a></p>
+					<p><a href="/bezahlen.html">Vor Ort bezahlen</a></p>
+					<h4 class="footer-sub">Kostenlos</h4>
+					<p><a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Bewertung abgeben</a></p>
+					<p><a href="https://maps.app.goo.gl/RwXeujmtz1Rrzpx78" target="_blank" rel="noopener">Google-Bewertung mit Foto schreiben</a></p>
+					<p><a href="https://www.google.com/preferences/source?q=smileyfoxyportraits.com" target="_blank" rel="noopener">Bei Google als bevorzugte Quelle wählen</a></p>
+					<p><a href="/support-free/">Weitere kostenlose Wege</a></p>
+				</div>
+
+				<div>
+					<h3>Kontakt</h3>
+					<p><a href="/contact/">Kontaktseite</a></p>
+					<p><a class="footer-pair" href="mailto:aydan@smileyfoxyportraits.com">Schreib mir eine E-Mail<br><span class="footer-mail">aydan@<wbr>smileyfoxyportraits.com</span></a></p>
+					<p><a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a></p>
+					<p><a href="https://discord.gg/pQaBQjBv4U">Discord</a><br><a class="footer-mail" href="https://discord.gg/pQaBQjBv4U">Aydan's Fox Den</a></p>
+					<p><a class="footer-pair" href="https://aydanligon.substack.com/subscribe">E-Mail-Liste<br><span class="footer-mail">max. 1 E-Mail im Monat</span></a></p>
+				</div>
+
+				<div class="footer-legal">
+					<h3>Rechtliches</h3>
+					<p><a href="/ImpressumUndDatenschutz/Impressum.html">Impressum</a></p>
+					<p><a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutzerklärung</a></p>
+					<p><a href="/einwilligung.html">Einwilligung Foto &amp; Video</a></p>
+					<p><a href="/about/#kontakt">Löschanfragen</a></p>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<span>© SmileyFoxyPortraits · Aydan Lig'on · Berlin</span>
+				<a href="#">↑ nach oben</a>
+			</div>
+
+		</div>
+	</footer>
+
+	<script src="/js/share-popup.js?v=20261209b" defer></script>
+</body>
+
+</html>

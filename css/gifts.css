@@ -1,0 +1,111 @@
+/* gifts.css – holiday strip (js/gifts.js) and gift voucher (js/voucher.js) */
+@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
+
+/* ---------- strip ---------- */
+.gift-strip { padding: 22px 0; border-block: 1px solid var(--line); background: var(--card); overflow: hidden; }
+.gift-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.gift-strip-head p { margin: 0; }
+.gift-strip-head strong { display: block; font-size: 1.15rem; }
+.gift-row { display: flex; align-items: center; margin-top: 14px; }
+.gift-roll { flex: 1; min-width: 0; overflow: hidden; }
+.gift-track { display: flex; width: max-content; animation: gift-roll 60s linear infinite; }
+.gift-track ul { display: flex; list-style: none; margin: 0; padding: 0; flex: none; }
+.gift-track a { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 22px; white-space: nowrap; color: var(--ink); text-decoration: none; border-right: 2px dotted var(--line); }
+.gift-track a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.gift-track a:focus-visible { outline-offset: -3px; }
+.gift-track span { color: var(--ink-soft); font-size: .92rem; }
+.gift-track em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .92rem; }
+.gift-track .is-next { background: var(--fox); border-radius: 12px; border-right-color: transparent; }
+.gift-track .is-next, .gift-track .is-next span, .gift-track .is-next em { color: var(--night); }
+.gift-strip.is-paused .gift-track, .gift-roll:hover .gift-track, .gift-roll:focus-within .gift-track { animation-play-state: paused; }
+.gift-pause { flex: none; width: 44px; height: 44px; margin: 0 8px; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
+.gift-pause svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+.gift-strip.is-paused .gift-roll { overflow-x: auto; }
+@keyframes gift-roll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .gift-track { animation: none !important; } .gift-roll { overflow-x: auto; } .gift-pause { display: none; } }
+
+/* ---------- the voucher itself ---------- */
+.voucher { container-type: inline-size; border-radius: 6px; overflow: hidden; background: #FFFDF8; color: #1A1615; box-shadow: 0 18px 40px -22px rgba(15, 12, 17, .6); }
+.voucher-in { display: grid; grid-template-columns: 36% 1fr; aspect-ratio: 210 / 148; }
+.voucher-art, .gift-motif span { background: #EFE7DD center / cover; }
+.voucher-art, .voucher[data-motif="mann"] .voucher-art, .gift-motif--mann span { background-image: url("/img/fotos/aquarell-fineliner-detail-4x5.jpg"); background-position: 62% 50%; }
+.voucher[data-motif="fineliner"] .voucher-art, .gift-motif--fineliner span { background-image: url("/img/galerie/galerie-01.jpg"); }
+.voucher[data-motif="gitarre"] .voucher-art, .gift-motif--gitarre span { background-image: url("/img/fotos/aquarell-gitarre-papier.jpg"); }
+.voucher[data-motif="klecks"] .voucher-art, .gift-motif--klecks span { background-image: url("/img/fotos/aquarell-kleckse-4x5.jpg"); background-size: auto 165%; }
+.voucher-body { display: flex; flex-direction: column; min-width: 0; padding: 4.5cqw 5cqw 3.6cqw; border-left: .5cqw dashed #D9CFC4; line-height: 1.25; }
+.voucher p { margin: 0; overflow-wrap: anywhere; }
+.voucher .v-occasion { font-size: 3.1cqw; font-weight: 700; color: #9A3412; }
+.voucher .v-to { font: 400 calc(7.4cqw * var(--fit, 1))/1.05 "Caveat Brush", cursive; margin-top: 1.4cqw; }
+.voucher .v-from, .voucher .v-text { font-size: calc(2.9cqw * var(--fit, 1)); }
+.voucher .v-text { margin-top: 1.4cqw; white-space: pre-line; }
+.voucher .v-value { margin-top: auto; padding-top: 1.5cqw; display: flex; flex-direction: column; }
+.voucher .v-sum { font-size: 9.4cqw; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.voucher .v-sum--word { font-size: 7.6cqw; }
+.voucher .v-what { font-size: 3cqw; font-weight: 600; margin-top: 1cqw; }
+.voucher .v-bonus { font-size: 2.7cqw; font-weight: 700; color: #9A3412; margin-top: .8cqw; }
+.voucher .v-foot { font-size: 2.35cqw; color: #5B4C51; margin-top: 2cqw; }
+.voucher .v-code { font: 700 3cqw/1.3 ui-monospace, Menlo, Consolas, monospace; margin-top: 1.4cqw; }
+
+/* ---------- voucher page ---------- */
+.gift-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 28px; margin: 1.6em 0 0; padding-left: 1.3em; }
+.gift-motifs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.4em; }
+.gift-motif { position: relative; cursor: pointer; font-size: .85rem; line-height: 1.25; text-align: center; }
+.gift-motif input { position: absolute; opacity: 0; }
+.gift-motif span { display: block; aspect-ratio: 3 / 4; border-radius: 10px; border: 3px solid var(--line); margin-bottom: 6px; }
+.gift-motif:has(input:checked) { font-weight: 700; }
+.gift-motif:has(input:checked) span { border-color: var(--fox); box-shadow: 0 0 0 3px rgba(255, 107, 53, .25); }
+.gift-motif:has(input:focus-visible) span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gift-check { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.gift-check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.gift-delivery + .form-grid, .gift-delivery ~ .form-grid { margin-top: 1.2em; }
+.gift-now { max-width: 520px; margin: 2.5em auto 0; }
+.gift-now .gift-aside { position: static; margin: 1.2em 0; text-align: left; }
+.faq summary { min-height: 44px; }
+
+/* ---------- printing the card: A5 landscape, nothing else on the page ---------- */
+.voucher { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print {
+	@page { size: 210mm 148mm; margin: 0; }
+	html:has(body.prints-voucher), body.prints-voucher { width: 210mm; height: 147mm; min-height: 0; margin: 0; padding: 0; overflow: hidden; background: #fff !important; }
+	body.prints-voucher * { visibility: hidden; }
+	body.prints-voucher .voucher, body.prints-voucher .voucher * { visibility: visible; }
+	body.prints-voucher .voucher { position: fixed; inset: 0 auto auto 0; width: 210mm; border-radius: 0; box-shadow: none; }
+	body.prints-voucher .voucher-in { height: 147mm; aspect-ratio: auto; }
+}
+.gift-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 32px; align-items: start; margin-top: 2em; }
+.gift-aside { position: sticky; top: 96px; }
+.gift-aside > .hint { margin-top: 12px; }
+.gift-form .order-step { margin-bottom: 18px; }
+.gift-form [hidden], .gift-bar[hidden] { display: none !important; }
+.gift-form .order-step > .order-label:first-child { margin-top: 0; }
+.gift-form .order-card:has(input:checked)::after { width: 20px; height: 20px; top: 6px; right: 6px; font-size: .75rem; }
+.gift-form .order-card-body strong { padding-right: 10px; }
+/* own amount: typing in the field picks the option */
+.gift-own { padding: 12px 14px; justify-content: space-between; gap: 6px; cursor: default; }
+body .gift-own:has(input:focus-visible) { outline: none; }
+.gift-own-pick { cursor: pointer; }
+.gift-own-pick::before { content: ""; position: absolute; inset: 0; }
+.gift-own-field { position: relative; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.gift-form .gift-own .gift-own-field input { position: static; opacity: 1; pointer-events: auto; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: 1rem; }
+.gift-covers { margin: 14px 0 0; font-weight: 600; }
+.gift-sum { margin: 1.4em 0 0; scroll-margin-top: 40vh; }
+.gift-checks { margin-top: 18px; }
+.gift-bar { display: none; }
+.gift-terms { max-width: 72ch; }
+.gift-terms h3 { margin-top: 1.6em; }
+@media (max-width: 860px) {
+	.gift-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+	.gift-aside { position: static; order: -1; }
+	.gift-steps { grid-template-columns: 1fr; }
+	.gift-form .order-choices { grid-template-columns: 1fr; }
+	.gift-strip-head .btn { width: auto; }
+	.gift-checks { display: none; }
+	.gift-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 8px 8px 8px 18px; border-radius: 16px; background: var(--night); color: #F2EAE4; text-decoration: none; box-shadow: 0 10px 30px -8px rgba(15, 12, 17, .7); border: 1px solid #3B3140; }
+	.gift-bar strong { font-size: 1.15rem; }
+	.gift-bar small { white-space: nowrap; color: #FFAB85; }
+	.gift-bar b { flex: none; padding: 11px 18px; border-radius: 12px; background: var(--fox); color: var(--night); }
+}
+
+/* ---------- voucher as an extra in the portrait order ---------- */
+.order-extras.gift-addon { grid-template-columns: 1fr; margin-bottom: 0; }
+.gift-addon + .form-grid { margin-bottom: 1.4em; }
