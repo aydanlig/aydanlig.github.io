@@ -4,7 +4,7 @@ Status: **waiting for Aydan's approval.** Nothing has been moved or deleted (ste
 
 ## 1. Inventory (tracked top level, 2026-12-10)
 - **Live site (about 45 items):** pages and page folders, `css/` (9 files), `js/` (36), `img/` (453), `en/` (18), `data/`, `downloads/` (9 PDFs), favicons, `CNAME`, `sitemap.xml`, `robots.txt`. Almost all of them are linked from other pages.
-- **Unlinked public pages:** `learnemup/`, `our-days-8ebddb/`, `where-i-draw/`. No other page in the repo links to them, but people may still use them as direct links.
+- **Unlinked public pages:** `learnemup/`, `where-i-draw/`. No other page in the repo links to them, but people may still use them as direct links.
 - **Experiments:** `labor/` (13 test pages for shop ideas: abo, auktion, prints, edition and more).
 - **Notes (not part of the site):** `project-management/` (`hormozi-lessons.md`, `live-events-notes.pdf`). These are public on GitHub and on the site.
 - **Local and private (gitignored, only in the main checkout):** `outreach/`, `wilhelmsmarkt/`, `Marktanfrage_…pdf`, `Rechnung-*.pdf`, `make_rechnung.py`, `signature.png`, `photos/`, `dl/`.
@@ -33,7 +33,7 @@ Per the skill's guardrail, these folders are only created when the first real pi
 | `project-management/hormozi-lessons.md` | `_work/_shared/hormozi-lessons.md` | factory | none |
 | `project-management/live-events-notes.pdf` | `_work/content/` or gitignored | factory | none (it is public now: check it is OK to publish) |
 | `labor/` | **stays** (the experiments are live pages) | product | 39 hits in the repo, mostly internal links |
-| `learnemup/`, `our-days-8ebddb/`, `where-i-draw/` | **stay**, or move to `_archive/` only if Aydan confirms nobody uses them | product or dead? | none inside the repo; outside links unknown |
+| `learnemup/`, `where-i-draw/` | **stay**, or move to `_archive/` only if Aydan confirms nobody uses them | product or dead? | none inside the repo; outside links unknown |
 | gitignored private files (`outreach/`, invoices, `wilhelmsmarkt/`) | **stay out of git** and point to them from `_work/admin/CONTEXT.md` | product (private) | `make_rechnung.py` uses the invoice paths |
 | all live-site files | **stay** | product | GitHub Pages serves them from the root |
 
@@ -41,5 +41,5 @@ There are no case-folding collisions: the repo has no existing `CONTEXT.md` or `
 
 ## Decisions for Aydan
 1. Approve the two `project-management/` moves?
-2. Are `learnemup/`, `our-days-8ebddb/` and `where-i-draw/` still in use somewhere (QR codes, Instagram, print)?
+2. Are `learnemup/` and `where-i-draw/` still in use somewhere (QR codes, Instagram, print)?
 3. Keep the real outreach contacts in Notion (Business Hub) and keep only templates in `_work/outreach/`?
