@@ -192,10 +192,10 @@
 			set('_autoresponse', EN
 				? 'Thank you for your voucher order! Order number: ' + nr + ' · Amount: ' + money(s.pay) + '\n\nPay here: ' + link +
 				'\n\nOnce your payment is in, ' + sent +
-				'It is valid until 31 December ' + year + '.' + (s.bonus ? ' If it is redeemed by ' + lastText + ', I add a €15 bonus.' : '') + '\n\nAydan Lig\'on · SmileyFoxyPortraits'
+				'It can be redeemed online only, at smileyfoxyportraits.com, until 31 December ' + year + '.' + (s.bonus ? ' If it is redeemed by ' + lastText + ', I add a €15 bonus.' : '') + '\n\nAydan Lig\'on · SmileyFoxyPortraits'
 				: 'Danke für deine Gutschein-Bestellung! Bestellnummer: ' + nr + ' · Betrag: ' + money(s.pay) + '\n\nHier bezahlen: ' + link +
 				'\n\nSobald deine Zahlung da ist, ' + sent +
-				'Er ist gültig bis 31.12.' + year + '.' + (s.bonus ? ' Wird er bis ' + lastText + ' eingelöst, lege ich 15 € Bonus drauf.' : '') + '\n\nAydan Lig\'on · SmileyFoxyPortraits');
+				'Er ist nur online einlösbar, auf smileyfoxyportraits.com, bis 31.12.' + year + '.' + (s.bonus ? ' Wird er bis ' + lastText + ' eingelöst, lege ich 15 € Bonus drauf.' : '') + '\n\nAydan Lig\'on · SmileyFoxyPortraits');
 		});
 	}
 
