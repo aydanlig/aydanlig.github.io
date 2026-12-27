@@ -1,28 +1,45 @@
-/* gifts.css – holiday strip (js/gifts.js) and gift voucher (js/voucher.js) */
-@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
-
-/* ---------- strip ---------- */
-.gift-strip { padding: 22px 0; border-block: 1px solid var(--line); background: var(--card); overflow: hidden; }
-.gift-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
-.gift-strip-head p { margin: 0; }
-.gift-strip-head strong { display: block; font-size: 1.15rem; }
-.gift-row { display: flex; align-items: center; margin-top: 14px; }
-.gift-roll { flex: 1; min-width: 0; overflow: hidden; }
-.gift-track { display: flex; width: max-content; animation: gift-roll 60s linear infinite; }
-.gift-track ul { display: flex; list-style: none; margin: 0; padding: 0; flex: none; }
-.gift-track a { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 10px 22px; white-space: nowrap; color: var(--ink); text-decoration: none; border-right: 2px dotted var(--line); }
-.gift-track a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.gift-track a:focus-visible { outline-offset: -3px; }
-.gift-track span { color: var(--ink-soft); font-size: .92rem; }
-.gift-track em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .92rem; }
-.gift-track .is-next { background: var(--fox); border-radius: 12px; border-right-color: transparent; }
-.gift-track .is-next, .gift-track .is-next span, .gift-track .is-next em { color: var(--night); }
-.gift-strip.is-paused .gift-track, .gift-roll:hover .gift-track, .gift-roll:focus-within .gift-track { animation-play-state: paused; }
-.gift-pause { flex: none; width: 44px; height: 44px; margin: 0 8px; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
-.gift-pause svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
-.gift-strip.is-paused .gift-roll { overflow-x: auto; }
-@keyframes gift-roll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .gift-track { animation: none !important; } .gift-roll { overflow-x: auto; } .gift-pause { display: none; } }
+/* gifts.css – gift days (js/gifts.js) and gift voucher (js/voucher.js) */
+/* ---------- the gift days: a wheel as wide as the page (js/gifts.js) ---------- */
+.gift-strip { padding: clamp(28px, 3.6vw, 56px) 0 clamp(26px, 3vw, 48px); border-block: 1px solid var(--line); background: var(--card); overflow: hidden; }
+.gift-strip-head { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.gift-strip-head p, .gift-strip-head h2 { margin: 0; text-align: center; }
+.gift-strip-head p { max-width: 58ch; }
+.gift-strip-head strong { display: block; font-size: 1.35rem; letter-spacing: -.01em; }
+.gift-strip.has-wheel .gift-strip-head .btn { display: none; }   /* the button under the wheel takes over */
+/* all sizes in the wheel hang on this font size, so everything grows with the screen */
+.gw { --day: min(11.2em, 43vw); position: relative; height: 11.7em; margin-top: 1.1em; font-size: clamp(1rem, .9rem + .3vw, 1.6rem); overflow: hidden; color: var(--ink); cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.gw.is-held { cursor: grabbing; }
+/* the orange window in the middle: lies over the days, with the same texts in dark */
+.gw-window { position: absolute; z-index: 1; left: 50%; top: .45em; width: var(--day); height: 6.8em; transform: translateX(-50%); overflow: hidden; border-radius: 14px; background: var(--fox); color: var(--night); line-height: 1.2; text-align: center; pointer-events: none; }
+.gw-window .gw-text { position: absolute; left: 50%; top: 0; }
+.gw-window .gw-text :is(span, em) { color: inherit; }
+.gw-day { position: absolute; left: 50%; top: .45em; width: var(--day); margin: 0; padding: 0; display: grid; justify-items: center; gap: .9em; border: 0; border-radius: 14px; background: none; box-shadow: none; color: inherit; font: inherit; line-height: 1.2; text-align: center; cursor: inherit; touch-action: inherit; transition: none; will-change: transform; }
+.gw-day:hover, .gw-day:active { background: none; box-shadow: none; color: inherit; }
+.gw-text { display: grid; gap: .15em; align-content: center; width: 100%; height: 6.8em; padding: 0 .3em; }
+.gw-text strong { font-size: 1.22em; line-height: 1.12; letter-spacing: -.01em; }
+.gw-text span { color: var(--ink-soft); font-size: .95em; }
+.gw-text em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .95em; }
+.gw-day svg { display: block; width: 2.5em; height: 2.5em; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.gw-day:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* one offer per day, all in the same cell: the height never changes */
+.gw-foot { display: grid; justify-items: center; padding: 1em 20px 0; text-align: center; }
+.gw-offer { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-content: start; align-items: center; justify-content: center; gap: 8px 24px; width: 100%; max-width: 62rem; visibility: hidden; }
+.gw-offer.is-on { visibility: visible; }
+.gw-offer p { flex: 1 0 100%; margin: 0; color: var(--ink-soft); }
+.gw-second { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+.gw-second:hover { color: var(--accent); }
+@media (max-width: 620px) {
+	.gw-offer { flex-direction: column; flex-wrap: nowrap; gap: 6px; }
+	.gw-offer .btn { width: 100%; }
+	.gw-offer p { flex: none; order: 1; }
+	.gw-second { order: 2; }
+}
+/* order form: the day from the wheel */
+.gw-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 16px; padding: 10px 18px; border: 2px solid var(--fox); border-radius: 14px; background: var(--card); }
+.gw-date button { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.gw-date button:hover { color: var(--accent); background: none; }
+/* start page: same ground and line as the other parts */
+.start > .gift-strip { background: none; border-block: 0; border-bottom: 1px solid var(--ln); }
 
 /* ---------- the voucher itself ---------- */
 .voucher { container-type: inline-size; border-radius: 6px; overflow: hidden; background: #FFFDF8; color: #1A1615; box-shadow: 0 18px 40px -22px rgba(15, 12, 17, .6); }
@@ -35,7 +52,7 @@
 .voucher-body { display: flex; flex-direction: column; min-width: 0; padding: 4.5cqw 5cqw 3.6cqw; border-left: .5cqw dashed #D9CFC4; line-height: 1.25; }
 .voucher p { margin: 0; overflow-wrap: anywhere; }
 .voucher .v-occasion { font-size: 3.1cqw; font-weight: 700; color: #9A3412; }
-.voucher .v-to { font: 400 calc(7.4cqw * var(--fit, 1))/1.05 "Caveat Brush", cursive; margin-top: 1.4cqw; }
+.voucher .v-to { font: 700 calc(5.6cqw * var(--fit, 1))/1.1 var(--font-body); letter-spacing: -.02em; margin-top: 1.4cqw; }
 .voucher .v-from, .voucher .v-text { font-size: calc(2.9cqw * var(--fit, 1)); }
 .voucher .v-text { margin-top: 1.4cqw; white-space: pre-line; }
 .voucher .v-value { margin-top: auto; padding-top: 1.5cqw; display: flex; flex-direction: column; }
