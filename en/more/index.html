@@ -217,15 +217,25 @@
 					<p class="lead yh-lead">It started with sketches of strangers on the train. On the road since 2020.</p>
 				</header>
 
-				<div class="board" style="margin-bottom:clamp(2.25rem,5vw,3.5rem)">
+			</div>
+
+			<!-- the scoreboard runs over the full width (css/board.css) -->
+			<div class="st-board has-ear-line" role="group" aria-label="In numbers">
+				<div class="board">
 					<div class="live-counters" aria-live="off">
 						<a href="/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Portraits, estimated</span></a>
 						<a href="/en/event-calendar/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events done</span></a>
 					</div>
-					<!-- a click opens the calendar with all dates -->
-					<a class="ev-line" href="/en/event-calendar/#termine" data-ev-line><span class="ev-label">Next</span><span class="ev-win" aria-hidden="true"><span class="ev-item">See all dates in the calendar</span></span><span class="sr-only">See all dates in the calendar</span><span class="ev-more" aria-hidden="true">All</span></a>
+					<!-- filled from js/termine.js (js/start.js); a click opens the calendar with all dates -->
+					<div class="ev-line" data-ev-line>
+						<span class="ev-label">Next</span>
+						<div class="ev-win"><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div>
+						<a class="ev-more" href="/en/event-calendar/#termine" aria-label="See all dates in the calendar">All</a>
+					</div>
 				</div>
+			</div>
 
+			<div class="wrap">
 				<div class="sj-lt">
 					<div><span class="eyebrow">My story</span><h3>The journey so far</h3></div>
 					<p>Every stop a step away from the hobby. The last one is still ahead.</p>

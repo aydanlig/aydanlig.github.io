@@ -66,8 +66,15 @@
 .st-fold > div { display: grid; gap: 12px; padding: 8px 0 4px; max-width: 62ch; }
 .st-mission > div > p { font-size: 1.15rem; max-width: 56ch; }
 
-/* 5. scoreboard (css/board.css) */
-.st-board { padding: clamp(22px, 3vw, 36px) clamp(14px, 4vw, 56px); }
+/* 5. scoreboard: css/board.css */
+/* a row to scroll, swipe or drag (js/start.js): dates in the scoreboard, client logos */
+.is-row { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.is-row::-webkit-scrollbar { display: none; }
+.is-row > .row-track { display: flex; width: max-content; }
+.is-row .row-set { display: flex; flex: none; }
+.is-row a, .is-row img { -webkit-user-drag: none; }
+.is-row.is-snap { scroll-snap-type: x mandatory; }
+.is-row.is-dragging, .is-row.is-dragging a { cursor: grabbing; }
 
 /* 4. one evening */
 .st-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -76,36 +83,28 @@
 .st-story p:not(.st-kicker) { font-size: 1.1rem; }
 .st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
-/* 6. art */
-.st-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(28px, 5vw, 72px); align-items: center; padding: clamp(36px, 6vw, 80px) clamp(18px, 4vw, 56px); }
+/* 6. art: four drawings, all of them at every width (phone 2 x 2, then 4 in a row), never larger than their files (600 px) */
+.st-art { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 3.4fr); gap: 28px clamp(28px, 4vw, 72px); align-items: center; padding: clamp(36px, 6vw, 80px) clamp(18px, 4vw, 56px); }
 .st-art-text { display: grid; gap: 14px; justify-items: start; }
-.st-art-text h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+.st-art-text h2 { font-size: clamp(2rem, 3.4vw, 3.3rem); }
 .st-art-text p { font-size: 1.1rem; max-width: 32ch; }
-.st-art-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
-.st-art-row img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; }
+.st-art-row { display: grid; grid-template-columns: repeat(4, minmax(0, 600px)); justify-content: end; gap: clamp(10px, 1.3vw, 24px); }
+.st-art-row img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 1199px) { .st-art { grid-template-columns: minmax(0, 1fr); } .st-art-text p { max-width: none; } }
+@media (max-width: 699px) { .st-art-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 7. clients: rolling logos (js/start.js). Without JavaScript or with "reduce motion" they stand still in a row. */
-.st-clients { padding: clamp(26px, 3.6vw, 44px) 0; display: grid; gap: 16px; }
+/* 7. clients: a row of logos (js/start.js). Every logo has the same height and its own width, so nothing is stretched. Without JavaScript they stand in lines. */
+.st-clients { padding: clamp(26px, 3.6vw, 44px) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .st-clients > :not(.lg-box) { margin-inline: clamp(18px, 4vw, 56px); }
 .st-clients > .st-link { justify-self: start; }
-.lg-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
-.lg-pause { width: 44px; height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink-soft); cursor: pointer; }
-.lg-pause:hover { color: var(--accent); background: none; }
-.lg-pause svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.lg-pause .p-go, .lg-pause[aria-pressed="true"] .p-stop { display: none; }
-.lg-pause[aria-pressed="true"] .p-go { display: inline; fill: currentColor; }
-.lg-box { overflow: hidden; }
-.lg-track { display: flex; width: 100%; }
-.lg-track ul { list-style: none; margin: 0; padding: 0 clamp(18px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(36px, 5vw, 76px); }
+.lg-box { --lg-gap: clamp(36px, 4vw, 96px); scroll-padding-inline: clamp(18px, 4vw, 56px); }
+.lg-track ul { list-style: none; margin: 0; padding: 0 clamp(18px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px var(--lg-gap); }
+.lg-box.is-row ul { flex-wrap: nowrap; padding: 0 var(--lg-gap) 0 0; }
 .lg-track li { margin: 0; flex: none; }
-.lg-track a { display: flex; align-items: center; min-height: 60px; }
-.lg-track img { display: block; height: 50px; width: auto; max-width: none; }
-.lg-white { mix-blend-mode: multiply; }
-.lg-box.is-rolling .lg-track { width: max-content; animation: lg-roll var(--lg-t, 30s) linear infinite; }
-.lg-box.is-rolling ul { flex-wrap: nowrap; flex: none; padding: 0 clamp(36px, 5vw, 76px) 0 0; }
-.lg-box.is-rolling:is(:hover, :focus-within, .is-stopped) .lg-track { animation-play-state: paused; }
-@keyframes lg-roll { to { transform: translateX(calc(-1 * var(--lg-w, 50%))); } }
-:root.theme-dark .lg-track a { background: #F2EAE4; padding: 4px 10px; }
+.lg-track a { display: flex; align-items: center; min-height: 64px; }
+.lg-track a:focus-visible { outline: 2px solid var(--fox); outline-offset: -2px; }
+.lg-track img { display: block; height: clamp(42px, 32px + 1.05vw, 68px); width: auto; max-width: none; }
+:root.theme-dark .lg-track a { background: #F2EAE4; box-shadow: 10px 0 #F2EAE4, -10px 0 #F2EAE4; }   /* no padding: the width must stay the same */
 .st-quote { font-size: 1.15rem; font-weight: 600; }
 .st-quote span { display: block; font-size: .95rem; font-weight: 400; color: var(--ink-soft); }
 
@@ -113,6 +112,7 @@
 .st-mail, .st-contact, .st-mission { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 56px); }
 .st-mail > div, .st-contact > div, .st-mission > div { display: grid; gap: 14px; }
 .st-mail form { display: grid; gap: 6px; margin: 0; }
+.st-mail > div { max-width: 620px; }
 .st-mail input, .st-mail button { width: 100%; max-width: none; min-height: 54px; box-sizing: border-box; border: 1px solid var(--ln); border-radius: 0; font: inherit; text-align: center; margin: 0; }
 .st-mail input { background: var(--card); color: var(--ink); }
 .st-mail input::placeholder { color: var(--ink-soft); opacity: 1; }
