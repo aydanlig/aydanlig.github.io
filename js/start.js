@@ -1,8 +1,8 @@
 /* =========================================================
    start.js – the next events and the client logos on the start page and on /mehr/ (DE + EN)
 
-   1. [data-ev-cols]  the next events in the scoreboard, from js/termine.js: concerts and markets, two lists that roll upwards slowly.
-      A click opens the calendar with all dates.
+   1. [data-ev-cols]  the next events in the scoreboard, from js/termine.js: on the left a list that rolls upwards slowly (a click opens the calendar page),
+      on the right one month with arrows. A click on a marked day shows that date in the list. The weekly Mauerpark Saturdays are only in the month.
    2. [data-logos]    the client logos, gliding slowly. Every logo is a link. Add a client: copy one <li> in the list.
    The logos are a real scroll row without an end: swipe, trackpad, arrow keys, or drag with the mouse (a drag never opens a link).
    The movement waits while the mouse, a finger or the keyboard is on the row, and ends for good once somebody moves the row.
@@ -182,7 +182,7 @@
 			set.style.transform = copy.style.transform = '';
 			var y = box.scrollTop % set.offsetHeight; copy.remove(); box.scrollTop = y;
 		}
-		box.addEventListener('wheel', end, { passive: true }); box.addEventListener('touchmove', end, { passive: true }); box.addEventListener('focusin', end); box.addEventListener('keydown', end);
+		box.addEventListener('wheel', end, { passive: true }); box.addEventListener('touchmove', end, { passive: true }); box.addEventListener('focusin', end); box.addEventListener('keydown', end); box.addEventListener('ev-hold', end);
 		box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold.mouse = true; }); box.addEventListener('pointerleave', function () { hold.mouse = false; });
 		if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(box);
 		requestAnimationFrame(function step(now) {
@@ -196,21 +196,61 @@
 			requestAnimationFrame(step);
 		});
 	}
+	var MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+	function pad(n) { return ('0' + n).slice(-2); }
+	function when(iso) { var d = new Date(iso + 'T12:00:00'); return DAYS[d.getDay()] + ' ' + d.getDate() + (EN ? ' ' + MONTHS[d.getMonth()] : '.' + (d.getMonth() + 1) + '.'); }
+	function where(t) {   // the place, or the time if the place is already in the name
+		var n = name(t), p = ((EN && t.place_en) || t.place || '').split(',')[0];
+		return p && n.indexOf(p) < 0 && p.indexOf(n) < 0 ? p : (EN && t.time_en) || t.time || '';
+	}
 	document.querySelectorAll('[data-ev-cols]').forEach(function (cols) {
-		var href = cols.querySelector('.ev-more').getAttribute('href');
-		var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
-		cols.querySelectorAll('[data-kind]').forEach(function (box) {
-			var music = box.getAttribute('data-kind') === 'konzert';
-			var list = (window.TERMINE || []).filter(function (t) { return t.date >= today && !t.cancelled && !t.pending && (t.kind === 'konzert') === music; })
-				.sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, SHOWN);
-			if (!list.length) return;   // keeps the link from the page
+		var href = cols.querySelector('.ev-more').getAttribute('href'), box = cols.querySelector('[data-ev-roll]'), cal = cols.querySelector('[data-ev-cal]'), note = cols.querySelector('[data-ev-note]');
+		var now = new Date(), today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+		var all = (window.TERMINE || []).filter(function (t) { return !t.cancelled && !t.pending; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+		if (!all.length) return;   // keeps the link from the page
+
+		/* the list: everything but the weekly Mauerpark Saturdays, they are in the month */
+		var list = all.filter(function (t) { return t.date >= today && !t.mauer; }).slice(0, SHOWN);
+		if (list.length) {
 			box.innerHTML = '<div>' + list.map(function (t) {
-				var d = new Date(t.date + 'T12:00:00'), n = name(t), p = ((EN && t.place_en) || t.place || '').split(',')[0], time = (EN && t.time_en) || t.time || '';
-				var more = p && n.indexOf(p) < 0 && p.indexOf(n) < 0 ? p : time;
-				return '<a class="ev-item" href="' + esc(href) + '"><b>' + DAYS[d.getDay()] + ' ' + d.getDate() + (EN ? ' ' + MONTHS[d.getMonth()] : '.' + (d.getMonth() + 1) + '.') + '</b><span class="ev-txt"><span>' + esc(n) + '</span>' + (more ? ' <i>' + esc(more) + '</i>' : '') + '</span></a>';
+				var more = where(t);
+				return '<a class="ev-item" data-date="' + t.date + '" href="' + esc(href) + '"><b>' + when(t.date) + '</b><span class="ev-txt"><span>' + esc(name(t)) + '</span>' + (more ? ' <i>' + esc(more) + '</i>' : '') + '</span></a>';
 			}).join('') + '</div>';
 			roll(box);
+		}
+
+		/* the month: arrows go back to the first date there ever was and on to the last one */
+		var by = {}; all.forEach(function (t) { (by[t.date] = by[t.date] || []).push(t); });
+		var first = all[0].date.slice(0, 7), end = all[all.length - 1].date.slice(0, 7), next = all.filter(function (t) { return t.date >= today; })[0];
+		var m = (next ? next.date : today).slice(0, 7), LEGEND = '<span class="ev-key"></span>' + 'Event' + ' <span class="ev-key ev-key--sat"></span>' + (EN ? 'Mauerpark, Saturdays 2–10 pm' : 'Mauerpark, samstags 14–22 Uhr');
+		var arrow = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+		cal.innerHTML = '<div class="ec-head"><button type="button" aria-label="' + (EN ? 'Previous month' : 'Vorheriger Monat') + '">' + arrow('M15 5l-7 7 7 7') + '</button><strong aria-live="polite"></strong><button type="button" aria-label="' + (EN ? 'Next month' : 'Nächster Monat') + '">' + arrow('M9 5l7 7-7 7') + '</button></div><div class="ec-grid"></div>';
+		var btn = cal.querySelectorAll('button'), grid = cal.lastChild;
+		function draw() {
+			var y = +m.slice(0, 4), mo = +m.slice(5) - 1, lead = (new Date(y, mo, 1).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate(), h = '';
+			for (var i = 1; i < 8; i++) h += '<i>' + DAYS[i % 7].slice(0, 2) + '</i>';
+			for (i = 1; i <= n; i++) {
+				var k = m + '-' + pad(i), at = i === 1 ? ' style="grid-column-start:' + (lead + 1) + '"' : '', past = k < today, cls = (past ? 'is-past' : '') + (k === today ? ' is-today' : '');
+				h += by[k] ? '<button type="button" class="' + (by[k].every(function (t) { return t.mauer; }) ? 'is-sat ' : 'is-on ') + cls + '" data-day="' + k + '" aria-label="' + esc(say(k)) + '"' + at + '>' + i + '</button>' : '<span class="' + cls + '"' + at + '>' + i + '</span>';
+			}
+			grid.innerHTML = h; cal.querySelector('strong').textContent = MON[mo] + ' ' + y; note.innerHTML = LEGEND;
+			btn[0].disabled = m <= first; btn[1].disabled = m >= end;
+		}
+		function say(k) { return when(k) + ' ' + by[k].map(function (t) { var w = where(t); return name(t) + (w ? ', ' + w : ''); }).join(' / '); }
+		function step(d) { var x = new Date(+m.slice(0, 4), +m.slice(5) - 1 + d, 1); m = x.getFullYear() + '-' + pad(x.getMonth() + 1); draw(); }
+		btn[0].addEventListener('click', function () { step(-1); }); btn[1].addEventListener('click', function () { step(1); });
+		grid.addEventListener('mouseover', function (e) { var b = e.target.closest('[data-day]'); if (b) note.textContent = say(b.getAttribute('data-day')); });
+		grid.addEventListener('mouseleave', function () { if (!grid.querySelector('.is-picked')) note.innerHTML = LEGEND; });
+		grid.addEventListener('click', function (e) {
+			var b = e.target.closest('[data-day]'); if (!b) return;
+			var k = b.getAttribute('data-day'), old = grid.querySelector('.is-picked'); if (old) old.classList.remove('is-picked');
+			b.classList.add('is-picked'); note.textContent = say(k);
+			var row = box.querySelector('[data-date="' + k + '"]'); if (!row) return;
+			box.dispatchEvent(new Event('ev-hold'));   // the list stops rolling and shows that date
+			box.scrollTop = row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2;
+			row.classList.remove('is-hit'); void row.offsetWidth; row.classList.add('is-hit');
 		});
+		draw();
 	});
 
 	/* ---------- 2. client logos ---------- */

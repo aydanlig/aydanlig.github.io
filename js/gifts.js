@@ -103,17 +103,17 @@
 
 	/* ---------- "more gift ideas": a list that takes the place of the wheel (only data-mode="portrait") ----------
 	   Mostly private occasions, a few for companies. Add one: ['German', 'English', link]. */
-	var ORDER = HOME + '/commission.html#bestellen', EVENT = HOME + '/events.html#anfrage-event', TEAM = EN ? '/en/staff-portraits/' : '/mitarbeiter-portraets/';
+	var ORDER = HOME + '/commission.html#bestellen', EVENT = HOME + '/events.html#anfrage-event', TEAM = EN ? '/en/staff-portraits/' : '/mitarbeiter-portraets/', OWN = HOME + '/contact/';
 	var PRIVATE = [
 		['Geburtstag', 'Birthday', ORDER], ['Geburtstagsfeier live', 'Live at a birthday party', EVENT], ['Hochzeit', 'Wedding', EN ? '/en/wedding/' : '/hochzeit/'], ['Jahrestag', 'Anniversary', ORDER],
 		['Zur Geburt', 'New baby', ORDER], ['Oma und Opa', 'Grandma and grandpa', ORDER], ['Das Haustier', 'The family pet', ORDER], ['Neue Wohnung', 'New home', ORDER],
 		['Schul- oder Uniabschluss', 'Graduation', ORDER], ['Ruhestand', 'Retirement', ORDER], ['Abschied', 'Farewell', ORDER], ['Einfach Danke sagen', 'Just to say thank you', VOUCHER + '?anlass=danke#bestellen']
 	];
 	var WORK = [
-		['Mitarbeiter-Porträts', 'Staff portraits', TEAM], ['Restaurant-Eröffnung', 'Restaurant opening', EVENT], ['Neujahrsfeier im Team', 'New Year’s party with the team', EVENT], ['Firmenjubiläum', 'Company anniversary', EVENT]
+		['Mitarbeiter-Porträts', 'Staff portraits', TEAM], ['Neujahrsfeier im Team', 'New Year’s party with the team', EVENT], ['Firmenjubiläum', 'Company anniversary', EVENT], ['Deine eigene Idee', 'Your own idea', OWN]
 	];
 	/* the present that opens before the ideas show: line drawing in the ink colour, no other colours.
-	   The bow comes undone, the ribbon drops, the lid flies off, the box falls off the screen. */
+	   The bow comes undone, the ribbon drops, the lid flies off, the box falls off the screen and fades while the ideas fade in. */
 	var PRESENT = '<svg viewBox="0 0 200 200" aria-hidden="true">' +
 		'<g class="p-box"><path class="p-fill" d="M32 88h136v96H32z"/><path class="p-ribbon" d="M90 88h20v96H90z"/></g>' +
 		'<g class="p-lid"><path class="p-fill" d="M22 62h156v28H22z"/><path class="p-ribbon" d="M90 62h20v28H90z"/></g>' +
@@ -133,11 +133,11 @@
 		go('.p-loop--r', [{ transform: 'none' }, { transform: 'scale(1.12, .8) rotate(10deg)', offset: .3 }, { transform: 'scale(.05, .2) rotate(40deg)' }], { delay: 820, duration: 480 });
 		go('.p-tail--l', [{ transform: 'none' }, { transform: 'scaleY(1.7) rotate(26deg)' }], { delay: 760, duration: 480 });
 		go('.p-tail--r', [{ transform: 'none' }, { transform: 'scaleY(1.7) rotate(-26deg)' }], { delay: 820, duration: 480 });
-		go('.p-bow', [{ transform: 'none' }, { transform: 'translateY(-14px)', offset: .15 }, { transform: 'translate(-50px,' + fall * unit + 'px) rotate(-70deg)' }], { delay: 1240, duration: 720, easing: 'ease-in' });
+		go('.p-bow', [{ transform: 'none' }, { transform: 'translateY(-14px)', opacity: 1, offset: .15 }, { transform: 'translate(-50px,' + fall * unit + 'px) rotate(-70deg)', opacity: 0 }], { delay: 1240, duration: 720, easing: 'ease-in' });
 		p.querySelectorAll('.p-ribbon').forEach(function (e) { out.push(e.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1240, duration: 200, fill: 'both' })); });
 		/* lid off, box down */
-		go('.p-lid', [{ transform: 'none' }, { transform: 'translate(20px,-70px) rotate(16deg)', offset: .35, easing: 'ease-in' }, { transform: 'translate(120px,' + fall * unit + 'px) rotate(150deg)' }], { delay: 1420, duration: 900, easing: 'ease-out' });
-		var end = go('.p-box', [{ transform: 'none' }, { transform: 'translateY(-10px) rotate(-3deg)', offset: .18 }, { transform: 'translateY(' + fall * unit + 'px) rotate(-24deg)' }], { delay: 1720, duration: 760, easing: 'ease-in' });
+		go('.p-lid', [{ transform: 'none' }, { transform: 'translate(20px,-70px) rotate(16deg)', opacity: 1, offset: .35, easing: 'ease-in' }, { transform: 'translate(120px,' + fall * unit + 'px) rotate(150deg)', opacity: 0 }], { delay: 1420, duration: 900, easing: 'ease-out' });
+		var end = go('.p-box', [{ transform: 'none' }, { transform: 'translateY(-10px) rotate(-3deg)', opacity: 1, offset: .18 }, { transform: 'translateY(' + fall * unit + 'px) rotate(-24deg)', opacity: 0 }], { delay: 1720, duration: 900, easing: 'ease-in' });
 		var open = setTimeout(reveal, 1560);
 		end.onfinish = function () { p.remove(); };
 		return function () { clearTimeout(open); out.forEach(function (a) { a.cancel(); }); p.remove(); };
@@ -160,7 +160,7 @@
 			box.classList.add('is-opening');   // the wheel fades, its place stays until the ideas come out
 			stop = unwrap(wheel, function () {
 				swap(true);
-				list.animate([{ transform: 'translateY(46px) scale(.86)', opacity: 0 }, { transform: 'translateY(-6px) scale(1.01)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'ease-out' });
+				list.animate([{ transform: 'translateY(30px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: 'ease-out' });
 			});
 		}
 		more.addEventListener('click', function () {
