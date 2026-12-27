@@ -1718,8 +1718,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .nav-more.open .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .nav-more.open .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
 @media (hover: hover) {
-	.nav-more:hover .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-	.nav-more:hover .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
+	.nav-more:not(.enq-more):hover .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+	.nav-more:not(.enq-more):hover .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
 }
 @media (max-width: 720px) {
 	.nav-more-menu { right: 0; }
@@ -2049,12 +2049,20 @@ button.mc-day { cursor: pointer; }
 /* Homepage hero credit: light drop shadow so it stays readable on the drawing */
 .art-credit { text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 8px rgba(0, 0, 0, .45); }
 
-/* Header "Anfragen" dropdown (js/nav.js) */
+/* Header "Anfragen" dropdown (js/nav.js; on the events, wedding and Kleckerkasten pages: details.ask-menu, js/ask-menu.js).
+   Opens and closes by click only. Closed: plain pill, arrow down. Open: orange edge, arrow up. Closing has no fade. */
 .enq-more { position: relative; }
 .enq-toggle { cursor: pointer; border: 0; font: inherit; }
-.enq-toggle span { display: inline-block; font-size: .8em; transition: transform .2s; }
-.enq-more.open .enq-toggle { transform: none; }
-.enq-more.open .enq-toggle span { transform: rotate(180deg); }
+.site-header .btn.btn--small { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: auto; height: auto; padding: 0.5em 1.05em; border: 0; border-radius: 999px;
+	background: var(--plum); color: #F2EAE4; font-weight: 700; font-size: 0.88rem; white-space: nowrap; box-shadow: none; transform: none; transition: color .15s, background .15s; }
+@media (hover: hover) { .site-header .btn.btn--small:hover { background: var(--night); color: var(--fox); } }
+.site-header .enq-more.open > .enq-toggle.btn, .site-header .ask-menu[open] > summary.btn { transform: none; background: var(--night); color: var(--fox); box-shadow: 2px 3px 0 var(--fox); }
+/* the arrow is drawn, not typed: it turns exactly around its middle */
+.enq-toggle span, .ask-menu > summary span { flex: none; display: block; width: 8px; height: 6px; margin: 0; overflow: hidden; font-size: 0; background: currentColor; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .18s ease; }
+.enq-more.open .enq-toggle span, .ask-menu[open] > summary span { transform: rotate(180deg); }
+.enq-menu { animation: none; transition: none; }
+.enq-more.open .enq-menu { animation: menu-in .16s cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) { .enq-toggle span, .ask-menu > summary span { transition: none; } .enq-more.open .enq-menu { animation: none; } }
 .enq-menu { min-width: 260px; width: max-content; max-width: calc(100vw - 24px); }
 .enq-menu a { display: block; padding: 9px 12px; border-radius: 8px; font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none; }
 .enq-menu a:hover, .enq-menu a:focus-visible { background: var(--tint, #FFF1EA); color: var(--accent); }
@@ -2062,8 +2070,6 @@ button.mc-day { cursor: pointer; }
    (personal consultation & contact) sits under a thin line, apart from the bookings */
 .enq-menu a:nth-child(2) { margin-bottom: 0; padding-bottom: 9px; border-bottom: 0; border-radius: 8px; }
 .enq-menu a:last-child { margin-top: 5px; padding-top: 11px; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
-.site-header .enq-more:hover .enq-toggle, .site-header .enq-more.open .enq-toggle { transform: none; color: inherit; }
-.site-header .enq-more:hover .enq-toggle span { transform: rotate(180deg); }
 
 /* ---------- Apple-style polish (WWDC "Designing Fluid Interfaces" + UI typography) ---------- */
 /* instant press feedback: buttons react on press, not on release */
@@ -2100,7 +2106,8 @@ p, li { text-wrap: pretty; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: 0 0 0 4px rgba(226, 84, 27, 0.18); }
 .field input:user-invalid, .field textarea:user-invalid { border-color: #C2410C; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12); }
 /* dropdown menu grows out of its button (origin anchored to the trigger) */
-.nav-more-menu { transform-origin: top right; animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-more-menu { transform-origin: top right; }
+.nav-more-menu:not(.enq-menu) { animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes menu-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
 /* FAQ / collapsibles: open with a gentle fade instead of a jump */
 details[open] > :not(summary) { animation: fade-down 0.25s ease-out; }
@@ -2160,14 +2167,10 @@ main img.img-wait { opacity: 0; }
 .info::before, .info-tip::before { content: ""; position: absolute; inset: -12px; }
 
 /* ---------- Apple polish round 6 ---------- */
-/* header "Anfragen": a real pill button again (it inherited the 22 px round toggle style and overlapped "EN") */
-.site-header .enq-toggle.btn { width: auto; height: auto; padding: 0.5em 1.05em; border-radius: 999px; background: var(--plum); color: #F2EAE4;
-	font-weight: 700; font-size: 0.88rem; white-space: nowrap; gap: 4px; }
-.site-header .enq-more:hover .enq-toggle.btn, .site-header .enq-more.open .enq-toggle.btn { background: var(--night); color: var(--fox); }
 .site-header .enq-more { margin-left: 4px; }
-.enq-menu { transform-origin: top right; }
-@media (max-width: 720px) { .site-header .enq-toggle.btn { padding: 0.42em 0.8em; font-size: 0.75rem; } }
-:root.theme-dark .site-header .enq-toggle.btn { background: var(--fox); color: var(--night); }
+@media (max-width: 720px) { .site-header .btn.btn--small { padding: 0.42em 0.8em; font-size: 0.75rem; } }
+:root.theme-dark .site-header .btn.btn--small { background: var(--fox); color: var(--night); }
+:root.theme-dark .site-header .enq-more.open > .enq-toggle.btn, :root.theme-dark .site-header .ask-menu[open] > summary.btn { background: #FF8555; color: #1A1615; box-shadow: 2px 3px 0 #F7EFE8; }
 /* round 7: optional form fields folded (js/nav.js) */
 /* round 7: 4-step "how it works" rows sit 2 × 2 on phones instead of 4 tall cards */
 @media (max-width: 720px) { .story-steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; } .story-steps--4 > div { padding: 14px; } }

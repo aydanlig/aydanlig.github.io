@@ -12,7 +12,8 @@
 
 /* =========================================================
    nav.js – header extras on every page
-   1. "Über mich ▾" dropdown: opens on hover (desktop) and on tap of the arrow (phone)
+   1. "Mehr ▾" dropdown: opens on hover (computer) and on tap of the arrow (phone)
+      "Anfragen ▾" dropdown: opens and closes only by click or tap
    2. Thin bar above the header: fills in the next appearance from js/termine.js
    3. Lists with data-termine: renders the upcoming appearances (about + eventkalender)
    ========================================================= */
@@ -24,6 +25,8 @@
 	(function () {
 		var a = document.querySelector(".site-header .wrap > a.btn--small");
 		if (!a) return;
+		/* order pages ("Bestellen" / "Order"): no list, the button goes straight to the order form */
+		if (/#bestellen$/.test(a.getAttribute("href") || "")) return;
 		var P = EN ? "/en" : "";
 		var items = EN
 			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Your wedding", P + "/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/more/#venues"], ["Personal consultation & contact", P + "/contact/#beratung"]]
@@ -37,11 +40,6 @@
 		btn.className = a.className + " nav-more-toggle enq-toggle";
 		btn.setAttribute("aria-expanded", "false");
 		btn.setAttribute("aria-haspopup", "true");
-		/* With a mouse the list already opens on hover, so a click on the button goes straight to a form:
-		   the page's own form when the header link points into the page (commission: "Bestellen" -> #bestellen),
-		   otherwise the event enquiry form (the most common request). Touch and keyboard: the click opens the list. */
-		var own = a.getAttribute("href") || "";
-		btn.setAttribute("data-go", own.charAt(0) === "#" ? own : (EN ? "/en/events.html#anfrage-event" : "/events.html#anfrage-event"));
 		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
 		var menu = document.createElement("div");
 		menu.className = "nav-more-menu enq-menu";
@@ -100,7 +98,9 @@
 		});
 	})();
 
-	/* ---------- 1. Dropdown ---------- */
+	/* ---------- 1. Dropdowns ----------
+	   They close at once: press anywhere else, scroll on, pick an entry, press Escape or tab out. */
+	var openedAt = 0;
 	function closeAll(except) {
 		document.querySelectorAll(".nav-more.open").forEach(function (el) {
 			if (el === except) return;
@@ -110,29 +110,35 @@
 		});
 	}
 	document.querySelectorAll(".nav-more").forEach(function (wrap) {
-		var btn = wrap.querySelector(".nav-more-toggle");
+		var btn = wrap.querySelector(".nav-more-toggle"), ask = wrap.classList.contains("enq-more");
 		if (!btn) return;
-		btn.addEventListener("click", function (e) {
-			e.stopPropagation();
-			var go = btn.getAttribute("data-go");
-			if (go && e.detail > 0 && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-				var here = location.pathname + location.hash, path = go.split("#")[0];
-				if (!path || location.pathname === path) { var t = document.getElementById(go.split("#")[1]); if (t) { closeAll(); t.scrollIntoView({ behavior: "smooth" }); history.replaceState(null, "", (path || location.pathname) + "#" + go.split("#")[1]); return; } }
-				if (here !== go) { location.href = go; return; }
-			}
+		btn.addEventListener("click", function () {
 			var open = !wrap.classList.contains("open");
 			closeAll(wrap);
 			wrap.classList.toggle("open", open);
 			btn.setAttribute("aria-expanded", open ? "true" : "false");
+			openedAt = window.scrollY;
 			/* phone: "Anfragen" and the burger menu never lie on top of each other */
-			if (open && wrap.classList.contains("enq-more")) closeBurger();
+			if (open && ask) closeBurger();
 		});
+		wrap.addEventListener("click", function (e) { if (e.target.closest(".nav-more-menu a")) closeAll(); });
+		wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) closeAll(); });
+		/* "Mehr" opens on hover: the other list makes room, and nothing stays open after the mouse has left */
+		if (!ask) {
+			wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") closeAll(wrap); });
+			wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") closeAll(); });
+		}
 	});
-	document.addEventListener("click", function (e) {
-		if (!e.target.closest || !e.target.closest(".nav-more")) closeAll();
-	});
+	document.addEventListener("pointerdown", function (e) {
+		closeAll(e.target.closest && e.target.closest(".nav-more"));
+	}, true);
+	window.addEventListener("scroll", function () { if (Math.abs(window.scrollY - openedAt) > 40) closeAll(); }, { passive: true });
+	window.addEventListener("pageshow", function (e) { if (e.persisted) closeAll(); }); // back button
 	document.addEventListener("keydown", function (e) {
-		if (e.key === "Escape") { closeAll(); closeBurger(); }
+		if (e.key !== "Escape") return;
+		var on = document.activeElement && document.activeElement.closest(".nav-more.open");
+		closeAll(); closeBurger();
+		if (on) on.querySelector(".nav-more-toggle").focus();
 	});
 	function closeBurger() {
 		var head = document.querySelector(".site-header.nav-open");
