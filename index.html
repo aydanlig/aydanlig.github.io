@@ -106,8 +106,8 @@
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/mehr/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/about/' + location.hash);</script>
 	<link rel="stylesheet" href="/css/punk-torn.css">
-	<link rel="stylesheet" href="/css/punk-tab.css">
-	<script src="/js/punk-slide.js"></script>
+	<link rel="stylesheet" href="/css/loud.css">
+	<script src="/js/loud.js"></script>
 </head>
 
 <body class="start-page">
@@ -295,6 +295,13 @@
 				<img src="/img/start/art-3.webp" alt="Gitarrist mit langen Haaren in blauem Aquarell" width="640" height="800" loading="lazy" decoding="async">
 				<img src="/img/start/art-4.webp" alt="Aquarell-Porträt in Pink und Orange: Frau mit Pony" width="600" height="750" loading="lazy" decoding="async">
 			</div>
+			<!-- LOUD: the paper rips open and shows a bit of the punk page (/punk/), a click fades over. Look: css/loud.css, fade: js/loud.js -->
+			<a class="loud" href="/punk/" aria-label="Die laute Seite: Live-Konzerte, Kalender, Blog und Persönliches">
+				<span class="loud-rim" aria-hidden="true"></span>
+				<span class="loud-in" aria-hidden="true"><span class="loud-rays"></span><span class="loud-pics"><img src="/img/punk/x39.webp" alt="" width="520" height="743" loading="lazy" decoding="async" draggable="false"><img src="/img/punk/x62.webp" alt="" width="520" height="737" loading="lazy" decoding="async" draggable="false"><img src="/img/punk/x42.webp" alt="" width="520" height="761" loading="lazy" decoding="async" draggable="false"><img src="/img/punk/x34.webp" alt="" width="472" height="780" loading="lazy" decoding="async" draggable="false"><img src="/img/punk/b44.webp" alt="" width="626" height="900" loading="lazy" decoding="async" draggable="false"></span><img class="loud-spl" src="/img/punk/splat-l.webp" alt="" width="620" height="620" loading="lazy" decoding="async" draggable="false"><img class="loud-fox" src="/img/punk/st-fuchs.webp" alt="" width="335" height="360" loading="lazy" decoding="async" draggable="false"><img class="loud-bang" src="/img/punk/st-laut.webp" alt="" width="360" height="355" loading="lazy" decoding="async" draggable="false"></span>
+				<span class="loud-word" aria-hidden="true"><span class="rw"><i class="r r0" style="--t:-0.7deg;--d:0.08em;--s:0.86">N</i><i class="r r2" style="--t:9.9deg;--d:0.01em;--s:1.12">i</i><i class="r r0" style="--t:3.6deg;--d:-0.10em;--s:1.04">C</i><i class="r r7" style="--t:0.6deg;--d:-0.08em;--s:1.06">h</i><i class="r r1" style="--t:-10.6deg;--d:0.13em;--s:0.98">t</i></span> <span class="rw"><i class="r r3" style="--t:-6.5deg;--d:-0.03em;--s:1.06">K</i><i class="r r6" style="--t:1.9deg;--d:0.01em;--s:1.22">L</i><i class="r r2" style="--t:-3.2deg;--d:-0.08em;--s:1.17">i</i><i class="r r6" style="--t:-10.3deg;--d:0.07em;--s:1.18">C</i><i class="r r3" style="--t:-6.4deg;--d:-0.02em;--s:0.96">K</i><i class="r r5" style="--t:3.1deg;--d:-0.08em;--s:0.82">e</i><i class="r r4" style="--t:-3.6deg;--d:-0.03em;--s:1.09">n</i><i class="r r5" style="--t:10.1deg;--d:0.14em;--s:1.24">!</i></span></span>
+			</a>
+			<!-- /LOUD -->
 		</section>
 
 		<!-- ================= GIFT DAYS (between the art and the clients): leads to the portrait order. Dates and wheel: js/gifts.js, look: css/gifts.css ================= -->
@@ -449,11 +456,6 @@
 
 	<!-- Logo easter egg: many fast taps shake the logo, even more turn the colours of the page round -->
 	<script src="/js/logo-egg.js?v=20261227q" defer></script>
-	<!-- PUNK STRIP: the edge of the loud page (/punk/) looks in from the right, a click slides over. Look: css/punk-tab.css, slide: js/punk-slide.js -->
-	<a class="punk-tab" href="/punk/" aria-label="Live-Konzerte, Kalender, Blog und Persönliches">
-		<span class="punk-tab-in" aria-hidden="true"><span class="punk-tab-pics"><img src="/img/punk/s39.webp" alt="" width="630" height="900" decoding="async"><img src="/img/punk/s62.webp" alt="" width="635" height="900" decoding="async"><img src="/img/punk/s44.webp" alt="" width="626" height="900" decoding="async"><img src="/img/punk/s3.webp" alt="" width="416" height="900" decoding="async"><img src="/img/punk/s34.webp" alt="" width="544" height="900" decoding="async"><img src="/img/punk/s42.webp" alt="" width="615" height="900" decoding="async"></span><span class="punk-tab-word"><span class="rw"><i class="r r4" style="--t:-3.1deg;--d:-0.05em">k</i><i class="r r1" style="--t:-3.7deg;--d:0.08em">o</i><i class="r r2" style="--t:1.0deg;--d:0.03em">n</i><i class="r r0" style="--t:6.3deg;--d:-0.08em">Z</i><i class="r r7" style="--t:-5.9deg;--d:0.06em">e</i><i class="r r8" style="--t:9.0deg;--d:-0.02em">r</i><i class="r r1" style="--t:-7.4deg;--d:0.05em">t</i><i class="r r8" style="--t:-0.5deg;--d:-0.05em">e</i></span></span><span class="punk-tab-arrow">→</span></span>
-	</a>
-	<!-- /PUNK STRIP -->
 </body>
 
 </html>
