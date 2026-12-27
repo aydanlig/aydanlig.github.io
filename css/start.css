@@ -15,46 +15,87 @@
 .st-link:hover { color: var(--accent); }
 
 /* 1. photo + offer */
-/* slider: base look in css/main.css ("HERO SLIDER"), here only the size and no dark layer */
-.st-slides { position: relative; inset: auto; z-index: 0; height: min(64svh, 760px); border-block: 1px solid var(--ln); overflow: hidden; }
+/* slider: base look in css/main.css ("HERO SLIDER"), here the size, the pictures next to each other and no dark layer.
+   No picture may be shown larger than its file (most originals are 1600 x 900 or 900 x 1600): so the height stops at 720 px,
+   and wider screens get more pictures (class w2 … w5) instead of bigger ones. Shares per width: --c1 … --c5 on each slide. */
+.st-slides { position: relative; inset: auto; z-index: 0; height: min(64svh, 720px, 52vw); border-block: 1px solid var(--ln); overflow: hidden; }
+.st-slides .jd-slide { display: grid; grid-template: 100% / var(--c1, 100%); }
 .st-slides .jd-slide::after { display: none; }
+.st-slides .jd-slide picture { display: contents; }
+.st-slides .jd-slide source { display: none; }
+.st-slides .jd-slide img { position: static; width: 100%; min-width: 0; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); -webkit-mask-image: none; mask-image: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .st-slides .jd-dots { left: 0; right: 0; bottom: 14px; justify-content: center; }
-.st-slides .jd-slide > * { position: absolute; inset: 0; left: 0; right: auto; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
+/* dark rim, so the white arrows also show on white paper */
+.st-slides :is(.jd-prev, .jd-next) svg { filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000) drop-shadow(0 1px 4px rgba(0, 0, 0, .8)); }
+.st-slides:focus-visible { outline: 0; border-radius: 0; }
+.st-slides:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 3px solid #FFB38A; pointer-events: none; }
+.st-slides .jd-track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.st-duo-cap { position: absolute; right: 0; bottom: 0; margin: 0; padding: 10px 18px 12px; max-width: min(430px, 50%); background: #1C2242; color: #F7EFE8; font-size: .95rem; line-height: 1.3; }
+.st-duo-cap strong { display: block; font-size: 1.25rem; }
+.start .w2, .start .w3, .start .w4, .start .w5 { display: none; }
+@media (hover: hover) and (pointer: fine) { .st-slides .jd-track:not(.is-dragging) { cursor: grab; } }
+@media (min-width: 1200px) { .start .w2 { display: block; } .st-slides { height: min(64svh, 720px, 42vw); } .st-slides .jd-slide { grid-template-columns: var(--c2, var(--c1, 100%)); } }
+@media (min-width: 1520px) { .start .w3 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c3, var(--c2)); } }
+@media (min-width: 2200px) { .start .w4 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c4, var(--c3, var(--c2))); } }
+@media (min-width: 2900px) { .start .w5 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c5); padding-inline: max(0px, (100% - 3900px) / 2); } }
+@media (max-width: 1000px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; } }
+@media (max-width: 860px) { .st-slides { height: min(44svh, 56vw); } }
+@media (max-width: 700px) {
+	.st-slides { height: 44svh; }
+	.st-slides .jd-slide picture img { object-position: 50% 30%; }
+	.st-duo-cap { padding: 7px 12px 8px; font-size: .78rem; }
+	.st-duo-cap strong { font-size: min(1rem, 4.4vw); white-space: nowrap; }
+}
 .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(20px, 3.2vw, 36px) clamp(18px, 4vw, 56px); }
 .st-hero-row h1 { font-size: clamp(2rem, 4.6vw, 3.7rem); }
 .st-hero-row p { margin-top: .5em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink-soft); }
 .st-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
 
-/* 2. signpost: one painted stroke. The blue is a real piece of my watercolour (img/start/blau.webp),
-   the dry brush edge lies over the photos (img/start/pinselkante-a.svg / -b.svg) */
-.st-nav { --blau: #1C2242; background: var(--blau) url("/img/start/blau.webp") left bottom / 1500px auto; color: #F7EFE8; }
+/* 2. signpost: five offers as pictures, eight links under them. One solid blue. */
+.st-nav { background: #1C2242; color: #F7EFE8; }
 .start > .st-nav { border-bottom: 0; }
-.st-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.st-tile { position: relative; display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden; }
+/* every tile uses the same three text rows (subgrid), so names, texts and prices stand in line */
+.st-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.st-tile { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); color: inherit; text-decoration: none; }
 .st-tile:hover { color: #fff; }
 .st-tile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.st-tile-text { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: baseline; padding: 6px clamp(14px, 1.8vw, 28px) 14px; background: linear-gradient(#1F2648, rgba(31, 38, 72, 0) 70%); }
-.st-tile-text::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(26px, 3.4vw, 50px); background: #1F2648; -webkit-mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; }
-.st-tile:nth-child(even) .st-tile-text::before { -webkit-mask-image: url("/img/start/pinselkante-b.svg"); mask-image: url("/img/start/pinselkante-b.svg"); }
-.st-tile strong { font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
-.st-tile span span { grid-column: 1 / -1; color: #D5D3E2; line-height: 1.35; }
-.st-tile em { grid-area: 1 / 2; font-style: normal; font-weight: 700; color: #FF8A5C; white-space: nowrap; }
-.st-tile strong, .st-index a { background: url("/img/start/pinselstrich.svg") left 100% / 0 .32em no-repeat; transition: background-size .28s ease-out; }
-.st-tile strong { justify-self: start; padding-bottom: .18em; }
-.st-tile:is(:hover, :focus-visible) strong, .st-index a:is(:hover, :focus-visible) { background-size: 100% .32em; }
-.st-tile:focus-visible, .st-index a:focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
-/* all other pages, lettered by brush */
-@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
-.st-index { list-style: none; margin: 0; padding: 4px clamp(14px, 1.8vw, 28px) 16px; display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 1.9vw, 34px); }
-.st-index li { margin: 0; }
-.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 400 1.5rem/1 "Caveat Brush", "Segoe Print", cursive; text-decoration: none; background-position: left 34px; }
-
-/* laptops: name and price need two lines, the brush links still fit into one */
-@media (max-width: 1420px) {
-	.st-tile em { grid-area: auto; grid-column: 1 / -1; }
-	.st-tile-text { padding-bottom: 10px; }
-	.st-index { gap: 0 clamp(18px, 1.7vw, 24px); }
-	.st-index a { font-size: 1.36rem; }
+.st-tile-text { display: grid; align-content: start; gap: 2px; padding: 12px clamp(14px, 1.6vw, 28px) 14px; }
+@supports (grid-template-rows: subgrid) {
+	.st-tile { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+	.st-tile-text { grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; }
+}
+.st-tile strong { justify-self: start; font-size: clamp(1.15rem, 1.5vw, 1.6rem); letter-spacing: -.02em; line-height: 1.2; }
+.st-tile span span { color: #D5D3E2; font-size: 1rem; line-height: 1.35; }
+.st-tile em { font-style: normal; font-weight: 700; line-height: 1.35; color: #FF8A5C; }
+.st-tile:is(:hover, :focus-visible) strong, .st-index a:hover { text-decoration: underline; text-decoration-color: var(--fox); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.st-tile:focus-visible, .st-index a:focus-visible { outline: 3px solid #FFB38A; outline-offset: -3px; }
+/* links: 2 columns, 4 columns, or one line over the full width */
+.st-nav .st-index { list-style: none; margin: 0; padding: 4px 0 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.st-index li { margin: 0; padding: 0 6px 0 clamp(14px, 1.6vw, 28px); }
+.st-nav .st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.st-nav .st-index a:hover { text-decoration: underline; }
+@media (min-width: 760px) { .st-nav .st-index { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) {
+	.st-nav .st-index { display: flex; justify-content: space-between; padding-inline: clamp(14px, 1.6vw, 28px); }
+	.st-index li { padding: 0; }
+	.st-index a { white-space: nowrap; }
+}
+/* very wide screens: flatter pictures (files NAME-breit.webp) */
+@media (min-width: 2200px) { .st-tile img { aspect-ratio: 4 / 3; } .st-tiles, .st-nav .st-index { max-width: 4200px; margin-inline: auto; } }
+/* tablets: two pictures on top, three below. Phones: the first one over the full width, then two and two. No gap at any width. */
+@media (max-width: 1099px) {
+	.st-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	.st-tile { grid-column: span 2; }
+	.st-tile:nth-child(-n+2) { grid-column: span 3; }
+	.st-tile:nth-child(-n+2) img { aspect-ratio: 3 / 2; object-position: 50% 12%; }
+}
+@media (max-width: 639px) {
+	.st-tile:nth-child(n) { grid-column: span 3; }
+	.st-tile:nth-child(n) img { aspect-ratio: 1; object-position: 50% 50%; }
+	.st-tile:nth-child(1) { grid-column: 1 / -1; }
+	.st-tile:nth-child(1) img { aspect-ratio: 4 / 3; }
+	.st-tile strong { font-size: clamp(.95rem, 4.2vw, 1.15rem); }
+	.st-tile span span { font-size: .95rem; }
 }
 
 /* 3. mission */
@@ -65,13 +106,21 @@
 .st-fold[open] .when-open { display: inline; }
 .st-fold > div { display: grid; gap: 12px; padding: 8px 0 4px; max-width: 62ch; }
 .st-mission > div > p { font-size: 1.15rem; max-width: 56ch; }
+/* the three boxes: card look from css/main.css (.villain-grid) */
+.st-mission .villain-grid { margin: 6px 0 0; }
+.st-mission .villain-grid strong { font-family: inherit; line-height: 1.3; }
+@media (max-width: 1299px) { .start .st-mission { grid-template-columns: minmax(0, 1fr); } }
 
 /* 5. scoreboard (css/board.css) */
 .st-board { padding: clamp(22px, 3vw, 36px) clamp(14px, 4vw, 56px); }
 
-/* 4. one evening */
+/* 4. one evening. The pictures keep their shape (4:3 and 3:4), so faces and drawings stay whole; wide screens get one or two more pictures */
 .st-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-.st-story > img { width: 100%; height: 100%; max-height: 680px; object-fit: cover; border-right: 1px solid var(--ln); display: block; }
+.st-story > img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 4 / 3; object-fit: cover; border-right: 1px solid var(--ln); }
+.st-story > img + img { aspect-ratio: 3 / 4; }
+@media (min-width: 2200px) { .st-story { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr) minmax(0, 17fr); } }
+@media (min-width: 2900px) { .st-story { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr) minmax(0, 9fr) minmax(0, 17fr); } }
+@media (min-width: 4400px) { .st-story { grid-template-columns: 1400px 787px 787px minmax(0, 1fr); } }
 .st-story > div { align-self: center; display: grid; gap: 16px; justify-items: start; padding: clamp(28px, 5vw, 72px); max-width: 640px; }
 .st-story p:not(.st-kicker) { font-size: 1.1rem; }
 .st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
@@ -125,15 +174,7 @@
 
 @media (max-width: 860px) {
 	.st-hero-row, .st-story, .st-art, .st-mail, .st-contact, .st-mission { grid-template-columns: minmax(0, 1fr); }
-	.st-slides { height: 44svh; }
-	.st-slides .jd-slide > * { object-position: var(--m-pos, 50% 25%); }
 	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
-	.st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.st-tile-text { padding: 4px 14px 14px; }
-	.st-tile em { grid-area: auto; }
-	.st-tile strong, .st-tile em { grid-column: 1 / -1; }
-	.st-tile span span { font-size: .95rem; }
-	.st-index { gap: 0 26px; padding: 0 14px 14px; }
 	.st-index a { font-size: 1.5rem; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
@@ -153,26 +194,7 @@
 /* header + footer line up with the wide start page */
 @media (min-width: 861px) { .start-page .site-header .wrap, .start-page .site-footer .wrap { max-width: none; width: auto; margin-inline: 0; padding-inline: clamp(18px, 4vw, 56px); } }
 
-/* slider pictures with their own phone version */
-.st-slides .jd-slide picture { display: block; }
-.st-slides .jd-slide picture img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
-@media (max-width: 700px) { .st-slides .jd-slide picture img { object-position: 50% 30%; } }
 /* proof right at the button: who booked, from which price, how fast I answer */
 .start .st-proof { flex-basis: 100%; margin: 6px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
 .st-proof strong { color: var(--ink); }
 @media (min-width: 861px) { .st-hero-cta { max-width: 390px; } }
-
-/* slide with the drawing and the reaction next to each other */
-.st-duo-in { display: grid; grid-template-columns: 46fr 54fr; }
-.st-slides .st-duo-in img { position: static; width: 100%; max-width: none; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 38%; -webkit-mask-image: none; mask-image: none; }
-.st-slides .st-duo-in img + img { object-position: 50% 26%; }
-.st-slides .jd-slide > .st-duo-cap { inset: auto 0 0 auto; width: auto; height: auto; margin: 0; padding: 10px 18px 12px; max-width: min(430px, 50%); background: #1C2242; color: #F7EFE8; font-size: .95rem; line-height: 1.3; }
-.st-duo-cap strong { display: block; font-size: 1.25rem; }
-@media (max-width: 1000px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; } }
-@media (max-width: 700px) {
-	.st-duo-in { grid-template-columns: 1fr 1fr; }
-	.st-slides .st-duo-in img { object-position: 44% 50%; }
-	.st-slides .st-duo-in img + img { object-position: 47% 50%; }
-	.st-slides .jd-slide > .st-duo-cap { max-width: 50%; padding: 7px 12px 8px; font-size: .78rem; }
-	.st-duo-cap strong { font-size: 1rem; }
-}

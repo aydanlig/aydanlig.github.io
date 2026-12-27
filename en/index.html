@@ -97,16 +97,49 @@
 		     VIDEO: once the drawing video exists, replace the <img> in the first slide with
 		     <video src="/img/zeichnen.mp4" poster="/img/fotos/stand-mauerpark-zeichnen-3.jpg" autoplay muted loop playsinline></video> -->
 		<section class="st-hero" aria-labelledby="start-title">
-			<!-- moves on by itself (js/hero-slides.js). Most visitors only see the FIRST picture, so it shows the strongest drawing and the reaction to it.
-			     Files: img/start/NAME.webp (computer) + NAME-m.webp (phone, square). --pos = which part stays visible on a computer. -->
+			<!-- moves on by itself (js/hero-slides.js). Most visitors only see the FIRST slide, so it shows the strongest drawing and the reaction to it.
+			     Wide screens show more pictures next to each other instead of blowing one up: class w2 = from 1200 px wide, w3 = 1520, w4 = 2200, w5 = 2900;
+			     --c1 … --c5 = how the width is shared at these sizes. A picture must never be wider than its file. --pos = which part stays visible. NAME-m.webp = phone, square. -->
 			<div class="jd-slides st-slides" role="group" aria-label="Pictures: Aydan drawing live">
 				<div class="jd-track">
 					<!-- picture + reaction side by side: the drawing on the left, his face on the right -->
-					<div class="jd-slide st-duo"><div class="st-duo-in"><img src="/img/start/revolte-bild.webp" alt="Watercolour in orange and dark blue: the guitarist of Revolte Tanzbein" width="714" height="950" fetchpriority="high" decoding="async"><img src="/img/start/revolte-reaktion.webp" alt="Aydan and the guitarist of Revolte Tanzbein laughing, he is holding his freshly painted portrait" width="1000" height="1333" fetchpriority="high" decoding="async"></div><p class="st-duo-cap"><strong>“Adorable ❤️ ❤️ ❤️”</strong> <span>Barbara about the portrait of her husband from Revolte Tanzbein</span></p></div>
-					<div class="jd-slide" style="--pos:50% 24%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-gaeste-m.webp"><img src="/img/start/hero-gaeste.webp" alt="Two guests at the cinnamon Christmas party laughing with their live-drawn double portrait" width="1600" height="900" loading="lazy" decoding="async"></picture></div>
-					<div class="jd-slide" style="--pos:50% 30%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-team-m.webp"><img src="/img/start/hero-team.webp" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" loading="lazy" decoding="async"></picture></div>
-					<div class="jd-slide" style="--pos:45% 24%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-stand-m.webp"><img src="/img/start/hero-stand.webp" alt="Aydan Lig'on drawing at the stand in Mauerpark, wearing a fox cap and an orange scarf" width="1400" height="788" loading="lazy" decoding="async"></picture></div>
-					<div class="jd-slide" style="--pos:50% 22%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-aydan-m.webp"><img src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1280" height="960" loading="lazy" decoding="async"></picture></div>
+					<div class="jd-slide" style="--c1:46fr 54fr;--c3:32fr 40fr 28fr;--c4:24fr 22fr 30fr 24fr;--c5:20fr 20fr 17fr 23fr 20fr">
+						<img class="w5" src="/img/art/aquarell-gitarrist-980.webp" alt="Long-haired guitarist in blue watercolour" width="980" height="1405" style="--pos:50% 30%" loading="lazy" decoding="async">
+						<img class="w4" src="/img/start/hero-w-musiker.webp" alt="Musicians holding their live-drawn concert portraits" width="1000" height="1250" style="--pos:50% 60%" loading="lazy" decoding="async">
+						<img src="/img/start/revolte-bild.webp" alt="Watercolour in orange and dark blue: the guitarist of Revolte Tanzbein" width="714" height="950" style="--pos:44% 38%" fetchpriority="high" decoding="async">
+						<img src="/img/start/revolte-reaktion.webp" alt="Aydan and the guitarist of Revolte Tanzbein laughing, he is holding his freshly painted portrait" width="1000" height="1333" style="--pos:25% 26%" fetchpriority="high" decoding="async">
+						<img class="w3" src="/img/start/hero-w-revolte-tusche.webp" alt="Ink drawing: Aydan with the guitarist of Revolte Tanzbein" width="1000" height="1000" style="--pos:50% 50%" loading="lazy" decoding="async">
+						<p class="st-duo-cap"><strong>“Adorable ❤️ ❤️ ❤️”</strong> <span>Barbara about the portrait of her husband from Revolte Tanzbein</span></p>
+					</div>
+					<!-- guests at cinnamon + their drawing -->
+					<div class="jd-slide" style="--c2:1fr 1fr;--c5:39fr 39fr 22fr">
+						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-gaeste-m.webp"><img src="/img/start/hero-gaeste.webp" alt="Two guests at the cinnamon Christmas party laughing with their live-drawn double portrait" width="1600" height="900" style="--pos:50% 24%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="/img/start/hero-w-cinnamon-tusche.webp" alt="The whole double portrait in ink: two guests side by side" width="1600" height="900" style="--pos:40% 50%" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-paar.webp" alt="A couple smiling and holding their live-drawn ink portrait" width="900" height="1547" style="--pos:50% 14%" loading="lazy" decoding="async">
+					</div>
+					<!-- the GELB team + their portraits -->
+					<div class="jd-slide" style="--c2:72fr 28fr;--c3:70fr 30fr;--c4:55fr 22.5fr 22.5fr;--c5:40fr 15fr 15fr 15fr 15fr">
+						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-team-m.webp"><img src="/img/start/hero-team.webp" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" style="--pos:50% 30%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="/img/start/hero-w-gelb-5.webp" alt="Green watercolour portrait: man with a beard" width="900" height="1125" loading="lazy" decoding="async">
+						<img class="w4" src="/img/start/hero-w-gelb-2.webp" alt="Ink portrait: man with a beard" width="900" height="1199" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-gelb-1.webp" alt="Ink portrait: man in a shirt with a slight smile" width="900" height="1185" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-gelb-3.webp" alt="Ink portrait with splashes: woman with long dark hair" width="900" height="1101" loading="lazy" decoding="async">
+					</div>
+					<!-- drawing at Mauerpark -->
+					<div class="jd-slide" style="--c2:64fr 36fr;--c3:62fr 38fr;--c4:44fr 28fr 28fr;--c5:34fr 22fr 22fr 22fr">
+						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-stand-m.webp"><img src="/img/start/hero-stand.webp" alt="Aydan Lig'on drawing at the stand in Mauerpark, wearing a fox cap and an orange scarf" width="1400" height="788" style="--pos:45% 24%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="/img/start/hero-w-skizzenbuch.webp" alt="Aydan drawing in his sketchbook with a fineliner, at the Mauerpark stand" width="900" height="1600" style="--pos:50% 42%" loading="lazy" decoding="async">
+						<img class="w4" src="/img/start/hero-w-zeichnen.webp" alt="Aydan sitting and drawing at the Mauerpark stand" width="901" height="1600" style="--pos:50% 62%" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-rahmen.webp" alt="Framed portraits at the Mauerpark stand" width="1060" height="901" loading="lazy" decoding="async">
+					</div>
+					<!-- Aydan at events -->
+					<div class="jd-slide" style="--c2:70fr 30fr;--c3:50fr 25fr 25fr;--c4:40fr 20fr 20fr 20fr;--c5:32fr 17fr 17fr 17fr 17fr">
+						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-aydan-m.webp"><img src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1280" height="960" style="--pos:50% 22%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="/img/start/hero-w-cinnamon-gruppe.webp" alt="Three guests at the cinnamon company party, in front of them their group portrait in ink" width="900" height="1600" style="--pos:50% 64%" loading="lazy" decoding="async">
+						<img class="w3" src="/img/start/hero-w-cinnamon-gruppe-tusche.webp" alt="Ink drawing: three guests at the cinnamon company party" width="900" height="1600" style="--pos:50% 46%" loading="lazy" decoding="async">
+						<img class="w4" src="/img/start/hero-w-cinnamon-foto.webp" alt="A freshly drawn portrait being photographed" width="900" height="1600" style="--pos:50% 40%" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-cevil.webp" alt="Selfie: Aydan and CEVIL after the concert, with her signed album" width="900" height="1200" style="--pos:50% 30%" loading="lazy" decoding="async">
+					</div>
 				</div>
 				<span class="jd-dots" aria-hidden="true"></span>
 				<button type="button" class="jd-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -119,57 +152,63 @@
 				</div>
 				<div class="st-hero-cta">
 					<a class="btn btn--fox" href="/en/events.html#anfrage-event">Request your event</a>
-					<a class="st-link" href="/portfolio.html">See the portfolio</a>
+					<a class="st-link" href="/en/portfolio.html">See the portfolio</a>
 					<p class="st-proof">Recently booked by <strong>cinnamon</strong> and <strong>GELB Architekten</strong><br>From €287 · no obligation · reply the same working day</p>
 				</div>
 			</div>
 		</section>
 
-		<!-- ================= 2. SIGNPOST: the four offers + all other pages. Prices must match the offer pages. ================= -->
+		<!-- ================= 2. SIGNPOST: the five offers + eight links to the other pages. Prices must match the offer pages. ================= -->
 		<nav class="st-nav" aria-label="Find your way">
 			<div class="st-tiles">
 				<a class="st-tile" href="/en/events.html">
-					<img src="/img/start/tile-events.webp" alt="An architect from GELB Architekten with his ink portrait" width="640" height="640" loading="lazy" decoding="async">
+					<picture><source media="(min-width: 2200px), (max-width: 639px)" srcset="/img/start/tile-events-breit.webp"><img src="/img/start/tile-events.webp" alt="An architect from GELB Architekten with his ink portrait" width="640" height="640" loading="lazy" decoding="async"></picture>
 					<span class="st-tile-text"><strong>Events</strong><span>Company party, trade fair, birthday</span><em>from €287</em></span>
 				</a>
+				<a class="st-tile" href="/en/staff-portraits/">
+					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-team-breit.webp"><img src="/img/start/tile-team.webp" alt="Three people from the GELB Architekten team with their live-drawn portraits" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<span class="st-tile-text"><strong>Staff portraits</strong><span>Live in your office or from photos</span><em>Price on request</em></span>
+				</a>
 				<a class="st-tile" href="/en/wedding/">
-					<img src="/img/start/tile-hochzeit.webp" alt="A couple with their live-drawn portrait" width="640" height="640" loading="lazy" decoding="async">
+					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-hochzeit-breit.webp"><img src="/img/start/tile-hochzeit.webp" alt="A couple with their live-drawn portrait" width="640" height="640" loading="lazy" decoding="async"></picture>
 					<span class="st-tile-text"><strong>Weddings</strong><span>A guest gift that lasts</span><em>from €420</em></span>
 				</a>
 				<a class="st-tile" href="/en/commission.html">
-					<img src="/img/fotos/gerahmtes-paar-3x4.jpg" alt="Framed portrait of a couple next to sketches" width="675" height="900" style="object-position:50% 20%" loading="lazy" decoding="async">
+					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-portraet-breit.webp"><img src="/img/start/tile-portraet.webp" alt="Framed portrait of a couple next to sketches" width="640" height="640" loading="lazy" decoding="async"></picture>
 					<span class="st-tile-text"><strong>Portraits</strong><span>From your photo</span><em>from €35</em></span>
 				</a>
-				<a class="st-tile" href="/en/events.html#kleckerkasten">
-					<img src="/img/start/tile-kleckerkasten.webp" alt="Colourful watercolour blots on paper" width="640" height="640" loading="lazy" decoding="async">
+				<a class="st-tile" href="/en/kleckerkasten/">
+					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-kleckerkasten-breit.webp"><img src="/img/start/tile-kleckerkasten.webp" alt="Colourful watercolour blots on paper" width="640" height="640" loading="lazy" decoding="async"></picture>
 					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Painting workshop for teams</span><em>from €59 p.p.</em></span>
 				</a>
 			</div>
+			<!-- 8 links: 2 or 4 next to each other, on computers one line (css/start.css). Keep the number at 8, so no gap is left. -->
 			<ul class="st-index">
-				<li><a href="/portfolio.html">Portfolio</a></li>
+				<li><a href="/en/staff-portraits/">Staff portraits</a></li>
+				<li><a href="/en/portfolio.html">Portfolio</a></li>
 				<li><a href="/en/referenzen/">References</a></li>
 				<li><a href="/en/voices/">Customer voices</a></li>
 				<li><a href="/en/event-calendar/">Event calendar</a></li>
 				<li><a href="/en/voucher/">Gift vouchers</a></li>
 				<li><a href="/en/about/">About me</a></li>
 				<li><a href="/en/faq/">Questions &amp; answers</a></li>
-				<li><a href="/en/contact/">Contact</a></li>
-				<li><a href="/en/more/">Everything at a glance</a></li>
 			</ul>
 		</nav>
 
-		<!-- ================= 3. MISSION: short text, the whole mission opens with a click ================= -->
+		<!-- ================= 3. MISSION: short text + three boxes, the rest opens with a click ================= -->
 		<section class="st-mission" id="mission" aria-labelledby="mission-title">
 			<h2 id="mission-title"><span id="gegner"></span>Off the screen, back to each other.</h2>
 			<div>
 				<p>With a live portrait, someone really looks at you for a few minutes. Afterwards a picture hangs on your wall, not a photo that vanishes in a phone.</p>
+				<div class="villain-grid">
+					<div><strong>Looking, not scrolling</strong><span>While I draw, I look at you for minutes. That hardly happens in everyday life any more.</span></div>
+					<div><strong>Talking, not typing</strong><span>Like going to your favourite barber: sit down, chat, feel good. Strangers get talking at my stand too – and you leave with your portrait instead of a new haircut.</span></div>
+					<div><strong>On the wall, not in the cloud</strong><span>An original on paper you can touch, hang up and give away.</span></div>
+				</div>
 				<details class="st-fold">
 					<summary><span class="when-shut">Read my whole mission</span><span class="when-open">Close the mission</span></summary>
 					<div>
 						<p>We sit together and stare at our phones. Screen time is eating our connection. That is what I draw against.</p>
-						<p><strong>Looking, not scrolling.</strong> While I draw, I look at you for minutes. That hardly happens in everyday life any more.</p>
-						<p><strong>Talking, not typing.</strong> Like going to your favourite barber: sit down, chat, feel good. Strangers get talking at my stand too.</p>
-						<p><strong>On the wall, not in the cloud.</strong> An original on paper you can touch, hang up and give away.</p>
 						<p><strong>Art for everyone.</strong> That’s why my quick sketch costs one euro on Saturdays at Mauerpark.</p>
 						<p>I stand for honesty, community through art and AI used wisely. <a href="/en/about/#haltung">What I stand for, and against</a></p>
 					</div>
@@ -179,7 +218,9 @@
 
 		<!-- ================= 4. ONE REAL EVENING ================= -->
 		<section class="st-story" aria-labelledby="story-title">
-			<img src="/img/start/cinnamon-selfie.webp" srcset="/img/start/cinnamon-selfie-800.webp 800w, /img/start/cinnamon-selfie.webp 1400w" sizes="(max-width: 800px) 100vw, 55vw" alt="Aydan with two laughing guests and their double portrait at cinnamon's Christmas party" width="1400" height="1050" loading="lazy" decoding="async">
+			<img src="/img/start/cinnamon-selfie.webp" srcset="/img/start/cinnamon-selfie-800.webp 800w, /img/start/cinnamon-selfie.webp 1400w" sizes="(max-width: 860px) 100vw, (max-width: 2199px) 54vw, 1100px" alt="Aydan with two laughing guests and their double portrait at cinnamon's Christmas party" width="1400" height="1050" loading="lazy" decoding="async">
+			<img class="w4" src="/img/start/cinnamon-zu-zweit.webp" alt="A couple with their full-length ink portrait" width="900" height="1200" loading="lazy" decoding="async">
+			<img class="w5" src="/img/start/cinnamon-gruppe.webp" alt="Aydan with three guests on a wooden bench, holding their group portrait" width="900" height="1200" loading="lazy" decoding="async">
 			<div>
 				<p class="st-kicker">December 2026</p>
 				<h2 id="story-title">Christmas party at cinnamon</h2>
