@@ -13,7 +13,7 @@
 	<script src="/js/termine.js?v=20261227q" defer></script>
 	<script src="/js/nav.js?v=20261227q" defer></script>
 	<script src="/js/counters.js?v=20261227q" defer></script>
-	<script src="/js/start.js?v=20261227y" defer></script>
+	<script src="/js/start.js?v=20261228a" defer></script>
 	<script src="/js/hero-slides.js?v=20261227q" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 
@@ -98,10 +98,10 @@
 	</script>
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/start.css?v=20261227y">
-	<link rel="stylesheet" href="/css/board.css?v=20261227y">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261227y">
-	<script src="/js/gifts.js?v=20261227y" defer></script>
+	<link rel="stylesheet" href="/css/start.css?v=20261228a">
+	<link rel="stylesheet" href="/css/board.css?v=20261228a">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261228a">
+	<script src="/js/gifts.js?v=20261228a" defer></script>
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /mehr/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/mehr/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/about/' + location.hash);</script>
@@ -267,12 +267,14 @@
 					<a href="/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Porträts, geschätzt</span></a>
 					<a href="/eventkalender/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events gemacht</span></a>
 				</div>
-				<!-- two lists that roll slowly by themselves, filled from js/termine.js (js/start.js); a click opens the calendar -->
+				<!-- left: the next dates roll slowly, right: one month with arrows. Both filled from js/termine.js (js/start.js) -->
 				<div class="ev-cols" data-ev-cols>
-					<h2 class="ev-title">Nächste Events</h2>
-					<div class="ev-col ev-col--konzert"><h3>Konzerte</h3><div class="ev-roll" data-kind="konzert"><a class="ev-item" href="/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div></div>
-					<div class="ev-col ev-col--markt"><h3>Live-Märkte</h3><div class="ev-roll" data-kind="markt"><a class="ev-item" href="/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div></div>
-					<a class="ev-more" href="/eventkalender/#termine">Alle Events</a>
+					<div class="ev-list">
+						<div class="ev-head"><h2 class="ev-title">Nächste Events</h2><a class="ev-more" href="/eventkalender/#termine">Alle Events</a></div>
+						<div class="ev-roll" data-ev-roll><a class="ev-item" href="/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div>
+						<p class="ev-note" data-ev-note></p>
+					</div>
+					<div class="ev-cal" data-ev-cal></div>
 				</div>
 			</div>
 		</section>
@@ -334,8 +336,10 @@
 				<img class="st-out-stand" src="/img/start/stand.webp" srcset="/img/start/stand-800.webp 800w, /img/start/stand.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" alt="Aydan zeichnet einen Gast an seinem Stand neben dem Photoautomaten im Mauerpark" width="1400" height="788" loading="lazy" decoding="async">
 				<h2>Film mich gern.</h2>
 				<p>Fotos und Videos von mir und meinem Stand sind draußen ausdrücklich erwünscht. Markier mich bitte, oder empfiehl mich weiter, wenn du für andere drehst.</p>
-				<p>Lust auf ein spontanes Reel oder einen Pressebeitrag? Komm einfach vorbei, ich mag das.</p>
-				<a class="st-insta" href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Aydan Lig'on <b>@smileyfoxyportraits</b></span></a>
+				<p>Lust auf ein spontanes Reel oder einen Pressebeitrag? Komm einfach vorbei, ich mag das. Machst du ein Instagram-Reel? Lad mich gern zur Collab ein, mit jemandem vom Kunstmarkt habe ich das schon gemacht.</p>
+				<p><strong>Machst du selbst Kunst?</strong> Sag Bescheid, wenn du eine Collab möchtest oder ich dich empfehlen soll. Das mache ich gern.</p>
+				<div class="st-collab"><a class="btn btn--small btn--fox" href="https://ig.me/m/smileyfoxyportraits" target="_blank" rel="noopener">Zur Collab einladen</a>
+				<a class="st-insta" href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Aydan Lig'on <b>@smileyfoxyportraits</b></span></a></div>
 			</div>
 		</section>
 

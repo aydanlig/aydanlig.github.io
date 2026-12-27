@@ -1,0 +1,30 @@
+/* log.css – the success log: the pop-up and the short line that opens it (js/log.js). Same colours and font as the website. */
+.log { width: min(760px, calc(100vw - 24px)); max-width: none; max-height: min(860px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.log::backdrop { background: rgba(15, 12, 17, .72); }
+.log-in { padding: 0 clamp(18px, 4vw, 40px) clamp(22px, 4vw, 36px); }
+.log-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 10px; background: var(--paper); }
+.log-head h2 { margin: 0; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem); line-height: 1.15; }
+.log-x { min-height: 44px; padding: 0 4px; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.log-x:hover { background: none; color: var(--accent); }
+.log p { margin: 0; }
+.log-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.log-list > li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 4px 16px; margin: 0; padding: 12px 0; border-top: 1px solid var(--ln, var(--line)); }
+.log-when { font-weight: 700; color: var(--accent); }
+.log-list h3 { margin: 0 0 2px; font-size: 1.1rem; line-height: 1.35; }
+.log-pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.log-pics img { display: block; width: 100%; height: auto; }
+.log-goal { padding-top: 14px; border-top: 1px solid var(--ln, var(--line)); font-weight: 600; }
+@media (max-width: 520px) { .log-list > li { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+	.log[open] { animation: log-in .28s ease-out; } .log[open]::backdrop { animation: log-bg .28s ease-out; }
+	@keyframes log-in { from { opacity: 0; transform: translateY(18px); } } @keyframes log-bg { from { opacity: 0; } }
+}
+html:has(.log[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.log:not([open]):target { display: block; position: static; margin: 24px auto; max-height: none; border: 1px solid var(--line); }   /* without JavaScript */
+.log:not([open]):target .log-x { display: none; }
+
+/* the short line on the page */
+.log-strip { padding: clamp(20px, 3vw, 32px) 0; border-block: 1px solid var(--line); scroll-margin-top: 90px; }
+.log-strip .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.log-strip p { margin: 0; flex: 1 1 340px; }
+.log-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin: 0 0 clamp(1.6rem, 4vw, 2.6rem); text-align: center; }

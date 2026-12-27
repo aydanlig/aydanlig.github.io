@@ -50,8 +50,10 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/start.css?v=20261227y">
-	<link rel="stylesheet" href="/css/board.css?v=20261227y">
+	<link rel="stylesheet" href="/css/log.css?v=20261228a">
+	<script src="/js/log.js?v=20261228a" defer></script>
+	<link rel="stylesheet" href="/css/start.css?v=20261228a">
+	<link rel="stylesheet" href="/css/board.css?v=20261228a">
 	<link rel="stylesheet" href="/css/strecke.css?v=20261227y">
 </head>
 
@@ -160,17 +162,7 @@
 		</section>
 
 		<section class="section section--alt">
-		<div id="sechs-jahre" class="in-trust" style="margin-top:3em" aria-labelledby="years-title">
-			<div class="wrap">
-
-				<header class="sj-head">
-					<span class="eyebrow">Portraits since 2020</span>
-					<h2 id="years-title" class="yh"><span>From hobby</span><span class="to">to</span><span>business</span></h2>
-					<p class="lead yh-lead">It started with sketches of strangers on the train. On the road since 2020.</p>
-				</header>
-
-			</div>
-
+		<div id="sechs-jahre" class="in-trust" style="margin-top:3em" aria-label="Numbers, dates and my way">
 			<!-- the scoreboard runs over the full width (css/board.css) -->
 			<div class="st-board has-ear-line" role="group" aria-label="In numbers">
 				<div class="board">
@@ -178,34 +170,21 @@
 						<a href="/en/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Portraits, estimated</span></a>
 						<a href="/en/event-calendar/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events done</span></a>
 					</div>
-					<!-- two lists that roll slowly by themselves, filled from js/termine.js (js/start.js); a click opens the calendar -->
+					<!-- left: the next dates roll slowly, right: one month with arrows. Both filled from js/termine.js (js/start.js) -->
 					<div class="ev-cols" data-ev-cols>
-						<h2 class="ev-title">Next events</h2>
-						<div class="ev-col ev-col--konzert"><h3>Concerts</h3><div class="ev-roll" data-kind="konzert"><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div></div>
-						<div class="ev-col ev-col--markt"><h3>Live markets</h3><div class="ev-roll" data-kind="markt"><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div></div>
-						<a class="ev-more" href="/en/event-calendar/#termine">All events</a>
+						<div class="ev-list">
+							<div class="ev-head"><h2 class="ev-title">Next events</h2><a class="ev-more" href="/en/event-calendar/#termine">All events</a></div>
+							<div class="ev-roll" data-ev-roll><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div>
+							<p class="ev-note" data-ev-note></p>
+						</div>
+						<div class="ev-cal" data-ev-cal></div>
 					</div>
 				</div>
 			</div>
 
 			<div class="wrap">
-				<div class="sj-lt">
-					<div><span class="eyebrow">My story</span><h3>The journey so far</h3></div>
-					<p>Every stop a step away from the hobby. The last one is still ahead.</p>
-				</div>
-
-				<ol class="sj-line">
-					<li class="sj-stop"><span class="num">2020</span><h4>The first portraits</h4>
-						<p>On a drawing tablet. Faces haven’t let go of me since.</p></li>
-					<li class="sj-stop"><span class="num">2023</span><h4>First exhibition</h4>
-						<p><a href="/en/projects/#gruppenausstellung-2023">Group exhibition</a> at Creative Sessions and a portrait series for Spaghetteria.</p></li>
-					<li class="sj-stop"><span class="num">2024</span><h4>Out on the street</h4>
-						<p>Outside with my own sign. The start of SmileyFoxyPortraits.</p></li>
-					<li class="sj-stop now"><span class="num">Today</span><h4>What I offer</h4>
-						<p><a href="/en/commission.html">Commissions</a> and <a href="/en/staff-portraits/">staff portraits</a>, <a href="/en/events.html#live-events">live events</a> and the <a href="/en/kleckerkasten/">Kleckerkasten</a>.</p></li>
-					<li class="sj-stop future"><span class="num">2027</span><h4>Goal</h4>
-						<p>Make a full living from my art.</p></li>
-				</ol>
+				<!-- the timeline is now the success log, a pop-up (text: /en/about/, js/log.js) -->
+				<p class="log-line"><strong>From hobby to business:</strong> first exhibition in 2023, since then a festival, concerts and company parties. <a class="btn btn--small" href="/en/about/#erfolge" data-log>Open the success log</a></p>
 
 				<div class="sj-ticket">
 					<div class="sj-why">
@@ -562,7 +541,7 @@
 		addEventListener('scroll', function () { document.body.classList.toggle('scrolled', scrollY > 80); }, { passive: true });
 	</script>
 	<script src="/js/counters.js?v=20261227q" defer></script>
-	<script src="/js/start.js?v=20261227y" defer></script>
+	<script src="/js/start.js?v=20261228a" defer></script>
 </body>
 
 </html>

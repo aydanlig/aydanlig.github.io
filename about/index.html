@@ -39,7 +39,8 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/strecke.css?v=20261227y">
+	<link rel="stylesheet" href="/css/log.css?v=20261228a">
+	<script src="/js/log.js?v=20261228a" defer></script>
 </head>
 
 <body>
@@ -192,34 +193,32 @@
 			</div>
 		</section>
 
-		<!-- TIMELINE from hobby to business: same text as on /mehr/, look: css/strecke.css -->
-		<section class="section" id="strecke" aria-labelledby="years-title">
-			<div class="wrap" id="sechs-jahre">
-				<header class="sj-head">
-					<span class="eyebrow">Porträts seit 2020</span>
-					<h2 id="years-title" class="yh"><span>Vom Hobby</span><span class="to">zum</span><span>Gewerbe</span></h2>
-					<p class="lead yh-lead">Angefangen mit Skizzen von Fremden in der Bahn. Seit 2020 unterwegs.</p>
-				</header>
-
-				<div class="sj-lt">
-					<div><span class="eyebrow">Meine Geschichte</span><h3>Die Strecke bisher</h3></div>
-					<p>Jede Station ein Schritt weg vom Hobby. Die letzte steht noch aus.</p>
-				</div>
-
-				<ol class="sj-line">
-					<li class="sj-stop"><span class="num">2020</span><h4>Die ersten Porträts</h4>
-						<p>Am Grafiktablet. Seitdem lassen mich Gesichter nicht los.</p></li>
-					<li class="sj-stop"><span class="num">2023</span><h4>Erste Ausstellung</h4>
-						<p><a href="/projects/#gruppenausstellung-2023">Gruppenausstellung</a> bei Creative Sessions und eine Porträt-Serie für die Spaghetteria.</p></li>
-					<li class="sj-stop"><span class="num">2024</span><h4>Raus auf die Straße</h4>
-						<p>Mit eigenem Schild draußen. Der Start von SmileyFoxyPortraits.</p></li>
-					<li class="sj-stop now"><span class="num">Heute</span><h4>Was ich anbiete</h4>
-						<p><a href="/commission.html">Auftrags-</a> und <a href="/referenzen/#mitarbeiter-portraets">Mitarbeiter-Porträts</a>, <a href="/events.html#live-events">Live-Events</a> und der <a href="/kleckerkasten/">Kleckerkasten</a>.</p></li>
-					<li class="sj-stop future"><span class="num">2027</span><h4>Ziel</h4>
-						<p>Ganz von meiner Kunst leben.</p></li>
-				</ol>
+		<!-- SUCCESS LOG: a short line, the button opens the pop-up (text: /about/, js/log.js) -->
+		<section class="log-strip" id="strecke" aria-label="Erfolgslog">
+			<div class="wrap">
+				<p><strong>Vom Hobby zum Gewerbe:</strong> erste Ausstellung 2023, seitdem Festival, Konzerte und Firmenfeiern.</p>
+				<a class="btn btn--small" href="/about/#erfolge" data-log>Erfolgslog öffnen</a>
 			</div>
 		</section>
+		<!-- SUCCESS LOG, the pop-up: this is the only place with its text (English: /en/about/). It opens from every link with data-log (js/log.js), other pages fetch it from here.
+		     Only things that are public already. Add one: copy an <li>. Look: css/log.css -->
+		<dialog class="log" id="erfolge" aria-labelledby="erfolge-title">
+			<div class="log-in">
+				<div class="log-head"><h2 id="erfolge-title">Mein Erfolgslog</h2><button type="button" class="log-x" data-log-close>Schließen</button></div>
+				<p class="log-sum">Bisher über 1.400 Porträts, geschätzt. Das war besonders:</p>
+				<ol class="log-list">
+				<li><span class="log-when">2020</span><div><h3>Die ersten Porträts</h3><p>Am Grafiktablet, und Skizzen von Fremden in der Bahn.</p></div></li>
+				<li><span class="log-when">2023</span><div><h3>Erste Ausstellung</h3><p>Eine Tusche-Zeichnung in der Gruppenausstellung „Berlin Things“ der Creative Sessions.</p></div></li>
+				<li><span class="log-when">2023</span><div><h3>Ein ganzes Team an der Wand</h3><p>Bezahlter Auftrag: das Team der Spaghetteria in Tusche und Aquarell, gerahmt im Restaurant. <a href="/mitarbeiter-portraets/">Team-Porträts</a></p><div class="log-pics"><img src="/img/log/spaghettaria-3.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Ohrring" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-2.webp" alt="Gerahmtes blaues Aquarell-Porträt an der Wand des Restaurants" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-1b.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Locken" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-1a.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Bart" width="360" height="450" loading="lazy" decoding="async"></div></div></li>
+				<li><span class="log-when">2024</span><div><h3>Raus auf die Straße</h3><p>Mit eigenem Schild draußen. Der Start von SmileyFoxyPortraits.</p></div></li>
+				<li><span class="log-when">Okt. 2026</span><div><h3>Saunasplash-Festival</h3><p>3 Tage, über 50 Porträts. <a href="/referenzen/#saunasplash">Bilder</a></p></div></li>
+				<li><span class="log-when">Nov. 2026</span><div><h3>Bands live gezeichnet</h3><p>Fünf Konzerte in zwei Wochen. Bei Soul Syndicate hängen die Zeichnungen jetzt an der Wand. <a href="/about/#bands">Bands</a></p></div></li>
+				<li><span class="log-when">Dez. 2026</span><div><h3>cinnamon und GELB Architekten</h3><p>Die eine Firma hat den Abend vor Ort verlängert, bei der anderen habe ich das ganze Team gezeichnet. <a href="/referenzen/#gelb">Bilder</a></p></div></li>
+				<li><span class="log-when">Als Nächstes</span><div><h3>BE NOISE Live Battle</h3><p>29. und 30. Januar 2027: Ich zeichne die Bands beim Wettbewerb.</p></div></li>
+				</ol>
+				<p class="log-goal">Ziel für 2027: ganz von meiner Kunst leben.</p>
+			</div>
+		</dialog>
 
 
 		<!-- ================= STORY (one block per topic) ================= -->
