@@ -7,12 +7,12 @@
 
 	<!-- ENGLISH VERSION of /index.html – keep both in sync when the content changes.
 	     Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see /js/consent.js -->
-	<script src="/js/consent.js?v=20261209d" defer></script>
+	<script src="/js/consent.js?v=20261227p" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261217en" defer></script>
-	<script src="/js/nav.js?v=20261227k" defer></script>
-	<script src="/js/hero-slides.js?v=20261227k" defer></script>
+	<script src="/js/nav.js?v=20261227p" defer></script>
+	<script src="/js/hero-slides.js?v=20261227p" defer></script>
 	<script src="/js/ears.js?v=20261226b" defer></script>
 
 	<title>Live Portraits for Events &amp; Teams in Berlin | SmileyFoxyPortraits</title>
@@ -42,8 +42,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227k">
-	<link rel="stylesheet" href="/css/start.css?v=20261227k">
+	<link rel="stylesheet" href="/css/main.css?v=20261227p">
+	<link rel="stylesheet" href="/css/start.css?v=20261227p">
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /en/more/ -->
 	<script>if (/^#(gegner|sechs-jahre|mauerpark|termine|ueber-mich|neugierige|meine-sicht|kunst|venues)$/.test(location.hash)) location.replace('/en/more/' + location.hash);</script>
 </head>
@@ -89,13 +89,14 @@
 		     VIDEO: once the drawing video exists, replace the <img> in the first slide with
 		     <video src="/img/zeichnen.mp4" poster="/img/fotos/stand-mauerpark-zeichnen-3.jpg" autoplay muted loop playsinline></video> -->
 		<section class="st-hero" aria-labelledby="start-title">
-			<!-- moves on by itself (js/hero-slides.js). Add a picture: copy one <div class="jd-slide">. --m-pos / --pos = which part stays visible (phone / computer). -->
+			<!-- moves on by itself (js/hero-slides.js). Most visitors only see the FIRST picture, so it shows happy guests with their portrait.
+			     Files: img/start/NAME.webp (computer) + NAME-m.webp (phone, square). --pos = which part stays visible on a computer. -->
 			<div class="jd-slides st-slides" role="group" aria-label="Pictures: Aydan drawing live">
 				<div class="jd-track">
-					<div class="jd-slide" style="--pos:45% 24%;--m-pos:52% 20%"><img src="/img/fotos/stand-mauerpark-zeichnen-3.jpg" alt="Aydan Lig'on drawing at the stand in Mauerpark, wearing a fox cap and an orange scarf" width="1400" height="788" fetchpriority="high" decoding="async"></div>
-					<div class="jd-slide" style="--pos:50% 30%;--m-pos:50% 30%"><img src="/img/fotos/gelb-team-und-ich.jpg" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" loading="lazy" decoding="async"></div>
-					<div class="jd-slide" style="--pos:50% 22%;--m-pos:62% 30%"><img src="/img/musik/cinnamon-1.jpg" alt="Two guests at the cinnamon Christmas party laughing with their live-drawn double portrait" width="1600" height="900" loading="lazy" decoding="async"></div>
-					<div class="jd-slide" style="--pos:50% 22%;--m-pos:35% 30%"><img src="/img/fotos/aydan-party-4x3.jpg" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1280" height="960" loading="lazy" decoding="async"></div>
+					<div class="jd-slide" style="--pos:50% 24%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-gaeste-m.webp"><img src="/img/start/hero-gaeste.webp" alt="Two guests at the cinnamon Christmas party laughing with their live-drawn double portrait" width="1600" height="900" fetchpriority="high" decoding="async"></picture></div>
+					<div class="jd-slide" style="--pos:50% 30%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-team-m.webp"><img src="/img/start/hero-team.webp" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" loading="lazy" decoding="async"></picture></div>
+					<div class="jd-slide" style="--pos:45% 24%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-stand-m.webp"><img src="/img/start/hero-stand.webp" alt="Aydan Lig'on drawing at the stand in Mauerpark, wearing a fox cap and an orange scarf" width="1400" height="788" loading="lazy" decoding="async"></picture></div>
+					<div class="jd-slide" style="--pos:50% 22%"><picture><source media="(max-width: 700px)" srcset="/img/start/hero-aydan-m.webp"><img src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1280" height="960" loading="lazy" decoding="async"></picture></div>
 				</div>
 				<span class="jd-dots" aria-hidden="true"></span>
 				<button type="button" class="jd-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -109,6 +110,7 @@
 				<div class="st-hero-cta">
 					<a class="btn btn--fox" href="/en/events.html#anfrage-event">Request your event</a>
 					<a class="st-link" href="/portfolio.html">See the portfolio</a>
+					<p class="st-proof">Recently booked by <strong>cinnamon</strong> and <strong>GELB Architekten</strong><br>From €287 · no obligation · reply the same working day</p>
 				</div>
 			</div>
 		</section>
@@ -117,11 +119,11 @@
 		<nav class="st-nav" aria-label="Find your way">
 			<div class="st-tiles">
 				<a class="st-tile" href="/en/events.html">
-					<img src="/img/fotos/gelb-portraet-uebergabe-hoch.jpg" alt="An architect from GELB Architekten with his ink portrait" width="901" height="1600" style="object-position:50% 55%" loading="lazy" decoding="async">
+					<img src="/img/start/tile-events.webp" alt="An architect from GELB Architekten with his ink portrait" width="640" height="640" loading="lazy" decoding="async">
 					<span class="st-tile-text"><strong>Events</strong><span>Company party, trade fair, birthday</span><em>from €287</em></span>
 				</a>
 				<a class="st-tile" href="/en/wedding/">
-					<img src="/img/kacheln/holzmarkt-1.jpg" alt="A couple with their live-drawn portrait" width="675" height="900" style="object-position:50% 40%" loading="lazy" decoding="async">
+					<img src="/img/start/tile-hochzeit.webp" alt="A couple with their live-drawn portrait" width="640" height="640" loading="lazy" decoding="async">
 					<span class="st-tile-text"><strong>Weddings</strong><span>A guest gift that lasts</span><em>from €420</em></span>
 				</a>
 				<a class="st-tile" href="/en/commission.html">
@@ -129,7 +131,7 @@
 					<span class="st-tile-text"><strong>Portraits</strong><span>From your photo</span><em>from €35</em></span>
 				</a>
 				<a class="st-tile" href="/en/events.html#kleckerkasten">
-					<img src="/img/fotos/aquarell-kleckse-4x5.jpg" alt="Colourful watercolour blots on paper" width="1200" height="1500" style="object-position:50% 50%" loading="lazy" decoding="async">
+					<img src="/img/start/tile-kleckerkasten.webp" alt="Colourful watercolour blots on paper" width="640" height="640" loading="lazy" decoding="async">
 					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Painting workshop for teams</span><em>from €59 p.p.</em></span>
 				</a>
 			</div>
@@ -147,7 +149,7 @@
 
 		<!-- ================= 3. ONE REAL EVENING ================= -->
 		<section class="st-story" aria-labelledby="story-title">
-			<img src="/img/fotos/cinnamon-mit-gaesten.jpg" alt="Aydan with two laughing guests and their double portrait at cinnamon's Christmas party" width="1400" height="1050" loading="lazy" decoding="async">
+			<img src="/img/start/cinnamon-selfie.webp" srcset="/img/start/cinnamon-selfie-800.webp 800w, /img/start/cinnamon-selfie.webp 1400w" sizes="(max-width: 800px) 100vw, 55vw" alt="Aydan with two laughing guests and their double portrait at cinnamon's Christmas party" width="1400" height="1050" loading="lazy" decoding="async">
 			<div>
 				<p class="st-kicker">December 2026</p>
 				<h2 id="story-title">Christmas party at cinnamon</h2>
@@ -164,9 +166,9 @@
 				<a class="st-link" href="/portfolio.html">See all portraits</a>
 			</div>
 			<div class="st-art-row">
-				<img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Man with glasses and a beard in watercolour and fineliner" width="960" height="1200" loading="lazy" decoding="async">
-				<img src="/img/musik/gelb-portraet-3.jpg" alt="Ink portrait of a woman with long hair" width="1308" height="1600" loading="lazy" decoding="async">
-				<img src="/img/fotos/aquarell-gitarre-4x5.jpg" alt="Long-haired guitarist in blue watercolour" width="1200" height="1500" loading="lazy" decoding="async">
+				<img src="/img/start/art-1.webp" alt="Man with glasses and a beard in watercolour and fineliner" width="640" height="800" loading="lazy" decoding="async">
+				<img src="/img/start/art-2.webp" alt="Ink portrait of a woman with long hair" width="640" height="800" loading="lazy" decoding="async">
+				<img src="/img/start/art-3.webp" alt="Long-haired guitarist in blue watercolour" width="640" height="800" loading="lazy" decoding="async">
 			</div>
 		</section>
 

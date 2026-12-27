@@ -3600,3 +3600,5 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 }
 .party-photo img { max-width: 720px; display: block; }
 .party-photo figcaption { text-align: left; }
+.form-proof { margin: 0 0 1em; padding: 12px 14px; border-left: 4px solid var(--fox); border-radius: 0 10px 10px 0; background: var(--tint, #FFF1EA); font-size: .95rem; line-height: 1.5; }
+:root.theme-dark .form-proof { background: rgba(255, 107, 53, .12); }

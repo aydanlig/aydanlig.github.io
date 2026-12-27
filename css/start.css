@@ -110,3 +110,12 @@
 
 /* header + footer line up with the wide start page */
 @media (min-width: 861px) { .start-page .site-header .wrap, .start-page .site-footer .wrap { max-width: none; width: auto; margin-inline: 0; padding-inline: clamp(18px, 4vw, 56px); } }
+
+/* slider pictures with their own phone version */
+.st-slides .jd-slide picture { display: block; }
+.st-slides .jd-slide picture img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 700px) { .st-slides .jd-slide picture img { object-position: 50% 30%; } }
+/* proof right at the button: who booked, from which price, how fast I answer */
+.start .st-proof { flex-basis: 100%; margin: 6px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+.st-proof strong { color: var(--ink); }
+@media (min-width: 861px) { .st-hero-cta { max-width: 390px; } }

@@ -484,6 +484,7 @@ document.addEventListener("click", function (e) {
 	var a = e.target.closest && e.target.closest("[data-paket]"), s = a && document.getElementById("ev-package");
 	if (!s) return;
 	s.value = a.getAttribute("data-paket");
+	var more = s.closest("details"); if (more) more.open = true;   // the package field sits in "Weitere Angaben": show it
 	s.dispatchEvent(new Event("change", { bubbles: true }));
 });
 
