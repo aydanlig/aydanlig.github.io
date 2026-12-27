@@ -175,7 +175,6 @@
 @media (max-width: 860px) {
 	.st-hero-row, .st-story, .st-art, .st-mail, .st-contact, .st-mission { grid-template-columns: minmax(0, 1fr); }
 	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
-	.st-index a { font-size: 1.5rem; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
 	.st-story > div { max-width: none; }

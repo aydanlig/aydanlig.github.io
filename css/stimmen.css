@@ -18,7 +18,7 @@
 .vo cite span { display: block; font-weight: 400; color: var(--ink-soft); }
 .vo-text > p { margin: 0; max-width: 46ch; }
 .vo-logo { width: 190px; height: auto; }
-.vo--blau .vo-text { background: #1C2242 url("/img/start/blau.webp") left top / 1500px auto; color: #F7EFE8; border-color: #1C2242; }
+.vo--blau .vo-text { background: #1C2242; color: #F7EFE8; border-color: #1C2242; }
 .vo--blau :is(cite span, .vo-text > p) { color: #D5D3E2; }
 .vo--blau a { color: #FF9A70; }
 .vo--turn .vo-pics { order: 2; }
