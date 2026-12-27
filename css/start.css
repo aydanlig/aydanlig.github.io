@@ -18,6 +18,7 @@
 /* slider: base look in css/main.css ("HERO SLIDER"), here only the size and no dark layer */
 .st-slides { position: relative; inset: auto; z-index: 0; height: min(64svh, 760px); border-block: 1px solid var(--ln); overflow: hidden; }
 .st-slides .jd-slide::after { display: none; }
+.st-slides .jd-dots { left: 0; right: 0; bottom: 14px; justify-content: center; }
 .st-slides .jd-slide > * { position: absolute; inset: 0; left: 0; right: auto; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
 .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(20px, 3.2vw, 36px) clamp(18px, 4vw, 56px); }
 .st-hero-row h1 { font-size: clamp(2rem, 4.6vw, 3.7rem); }
