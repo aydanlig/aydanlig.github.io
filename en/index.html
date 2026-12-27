@@ -10,7 +10,7 @@
 	<script src="/js/consent.js?v=20261227p" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
-	<script src="/js/translate.js?v=20261217en" defer></script>
+	<script src="/js/translate.js?v=20261227z" defer></script>
 	<script src="/js/termine.js?v=20261227u" defer></script>
 	<script src="/js/nav.js?v=20261227u" defer></script>
 	<script src="/js/counters.js?v=20261227u" defer></script>
@@ -47,10 +47,13 @@
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227y">
 	<link rel="stylesheet" href="/css/start.css?v=20261227y">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261227s">
+	<script src="/js/gifts.js?v=20261227s" defer></script>
 	<link rel="stylesheet" href="/css/board.css?v=20261227y">
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /en/more/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/en/more/' + location.hash);</script>
-	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/en/about/' + location.hash);</script>
+	<!-- old links to parts of the start page that moved (Instagram, QR codes, bookmarks) -->
+	<script>(function (h) { var to = { '#neugierige': '/en/about/', '#meine-sicht': '/en/about/', '#ueber-mich': '/en/about/', '#mauerpark': '/en/more/', '#termine': '/en/event-calendar/', '#sechs-jahre': '/en/more/' }[h]; if (to) location.replace(to + (h === '#ueber-mich' ? '' : h)); })(location.hash);</script>
 </head>
 
 <body class="start-page">
@@ -211,6 +214,15 @@
 				<img src="/img/start/art-3.webp" alt="Long-haired guitarist in blue watercolour" width="640" height="800" loading="lazy" decoding="async">
 			</div>
 		</section>
+
+		<!-- ================= GIFT WHEEL (between the art and the clients): leads to the portrait order. Dates and wheel: js/gifts.js, look: css/gifts.css ================= -->
+		<div class="gift-strip" role="region" data-gift-strip data-mode="portrait" aria-label="A portrait as a gift">
+			<div class="wrap gift-strip-head">
+				<h2>A portrait as a gift.</h2>
+				<p>Turn the wheel to the day, I paint the picture. From €35.</p>
+				<a class="btn btn--small btn--fox" href="/en/commission.html#bestellen">Order a portrait</a>
+			</div>
+		</div>
 
 		<!-- ================= 7. CLIENTS: the logos roll by themselves (js/start.js). New client: copy one <li>. ================= -->
 		<section class="st-clients" aria-label="Drawn for">
