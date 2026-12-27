@@ -14,7 +14,7 @@
 	<script src="/js/termine.js?v=20261227u" defer></script>
 	<script src="/js/nav.js?v=20261227u" defer></script>
 	<script src="/js/counters.js?v=20261227u" defer></script>
-	<script src="/js/start.js?v=20261227y" defer></script>
+	<script src="/js/start.js?v=20261227yc" defer></script>
 	<script src="/js/hero-slides.js?v=20261227u" defer></script>
 	<script src="/js/ears.js?v=20261227y" defer></script>
 
@@ -46,7 +46,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227y">
-	<link rel="stylesheet" href="/css/start.css?v=20261227y">
+	<link rel="stylesheet" href="/css/start.css?v=20261227yc">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261227s">
 	<script src="/js/gifts.js?v=20261227s" defer></script>
 	<link rel="stylesheet" href="/css/board.css?v=20261227y">
@@ -127,35 +127,48 @@
 		</section>
 
 		<!-- ================= 2. SIGNPOST: the four offers + all other pages. Prices must match the offer pages. ================= -->
-		<nav class="st-nav" aria-label="Find your way">
-			<div class="st-tiles">
-				<a class="st-tile" href="/en/events.html">
-					<img src="/img/start/tile-events.webp" alt="An architect from GELB Architekten with his ink portrait" width="640" height="640" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Events</strong><span>Company party, trade fair, birthday</span><em>from €287</em></span>
-				</a>
-				<a class="st-tile" href="/en/wedding/">
-					<img src="/img/start/tile-hochzeit.webp" alt="A couple with their live-drawn portrait" width="640" height="640" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Weddings</strong><span>A guest gift that lasts</span><em>from €420</em></span>
-				</a>
-				<a class="st-tile" href="/en/commission.html">
-					<img src="/img/fotos/gerahmtes-paar-3x4.jpg" alt="Framed portrait of a couple next to sketches" width="675" height="900" style="object-position:50% 20%" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Portraits</strong><span>From your photo</span><em>from €35</em></span>
-				</a>
-				<a class="st-tile" href="/en/events.html#kleckerkasten">
-					<img src="/img/start/tile-kleckerkasten.webp" alt="Colourful watercolour blots on paper" width="640" height="640" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Painting workshop for teams</span><em>from €59 p.p.</em></span>
-				</a>
+		<nav class="st-nav" aria-labelledby="offers-title">
+			<!-- OFFERS: one row of cards that slides sideways (like the shelves in big online shops). Always about four and a half cards fit,
+			     the cut one shows that there is more. New offer: copy one <li>. Pictures: 760 x 640, in /img/start/. Look: css/start.css, arrows: js/start.js -->
+			<div class="st-shop-head">
+				<h2 id="offers-title">What I offer. <span>Pick what fits you.</span></h2>
+				<div class="st-arrows" data-shelf-arrows hidden><button type="button" aria-label="Previous offers" data-to="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="More offers" data-to="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 			</div>
-			<!-- 8 links = 2, 4 or 8 columns, so every row is full (css/start.css). Keep the number at 8. -->
-			<ul class="st-index">
-				<li><a href="/portfolio.html">Portfolio</a></li>
-				<li><a href="/en/referenzen/">References</a></li>
-				<li><a href="/en/voices/">Customer voices</a></li>
-				<li><a href="/en/event-calendar/">Event calendar</a></li>
-				<li><a href="/en/voucher/">Gift vouchers</a></li>
-				<li><a href="/en/about/">About me</a></li>
-				<li><a href="/en/faq/">Questions &amp; answers</a></li>
-				<li><a href="/en/contact/">Contact</a></li>
+			<ul class="st-shelf" data-shelf>
+				<li><a class="st-tile" href="/en/events.html">
+					<span class="st-tile-text"><strong>Events</strong><span>Company party, trade fair, birthday</span><em>from €287</em></span>
+					<img src="/img/start/tile-events.webp" alt="An architect from GELB Architekten with his ink portrait" width="640" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/en/wedding/">
+					<span class="st-tile-text"><strong>Weddings</strong><span>A guest gift that lasts</span><em>from €420</em></span>
+					<img src="/img/start/tile-hochzeit.webp" alt="A couple with their live-drawn portrait" width="640" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/en/commission.html">
+					<span class="st-tile-text"><strong>Portraits</strong><span>From your photo</span><em>from €35</em></span>
+					<img src="/img/start/karte-portraet.webp" alt="Framed portrait of a couple next to sketches" width="720" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/en/events.html#kleckerkasten">
+					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Painting workshop for teams</span><em>from €59 p.p.</em></span>
+					<img src="/img/start/tile-kleckerkasten.webp" alt="Portrait in black on blue watercolour" width="640" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/en/referenzen/#mitarbeiter-portraets">
+					<span class="st-tile-text"><strong>Staff portraits</strong><span>One style for the whole team</span><em>Price on request</em></span>
+					<img src="/img/start/karte-team.webp" alt="Two employees of GELB Architekten holding their portraits" width="768" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/en/voucher/">
+					<span class="st-tile-text"><strong>Gift vouchers</strong><span>For a portrait or a workshop</span><em>from €35</em></span>
+					<img src="/img/start/karte-voucher.webp" alt="Gift voucher for a hand-painted portrait" width="760" height="645" loading="lazy" decoding="async">
+				</a></li>
+			</ul>
+			<!-- EVERYTHING ELSE: a small sheet of paper with its name under it. Pictures: 270 x 360. The calendar sheet shows the next date by itself (js/start.js). -->
+			<ul class="st-sheets">
+				<li><a href="/portfolio.html"><img src="/img/start/blatt-portfolio.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Portfolio</span></a></li>
+				<li><a href="/en/referenzen/"><img src="/img/start/blatt-referenzen.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>References</span></a></li>
+				<li><a href="/en/voices/"><img src="/img/start/blatt-stimmen.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Customer voices</span></a></li>
+				<li><a href="/en/event-calendar/"><span class="st-day" data-next-date aria-hidden="true"><small>Live</small><b>31</b></span><span>Event calendar</span></a></li>
+				<li><a href="/en/about/"><img src="/img/start/blatt-aydan.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>About me</span></a></li>
+				<li><a href="/en/faq/"><span class="st-day st-day--q" aria-hidden="true"><b>?</b></span><span>Questions &amp; answers</span></a></li>
+				<li><a href="/en/more/"><img src="/img/start/blatt-alles.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Everything at a glance</span></a></li>
 			</ul>
 		</nav>
 

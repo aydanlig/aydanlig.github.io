@@ -25,37 +25,58 @@
 .st-hero-row p { margin-top: .5em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink-soft); }
 .st-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
 
-/* 2. signpost: one painted stroke. The blue is a real piece of my watercolour (img/start/blau.webp),
-   the dry brush edge lies over the photos (img/start/pinselkante-a.svg / -b.svg) */
-.st-nav { --blau: #1C2242; background: var(--blau) url("/img/start/blau.webp") left bottom / 1500px auto; color: #F7EFE8; }
+/* 2. offers and signpost, built like the shelves of a big online shop: one row of cards that slides sideways,
+   under it a small picture with a name for every other page. The blue is a real piece of my watercolour (img/start/blau.webp). */
+.st-nav { --side: clamp(18px, 4vw, 56px); padding: clamp(26px, 3vw, 46px) 0 clamp(20px, 2.4vw, 36px); background: #1C2242 url("/img/start/blau.webp") left top / 1500px auto; color: #F7EFE8; }
 .start > .st-nav { border-bottom: 0; }
-.st-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.st-tile { position: relative; display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden; }
-.st-tile:hover { color: #fff; }
-.st-tile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.st-tile-text { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: baseline; padding: 6px clamp(14px, 1.8vw, 28px) 14px; background: linear-gradient(#1F2648, rgba(31, 38, 72, 0) 70%); }
-.st-tile-text::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(26px, 3.4vw, 50px); background: #1F2648; -webkit-mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; }
-.st-tile:nth-child(even) .st-tile-text::before { -webkit-mask-image: url("/img/start/pinselkante-b.svg"); mask-image: url("/img/start/pinselkante-b.svg"); }
-.st-tile strong { font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
-.st-tile span span { grid-column: 1 / -1; color: #D5D3E2; line-height: 1.35; }
-.st-tile em { grid-area: 1 / 2; font-style: normal; font-weight: 700; color: #FF8A5C; white-space: nowrap; }
-.st-tile strong, .st-index a { background: url("/img/start/pinselstrich.svg") left 100% / 0 .32em no-repeat; transition: background-size .28s ease-out; }
-.st-tile strong { justify-self: start; padding-bottom: .18em; }
-.st-tile:is(:hover, :focus-visible) strong, .st-index a:is(:hover, :focus-visible) { background-size: 100% .32em; }
-.st-tile:focus-visible, .st-index a:focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
-/* all other pages: 2, 4 or 8 columns, in line with the four pictures above */
-.st-index { list-style: none; margin: 0; padding: 4px 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.st-index li { margin: 0; padding: 0 6px 0 clamp(14px, 1.8vw, 28px); }
-.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; background-position: left calc(50% + 15px); }
-@media (min-width: 830px) { .st-index { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1780px) { .st-index { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
-@media (max-width: 374px) { .st-index a { font-size: .9rem; } }
+.st-shop-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 0 var(--side); }
+.start .st-shop-head h2 { font-size: clamp(1.45rem, 2.1vw, 2rem); }
+.st-shop-head h2 span { color: #B4B7D6; }
+.st-arrows { display: flex; gap: 10px; }
+.st-arrows[hidden] { display: none; }
+.st-arrows button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(247, 239, 232, .14); box-shadow: none; color: #F7EFE8; cursor: pointer; }
+.st-arrows button:hover { background: rgba(247, 239, 232, .28); }
+.st-arrows button:disabled { opacity: .35; cursor: default; }
+.st-arrows svg { display: block; width: 22px; height: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* laptops: name and price need two lines */
-@media (max-width: 1420px) {
-	.st-tile em { grid-area: auto; grid-column: 1 / -1; }
-	.st-tile-text { padding-bottom: 10px; }
+/* the cards: cream paper, painted edge over the photo. The width follows the screen, so about 4.5 fit on every computer */
+.st-shelf, .st-sheets { list-style: none; margin: 0; padding: 0 var(--side); display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.st-shelf::-webkit-scrollbar, .st-sheets::-webkit-scrollbar { display: none; }
+.st-shelf { gap: clamp(12px, 1.4vw, 26px); padding-block: clamp(12px, 1.3vw, 20px) clamp(18px, 2.2vw, 34px); scroll-snap-type: x proximity; scroll-padding-inline: var(--side); }
+.st-shelf li { flex: 0 0 clamp(236px, 20.4vw, 430px); margin: 0; scroll-snap-align: start; }
+.st-tile { position: relative; display: flex; flex-direction: column; height: 100%; aspect-ratio: 5 / 5.7; overflow: hidden; border-radius: 14px; background: #F7EFE8; color: #1A1615; text-decoration: none; }
+.st-tile:hover { color: #1A1615; }
+.st-tile-text { position: relative; z-index: 1; display: grid; gap: 2px; justify-items: start; padding: clamp(14px, 1.3vw, 24px) clamp(14px, 1.45vw, 28px) 4px; background: #F7EFE8; }
+.st-tile-text::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: clamp(16px, 1.7vw, 32px); background: #F7EFE8; transform: scaleY(-1); -webkit-mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; }
+.st-shelf li:nth-child(even) .st-tile-text::after { -webkit-mask-image: url("/img/start/pinselkante-b.svg"); mask-image: url("/img/start/pinselkante-b.svg"); }
+.st-tile strong { font-size: clamp(1.3rem, 1.65vw, 2rem); letter-spacing: -.02em; line-height: 1.15; }
+.st-tile-text > span { font-size: clamp(1rem, 1.05vw, 1.25rem); line-height: 1.35; color: #5B4A50; }
+.st-tile em { font-size: clamp(1rem, 1.05vw, 1.25rem); font-style: normal; font-weight: 700; color: #B23A0E; white-space: nowrap; }
+.st-tile img { flex: 1; width: 100%; height: 0; min-height: 0; object-fit: cover; object-position: 50% 30%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.st-tile:hover img { transform: scale(1.035); }
+.st-tile:focus-visible { outline: 3px solid #FF8A5C; outline-offset: 3px; }
+
+/* every other page: a small sheet of paper */
+.st-sheets { gap: clamp(20px, 3.1vw, 72px); }
+.st-sheets li { flex: none; margin: 0; }
+.st-sheets a { display: grid; justify-items: center; gap: 10px; padding: 8px 0 10px; color: inherit; font-weight: 600; line-height: 1.25; white-space: nowrap; text-decoration: none; }
+.st-sheets a:hover { color: #fff; }
+.st-sheets a > span:last-child { background: url("/img/start/pinselstrich.svg") left 100% / 0 .32em no-repeat; padding-bottom: .22em; transition: background-size .28s ease-out; }
+.st-sheets a:is(:hover, :focus-visible) > span:last-child { background-size: 100% .32em; }
+.st-sheets :is(img, .st-day) { width: auto; height: clamp(88px, 7vw, 136px); aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid #F7EFE8; border-radius: 3px; background: #F7EFE8; box-sizing: border-box; transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.st-sheets a:hover :is(img, .st-day) { transform: translateY(-5px) rotate(-3deg); }
+.st-sheets a:focus-visible { outline: 3px solid #FF8A5C; outline-offset: -2px; border-radius: 8px; }
+.st-day { display: grid; grid-template-rows: auto 1fr; overflow: hidden; color: #1A1615; text-align: center; }
+.st-day small { padding: .3em 0; background: #FF6B35; font-size: clamp(.72rem, .8vw, 1rem); font-weight: 700; line-height: 1.1; }
+.st-day b { align-self: center; font-size: clamp(2rem, 3vw, 3.6rem); line-height: 1; letter-spacing: -.04em; }
+.st-day--q { grid-template-rows: 1fr; }
+.st-day--q b { font-size: clamp(3rem, 4.4vw, 5.2rem); color: #B23A0E; }
+@media (max-width: 700px) {
+	.st-shelf li { flex-basis: min(70vw, 280px); }
+	.st-sheets a { font-size: .95rem; }
+	.st-arrows { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .st-tile img, .st-sheets :is(img, .st-day) { transition: none; } .st-tile:hover img, .st-sheets a:hover :is(img, .st-day) { transform: none; } }
 
 /* 3. mission */
 .st-fold > summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
@@ -128,11 +149,6 @@
 	.st-slides { height: 44svh; }
 	.st-slides .jd-slide > * { object-position: var(--m-pos, 50% 25%); }
 	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
-	.st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.st-tile-text { padding: 4px 14px 14px; }
-	.st-tile em { grid-area: auto; }
-	.st-tile strong, .st-tile em { grid-column: 1 / -1; }
-	.st-tile span span { font-size: .95rem; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
 	.st-story > div { max-width: none; }

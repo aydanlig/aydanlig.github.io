@@ -13,7 +13,7 @@
 	<script src="/js/termine.js?v=20261227u" defer></script>
 	<script src="/js/nav.js?v=20261227u" defer></script>
 	<script src="/js/counters.js?v=20261227u" defer></script>
-	<script src="/js/start.js?v=20261227y" defer></script>
+	<script src="/js/start.js?v=20261227yc" defer></script>
 	<script src="/js/hero-slides.js?v=20261227u" defer></script>
 	<script src="/js/ears.js?v=20261227y" defer></script>
 
@@ -98,7 +98,7 @@
 	</script>
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227y">
-	<link rel="stylesheet" href="/css/start.css?v=20261227y">
+	<link rel="stylesheet" href="/css/start.css?v=20261227yc">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261227s">
 	<script src="/js/gifts.js?v=20261227s" defer></script>
 	<link rel="stylesheet" href="/css/board.css?v=20261227y">
@@ -179,35 +179,48 @@
 		</section>
 
 		<!-- ================= 2. SIGNPOST: the four offers + all other pages. Prices must match the offer pages. ================= -->
-		<nav class="st-nav" aria-label="Wegweiser">
-			<div class="st-tiles">
-				<a class="st-tile" href="/events.html">
-					<img src="/img/start/tile-events.webp" alt="Ein Architekt von GELB Architekten mit seinem Tusche-Porträt" width="640" height="640" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Events</strong><span>Firmenfeier, Messe, Party</span><em>ab 287 €</em></span>
-				</a>
-				<a class="st-tile" href="/hochzeit/">
-					<img src="/img/start/tile-hochzeit.webp" alt="Ein Paar mit seinem live gezeichneten Porträt" width="640" height="640" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Hochzeiten</strong><span>Ein Gastgeschenk, das bleibt</span><em>ab 420 €</em></span>
-				</a>
-				<a class="st-tile" href="/commission.html">
-					<img src="/img/fotos/gerahmtes-paar-3x4.jpg" alt="Gerahmtes Porträt eines Paares, daneben Skizzen" width="675" height="900" style="object-position:50% 20%" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Porträts</strong><span>Nach deinem Foto</span><em>ab 35 €</em></span>
-				</a>
-				<a class="st-tile" href="/kleckerkasten/">
-					<img src="/img/start/tile-kleckerkasten.webp" alt="Bunte Aquarellkleckse auf Papier" width="640" height="640" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Malworkshop fürs Team</span><em>ab 59 € p. P.</em></span>
-				</a>
+		<nav class="st-nav" aria-labelledby="offers-title">
+			<!-- OFFERS: one row of cards that slides sideways (like the shelves in big online shops). Always about four and a half cards fit,
+			     the cut one shows that there is more. New offer: copy one <li>. Pictures: 760 x 640, in /img/start/. Look: css/start.css, arrows: js/start.js -->
+			<div class="st-shop-head">
+				<h2 id="offers-title">Was ich anbiete. <span>Such dir aus, was zu dir passt.</span></h2>
+				<div class="st-arrows" data-shelf-arrows hidden><button type="button" aria-label="Vorherige Angebote" data-to="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Weitere Angebote" data-to="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 			</div>
-			<!-- 8 links = 2, 4 or 8 columns, so every row is full (css/start.css). Keep the number at 8. -->
-			<ul class="st-index">
-				<li><a href="/portfolio.html">Portfolio</a></li>
-				<li><a href="/referenzen/">Referenzen</a></li>
-				<li><a href="/stimmen/">Kundenstimmen</a></li>
-				<li><a href="/eventkalender/">Eventkalender</a></li>
-				<li><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></li>
-				<li><a href="/gutschein/">Gutscheine</a></li>
-				<li><a href="/about/">Über mich</a></li>
-				<li><a href="/faq/">Fragen &amp; Antworten</a></li>
+			<ul class="st-shelf" data-shelf>
+				<li><a class="st-tile" href="/events.html">
+					<span class="st-tile-text"><strong>Events</strong><span>Firmenfeier, Messe, Party</span><em>ab 287 €</em></span>
+					<img src="/img/start/tile-events.webp" alt="Ein Architekt von GELB Architekten mit seinem Tusche-Porträt" width="640" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/hochzeit/">
+					<span class="st-tile-text"><strong>Hochzeiten</strong><span>Ein Gastgeschenk, das bleibt</span><em>ab 420 €</em></span>
+					<img src="/img/start/tile-hochzeit.webp" alt="Ein Paar mit seinem live gezeichneten Porträt" width="640" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/commission.html">
+					<span class="st-tile-text"><strong>Porträts</strong><span>Nach deinem Foto</span><em>ab 35 €</em></span>
+					<img src="/img/start/karte-portraet.webp" alt="Gerahmtes Porträt eines Paares, daneben Skizzen" width="720" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/kleckerkasten/">
+					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Malworkshop fürs Team</span><em>ab 59 € p. P.</em></span>
+					<img src="/img/start/tile-kleckerkasten.webp" alt="Porträt in Schwarz auf blauem Aquarell" width="640" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/mitarbeiter-portraets/">
+					<span class="st-tile-text"><strong>Mitarbeiter-Porträts</strong><span>Ein Stil fürs ganze Team</span><em>Preis auf Anfrage</em></span>
+					<img src="/img/start/karte-team.webp" alt="Zwei Mitarbeiter von GELB Architekten halten ihre Porträts" width="768" height="640" loading="lazy" decoding="async">
+				</a></li>
+				<li><a class="st-tile" href="/gutschein/">
+					<span class="st-tile-text"><strong>Gutscheine</strong><span>Für Porträt oder Workshop</span><em>ab 35 €</em></span>
+					<img src="/img/start/karte-gutschein.webp" alt="Gutschein für ein handgemaltes Porträt" width="760" height="645" loading="lazy" decoding="async">
+				</a></li>
+			</ul>
+			<!-- EVERYTHING ELSE: a small sheet of paper with its name under it. Pictures: 270 x 360. The calendar sheet shows the next date by itself (js/start.js). -->
+			<ul class="st-sheets">
+				<li><a href="/portfolio.html"><img src="/img/start/blatt-portfolio.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Portfolio</span></a></li>
+				<li><a href="/referenzen/"><img src="/img/start/blatt-referenzen.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Referenzen</span></a></li>
+				<li><a href="/stimmen/"><img src="/img/start/blatt-stimmen.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Kundenstimmen</span></a></li>
+				<li><a href="/eventkalender/"><span class="st-day" data-next-date aria-hidden="true"><small>Live</small><b>31</b></span><span>Eventkalender</span></a></li>
+				<li><a href="/about/"><img src="/img/start/blatt-aydan.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Über mich</span></a></li>
+				<li><a href="/faq/"><span class="st-day st-day--q" aria-hidden="true"><b>?</b></span><span>Fragen &amp; Antworten</span></a></li>
+				<li><a href="/mehr/"><img src="/img/start/blatt-alles.webp" alt="" width="270" height="360" loading="lazy" decoding="async"><span>Alles auf einen Blick</span></a></li>
 			</ul>
 		</nav>
 
