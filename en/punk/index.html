@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="punk">
+<!-- PUNK PAGE: the loud side of the website. German version: /punk/ – keep both in sync. Look: css/punk.css, shows + calendar + stickers: js/punk.js, slide from and to the start page: js/punk-slide.js -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Live concerts, drawn loud | Aydan Lig’on</title>
+	<meta name="description" content="Concert sketches in ink and watercolour, my next shows in Berlin, blog, music and games by Aydan Lig’on.">
+	<link rel="canonical" href="https://smileyfoxyportraits.com/en/punk/">
+	<link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/punk/">
+	<link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/punk/">
+	<link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/">
+	<meta name="theme-color" content="#FF2D95">
+	<link rel="icon" href="/favicon.png">
+	<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/css/punk-torn.css">
+	<link rel="stylesheet" href="/css/punk.css">
+	<script src="/js/punk-slide.js"></script>
+	<script src="/js/consent.js?v=20261227q" defer></script>
+	<script src="/js/termine.js?v=20261227q" defer></script>
+	<script src="/js/punk.js" defer></script>
+</head>
+<body>
+	<a class="skip" href="#shows">Skip to the shows</a>
+	<header class="bar">
+		<a class="back" href="/en/">Back to the start page</a>
+		<nav aria-label="Punk page"><a href="#shows">Shows</a><a href="#blog">Blog</a><a href="#kram">Stuff</a><a href="/punk/" lang="de">DE</a></nav>
+	</header>
+
+	<main>
+		<!-- 1. STAGE: the drawings can be dragged around -->
+		<section class="stage" aria-labelledby="punk-title">
+			<div class="rays" aria-hidden="true"></div>
+			<div class="dots" aria-hidden="true"></div>
+			<div class="cuts"><figure class="cut k1" style="--x:3%;--y:9%;--w:clamp(150px,21vw,380px);--r:-8deg"><img src="/img/punk/b62.webp" alt="Singer of Soul Syndicate in ink and orange" width="635" height="900" draggable="false" decoding="async"></figure><figure class="cut k2" style="--x:75%;--y:6%;--w:clamp(150px,20vw,360px);--r:7deg"><img src="/img/punk/b39.webp" alt="Musician of Moving as a Giant in pink stage light" width="630" height="900" draggable="false" decoding="async"></figure><figure class="cut k3" style="--x:24%;--y:46%;--w:clamp(110px,13vw,240px);--r:5deg"><img src="/img/punk/b3.webp" alt="CEVIL in pink stage light" width="416" height="900" draggable="false" decoding="async"></figure><figure class="cut k4" style="--x:60%;--y:50%;--w:clamp(120px,14vw,260px);--r:-6deg"><img src="/img/punk/b34.webp" alt="Guitarist of Soul Clear in ink on orange" width="544" height="900" draggable="false" decoding="async"></figure><figure class="cut k5" style="--x:85%;--y:56%;--w:clamp(120px,15vw,270px);--r:-10deg"><img src="/img/punk/b44.webp" alt="Drummer behind the bass drum" width="626" height="900" draggable="false" decoding="async"></figure><figure class="cut k6" style="--x:-3%;--y:60%;--w:clamp(120px,14vw,250px);--r:9deg"><img src="/img/punk/b16.webp" alt="Fineliner sketch of a guitarist" width="675" height="900" draggable="false" decoding="async"></figure></div>
+			<div class="stage-text">
+				<h1 class="ransom big" id="punk-title" aria-label="Aydan draws concerts"><span aria-hidden="true"><span class="rw"><i class="r r7" style="--t:6.6deg;--d:0.06em">a</i><i class="r r8" style="--t:6.4deg;--d:-0.06em">y</i><i class="r r7" style="--t:2.3deg;--d:0.05em">d</i><i class="r r1" style="--t:-1.0deg;--d:-0.06em">a</i><i class="r r8" style="--t:5.6deg;--d:0.03em">n</i></span> <span class="rw"><i class="r r0" style="--t:1.7deg;--d:-0.02em">D</i><i class="r r7" style="--t:2.8deg;--d:0.02em">r</i><i class="r r2" style="--t:2.2deg;--d:0.06em">a</i><i class="r r1" style="--t:-7.9deg;--d:-0.06em">w</i><i class="r r3" style="--t:1.8deg;--d:0.05em">S</i></span> <span class="rw"><i class="r r5" style="--t:-1.1deg;--d:0.06em">c</i><i class="r r8" style="--t:-4.8deg;--d:-0.04em">o</i><i class="r r0" style="--t:2.9deg;--d:-0.01em">N</i><i class="r r4" style="--t:-1.7deg;--d:0.01em">c</i><i class="r r1" style="--t:3.7deg;--d:-0.03em">e</i><i class="r r3" style="--t:0.2deg;--d:-0.08em">R</i><i class="r r1" style="--t:-1.8deg;--d:0.06em">t</i><i class="r r6" style="--t:-7.8deg;--d:-0.09em">S</i></span></span></h1>
+				<p class="slip">While the band plays I draw them, right in the stage light.</p>
+				<p class="slip slip--2">Go on, drag the pictures around.</p>
+			</div>
+			<div class="tape tape--1" aria-hidden="true"><div data-tape></div></div>
+			<div class="tape tape--2" aria-hidden="true"><div data-tape></div></div>
+		</section>
+
+		<!-- 2. SHOWS + CALENDAR: filled from js/termine.js -->
+		<section class="shows" id="shows" aria-labelledby="shows-title">
+			<h2 class="ransom " id="shows-title" aria-label="Next shows"><span aria-hidden="true"><span class="rw"><i class="r r4" style="--t:7.1deg;--d:-0.07em">n</i><i class="r r6" style="--t:-2.2deg;--d:-0.03em">E</i><i class="r r3" style="--t:-4.2deg;--d:-0.09em">X</i><i class="r r7" style="--t:7.2deg;--d:-0.07em">t</i></span> <span class="rw"><i class="r r6" style="--t:-8.6deg;--d:0.02em">S</i><i class="r r5" style="--t:4.9deg;--d:-0.05em">h</i><i class="r r0" style="--t:1.6deg;--d:0.03em">O</i><i class="r r3" style="--t:8.5deg;--d:-0.02em">W</i><i class="r r5" style="--t:8.4deg;--d:-0.04em">s</i></span></span></h2>
+			<div class="shows-grid">
+				<ol class="gigs" data-gigs><li><a href="/en/event-calendar/">See all dates in the calendar</a></li></ol>
+				<div class="cal-wall" data-cal></div>
+			</div>
+			<p class="shout"><a href="/en/event-calendar/#termine">Whole calendar</a><a href="/en/more/#venues">You are playing? Invite me</a></p>
+		</section>
+
+		<!-- 3. PROFILE, like in 2005 -->
+		<section class="prof" aria-labelledby="prof-title">
+			<div class="win win--me">
+				<h2 id="prof-title">aydan_ligon</h2>
+				<div class="me"><img src="/img/punk/ich.webp" alt="Aydan Lig’on" width="560" height="700" loading="lazy" decoding="async">
+				<dl><dt>Place</dt><dd>Berlin</dd><dt>Portraits since</dt><dd>2020</dd><dt>Tools</dt><dd>Ink, fineliner, watercolour</dd><dt>Portraits</dt><dd>over 1,400 (estimated)</dd><dt>Against</dt><dd>AI “art” that copies artists</dd></dl></div>
+				<ul class="links"><li><a href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://aydanligon.substack.com/" target="_blank" rel="noopener">Substack</a></li><li><a href="https://discord.gg/pQaBQjBv4U" target="_blank" rel="noopener">Discord</a></li><li><a href="mailto:aydan@smileyfoxyportraits.com">E-Mail</a></li></ul>
+			</div>
+			<div class="win win--song">
+				<h2>My song</h2>
+				<div class="deck"><div class="disc" aria-hidden="true"><img src="/img/punk/cover.webp" alt="" width="700" height="583" loading="lazy" decoding="async"></div>
+				<div><strong>Bad Minecraft</strong><p>When I am not drawing I make music: anxious, honest, a bit broken.</p>
+				<a class="go" href="https://smileyfoxyportraits.bandcamp.com/" target="_blank" rel="noopener">Listen on Bandcamp</a></div></div>
+			</div>
+			<div class="win win--top">
+				<h2>Top 6</h2>
+				<ul class="top"><li><a href="https://cevil.de" target="_blank" rel="noopener"><img src="/img/punk/b3.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>CEVIL</b></a></li><li><a href="https://www.instagram.com/robberrobber.info/" target="_blank" rel="noopener"><img src="/img/punk/b29.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>Robber Robber</b></a></li><li><a href="https://kaparecords.bandcamp.com/album/moving-as-a-giant" target="_blank" rel="noopener"><img src="/img/punk/b39.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>Moving as a Giant</b></a></li><li><a href="https://soulclear.bandcamp.com/" target="_blank" rel="noopener"><img src="/img/punk/b34.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>Soul Clear</b></a></li><li><span><img src="/img/punk/b62.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>Soul Syndicate</b></span></li><li><span><img src="/img/punk/revolte.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>Revolte Tanzbein</b></span></li></ul>
+				<p>Bands I have drawn. Give them a listen.</p>
+			</div>
+		</section>
+
+		<!-- 4. WALL of drawings -->
+		<section class="wall" aria-label="Concert drawings">
+			<div class="wall-run"><div><img class="w0" src="/img/punk/b42.webp" alt="Guitarist in ink on pink watercolour" width="615" height="900" loading="lazy" decoding="async"><img class="w1" src="/img/punk/b20.webp" alt="Three watercolours in orange stage light" width="700" height="700" loading="lazy" decoding="async"><img class="w2" src="/img/punk/b46.webp" alt="The whole band in the sketchbook" width="700" height="502" loading="lazy" decoding="async"><img class="w3" src="/img/punk/b47.webp" alt="Guitarist in an orange dress" width="506" height="900" loading="lazy" decoding="async"><img class="w0" src="/img/punk/b5.webp" alt="Colourful watercolour sketches of musicians" width="700" height="392" loading="lazy" decoding="async"><img class="w1" src="/img/punk/b43.webp" alt="Bassist in ink, in pink light" width="638" height="900" loading="lazy" decoding="async"><img class="w2" src="/img/punk/b38.webp" alt="Guitarist of Moving as a Giant in smeared ink, in blue light" width="646" height="900" loading="lazy" decoding="async"><img class="w3" src="/img/punk/b41.webp" alt="Bassist with curly hair on pink" width="535" height="900" loading="lazy" decoding="async"></div></div>
+			<p class="shout"><a href="/en/portfolio.html">All concert drawings</a></p>
+		</section>
+
+		<!-- 5. BLOG as zines -->
+		<section class="blog" id="blog" aria-labelledby="blog-title">
+			<h2 class="ransom " id="blog-title" aria-label="My blog"><span aria-hidden="true"><span class="rw"><i class="r r6" style="--t:-3.0deg;--d:0.09em">M</i><i class="r r4" style="--t:1.0deg;--d:-0.02em">y</i></span> <span class="rw"><i class="r r0" style="--t:5.1deg;--d:0.03em">B</i><i class="r r7" style="--t:8.1deg;--d:0.09em">l</i><i class="r r5" style="--t:-6.0deg;--d:0.03em">o</i><i class="r r0" style="--t:-6.8deg;--d:0.02em">G</i></span></span></h2>
+			<div class="zines"><a class="zine z0" href="https://aydanligon.substack.com/p/i-have-a-new-website-now-and-a-lot" target="_blank" rel="noopener"><span class="zine-no">#22</span><strong>I have a NEW website now! (and a lot of honesty)</strong><span>Live portraits, my first auction, a little fox game, and how my all-in year on art is going.</span><small>10/2026</small></a><a class="zine z1" href="https://aydanligon.substack.com/p/i-have-a-job-now-never-mind-i-quit" target="_blank" rel="noopener"><span class="zine-no">#21</span><strong>I have a job now. Never mind I quit my job!</strong><span>Better to fail than never to have tried. Plus: portraits at concerts.</span><small>03/2026</small></a><a class="zine z2" href="https://aydanligon.substack.com/p/the-struggle-for-balance-between" target="_blank" rel="noopener"><span class="zine-no">#20</span><strong>The struggle for balance between work, passion and love</strong><span>How much work, how much art, how much time for people?</span><small>03/2025</small></a><a class="zine z3" href="https://aydanligon.substack.com/p/megapost-heute-mal-auf-deutsch-november" target="_blank" rel="noopener"><span class="zine-no">#18</span><strong>Megapost – for once in German</strong><span>Small steps out, with my own illustrations. In German, thanks to my grandma.</span><small>12/2024</small></a></div>
+			<p class="shout"><a href="https://aydanligon.substack.com/archive" target="_blank" rel="noopener">All posts</a></p>
+		</section>
+
+		<!-- 6. STUFF: games, animation, 3D -->
+		<section class="stuff" id="kram" aria-labelledby="stuff-title">
+			<h2 class="ransom " id="stuff-title" aria-label="My stuff"><span aria-hidden="true"><span class="rw"><i class="r r0" style="--t:-2.4deg;--d:0.02em">M</i><i class="r r3" style="--t:0.3deg;--d:0.09em">Y</i></span> <span class="rw"><i class="r r4" style="--t:8.7deg;--d:-0.01em">s</i><i class="r r6" style="--t:-8.6deg;--d:0.04em">T</i><i class="r r8" style="--t:7.4deg;--d:-0.02em">u</i><i class="r r6" style="--t:8.6deg;--d:0.03em">F</i><i class="r r7" style="--t:0.8deg;--d:0.06em">f</i></span></span></h2>
+			<div class="bits">
+				<a class="bit b0" href="/en/projects/"><img src="/img/punk/spiel1.webp" alt="Sketch of the game character from the front, the side and the back" width="900" height="504" loading="lazy" decoding="async"><strong>Adventures with Insecurity</strong><span>My first failed but cool attempt at a game</span></a>
+				<a class="bit b1" href="https://www.youtube.com/watch?v=yt5y8fOAcuo" target="_blank" rel="noopener"><img src="/img/punk/spiel2.webp" alt="3D scene from Faxtastic: screen, keyboard and mug on a desk" width="800" height="200" loading="lazy" decoding="async"><strong>Faxtastic</strong><span>My entry for a game jam</span></a>
+				<a class="bit b2" href="https://jellypolizeipop.itch.io/aydans-gallery" target="_blank" rel="noopener"><strong>3D gallery</strong><span>Walk through my pictures, on itch.io</span></a>
+				<a class="bit b3" href="/en/projects/"><strong>All projects</strong><span>Games, music, animation & more</span></a>
+				<a class="bit b4" href="/en/about/#haltung"><strong>Real art touches people.</strong><span>What I stand for, and against</span></a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="foot">
+		<a class="back" href="/en/">Back to the start page</a>
+		<button type="button" data-calm aria-pressed="false">Hold still</button>
+		<p>© Aydan Lig'on · <a href="/en/legal-notice.html">Legal notice</a> · <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy (German)</a></p>
+	</footer>
+</body>
+</html>

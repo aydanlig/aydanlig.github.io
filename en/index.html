@@ -53,6 +53,9 @@
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /en/more/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/en/more/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/en/about/' + location.hash);</script>
+	<link rel="stylesheet" href="/css/punk-torn.css">
+	<link rel="stylesheet" href="/css/punk-tab.css">
+	<script src="/js/punk-slide.js"></script>
 </head>
 
 <body class="start-page">
@@ -389,6 +392,11 @@
 
 	<!-- Logo easter egg: many fast taps shake the logo, even more turn the colours of the page round -->
 	<script src="/js/logo-egg.js?v=20261227q" defer></script>
+	<!-- PUNK STRIP: the edge of the loud page (/punk/) looks in from the right, a click slides over. Look: css/punk-tab.css, slide: js/punk-slide.js -->
+	<a class="punk-tab" href="/en/punk/" aria-label="Live concerts, calendar, blog and personal stuff">
+		<span class="punk-tab-in" aria-hidden="true"><span class="punk-tab-pics"><img src="/img/punk/s39.webp" alt="" width="630" height="900" decoding="async"><img src="/img/punk/s62.webp" alt="" width="635" height="900" decoding="async"><img src="/img/punk/s44.webp" alt="" width="626" height="900" decoding="async"><img src="/img/punk/s3.webp" alt="" width="416" height="900" decoding="async"><img src="/img/punk/s34.webp" alt="" width="544" height="900" decoding="async"><img src="/img/punk/s42.webp" alt="" width="615" height="900" decoding="async"></span><span class="punk-tab-word"><span class="rw"><i class="r r4" style="--t:-3.1deg;--d:-0.05em">c</i><i class="r r1" style="--t:-3.7deg;--d:0.08em">o</i><i class="r r2" style="--t:1.0deg;--d:0.03em">n</i><i class="r r0" style="--t:6.3deg;--d:-0.08em">C</i><i class="r r7" style="--t:-5.9deg;--d:0.06em">e</i><i class="r r8" style="--t:9.0deg;--d:-0.02em">r</i><i class="r r1" style="--t:-7.4deg;--d:0.05em">t</i><i class="r r8" style="--t:-0.5deg;--d:-0.05em">s</i></span></span><span class="punk-tab-arrow">→</span></span>
+	</a>
+	<!-- /PUNK STRIP -->
 </body>
 
 </html>

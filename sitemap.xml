@@ -324,4 +324,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
+  <url>
+    <loc>https://smileyfoxyportraits.com/punk/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/punk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/punk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://smileyfoxyportraits.com/en/punk/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/punk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/punk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
