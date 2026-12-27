@@ -1,11 +1,10 @@
 /* =========================================================
-   start.js – the moving bits on the start page and on /mehr/ (DE + EN)
+   start.js – two moving bits on the start page and on /mehr/ (DE + EN)
 
    1. [data-ev-line]  the line in the blue ticker: the next dates from js/termine.js, 1 to 4 next to each other, as many as fit.
       It moves DOWN in steps: a pause to read, then the next dates. A click opens the calendar with all dates.
    2. [data-logos]    the client logos roll by themselves. Add a client: copy one <li> in the list.
-   3. [data-shelf]    the row of offer cards: the two arrows slide it.
-   1 and 2 wait while the mouse or the keyboard is on them, and stand still for visitors who turned on "reduce motion".
+   Both wait while the mouse or the keyboard is on them, and stand still for visitors who turned on "reduce motion".
    ========================================================= */
 (function () {
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
@@ -102,27 +101,5 @@
 				btn.setAttribute('aria-label', stop ? btn.getAttribute('data-go') : btn.getAttribute('data-stop'));
 			});
 		}
-	});
-
-	/* ---------- 3. offer cards ---------- */
-	document.querySelectorAll('[data-shelf]').forEach(function (row) {
-		var box = row.parentNode.querySelector('[data-shelf-arrows]'); if (!box) return;
-		var btn = box.querySelectorAll('button');
-		function look() {
-			var room = row.scrollWidth - row.clientWidth;
-			box.hidden = room < 8;
-			btn[0].disabled = row.scrollLeft < 8; btn[1].disabled = row.scrollLeft > room - 8;
-		}
-		btn.forEach(function (b) {
-			b.addEventListener('click', function () {
-				var card = row.children[1].offsetLeft - row.children[0].offsetLeft, n = Math.max(1, Math.floor(row.clientWidth / card) - 1);
-				row.scrollBy({ left: +b.getAttribute('data-to') * card * n, behavior: calm ? 'auto' : 'smooth' });
-			});
-		});
-		row.addEventListener('focusin', function (e) { // keyboard: bring the whole card into view
-			if (e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
-		});
-		row.addEventListener('scroll', look, { passive: true });
-		window.addEventListener('resize', look); window.addEventListener('load', look); look();
 	});
 })();
