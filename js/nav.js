@@ -12,7 +12,8 @@
 
 /* =========================================================
    nav.js – header extras on every page
-   1. "Über mich ▾" dropdown: opens on hover (desktop) and on tap of the arrow (phone)
+   1. "Mehr ▾" dropdown: opens on hover (computer) and on tap of the arrow (phone)
+      "Anfragen ▾" dropdown: opens and closes only by click or tap
    2. Thin bar above the header: fills in the next appearance from js/termine.js
    3. Lists with data-termine: renders the upcoming appearances (about + eventkalender)
    ========================================================= */
@@ -24,9 +25,11 @@
 	(function () {
 		var a = document.querySelector(".site-header .wrap > a.btn--small");
 		if (!a) return;
+		/* order pages ("Bestellen" / "Order"): no list, the button goes straight to the order form */
+		if (/#bestellen$/.test(a.getAttribute("href") || "")) return;
 		var P = EN ? "/en" : "";
 		var items = EN
-			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Your wedding", P + "/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/events.html#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/more/#venues"], ["Personal consultation & contact", P + "/contact/#beratung"]]
+			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Your wedding", P + "/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/kleckerkasten/#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/more/#venues"], ["Personal consultation & contact", P + "/contact/#beratung"]]
 			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Eure Hochzeit", "/hochzeit/#anfrage-hochzeit"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Persönliche Beratung & Kontakt", "/contact/#beratung"]];
 		/* phones show only the 3 main offers + consultation (.enq-extra is hidden there; those two are in the "…" menu) */
 		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
@@ -37,11 +40,6 @@
 		btn.className = a.className + " nav-more-toggle enq-toggle";
 		btn.setAttribute("aria-expanded", "false");
 		btn.setAttribute("aria-haspopup", "true");
-		/* With a mouse the list already opens on hover, so a click on the button goes straight to a form:
-		   the page's own form when the header link points into the page (commission: "Bestellen" -> #bestellen),
-		   otherwise the event enquiry form (the most common request). Touch and keyboard: the click opens the list. */
-		var own = a.getAttribute("href") || "";
-		btn.setAttribute("data-go", own.charAt(0) === "#" ? own : (EN ? "/en/events.html#anfrage-event" : "/events.html#anfrage-event"));
 		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
 		var menu = document.createElement("div");
 		menu.className = "nav-more-menu enq-menu";
@@ -71,20 +69,20 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "wedding": ["Weddings", "A portrait for every guest"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
-				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "wedding": ["Hochzeiten", "Ein Porträt für jeden Gast"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
+				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "staff": ["Staff portraits", "Live in your office or from photos"], "wedding": ["Weddings", "A portrait for every guest"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
+				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "staff": ["Mitarbeiter-Porträts", "Live im Büro oder nach Foto"], "wedding": ["Hochzeiten", "Ein Porträt für jeden Gast"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
 			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
 				var h = l.getAttribute("href"), k = /hochzeit|wedding/.test(h) ? "wedding" : /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});
-			/* two more offers that the phone's short "Anfragen" list leaves out */
-			var last = offers[offers.length - 1];
-			[["venues", EN ? "/en/more/#venues" : "/portfolio.html#venues"]].forEach(function (it) {
+			/* two more offers that the phone's short "Anfragen" list leaves out:
+			   staff portraits second (right after the events), concerts & clubs last */
+			[["staff", EN ? "/en/staff-portraits/" : "/mitarbeiter-portraets/", offers[0]], ["venues", EN ? "/en/more/#venues" : "/portfolio.html#venues", offers[offers.length - 1]]].forEach(function (it) {
 				var x = document.createElement("a");
 				x.href = it[1]; x.className = "nav-offer nav-phone-only"; x.innerHTML = nameAndDesc(it[0]);
-				last.parentNode.insertBefore(x, last.nextSibling); last = x;
+				it[2].parentNode.insertBefore(x, it[2].nextSibling);
 			});
 			g.addEventListener("click", function () {
 				var on = nav.classList.toggle("offers-open");
@@ -100,7 +98,9 @@
 		});
 	})();
 
-	/* ---------- 1. Dropdown ---------- */
+	/* ---------- 1. Dropdowns ----------
+	   They close at once: press anywhere else, scroll on, pick an entry, press Escape or tab out. */
+	var openedAt = 0;
 	function closeAll(except) {
 		document.querySelectorAll(".nav-more.open").forEach(function (el) {
 			if (el === except) return;
@@ -110,29 +110,35 @@
 		});
 	}
 	document.querySelectorAll(".nav-more").forEach(function (wrap) {
-		var btn = wrap.querySelector(".nav-more-toggle");
+		var btn = wrap.querySelector(".nav-more-toggle"), ask = wrap.classList.contains("enq-more");
 		if (!btn) return;
-		btn.addEventListener("click", function (e) {
-			e.stopPropagation();
-			var go = btn.getAttribute("data-go");
-			if (go && e.detail > 0 && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-				var here = location.pathname + location.hash, path = go.split("#")[0];
-				if (!path || location.pathname === path) { var t = document.getElementById(go.split("#")[1]); if (t) { closeAll(); t.scrollIntoView({ behavior: "smooth" }); history.replaceState(null, "", (path || location.pathname) + "#" + go.split("#")[1]); return; } }
-				if (here !== go) { location.href = go; return; }
-			}
+		btn.addEventListener("click", function () {
 			var open = !wrap.classList.contains("open");
 			closeAll(wrap);
 			wrap.classList.toggle("open", open);
 			btn.setAttribute("aria-expanded", open ? "true" : "false");
+			openedAt = window.scrollY;
 			/* phone: "Anfragen" and the burger menu never lie on top of each other */
-			if (open && wrap.classList.contains("enq-more")) closeBurger();
+			if (open && ask) closeBurger();
 		});
+		wrap.addEventListener("click", function (e) { if (e.target.closest(".nav-more-menu a")) closeAll(); });
+		wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) closeAll(); });
+		/* "Mehr" opens on hover: the other list makes room, and nothing stays open after the mouse has left */
+		if (!ask) {
+			wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") closeAll(wrap); });
+			wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") closeAll(); });
+		}
 	});
-	document.addEventListener("click", function (e) {
-		if (!e.target.closest || !e.target.closest(".nav-more")) closeAll();
-	});
+	document.addEventListener("pointerdown", function (e) {
+		closeAll(e.target.closest && e.target.closest(".nav-more"));
+	}, true);
+	window.addEventListener("scroll", function () { if (Math.abs(window.scrollY - openedAt) > 40) closeAll(); }, { passive: true });
+	window.addEventListener("pageshow", function (e) { if (e.persisted) closeAll(); }); // back button
 	document.addEventListener("keydown", function (e) {
-		if (e.key === "Escape") { closeAll(); closeBurger(); }
+		if (e.key !== "Escape") return;
+		var on = document.activeElement && document.activeElement.closest(".nav-more.open");
+		closeAll(); closeBurger();
+		if (on) on.querySelector(".nav-more-toggle").focus();
 	});
 	function closeBurger() {
 		var head = document.querySelector(".site-header.nav-open");
