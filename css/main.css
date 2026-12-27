@@ -352,6 +352,7 @@ p { margin: 0 0 1em; }
 
 /* "Für Neugierige" strip on the homepage – deliberately low-key */
 .curious { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 1.5em; }
+@media (min-width: 721px) { .curious--2 { grid-template-columns: repeat(2, 1fr); } }
 .curious a {
 	display: block;
 	padding: 18px 20px;
@@ -384,6 +385,9 @@ body.silly-spinning { transform: rotate(360deg); }
 /* The 😄 next to "Hi, ich bin Aydan" – spins exponentially faster while hovered (see /js/smiley.js) */
 .spinning-smiley { display: inline-block; cursor: pointer; transform-origin: 50% 50%; line-height: 1; }
 .spinning-smiley::before { content: ":D"; font-weight: 800; color: var(--fox); }
+.spinning-smiley.is-dizzy::before { content: ":S"; } /* spun at full speed for too long */
+.spinning-smiley.is-dizzy { animation: smiley-dizzy 1.1s ease-in-out 2; }
+@keyframes smiley-dizzy { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(16deg) translateX(3px); } 45% { transform: rotate(-13deg) translateX(-3px); } 70% { transform: rotate(8deg) translateX(2px); } }
 
 /* ---------- "Wo & wann" page (eventkalender) ----------
    Layout idea from akzynth.com/events: list of places -> each place gets
@@ -1602,7 +1606,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 	.smiley-bubble { left: auto; right: -4px; top: calc(100% + 10px); transform: none; animation-name: bubble-pop-phone; }
 	.smiley-bubble::after { right: 12px; top: auto; bottom: 100%; transform: none; border-right-color: transparent; border-bottom-color: currentColor; }
 	/* room under the heading so the bubble doesn't cover the text below */
-	:is(h1, h2, h3, p):has(> .smiley-wrap) { margin-bottom: 1.6em; }
+	/* :is(h1, h2, h3, p):has(> .smiley-wrap) { margin-bottom: 1.6em; }  room for the "tap me!" bubble, switched off with it (js/smiley.js) */
 }
 @keyframes bubble-pop-phone { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(3px) rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .smiley-bubble { animation: none; } }
@@ -1801,7 +1805,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
 @keyframes pa-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* fox ears: invisible target over each pair (js/ears.js, every page). Hover = quick twitch, click/tap = squash, big hop up with stretched ears, a head-tilt, soft landing */
-.ear-hit { position: absolute; bottom: 100%; z-index: 3; cursor: pointer; padding: 6px; margin: -6px; box-sizing: content-box; }
+.ear-hit { position: absolute; bottom: 100%; z-index: 3; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; padding: 6px; margin: -6px; box-sizing: content-box; }
 .section--alt::before, .section--dark::before, .site-footer::before,
 .section--dark::after, .site-footer::after { transform-origin: 50% 100%; }
 .ears-wiggle::before, .ears-wiggle::after { animation: ears-soft .9s ease-in-out 2; }
@@ -3479,6 +3483,7 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 .section--dark.has-ear-line, .site-footer.has-ear-line { border-top: 0 !important; }
 /* the band above has its own bottom line: hide it where an ear line follows, so there is only one */
 .section--alt:has(+ .has-ear-line), main:has(+ .site-footer.has-ear-line) > .section--alt:last-child, main:has(+ .site-footer.has-ear-line) > .section--alt:last-of-type { border-bottom-color: transparent; }
+.ear-hit.is-pulled { cursor: grabbing; }
 .ear-line { position: absolute; left: 0; display: block; max-width: none; pointer-events: none; overflow: visible; }
 .ear-line .el-shape { fill: var(--card); stroke: var(--line); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .ear-line .el-line { fill: none; stroke: var(--line); stroke-width: 1; }
@@ -3567,6 +3572,25 @@ html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-t
 .live-intro > img.ph-whole { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; align-self: center; }
 html body .live-strip > img { aspect-ratio: 4 / 5 !important; height: auto !important; min-height: 0 !important; max-height: none !important; align-self: start; }
 
+/* ---------- Phone number as a picture (img/kontakt-nr.png), so simple bots can't read it ---------- */
+.nr-img { height: 1.35rem; width: auto; display: inline-block; vertical-align: middle; }
+:root.theme-dark .nr-img, .site-footer .nr-img { filter: invert(1) brightness(1.05); }
+.site-footer .nr-foot { display: flex; align-items: center; min-height: 44px; }
+.site-footer .nr-img { height: 1rem; }
+.nr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 1.2em; font-weight: 600; }
+html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) { html body .site-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* ---------- Folded extras: <details class="fold"> ---------- */
+.folds { margin: 2.4em 0; border-top: 1px solid var(--line); }
+.fold { border-bottom: 1px solid var(--line); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 2px; font-size: 1.15rem; font-weight: 700; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 400; line-height: 1; color: var(--accent); }
+.fold[open] > summary::after { content: "–"; }
+.fold > summary:hover { color: var(--accent); }
+.fold-body { padding: 8px 0 32px; }
+
 /* Header between phone and wide desktop: logo no longer sticks to the bar above.
    Up to 1000px: two tidy rows. From 1001px: everything fits on one row. */
 @media (min-width: 721px) and (max-width: 1000px) {
@@ -3581,20 +3605,5 @@ html body .live-strip > img { aspect-ratio: 4 / 5 !important; height: auto !impo
 }
 .party-photo img { max-width: 720px; display: block; }
 .party-photo figcaption { text-align: left; }
-
-/* ---------- Phone number as a picture (img/kontakt-nr.png), so simple bots can't read it ---------- */
-.nr-img { height: 1.35rem; width: auto; display: inline-block; vertical-align: middle; }
-:root.theme-dark .nr-img { filter: invert(1) brightness(1.05); }
-.nr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 1.2em; font-weight: 600; }
-
-/* ---------- Folded extras: <details class="fold"> ---------- */
-.folds { margin: 2.4em 0; border-top: 1px solid var(--line); }
-.fold { border-bottom: 1px solid var(--line); }
-.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 2px; font-size: 1.15rem; font-weight: 700; cursor: pointer; list-style: none; }
-.fold > summary::-webkit-details-marker { display: none; }
-.fold > summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 400; line-height: 1; color: var(--accent); }
-.fold[open] > summary::after { content: "–"; }
-.fold > summary:hover { color: var(--accent); }
-.fold-body { padding: 8px 0 32px; }
 .form-proof { margin: 0 0 1em; padding: 12px 14px; border-left: 4px solid var(--fox); border-radius: 0 10px 10px 0; background: var(--tint, #FFF1EA); font-size: .95rem; line-height: 1.5; }
 :root.theme-dark .form-proof { background: rgba(255, 107, 53, .12); }

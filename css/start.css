@@ -1,0 +1,169 @@
+/* =========================================================
+   start.css – the short start page (/ and /en/) + the signpost on /mehr/ and /en/more/
+
+   Look: one big photo, thin lines, a lot of calm (idea: a plain artist website),
+   in the SmileyFoxy colours. Colours come from css/main.css (:root), so dark mode works by itself.
+   ========================================================= */
+.start-page { --ln: var(--ink); }
+.start { max-width: none; padding: 0; }
+.start h1, .start h2 { font-family: var(--font-body); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
+.start h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.start p { margin: 0; }
+.start .st-kicker { color: var(--ink-soft); font-size: .95rem; }
+.start > section, .start > nav { border-bottom: 1px solid var(--ln); }
+.st-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.st-link:hover { color: var(--accent); }
+
+/* 1. photo + offer */
+/* slider: base look in css/main.css ("HERO SLIDER"), here only the size and no dark layer */
+.st-slides { position: relative; inset: auto; z-index: 0; height: min(64svh, 760px); border-block: 1px solid var(--ln); overflow: hidden; }
+.st-slides .jd-slide::after { display: none; }
+.st-slides .jd-dots { left: 0; right: 0; bottom: 14px; justify-content: center; }
+.st-slides .jd-slide > * { position: absolute; inset: 0; left: 0; right: auto; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
+.st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(20px, 3.2vw, 36px) clamp(18px, 4vw, 56px); }
+.st-hero-row h1 { font-size: clamp(2rem, 4.6vw, 3.7rem); }
+.st-hero-row p { margin-top: .5em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink-soft); }
+.st-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+
+/* 2. signpost: one painted stroke. The blue is a real piece of my watercolour (img/start/blau.webp),
+   the dry brush edge lies over the photos (img/start/pinselkante-a.svg / -b.svg) */
+.st-nav { --blau: #1C2242; background: var(--blau) url("/img/start/blau.webp") left bottom / 1500px auto; color: #F7EFE8; }
+.start > .st-nav { border-bottom: 0; }
+.st-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st-tile { position: relative; display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden; }
+.st-tile:hover { color: #fff; }
+.st-tile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.st-tile-text { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: baseline; padding: 6px clamp(14px, 1.8vw, 28px) 14px; background: linear-gradient(#1F2648, rgba(31, 38, 72, 0) 70%); }
+.st-tile-text::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(26px, 3.4vw, 50px); background: #1F2648; -webkit-mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; }
+.st-tile:nth-child(even) .st-tile-text::before { -webkit-mask-image: url("/img/start/pinselkante-b.svg"); mask-image: url("/img/start/pinselkante-b.svg"); }
+.st-tile strong { font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
+.st-tile span span { grid-column: 1 / -1; color: #D5D3E2; line-height: 1.35; }
+.st-tile em { grid-area: 1 / 2; font-style: normal; font-weight: 700; color: #FF8A5C; white-space: nowrap; }
+.st-tile strong, .st-index a { background: url("/img/start/pinselstrich.svg") left 100% / 0 .32em no-repeat; transition: background-size .28s ease-out; }
+.st-tile strong { justify-self: start; padding-bottom: .18em; }
+.st-tile:is(:hover, :focus-visible) strong, .st-index a:is(:hover, :focus-visible) { background-size: 100% .32em; }
+.st-tile:focus-visible, .st-index a:focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
+/* all other pages, lettered by brush */
+@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
+.st-index { list-style: none; margin: 0; padding: 4px clamp(14px, 1.8vw, 28px) 16px; display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 1.9vw, 34px); }
+.st-index li { margin: 0; }
+.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 400 1.5rem/1 "Caveat Brush", "Segoe Print", cursive; text-decoration: none; background-position: left 34px; }
+
+/* 3. mission */
+.st-fold > summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.st-fold > summary::-webkit-details-marker { display: none; }
+.st-fold > summary:hover { color: var(--accent); }
+.st-fold .when-open, .st-fold[open] .when-shut { display: none; }
+.st-fold[open] .when-open { display: inline; }
+.st-fold > div { display: grid; gap: 12px; padding: 8px 0 4px; max-width: 62ch; }
+.st-mission > div > p { font-size: 1.15rem; max-width: 56ch; }
+
+/* 5. scoreboard (css/board.css) */
+.st-board { padding: clamp(22px, 3vw, 36px) clamp(14px, 4vw, 56px); }
+
+/* 4. one evening */
+.st-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.st-story > img { width: 100%; height: 100%; max-height: 680px; object-fit: cover; border-right: 1px solid var(--ln); display: block; }
+.st-story > div { align-self: center; display: grid; gap: 16px; justify-items: start; padding: clamp(28px, 5vw, 72px); max-width: 640px; }
+.st-story p:not(.st-kicker) { font-size: 1.1rem; }
+.st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+
+/* 6. art */
+.st-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(28px, 5vw, 72px); align-items: center; padding: clamp(36px, 6vw, 80px) clamp(18px, 4vw, 56px); }
+.st-art-text { display: grid; gap: 14px; justify-items: start; }
+.st-art-text h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+.st-art-text p { font-size: 1.1rem; max-width: 32ch; }
+.st-art-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
+.st-art-row img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; }
+
+/* 7. clients: rolling logos (js/start.js). Without JavaScript or with "reduce motion" they stand still in a row. */
+.st-clients { padding: clamp(26px, 3.6vw, 44px) 0; display: grid; gap: 16px; }
+.st-clients > :not(.lg-box) { margin-inline: clamp(18px, 4vw, 56px); }
+.st-clients > .st-link { justify-self: start; }
+.lg-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.lg-pause { width: 44px; height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink-soft); cursor: pointer; }
+.lg-pause:hover { color: var(--accent); background: none; }
+.lg-pause svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lg-pause .p-go, .lg-pause[aria-pressed="true"] .p-stop { display: none; }
+.lg-pause[aria-pressed="true"] .p-go { display: inline; fill: currentColor; }
+.lg-box { overflow: hidden; }
+.lg-track { display: flex; width: 100%; }
+.lg-track ul { list-style: none; margin: 0; padding: 0 clamp(18px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(36px, 5vw, 76px); }
+.lg-track li { margin: 0; flex: none; }
+.lg-track a { display: flex; align-items: center; min-height: 60px; }
+.lg-track img { display: block; height: 50px; width: auto; max-width: none; }
+.lg-white { mix-blend-mode: multiply; }
+.lg-box.is-rolling .lg-track { width: max-content; animation: lg-roll var(--lg-t, 30s) linear infinite; }
+.lg-box.is-rolling ul { flex-wrap: nowrap; flex: none; padding: 0 clamp(36px, 5vw, 76px) 0 0; }
+.lg-box.is-rolling:is(:hover, :focus-within, .is-stopped) .lg-track { animation-play-state: paused; }
+@keyframes lg-roll { to { transform: translateX(calc(-1 * var(--lg-w, 50%))); } }
+:root.theme-dark .lg-track a { background: #F2EAE4; padding: 4px 10px; }
+.st-quote { font-size: 1.15rem; font-weight: 600; }
+.st-quote span { display: block; font-size: .95rem; font-weight: 400; color: var(--ink-soft); }
+
+/* 8. mailing list + 9. contact */
+.st-mail, .st-contact, .st-mission { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 56px); }
+.st-mail > div, .st-contact > div, .st-mission > div { display: grid; gap: 14px; }
+.st-mail form { display: grid; gap: 6px; margin: 0; }
+.st-mail input, .st-mail button { width: 100%; max-width: none; min-height: 54px; box-sizing: border-box; border: 1px solid var(--ln); border-radius: 0; font: inherit; text-align: center; margin: 0; }
+.st-mail input { background: var(--card); color: var(--ink); }
+.st-mail input::placeholder { color: var(--ink-soft); opacity: 1; }
+.st-mail button { background: var(--ink); color: var(--paper); font-weight: 700; cursor: pointer; }
+.st-mail button:hover { background: var(--fox); border-color: var(--fox); color: #1A1615; }
+.st-small { font-size: .9rem; color: var(--ink-soft); }
+.st-contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; }
+.st-contact-line a { color: var(--ink); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+.start-page .site-footer { margin-top: 0; min-height: 0; }
+
+@media (max-width: 860px) {
+	.st-hero-row, .st-story, .st-art, .st-mail, .st-contact, .st-mission { grid-template-columns: minmax(0, 1fr); }
+	.st-slides { height: 44svh; }
+	.st-slides .jd-slide > * { object-position: var(--m-pos, 50% 25%); }
+	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
+	.st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.st-tile-text { padding: 4px 14px 14px; }
+	.st-tile em { grid-area: auto; }
+	.st-tile strong, .st-tile em { grid-column: 1 / -1; }
+	.st-tile span span { font-size: .95rem; }
+	.st-index { gap: 0 26px; padding: 0 14px 14px; }
+	.lg-track img { height: 42px; }
+	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
+	.st-story > div { max-width: none; }
+}
+
+/* ---------- /mehr/ and /en/more/: link lists ---------- */
+.more-top h1 { margin: 0 0 .7em; }
+.more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 28px 26px; }
+.more-grid h2 { font-size: 1.15rem; margin: 0; padding-bottom: .5em; border-bottom: 1px solid var(--ink); }
+.more-grid ul { list-style: none; margin: 0; padding: 0; }
+.more-grid li { margin: 0; border-bottom: 1px solid var(--line); }
+.more-grid li a { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+.more-grid li a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) { .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; } .more-grid li a { font-size: .95rem; line-height: 1.25; } }
+
+/* header + footer line up with the wide start page */
+@media (min-width: 861px) { .start-page .site-header .wrap, .start-page .site-footer .wrap { max-width: none; width: auto; margin-inline: 0; padding-inline: clamp(18px, 4vw, 56px); } }
+
+/* slider pictures with their own phone version */
+.st-slides .jd-slide picture { display: block; }
+.st-slides .jd-slide picture img { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 700px) { .st-slides .jd-slide picture img { object-position: 50% 30%; } }
+/* proof right at the button: who booked, from which price, how fast I answer */
+.start .st-proof { flex-basis: 100%; margin: 6px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+.st-proof strong { color: var(--ink); }
+@media (min-width: 861px) { .st-hero-cta { max-width: 390px; } }
+
+/* slide with the drawing and the reaction next to each other */
+.st-duo-in { display: grid; grid-template-columns: 46fr 54fr; }
+.st-slides .st-duo-in img { position: static; width: 100%; max-width: none; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 38%; -webkit-mask-image: none; mask-image: none; }
+.st-slides .st-duo-in img + img { object-position: 50% 26%; }
+.st-slides .jd-slide > .st-duo-cap { inset: auto 0 0 auto; width: auto; height: auto; margin: 0; padding: 10px 18px 12px; max-width: min(430px, 50%); background: #1C2242; color: #F7EFE8; font-size: .95rem; line-height: 1.3; }
+.st-duo-cap strong { display: block; font-size: 1.25rem; }
+@media (max-width: 700px) {
+	.st-duo-in { grid-template-columns: 1fr 1fr; }
+	.st-slides .st-duo-in img { object-position: 44% 50%; }
+	.st-slides .st-duo-in img + img { object-position: 47% 50%; }
+	.st-slides .jd-slide > .st-duo-cap { max-width: 50%; padding: 7px 12px 8px; font-size: .78rem; }
+	.st-duo-cap strong { font-size: 1rem; }
+	.st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; }
+}

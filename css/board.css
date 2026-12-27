@@ -1,0 +1,44 @@
+/* =========================================================
+   board.css – the small scoreboard (split-flap numbers) with one line of next dates under it
+   Used on: / , /en/ , /mehr/ , /en/more/. Numbers: js/counters.js, line: js/start.js
+   ========================================================= */
+.board { --brd: #0F0C11; --tl: #2a2230; --tl2: #211b24; --h: 2.1rem; width: min(100%, 620px); margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--brd); color: #F2EAE4; box-shadow: inset 0 0 0 1px #2c2733; }
+.board .live-counters { display: grid; grid-template-columns: 1fr 1fr; }
+.board .lc-link { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 10px 14px; color: inherit; text-decoration: none; }
+.board .lc-link + .lc-link { border-left: 1px solid #2c2733; }
+.board .lt { font-size: .95rem; font-weight: 600; line-height: 1.2; }
+.board :is(.lc-link, .ev-line):hover { background: var(--tl2); color: #fff; }
+.board :is(.lc-link, .ev-line):focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
+.board .live-counters b { display: flex; gap: 3px; perspective: 400px; min-height: var(--h); }
+.board .d { position: relative; width: calc(var(--h) * .68); height: var(--h); font-weight: 700; font-size: calc(var(--h) * .76); line-height: var(--h); color: var(--fox); text-align: center; font-variant-numeric: tabular-nums; }
+.board .d > span { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.board .d i { display: block; font-style: normal; height: var(--h); }
+.board .d .u, .board .d .fu { top: 0; border-radius: 4px 4px 0 0; background: linear-gradient(var(--tl), var(--tl2)); }
+.board .d .l, .board .d .fl { bottom: 0; border-radius: 0 0 4px 4px; background: linear-gradient(#1f1b25, var(--tl)); }
+.board .d .l i, .board .d .fl i { transform: translateY(-50%); }
+.board .d .fu { transform-origin: bottom; z-index: 2; backface-visibility: hidden; }
+.board .d .fl { transform-origin: top; z-index: 2; backface-visibility: hidden; transform: rotateX(90deg); }
+.board .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--brd); z-index: 3; }
+.board .d.go .fu { animation: bdfu .13s ease-in forwards; }
+.board .d.go .fl { animation: bdfl .13s .13s ease-out forwards; }
+@keyframes bdfu { to { transform: rotateX(-90deg); } }
+@keyframes bdfl { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+
+/* the line: one date at a time, moves down */
+.ev-line { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 16px; border-top: 1px solid #2c2733; color: #F2EAE4; text-decoration: none; font-size: .95rem; }
+.ev-label { flex: none; color: var(--fox); font-weight: 600; }
+.ev-win { position: relative; flex: 1; min-width: 0; height: 46px; overflow: hidden; }
+.ev-item { position: absolute; inset: 0; display: block; line-height: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .6s cubic-bezier(.3, .9, .3, 1); }
+.ev-item.is-above { transform: translateY(-100%); }
+.ev-item.is-below { transform: translateY(100%); }
+.ev-item b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ev-item i { font-style: normal; color: #b9a9b2; }
+.ev-more { flex: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+	.board { --h: 1.75rem; }
+	.board .lc-link { gap: 9px; padding: 8px 8px; }
+	.board .lt { font-size: .85rem; }
+	.ev-line { padding: 0 12px; gap: 9px; font-size: .9rem; }
+	.ev-more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ev-item { transition: none; } }

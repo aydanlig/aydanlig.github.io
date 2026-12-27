@@ -179,16 +179,6 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://smileyfoxyportraits.com/jobs/</loc>
-    <lastmod>2026-11-08</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/jobs/partner/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html</loc>
     <lastmod>2026-11-08</lastmod>
     <priority>0.2</priority>
@@ -199,7 +189,6 @@
     <priority>0.2</priority>
   </url>
   <url><loc>https://smileyfoxyportraits.com/mitarbeiter-portraets/</loc></url>
-  <url><loc>https://smileyfoxyportraits.com/umzugsdesign/</loc></url>
   <url>
     <loc>https://smileyfoxyportraits.com/faq/</loc>
   </url>
@@ -208,5 +197,25 @@
   </url>
   <url><loc>https://smileyfoxyportraits.com/gutschein/</loc></url>
   <url><loc>https://smileyfoxyportraits.com/en/voucher/</loc></url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/mehr/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mehr/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/more/"/>
+	</url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/en/more/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mehr/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/more/"/>
+	</url>
   <url><loc>https://smileyfoxyportraits.com/portfolio.html</loc></url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/stimmen/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/stimmen/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voices/"/>
+	</url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/en/voices/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/stimmen/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voices/"/>
+	</url>
 </urlset>

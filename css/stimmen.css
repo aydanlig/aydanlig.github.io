@@ -1,0 +1,34 @@
+/* =========================================================
+   stimmen.css – customer voices: /stimmen/ and /en/voices/ (+ the review button at the end)
+   One voice = one <article class="vo">: pictures on one side, the exact words on the other. Every second one is turned round.
+   Only real words, copied exactly, with who said it, where and when.
+   ========================================================= */
+.vo-top { padding: clamp(34px, 5vw, 64px) 0 clamp(20px, 3vw, 36px); }
+.vo-top h1 { margin: 0 0 .3em; }
+.vo-top p { margin: 0; max-width: 46ch; font-size: 1.15rem; color: var(--ink-soft); }
+.vo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.vo-pics { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; }
+.vo-pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; aspect-ratio: 3 / 4; }
+.vo-pics--one { grid-template-columns: 1fr; }
+.vo-pics--one img { aspect-ratio: 4 / 3; }
+.vo-text { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(28px, 5vw, 76px); border-block: 1px solid var(--ink); margin-bottom: -1px; }
+.vo blockquote { margin: 0; padding: 0; border: 0; background: none; font: 700 clamp(1.6rem, 3vw, 2.6rem)/1.18 var(--font-body); letter-spacing: -.02em; color: inherit; text-wrap: balance; }
+.vo blockquote p { margin: 0; }
+.vo cite { font-style: normal; font-weight: 600; line-height: 1.4; }
+.vo cite span { display: block; font-weight: 400; color: var(--ink-soft); }
+.vo-text > p { margin: 0; max-width: 46ch; }
+.vo-logo { width: 190px; height: auto; }
+.vo--blau .vo-text { background: #1C2242 url("/img/start/blau.webp") left top / 1500px auto; color: #F7EFE8; border-color: #1C2242; }
+.vo--blau :is(cite span, .vo-text > p) { color: #D5D3E2; }
+.vo--blau a { color: #FF9A70; }
+.vo--turn .vo-pics { order: 2; }
+.vo-cta { padding: clamp(36px, 6vw, 76px) 0; }
+.vo-cta h2 { margin: 0 0 .3em; }
+.vo-cta p { margin: 0 0 1.2em; max-width: 46ch; }
+.vo-cta .btn-row { justify-content: flex-start; }
+:root.theme-dark .vo-logo { background: #F2EAE4; padding: 8px 10px; box-sizing: content-box; }
+@media (max-width: 860px) {
+	.vo { grid-template-columns: minmax(0, 1fr); }
+	.vo--turn .vo-pics { order: 0; }
+	.vo-text { border-top: 0; padding: 26px 20px 34px; }
+}
