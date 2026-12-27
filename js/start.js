@@ -12,7 +12,7 @@
 	var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
 	/* ---------- 1. the line with the next dates ---------- */
-	var READ = 3600, SHOWN = 12, ROOM = 330;   // time to read one date (ms); how many dates before it starts again; width one date needs (px)
+	var READ = 3600, SHOWN = 12, ROOM = 360;   // time to read one date (ms); how many dates before it starts again; width one date needs (px)
 	var DAYS = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 	function name(t) {
 		var own = EN && t.short_en || t.short; if (own) return own;
@@ -34,7 +34,11 @@
 		function fit(it) {
 			var tight = function () { return it.scrollWidth > it.clientWidth; }, p = it.querySelector('i'), n = it.lastChild;
 			if (p && tight()) { n = p.previousSibling; p.remove(); }
-			if (n && n.nodeType === 3 && tight() && n.data.indexOf(' & ') > 0) n.data = n.data.split(' & ')[0] + (EN ? ' & more' : ' u. a.');
+			if (n && n.nodeType === 3 && tight() && n.data.indexOf(' & ') > 0) {
+				var first = n.data.split(' & ')[0];
+				n.data = first + (EN ? ' & more' : ' u. a.');
+				if (tight()) n.data = first;
+			}
 		}
 		// as many dates next to each other as fit (1 to 4)
 		function build() {
