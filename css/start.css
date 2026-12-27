@@ -29,36 +29,44 @@
    the dry brush edge lies over the photos (img/start/pinselkante-a.svg / -b.svg) */
 .st-nav { --blau: #1C2242; background: var(--blau) url("/img/start/blau.webp") left bottom / 1500px auto; color: #F7EFE8; }
 .start > .st-nav { border-bottom: 0; }
-.st-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } /* five offers; the order is the order in the HTML */
 .st-tile { position: relative; display: flex; flex-direction: column; color: inherit; text-decoration: none; overflow: hidden; }
 .st-tile:hover { color: #fff; }
 .st-tile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.st-tile-text { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: baseline; padding: 6px clamp(14px, 1.8vw, 28px) 14px; background: linear-gradient(#1F2648, rgba(31, 38, 72, 0) 70%); }
+.st-tile-text { position: relative; display: grid; align-content: start; padding: 6px clamp(14px, 1.8vw, 28px) 10px; background: linear-gradient(#1F2648, rgba(31, 38, 72, 0) 70%); }
 .st-tile-text::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(26px, 3.4vw, 50px); background: #1F2648; -webkit-mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; mask: url("/img/start/pinselkante-a.svg") center / 100% 100% no-repeat; }
 .st-tile:nth-child(even) .st-tile-text::before { -webkit-mask-image: url("/img/start/pinselkante-b.svg"); mask-image: url("/img/start/pinselkante-b.svg"); }
-.st-tile strong { font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
-.st-tile span span { grid-column: 1 / -1; color: #D5D3E2; line-height: 1.35; }
-.st-tile em { grid-area: 1 / 2; font-style: normal; font-weight: 700; color: #FF8A5C; white-space: nowrap; }
+.st-tile strong { font-size: clamp(1.25rem, 1.62vw, 1.7rem); letter-spacing: -.02em; line-height: 1.15; }
+.st-tile span span { color: #D5D3E2; line-height: 1.35; }
+.st-tile em { font-style: normal; font-weight: 700; color: #FF8A5C; white-space: nowrap; }
 .st-tile strong, .st-index a { background: url("/img/start/pinselstrich.svg") left 100% / 0 .32em no-repeat; transition: background-size .28s ease-out; }
 .st-tile strong { justify-self: start; padding-bottom: .18em; }
 .st-tile:is(:hover, :focus-visible) strong, .st-index a:is(:hover, :focus-visible) { background-size: 100% .32em; }
 .st-tile:focus-visible, .st-index a:focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
-/* all other pages: 2, 4 or 8 columns, in line with the four pictures above */
+/* all other pages: 2 columns, 4 columns, or one line over the full width */
 .st-index { list-style: none; margin: 0; padding: 4px 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .st-index li { margin: 0; padding: 0 6px 0 clamp(14px, 1.8vw, 28px); }
 .st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; background-position: left calc(50% + 15px); }
 @media (min-width: 830px) { .st-index { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1780px) { .st-index { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1240px) {
+	.st-index { display: flex; justify-content: space-between; padding-inline: clamp(14px, 1.8vw, 28px); }
+	.st-index li { padding: 0; }
+	.st-index a { white-space: nowrap; }
+}
 @media (max-width: 374px) { .st-index a { font-size: .9rem; } }
 
-/* laptops: name and price need two lines */
-@media (max-width: 1420px) {
-	.st-tile em { grid-area: auto; grid-column: 1 / -1; }
-	.st-tile-text { padding-bottom: 10px; }
+/* tablets: two pictures on top, three below, so no gap is left */
+@media (min-width: 640px) and (max-width: 1000px) {
+	.start .st-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	.st-tile { grid-column: span 2; }
+	.st-tile:nth-child(-n+2) { grid-column: span 3; }
+	.st-tile:nth-child(-n+2) img { aspect-ratio: 3 / 2; object-position: 50% 12%; }
 }
-@media (max-width: 1560px) { /* English: "from €59 p.p." is longer */
-	html[lang="en"] .st-tile em { grid-area: auto; grid-column: 1 / -1; }
-	html[lang="en"] .st-tile-text { padding-bottom: 10px; }
+/* phones: two next to each other; the fifth is a full row, picture left, words right, with the brush edge between them */
+@media (max-width: 639px) {
+	.st-tile:nth-child(5) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.st-tile:nth-child(5) .st-tile-text { align-content: center; padding: 10px 14px; background: linear-gradient(to right, #1F2648, rgba(31, 38, 72, 0) 80%); }
+	.st-tile:nth-child(5) .st-tile-text::before { left: 0; right: auto; top: 50%; bottom: auto; width: 50vw; height: 26px; margin: -13px 0 0 -25vw; transform: rotate(-90deg) translateY(-12px); }
 }
 
 /* 3. mission */
@@ -134,8 +142,6 @@
 	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
 	.st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.st-tile-text { padding: 4px 14px 14px; }
-	.st-tile em { grid-area: auto; }
-	.st-tile strong, .st-tile em { grid-column: 1 / -1; }
 	.st-tile span span { font-size: .95rem; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
