@@ -31,6 +31,7 @@
 			mark(i);
 			track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'instant' : 'smooth' });
 		}
+		function tell(how) { if (!used && window.sfpTrack) window.sfpTrack('slider_use', { how: how }); }
 		function run(ms) {
 			clearTimeout(timer);
 			if (!calm && !used) timer = setTimeout(function () {
@@ -38,8 +39,8 @@
 				run(WAIT);
 			}, ms);
 		}
-		box.querySelector('.jd-prev').addEventListener('click', function () { used = true; clearTimeout(timer); go(-1); });
-		box.querySelector('.jd-next').addEventListener('click', function () { used = true; clearTimeout(timer); go(1); });
+		box.querySelector('.jd-prev').addEventListener('click', function () { tell('arrow'); used = true; clearTimeout(timer); go(-1); });
+		box.querySelector('.jd-next').addEventListener('click', function () { tell('arrow'); used = true; clearTimeout(timer); go(1); });
 		track.addEventListener('touchstart', function () { run(WAIT); }, { passive: true });
 		box.addEventListener('pointerenter', function (e) { hover = e.pointerType === 'mouse'; });
 		box.addEventListener('pointerleave', function () { hover = false; });
@@ -47,7 +48,7 @@
 			clearTimeout(settle);
 			settle = setTimeout(function () {
 				var i = Math.round(track.scrollLeft / track.clientWidth);
-				if (i % n !== at) { used = true; clearTimeout(timer); }   // someone swiped
+				if (i % n !== at) { tell('swipe'); used = true; clearTimeout(timer); }   // someone swiped
 				if (i >= n) jump(0);
 				mark(i);
 			}, 140);

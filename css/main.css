@@ -3596,3 +3596,5 @@ html body .live-strip > img { aspect-ratio: 4 / 5 !important; height: auto !impo
 .fold[open] > summary::after { content: "–"; }
 .fold > summary:hover { color: var(--accent); }
 .fold-body { padding: 8px 0 32px; }
+.form-proof { margin: 0 0 1em; padding: 12px 14px; border-left: 4px solid var(--fox); border-radius: 0 10px 10px 0; background: var(--tint, #FFF1EA); font-size: .95rem; line-height: 1.5; }
+:root.theme-dark .form-proof { background: rgba(255, 107, 53, .12); }

@@ -1,12 +1,24 @@
 /* =========================================================
-   consent.js – Google Analytics only after consent.
+   consent.js – Google Analytics (only after consent) + what gets counted.
 
-   1. Cookie banner on the first visit: "Akzeptieren" loads Google Analytics,
-      "Ablehnen" keeps the site cookie-free. Both buttons look the same (DSGVO).
+   1. First visit: a small card asks "Darf ich mitzählen?". The visitor has to choose before clicking anything else,
+      but "Ablehnen" and "Erlauben" are equally easy and look the same. That is the law (§ 25 TDDDG, Art. 7 DSGVO;
+      VG Hannover 19.03.2025, 10 A 5385/22): consent that is forced or nudged does not count.
+      Pages in OPEN below (thank-you, legal pages …) show the card without blocking the page; the pay page never asks.
       The choice is remembered in the browser (localStorage, no cookie).
       Any element with  data-consent-toggle  is an on/off switch (Datenschutz page).
 
-   2. Click-to-load embeds: a button with  data-embed-src="https://..."
+   2. After consent these events go to Google Analytics (never names, e-mail addresses or message texts):
+      generate_lead    a form really arrived (thank-you page)      form = event / hochzeit / kleckerkasten / bestellung …
+      cta_click        click on a button that leads to a form      label, target
+      offer_click      one of the four offers on the start page    offer
+      package_click    "2 Std. anfragen" …                         package
+      contact_click    e-mail / phone / Instagram                  method
+      newsletter_click newsletter form sent off to Substack
+      slider_use       arrow or swipe on the main picture          how
+      Other scripts: window.sfpTrack('name', { … })
+
+   3. Click-to-load embeds: a button with  data-embed-src="https://..."
       is replaced by that iframe only when clicked (e.g. the Bandcamp player).
    ========================================================= */
 (function () {
@@ -14,6 +26,7 @@
 	var KEY = 'sfp-analytics';
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
 	var PRIVATE = location.pathname.indexOf('/our-days') === 0; // private page: never tracked, no banner
+	var OPEN = /ImpressumUndDatenschutz|bezahlen|danke|bestellt|einwilligung|konto|thankyou|donate|spenden/i; // never block these
 
 	function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
 	function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) { } }
@@ -27,8 +40,48 @@
 		document.head.appendChild(s);
 		window.dataLayer = window.dataLayer || [];
 		window.gtag = function () { window.dataLayer.push(arguments); };
+		// statistics yes, advertising no
+		window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
 		window.gtag('js', new Date());
-		window.gtag('config', GA_ID, { anonymize_ip: true });
+		window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+		sendLead();
+	}
+
+	/* ---------- events ---------- */
+	function track(name, data) { if (window.__sfpGaLoaded && window.gtag) window.gtag('event', name, data || {}); }
+	window.sfpTrack = track;
+	function words(el) { return (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('a, button');
+		if (!a) return;
+		var href = a.getAttribute('href') || '';
+		if (/^mailto:/i.test(href)) return track('contact_click', { method: 'email' });
+		if (/^tel:/i.test(href)) return track('contact_click', { method: 'phone' });
+		if (/instagram\.com/i.test(href)) return track('contact_click', { method: 'instagram' });
+		if (a.classList.contains('st-tile')) return track('offer_click', { offer: words(a.querySelector('strong') || a) });
+		if (a.hasAttribute('data-paket')) return track('package_click', { package: a.getAttribute('data-paket') });
+		if (/#(anfrage|bestellen)/.test(href)) track('cta_click', { label: words(a), target: href.replace(/^https?:\/\/[^/]+/, '').split('?')[0] });
+	}, true);
+
+	// a form was sent: remember which one, count it on the thank-you page (= it really arrived)
+	document.addEventListener('submit', function (e) {
+		var f = e.target;
+		if (!f || !f.action) return;
+		if (/substack\.com/.test(f.action)) return track('newsletter_click');
+		if (!/formsubmit\.co/.test(f.action)) return;
+		var sub = f.querySelector('[name="_subject"]'), t = sub ? sub.value : '';
+		var kind = /Hochzeit/i.test(t) ? 'hochzeit' : /Kleckerkasten/i.test(t) ? 'kleckerkasten' : /Gutschein/i.test(t) ? 'gutschein' : /BESTELLUNG/i.test(t) ? 'bestellung' : /Event/i.test(t) ? 'event' : /Mitarbeiter/i.test(t) ? 'mitarbeiter' : 'kontakt';
+		try { sessionStorage.setItem('sfp-lead', JSON.stringify({ form: kind, page: location.pathname, language: EN ? 'en' : 'de' })); } catch (err) { }
+	});
+	function sendLead() {
+		if (!/(danke|bestellt)\.html/.test(location.pathname)) return;
+		try {
+			var d = JSON.parse(sessionStorage.getItem('sfp-lead') || 'null');
+			if (!d) return;
+			sessionStorage.removeItem('sfp-lead');
+			track('generate_lead', { form: d.form, form_page: d.page, form_language: d.language });
+		} catch (e) { }
 	}
 
 	function deleteAnalyticsCookies() {
@@ -43,44 +96,57 @@
 	}
 
 	function showBanner() {
+		var must = !OPEN.test(location.pathname), asleep = [];
 		var css = document.createElement('style');
-		css.textContent = '.cookie-screen{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#202124;border-top:1px solid #dadce0;box-shadow:0 -2px 8px rgba(0,0,0,.15);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}'
-			+ '.cookie-banner{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}'
-			+ '.cookie-banner h2{display:none}.cookie-banner .cb-text{flex:1 1 320px;margin:0}'
-			+ '.cookie-banner a{color:#1a73e8}.cookie-banner .cb-row{display:flex;gap:8px;margin-left:auto}'
-			+ '.cookie-banner button{padding:8px 18px;border-radius:4px;border:1px solid #dadce0;background:#fff;color:#1a73e8;font:inherit;font-weight:600;cursor:pointer}'
-			+ '.cookie-banner button[data-cb=yes]{background:#1a73e8;border-color:#1a73e8;color:#fff}'
-			+ 'html.cookie-open #tb{bottom:96px!important}@media(max-width:600px){html.cookie-open #tb{bottom:150px!important}.cookie-banner .cb-row{width:100%}.cookie-banner button{flex:1}}';
+		css.textContent = '.cookie-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:flex-start;padding:20px;background:rgba(15,12,17,.38);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}'
+			+ '.cookie-screen.is-free{inset:auto auto 0 0;background:none;pointer-events:none}.cookie-screen.is-free .cookie-banner{pointer-events:auto}'
+			+ '.cookie-banner{box-sizing:border-box;width:min(420px,100%);padding:20px;border-radius:16px;background:#fff;color:#1A1615;box-shadow:0 18px 50px rgba(0,0,0,.35)}'
+			+ '.cookie-banner:focus{outline:none}.cookie-banner h2{margin:0 0 6px;font:700 1.2rem/1.25 inherit;font-family:inherit;color:#1A1615}.cookie-banner .cb-text{margin:0 0 14px;color:#1A1615}'
+			+ '.cookie-banner a{color:#1A1615;text-decoration:underline;text-underline-offset:3px}'
+			+ '.cookie-banner .cb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
+			+ '.cookie-banner button{min-height:48px;padding:10px 12px;border:0;border-radius:12px;background:#1A1615;color:#fff;font:inherit;font-weight:700;cursor:pointer}'
+			+ '.cookie-banner button:hover{background:#3a3230}.cookie-banner button:focus-visible{outline:3px solid #FF6B35;outline-offset:2px}'
+			+ '.cookie-banner .cb-legal{margin:12px 0 0;font-size:.85rem}.cookie-banner .cb-legal a{display:inline-block;padding:4px 0;margin-right:16px}'
+			+ '.cookie-banner.is-nudge{animation:cb-nudge .35s}@keyframes cb-nudge{30%{transform:translateY(-8px)}70%{transform:translateY(3px)}}'
+			+ 'html.cookie-open #tb{display:none!important}@media(max-width:600px){.cookie-screen{padding:12px}.cookie-screen.is-free{right:0}.cookie-banner{padding:16px}}';
 		document.head.appendChild(css);
 		var scr = document.createElement('div');
-		scr.className = 'cookie-screen';
+		scr.className = 'cookie-screen' + (must ? '' : ' is-free');
 		var b = document.createElement('div');
 		b.className = 'cookie-banner';
+		b.tabIndex = -1;
 		scr.appendChild(b);
 		b.setAttribute('role', 'dialog');
-		b.setAttribute('aria-modal', 'true');
-		b.setAttribute('aria-label', EN ? 'Cookie settings' : 'Cookie-Einstellungen');
-		b.innerHTML = '<h2>' + (EN ? 'Hi! One quick question' : 'Hi! Kurze Frage') + '</h2><p class="cb-text">' + (EN
-			? 'May I count visits with Google Analytics? It helps me see which pages people like. Only with your OK. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">Privacy</a>'
-			: 'Darf ich Besuche mit Google Analytics zählen? So sehe ich, welche Seiten gut ankommen. Nur mit deinem OK. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">Datenschutz</a>')
-			+ '</p><div class="cb-row"><button type="button" data-cb="no">' + (EN ? 'Reject all' : 'Alle ablehnen') + '</button>'
-			+ '<button type="button" data-cb="yes">' + (EN ? 'Accept all' : 'Alle akzeptieren') + '</button></div>';
-		b.addEventListener('click', function (e) {
+		if (must) b.setAttribute('aria-modal', 'true');
+		b.setAttribute('aria-labelledby', 'cb-title');
+		b.innerHTML = '<h2 id="cb-title">' + (EN ? 'May I count your visit?' : 'Darf ich mitzählen?') + '</h2><p class="cb-text">' + (EN
+			? 'Google Analytics shows me which pages and offers people like. It sets cookies for statistics, only with your OK.'
+			: 'Google Analytics zeigt mir, welche Seiten und Angebote gut ankommen. Dafür werden Statistik-Cookies gesetzt, nur mit Einwilligung.')
+			+ '</p><div class="cb-row"><button type="button" data-cb="no">' + (EN ? 'Decline' : 'Ablehnen') + '</button>'
+			+ '<button type="button" data-cb="yes">' + (EN ? 'Allow' : 'Erlauben') + '</button></div>'
+			+ '<p class="cb-legal"><a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">' + (EN ? 'Privacy, change any time' : 'Datenschutz, jederzeit änderbar') + '</a><a href="/ImpressumUndDatenschutz/Impressum.html">Impressum</a></p>';
+		scr.addEventListener('click', function (e) {
 			var v = e.target.getAttribute && e.target.getAttribute('data-cb');
-			if (!v) return;
+			if (!v) {
+				if (e.target === scr) { b.classList.remove('is-nudge'); void b.offsetWidth; b.classList.add('is-nudge'); }   // click next to the card: it hops
+				return;
+			}
 			scr.remove();
+			asleep.forEach(function (el) { el.inert = false; });
 			document.documentElement.classList.remove('cookie-open');
-			try { setChoice(v); if (v === 'yes') loadAnalytics(); } catch (err) {}
+			setChoice(v);
+			if (v === 'yes') loadAnalytics();
 		});
+		if (must) Array.prototype.forEach.call(document.body.children, function (el) { if (!el.inert) { el.inert = true; asleep.push(el); } });
 		document.body.appendChild(scr);
 		document.documentElement.classList.add('cookie-open');
-		
+		if (must) b.focus({ preventScroll: true });
 	}
 
 	if (getChoice() === 'yes') loadAnalytics();
 
 	document.addEventListener('DOMContentLoaded', function () {
-		if (!PRIVATE && getChoice() === null) showBanner();
+		if (!PRIVATE && getChoice() === null && !/bezahlen/.test(location.pathname)) showBanner();   // nobody gets asked while paying at the stand
 
 		document.querySelectorAll('[data-consent-toggle]').forEach(function (el) {
 			function render() {
