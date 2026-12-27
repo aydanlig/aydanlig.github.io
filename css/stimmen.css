@@ -27,6 +27,8 @@
 .vo-cta p { margin: 0 0 1.2em; max-width: 46ch; }
 .vo-cta .btn-row { justify-content: flex-start; }
 :root.theme-dark .vo-logo { background: #F2EAE4; padding: 8px 10px; box-sizing: content-box; }
+/* very wide screens: the block stops at 2400 px and stands in the middle, so no picture is larger than its file */
+.vo { max-width: 2400px; margin-inline: auto; }
 @media (max-width: 860px) {
 	.vo { grid-template-columns: minmax(0, 1fr); }
 	.vo--turn .vo-pics { order: 0; }

@@ -165,6 +165,7 @@
 	/* ---------- 1. the next dates ---------- */
 	var SHOWN = 14, READ = 4500, ROOM = 205;   // how many dates before it starts again; time to read (ms); smallest width of one date (px)
 	var DAYS = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+	var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	function name(t) {
 		var own = EN && t.short_en || t.short; if (own) return own;
 		return ((EN && t.title_en) || t.title).replace(/\s*\([^)]*\)/g, '').split(' – ')[0]
@@ -178,7 +179,7 @@
 		if (!win || !list.length) return;   // keeps the text from the page
 		win.innerHTML = '<div class="row-track"><div class="row-set">' + list.map(function (t) {
 			var d = new Date(t.date + 'T12:00:00'), n = name(t), p = ((EN && t.place_en) || t.place || '').split(',')[0];
-			return '<a class="ev-item" tabindex="-1" href="' + esc(all.getAttribute('href')) + '"><b>' + DAYS[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.</b>' +
+			return '<a class="ev-item" tabindex="-1" href="' + esc(all.getAttribute('href')) + '"><b>' + DAYS[d.getDay()] + ' ' + d.getDate() + (EN ? ' ' + MONTHS[d.getMonth()] : '.' + (d.getMonth() + 1) + '.') + '</b>' +
 				(p && n.indexOf(p) < 0 ? ' <i>' + esc(p) + '</i>' : '') + '<span>' + esc(n) + '</span></a>';
 		}).join('') + '</div></div>';
 		win.tabIndex = 0; win.setAttribute('role', 'region'); win.setAttribute('aria-label', EN ? 'Next dates' : 'Nächste Termine');

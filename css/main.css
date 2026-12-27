@@ -3471,7 +3471,7 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 .st-board { --ear: #1C2242; --ear-edge: none; }
 .st-board.has-ear-line { position: relative; }
 /* dark mode: a clearer line, so the black ears stand out from the dark page */
-:root.theme-dark .section--dark, :root.theme-dark .site-footer { --ear-edge: #636366; }
+:root.theme-dark :is(.section--dark, .section--alt, .site-footer, .st-board) { --ear-edge: #636366; }
 .ear-line .el-shape { fill: var(--ear, var(--card)); stroke: var(--ear-edge, none); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .ear-line .el-line { fill: none; stroke: var(--ear-edge, none); stroke-width: 1; }
 /* the original moves */
@@ -3527,7 +3527,7 @@ html body .kk-split .pilot-banner, html body .kk-split .pilot-banner:hover { bac
 /* Spaghetteria portraits: slideshow instead of a long column; upright pictures stay whole on black */
 .spag-carousel { margin: 2em 0 1.5em 8px; }
 .spag-carousel .sc-slide { background: #000; }
-html body .spag-carousel .sc-slide img.is-whole { object-fit: contain !important; object-position: 50% 50% !important; width: 100% !important; height: 100% !important; transform: none !important; }
+html body .spag-carousel .sc-slide img.is-whole { object-fit: scale-down !important; object-position: 50% 50% !important; width: 100% !important; height: 100% !important; transform: none !important; }
 html body .spag-carousel + .ref-note { aspect-ratio: auto; height: auto; min-height: 0; max-width: 640px; margin-bottom: 1.5em; padding: 16px 18px; }
 /* phone menu: no collapse triangle next to "Über mich", its links are always shown */
 html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-toggle { display: none !important; }

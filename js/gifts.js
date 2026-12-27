@@ -253,7 +253,7 @@
 		var box = document.querySelector('.gw-date') || document.createElement('p'), d = new Date(day + 'T00:00:00'), h = next().filter(function (x) { return ymd(x.date) === day; })[0];
 		var auto = express && express.checked && !had;
 		box.className = 'gw-date'; box.setAttribute('role', 'status');
-		box.innerHTML = '<span><strong>' + (EN ? 'Finished by ' : 'Fertig bis ') + dateText(d) + (h ? ' (' + h.name + ')' : '') + '.</strong> ' +
+		box.innerHTML = '<span><strong>' + (EN ? 'Finished by ' : 'Fertig bis ') + dateText(d) + (h ? ' (' + h.name.replace(' (Germany)', '') + ')' : '') + '.</strong> ' +
 			(express && express.checked ? (EN ? 'This needs Express, +€20 is already in your price.' : 'Das geht mit Express, die +20 € sind schon in deinem Preis.') : (EN ? 'The date is already filled in.' : 'Das Datum ist schon eingetragen.')) + '</span> <button type="button">' + (EN ? 'Remove the date' : 'Datum entfernen') + '</button>';
 		box.querySelector('button').addEventListener('click', function () {
 			f._flatpickr.clear(); box.remove();

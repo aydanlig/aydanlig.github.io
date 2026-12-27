@@ -32,12 +32,14 @@
 .st-slides .jd-track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
 .st-duo-cap { position: absolute; right: 0; bottom: 0; margin: 0; padding: 10px 18px 12px; max-width: min(430px, 50%); background: #1C2242; color: #F7EFE8; font-size: .95rem; line-height: 1.3; }
 .st-duo-cap strong { display: block; font-size: 1.25rem; }
-/* the quote belongs to the photo of the two: with more pictures in the row it sits at the lower left of that photo
-   (left = shares before it), so his portrait stays free; the dots then move to the right */
-@media (min-width: 1520px) {
-	.st-duo-cap { right: auto; left: 32%; max-width: min(330px, 16%); }
+/* the quote belongs to the photo of the two: it sits at the lower left of that photo (left = shares of the pictures before it),
+   so his portrait stays free; the dots then move to the right */
+@media (min-width: 701px) {
+	.st-duo-cap { right: auto; left: 46%; max-width: min(330px, 25%); }
 	.st-slides .jd-dots { right: 28px; justify-content: flex-end; }
 }
+@media (min-width: 701px) and (max-width: 1000px) { .st-duo-cap { padding: 8px 14px 10px; font-size: .85rem; } .st-duo-cap strong { font-size: 1.05rem; white-space: nowrap; } }
+@media (min-width: 1520px) { .st-duo-cap { left: 32%; max-width: min(330px, 16%); } }
 @media (min-width: 2200px) { .st-duo-cap { left: 46%; } }
 @media (min-width: 2900px) { .st-duo-cap { left: calc(max(0px, (100% - 3900px) / 2) + min(100%, 3900px) * .57); } }
 .st-slides .jd-dots i { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
@@ -47,7 +49,7 @@
 @media (min-width: 1520px) { .start .w3 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c3, var(--c2)); } }
 @media (min-width: 2200px) { .start .w4 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c4, var(--c3, var(--c2))); } }
 @media (min-width: 2900px) { .start .w5 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c5); padding-inline: max(0px, (100% - 3900px) / 2); } }
-@media (max-width: 1000px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; } }
+@media (max-width: 700px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; } }
 @media (max-width: 860px) { .st-slides { height: min(44svh, 56vw); } }
 @media (max-width: 700px) {
 	.st-slides { height: 44svh; }
