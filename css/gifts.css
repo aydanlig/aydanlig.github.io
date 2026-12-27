@@ -49,6 +49,24 @@
 .gi-live a { display: table; margin: 4px auto 0; padding: 10px 0; color: var(--ink); font-weight: 700; text-underline-offset: 4px; }
 .gi-more, .gi-more:hover, .gi-more:active { display: block; min-height: 44px; margin: 10px auto 0; padding: 6px 12px; border: 0; background: none; box-shadow: none; transform: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .gi-more:hover { color: var(--accent); }
+.gi-more svg { width: 30px; height: 30px; margin-right: 10px; vertical-align: -8px; }
+.gi-more:has(svg) { text-decoration: none; }
+.gi-more span { text-decoration: underline; text-underline-offset: 4px; }
+.gi-more:hover svg { animation: gift-nudge .5s ease-in-out; }
+@keyframes gift-nudge { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+/* the present: ink lines on the colour of the page, nothing else */
+.gift-present { position: fixed; z-index: 60; pointer-events: none; color: var(--ink); }
+.gift-present svg, .gi-more svg { overflow: visible; fill: var(--paper); stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.gift-present svg { display: block; width: 100%; height: 100%; }
+.gi-more svg { stroke-width: 11; }
+.gi-more svg .p-tail { display: none; }
+.gift-present .p-loop { transform-origin: 100px 58px; }
+.gift-present .p-tail { transform-origin: 100px 60px; }
+.gift-present .p-bow { transform-origin: 100px 60px; }
+.gift-present .p-lid { transform-origin: 100px 76px; }
+.gift-present .p-box { transform-origin: 100px 136px; }
+.is-opening > .gw, .is-opening > .gw-foot { opacity: 0; transition: opacity .3s; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .gi-more:hover svg { animation: none; } }
 @media (max-width: 860px) { .gi-lists { grid-template-columns: minmax(0, 1fr); } .gi ul, .gi-work ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } }
 /* order form: the day from the wheel */
 .gw-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 16px; padding: 10px 18px; border: 2px solid var(--fox); border-radius: 14px; background: var(--card); }

@@ -112,6 +112,36 @@
 	var WORK = [
 		['Mitarbeiter-Porträts', 'Staff portraits', TEAM], ['Restaurant-Eröffnung', 'Restaurant opening', EVENT], ['Neujahrsfeier im Team', 'New Year’s party with the team', EVENT], ['Firmenjubiläum', 'Company anniversary', EVENT]
 	];
+	/* the present that opens before the ideas show: line drawing in the ink colour, no other colours.
+	   The bow comes undone, the ribbon drops, the lid flies off, the box falls off the screen. */
+	var PRESENT = '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+		'<g class="p-box"><path class="p-fill" d="M32 88h136v96H32z"/><path class="p-ribbon" d="M90 88h20v96H90z"/></g>' +
+		'<g class="p-lid"><path class="p-fill" d="M22 62h156v28H22z"/><path class="p-ribbon" d="M90 62h20v28H90z"/></g>' +
+		'<g class="p-bow"><path class="p-tail p-tail--l" d="M97 60C84 72 78 84 66 96l14 2 6 12c10-16 14-32 14-50z"/><path class="p-tail p-tail--r" d="M103 60c13 12 19 24 31 36l-14 2-6 12c-10-16-14-32-14-50z"/>' +
+		'<path class="p-loop p-loop--l" d="M100 58C86 20 40 14 40 40c0 22 38 24 60 18z"/><path class="p-loop p-loop--r" d="M100 58c14-38 60-44 60-18 0 22-38 24-60 18z"/><rect class="p-knot" x="90" y="48" width="20" height="20" rx="6"/></g></svg>';
+	function unwrap(at, reveal) {
+		var p = document.createElement('div'), r = at.getBoundingClientRect(), H = window.innerHeight, size = Math.max(170, Math.min(290, window.innerWidth * .4));
+		var y = Math.max(size * .55, Math.min(H - size * .6, r.top + r.height / 2)), fall = H - y + size, out = [];
+		p.className = 'gift-present'; p.style.width = p.style.height = size + 'px'; p.style.left = r.left + r.width / 2 - size / 2 + 'px'; p.style.top = y - size / 2 + 'px';
+		p.innerHTML = PRESENT; document.body.appendChild(p);
+		var unit = 200 / size;   // px on the screen -> units of the drawing
+		function go(sel, frames, o) { var a = p.querySelector(sel).animate(frames, Object.assign({ fill: 'both', easing: 'ease-in-out' }, o)); out.push(a); return a; }
+		out.push(p.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'ease-out' }));
+		go('svg', [{ transform: 'none' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }, { transform: 'rotate(-3deg)' }, { transform: 'none' }], { delay: 420, duration: 340 });
+		/* the bow comes undone */
+		go('.p-loop--l', [{ transform: 'none' }, { transform: 'scale(1.12, .8) rotate(-10deg)', offset: .3 }, { transform: 'scale(.05, .2) rotate(-40deg)' }], { delay: 760, duration: 480 });
+		go('.p-loop--r', [{ transform: 'none' }, { transform: 'scale(1.12, .8) rotate(10deg)', offset: .3 }, { transform: 'scale(.05, .2) rotate(40deg)' }], { delay: 820, duration: 480 });
+		go('.p-tail--l', [{ transform: 'none' }, { transform: 'scaleY(1.7) rotate(26deg)' }], { delay: 760, duration: 480 });
+		go('.p-tail--r', [{ transform: 'none' }, { transform: 'scaleY(1.7) rotate(-26deg)' }], { delay: 820, duration: 480 });
+		go('.p-bow', [{ transform: 'none' }, { transform: 'translateY(-14px)', offset: .15 }, { transform: 'translate(-50px,' + fall * unit + 'px) rotate(-70deg)' }], { delay: 1240, duration: 720, easing: 'ease-in' });
+		p.querySelectorAll('.p-ribbon').forEach(function (e) { out.push(e.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1240, duration: 200, fill: 'both' })); });
+		/* lid off, box down */
+		go('.p-lid', [{ transform: 'none' }, { transform: 'translate(20px,-70px) rotate(16deg)', offset: .35, easing: 'ease-in' }, { transform: 'translate(120px,' + fall * unit + 'px) rotate(150deg)' }], { delay: 1420, duration: 900, easing: 'ease-out' });
+		var end = go('.p-box', [{ transform: 'none' }, { transform: 'translateY(-10px) rotate(-3deg)', offset: .18 }, { transform: 'translateY(' + fall * unit + 'px) rotate(-24deg)' }], { delay: 1720, duration: 760, easing: 'ease-in' });
+		var open = setTimeout(reveal, 1560);
+		end.onfinish = function () { p.remove(); };
+		return function () { clearTimeout(open); out.forEach(function (a) { a.cancel(); }); p.remove(); };
+	}
 	function ideas(box, wheel, foot) {
 		function links(l) { return '<ul>' + l.map(function (i) { return '<li><a href="' + i[2] + '">' + i[EN ? 1 : 0] + '</a></li>'; }).join('') + '</ul>'; }
 		var list = document.createElement('div'), more = document.createElement('button');
@@ -120,12 +150,21 @@
 			'<p class="gi-live">' + (EN ? 'I also come to you: at your party, in your restaurant or at the office I draw your guests live.' : 'Ich komme auch zu dir: Auf deiner Feier, in deinem Restaurant oder im Büro zeichne ich deine Gäste live.') +
 			' <a href="' + HOME + '/events.html#live-events">' + (EN ? 'Live portraits for your event' : 'Live-Porträts für dein Event') + '</a></p>';
 		more.type = 'button'; more.className = 'gi-more'; more.setAttribute('aria-controls', 'gift-ideas');
-		function show(on) {
-			list.hidden = !on; wheel.hidden = foot.hidden = on; box.classList.toggle('is-ideas', on);
-			more.setAttribute('aria-expanded', on); more.textContent = on ? (EN ? 'Back to the gift days' : 'Zurück zu den Geschenktagen') : (EN ? 'More gift ideas' : 'Mehr Geschenkideen');
+		var stop = null, open = false;
+		function swap(on) { stop = on ? stop : null; list.hidden = !on; wheel.hidden = foot.hidden = on; box.classList.toggle('is-ideas', on); box.classList.remove('is-opening'); }
+		function show(on, present) {
+			if (stop) { stop(); stop = null; }
+			open = on; more.setAttribute('aria-expanded', on);
+			more.innerHTML = on ? (EN ? 'Back to the gift days' : 'Zurück zu den Geschenktagen') : PRESENT + '<span>' + (EN ? 'More gift ideas' : 'Mehr Geschenkideen') + '</span>';
+			if (!present) return swap(on);
+			box.classList.add('is-opening');   // the wheel fades, its place stays until the ideas come out
+			stop = unwrap(wheel, function () {
+				swap(true);
+				list.animate([{ transform: 'translateY(46px) scale(.86)', opacity: 0 }, { transform: 'translateY(-6px) scale(1.01)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'ease-out' });
+			});
 		}
 		more.addEventListener('click', function () {
-			show(list.hidden);
+			var on = !open; if (on && (calm.matches || !list.animate)) show(true); else show(on, on);
 			if (box.getBoundingClientRect().top < 0) box.scrollIntoView();
 		});
 		box.appendChild(list); box.appendChild(more); show(false);

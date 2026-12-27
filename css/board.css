@@ -1,7 +1,7 @@
 /* =========================================================
-   board.css – the scoreboard: one solid dark blue band over the full width, two split-flap numbers and the next dates
+   board.css – the scoreboard: one solid dark blue band over the full width, two split-flap numbers and the next events
    Used on: / , /en/ , /mehr/ , /en/more/. Numbers: js/counters.js, dates: js/start.js, fox ears: js/ears.js (class has-ear-line)
-   Phones and tablets: numbers on top, dates below. From 1200 px: everything in one line, as many dates next to each other as fit.
+   Phones and tablets: numbers on top, events below. From 1200 px: numbers on the left, concerts and markets next to each other.
    ========================================================= */
 .st-board { --board: #1C2242; --hair: rgba(242, 234, 228, .22); position: relative; z-index: 1; background: var(--board); color: #F2EAE4; }
 .start > .st-board { border-bottom: 0; }
@@ -13,8 +13,8 @@
 .board .lt { font-size: clamp(.88rem, .82rem + .2vw, 1.1rem); font-weight: 600; line-height: 1.2; }
 .board .lc-link:hover { color: #fff; }
 .board .lc-link:hover .lt { text-decoration: underline; text-underline-offset: 3px; }
-.board :is(.lc-link, .ev-more, .ev-win, .ev-item):focus-visible { outline: 2px solid var(--fox); outline-offset: 2px; }
-.board .ev-win:focus-visible { outline-offset: -2px; }
+.board :is(.lc-link, .ev-more, .ev-roll, .ev-item):focus-visible { outline: 2px solid var(--fox); outline-offset: 2px; }
+.board :is(.ev-roll, .ev-item):focus-visible { outline-offset: -2px; }
 
 /* split-flap numbers */
 .board .live-counters b { display: flex; flex: none; gap: 3px; perspective: 400px; min-height: var(--h); color: var(--fox); font-size: calc(var(--h) * .76); line-height: var(--h); font-variant-numeric: tabular-nums; }
@@ -32,29 +32,41 @@
 @keyframes bdfu { to { transform: rotateX(-90deg); } }
 @keyframes bdfl { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
 
-/* the next dates: a row to scroll, swipe or drag (js/start.js sets --col, the width of one date). Names wrap, nothing is cut. */
-.ev-line { font-size: 1rem; display: grid; grid-template: "label all" auto "win win" auto / 1fr auto; align-items: center; padding: 6px 0 14px; }
-.ev-label { grid-area: label; color: var(--fox); font-weight: 600; }
-.ev-more { grid-area: all; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+/* the next events: two lists that roll upwards slowly (js/start.js); wheel, finger and keyboard scroll them like any list. Solid blue, no box around it. */
+.ev-cols { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0 20px; }
+.board .ev-title { grid-area: 1 / 1; align-self: center; margin: 0; font: 700 clamp(1.2rem, 1.1rem + .5vw, 1.7rem)/1.2 var(--font-body); letter-spacing: -.01em; color: inherit; }
+.ev-more { grid-area: 1 / 2; display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .ev-more:hover { color: #fff; }
-.ev-win { grid-area: win; min-width: 0; }
-.ev-item { display: block; color: inherit; text-decoration: none; line-height: 1.35; }
-.ev-win.is-row .ev-item { flex: none; width: var(--col); padding: 4px 18px 4px 0; scroll-snap-align: start; }
-.ev-item b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.ev-item i { font-style: normal; font-size: .9rem; color: var(--mauve); }
-.ev-item span { display: block; overflow-wrap: break-word; }
+.ev-col { grid-column: 1 / -1; min-width: 0; }
+.ev-col h3 { margin: 6px 0 2px; font: 600 1rem/1.4 var(--font-body); color: var(--fox); }
+.ev-roll { position: relative; height: 164px; overflow-y: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); }
+.ev-roll::-webkit-scrollbar { display: none; }
+.ev-item { display: grid; grid-template-columns: 5.9em minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 6px 0; color: inherit; text-decoration: none; line-height: 1.35; }
+.ev-roll > .ev-item { display: block; }
+.ev-item b { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ev-item i { display: block; font-style: normal; font-size: .92em; color: #C9BECB; }
 .ev-item:hover { color: #fff; }
-.ev-item:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ev-item:hover .ev-txt > span { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 370px) { .board .lc-link { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; } }
-@media (max-width: 560px) { .ev-win.is-row .ev-item { padding-right: 12px; } }
-@media (min-width: 700px) {
-	.ev-line { grid-template: "label win all" auto / auto minmax(0, 1fr) auto; gap: 0 clamp(20px, 2.4vw, 40px); padding: 14px 0; }
+@media (min-width: 620px) {
+	.ev-col { grid-column: auto; }
+	.ev-cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: clamp(28px, 4vw, 72px); }
+	.ev-more { grid-area: 1 / 2; justify-self: end; }
+}
+@media (min-width: 1000px) {
+	/* name and place in one line */
+	.ev-item i { display: inline; }
+	.ev-txt > span { margin-right: .5em; }
+	.ev-roll { height: 176px; }
 }
 @media (min-width: 1200px) {
 	.board { display: grid; grid-template-columns: auto minmax(0, 1fr); }
-	.board .live-counters { grid-template-columns: auto auto; border-bottom: 0; border-right: 1px solid var(--hair); }
-	.board .lc-link { min-height: 96px; padding-right: clamp(20px, 2.4vw, 40px); }
-	.board .lt { max-width: 6em; }
-	.ev-line { padding-left: clamp(20px, 2.4vw, 40px); }
+	.board .live-counters { grid-template-columns: auto; grid-template-rows: 1fr 1fr; border-bottom: 0; border-right: 1px solid var(--hair); }
+	.board .lc-link { padding-right: clamp(24px, 3vw, 56px); }
+	.board .lc-link + .lc-link { border-left: 0; border-top: 1px solid var(--hair); padding-left: 0; }
+	.board { --h: clamp(2.2rem, 1.9rem + .7vw, 3.2rem); }
+	.ev-cols { padding-left: clamp(28px, 4vw, 72px); }
 }
+@media (min-width: 1900px) { .ev-roll { height: 208px; font-size: 1.1rem; } }
+@media (min-width: 2600px) { .ev-roll { height: 240px; font-size: 1.3rem; } }

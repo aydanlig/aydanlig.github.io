@@ -1,10 +1,10 @@
 /* =========================================================
-   start.js – two rows to scroll on the start page and on /mehr/ (DE + EN)
+   start.js – the next events and the client logos on the start page and on /mehr/ (DE + EN)
 
-   1. [data-ev-line]  the next dates in the scoreboard, from js/termine.js. As many next to each other as fit; moves on by one date now and then.
+   1. [data-ev-cols]  the next events in the scoreboard, from js/termine.js: concerts and markets, two lists that roll upwards slowly.
       A click opens the calendar with all dates.
    2. [data-logos]    the client logos, gliding slowly. Every logo is a link. Add a client: copy one <li> in the list.
-   Both are real scroll rows without an end: swipe, trackpad, arrow keys, or drag with the mouse (a drag never opens a link).
+   The logos are a real scroll row without an end: swipe, trackpad, arrow keys, or drag with the mouse (a drag never opens a link).
    The movement waits while the mouse, a finger or the keyboard is on the row, and ends for good once somebody moves the row.
    It is off for visitors who turned on "reduce motion".
    ========================================================= */
@@ -163,7 +163,7 @@
 	}
 
 	/* ---------- 1. the next dates ---------- */
-	var SHOWN = 14, READ = 4500, ROOM = 205;   // how many dates before it starts again; time to read (ms); smallest width of one date (px)
+	var SHOWN = 14;   // how many dates per list
 	var DAYS = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 	var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	function name(t) {
@@ -172,18 +172,45 @@
 			.replace(/^Live[- ]portr(?:ä|ai)ts?\s+(?:beim|auf dem|auf der|im|in der|bei|zum|at the|at)\s+/i, '')
 			.replace(/\s+live gezeichnet$/i, '').replace(/^Drawing\s+(.+)\s+live$/i, '$1');
 	}
-	document.querySelectorAll('[data-ev-line]').forEach(function (line) {
-		var win = line.querySelector('.ev-win'), all = line.querySelector('.ev-more');
+	/* every list is copied once and rolls upwards; as soon as somebody scrolls or tabs into it, it is a plain list that ends where it ends */
+	function roll(box) {
+		var set = box.firstElementChild, copy = null, pos = 0, last = 0, hold = {}, seen = true, done = calm || set.offsetHeight <= box.clientHeight;
+		if (done) return;
+		copy = set.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); box.appendChild(copy);
+		function end() {
+			if (done) return; done = true;
+			set.style.transform = copy.style.transform = '';
+			var y = box.scrollTop % set.offsetHeight; copy.remove(); box.scrollTop = y;
+		}
+		box.addEventListener('wheel', end, { passive: true }); box.addEventListener('touchmove', end, { passive: true }); box.addEventListener('focusin', end); box.addEventListener('keydown', end);
+		box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold.mouse = true; }); box.addEventListener('pointerleave', function () { hold.mouse = false; });
+		if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(box);
+		requestAnimationFrame(function step(now) {
+			if (done) return;
+			var dt = Math.min(60, now - (last || now)); last = now;
+			if (seen && !hold.mouse && !document.hidden) {
+				pos = (pos + dt * .016) % set.offsetHeight;   // 16 px per second
+				var whole = Math.floor(pos); box.scrollTop = whole;
+				set.style.transform = copy.style.transform = 'translateY(' + (whole - pos).toFixed(2) + 'px)';
+			}
+			requestAnimationFrame(step);
+		});
+	}
+	document.querySelectorAll('[data-ev-cols]').forEach(function (cols) {
+		var href = cols.querySelector('.ev-more').getAttribute('href');
 		var now = new Date(), today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
-		var list = (window.TERMINE || []).filter(function (t) { return t.date >= today && !t.cancelled && !t.pending; }).slice(0, SHOWN);
-		if (!win || !list.length) return;   // keeps the text from the page
-		win.innerHTML = '<div class="row-track"><div class="row-set">' + list.map(function (t) {
-			var d = new Date(t.date + 'T12:00:00'), n = name(t), p = ((EN && t.place_en) || t.place || '').split(',')[0];
-			return '<a class="ev-item" tabindex="-1" href="' + esc(all.getAttribute('href')) + '"><b>' + DAYS[d.getDay()] + ' ' + d.getDate() + (EN ? ' ' + MONTHS[d.getMonth()] : '.' + (d.getMonth() + 1) + '.') + '</b>' +
-				(p && n.indexOf(p) < 0 ? ' <i>' + esc(p) + '</i>' : '') + '<span>' + esc(n) + '</span></a>';
-		}).join('') + '</div></div>';
-		win.tabIndex = 0; win.setAttribute('role', 'region'); win.setAttribute('aria-label', EN ? 'Next dates' : 'Nächste Termine');
-		row(win, { every: READ, fit: function (w) { return Math.max(w < 300 ? 1 : 2, Math.floor(w / ROOM)); } });
+		cols.querySelectorAll('[data-kind]').forEach(function (box) {
+			var music = box.getAttribute('data-kind') === 'konzert';
+			var list = (window.TERMINE || []).filter(function (t) { return t.date >= today && !t.cancelled && !t.pending && (t.kind === 'konzert') === music; })
+				.sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, SHOWN);
+			if (!list.length) return;   // keeps the link from the page
+			box.innerHTML = '<div>' + list.map(function (t) {
+				var d = new Date(t.date + 'T12:00:00'), n = name(t), p = ((EN && t.place_en) || t.place || '').split(',')[0], time = (EN && t.time_en) || t.time || '';
+				var more = p && n.indexOf(p) < 0 && p.indexOf(n) < 0 ? p : time;
+				return '<a class="ev-item" href="' + esc(href) + '"><b>' + DAYS[d.getDay()] + ' ' + d.getDate() + (EN ? ' ' + MONTHS[d.getMonth()] : '.' + (d.getMonth() + 1) + '.') + '</b><span class="ev-txt"><span>' + esc(n) + '</span>' + (more ? ' <i>' + esc(more) + '</i>' : '') + '</span></a>';
+			}).join('') + '</div>';
+			roll(box);
+		});
 	});
 
 	/* ---------- 2. client logos ---------- */

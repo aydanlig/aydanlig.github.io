@@ -14,7 +14,7 @@
 	<script src="/js/termine.js?v=20261227q" defer></script>
 	<script src="/js/nav.js?v=20261227q" defer></script>
 	<script src="/js/counters.js?v=20261227q" defer></script>
-	<script src="/js/start.js?v=20261227q" defer></script>
+	<script src="/js/start.js?v=20261227y" defer></script>
 	<script src="/js/hero-slides.js?v=20261227q" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 
@@ -46,10 +46,10 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/start.css?v=20261227v">
-	<link rel="stylesheet" href="/css/board.css?v=20261227q">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261227t">
-	<script src="/js/gifts.js?v=20261227t" defer></script>
+	<link rel="stylesheet" href="/css/start.css?v=20261227y">
+	<link rel="stylesheet" href="/css/board.css?v=20261227y">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261227y">
+	<script src="/js/gifts.js?v=20261227y" defer></script>
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /en/more/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/en/more/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/en/about/' + location.hash);</script>
@@ -215,11 +215,12 @@
 					<a href="/en/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Portraits, estimated</span></a>
 					<a href="/en/event-calendar/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events done</span></a>
 				</div>
-				<!-- filled from js/termine.js (js/start.js); a click opens the calendar with all dates -->
-				<div class="ev-line" data-ev-line>
-					<span class="ev-label">Next</span>
-					<div class="ev-win"><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div>
-					<a class="ev-more" href="/en/event-calendar/#termine" aria-label="See all dates in the calendar">All</a>
+				<!-- two lists that roll slowly by themselves, filled from js/termine.js (js/start.js); a click opens the calendar -->
+				<div class="ev-cols" data-ev-cols>
+					<h2 class="ev-title">Next events</h2>
+					<div class="ev-col ev-col--konzert"><h3>Concerts</h3><div class="ev-roll" data-kind="konzert"><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div></div>
+					<div class="ev-col ev-col--markt"><h3>Live markets</h3><div class="ev-roll" data-kind="markt"><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div></div>
+					<a class="ev-more" href="/en/event-calendar/#termine">All events</a>
 				</div>
 			</div>
 		</section>
@@ -264,7 +265,29 @@
 			<a class="st-link" href="/en/voices/">All customer voices</a>
 		</section>
 
-		<!-- ================= 7. MISSION: short text + three boxes, the rest opens with a click ================= -->
+		<!-- ================= 7. OUTSIDE: the €1 portrait at Mauerpark + the invitation to film. The Saturday note comes from js/termine.js (data-mauer-next) ================= -->
+		<section class="st-out" aria-label="Outside at Mauerpark">
+			<div>
+				<div class="st-out-pics">
+					<img src="/img/start/euro-1.webp" alt="A woman in a fur hat holds her €1 ink sketch" width="600" height="1000" loading="lazy" decoding="async">
+					<img src="/img/start/euro-2.webp" alt="€1 portrait in ink: father and daughter" width="526" height="877" loading="lazy" decoding="async">
+					<img src="/img/start/euro-3.webp" alt="€1 portrait: two women kissing" width="541" height="903" loading="lazy" decoding="async">
+				</div>
+				<h2>Saturdays at Mauerpark: the €1 portrait.</h2>
+				<p>A6, drawn live in about 5 minutes. <strong data-mauer-next="after">Every Saturday 2–10 pm</strong> next to the photo booth. <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener">Map</a></p>
+				<p>Am I really there this Saturday? Check my Instagram story before you set off.</p>
+				<a class="st-insta" href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>My story on Instagram</span></a>
+			</div>
+			<div>
+				<img class="st-out-stand" src="/img/start/stand.webp" srcset="/img/start/stand-800.webp 800w, /img/start/stand.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" alt="Aydan draws a guest at his stand next to the photo booth at Mauerpark" width="1400" height="788" loading="lazy" decoding="async">
+				<h2>Please film me.</h2>
+				<p>Photos and videos of me and my stand are very welcome when I am outside. Please credit me, or recommend me if you shoot for others.</p>
+				<p>Up for a spontaneous reel or a press interview? Just come over, I like it.</p>
+				<a class="st-insta" href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Aydan Lig'on <b>@smileyfoxyportraits</b></span></a>
+			</div>
+		</section>
+
+		<!-- ================= 8. MISSION: short text + three boxes, the rest opens with a click ================= -->
 		<section class="st-mission" id="mission" aria-labelledby="mission-title">
 			<h2 id="mission-title"><span id="gegner"></span>Off the screen, back to each other.</h2>
 			<div>
@@ -285,7 +308,7 @@
 			</div>
 		</section>
 
-		<!-- ================= 8. MAILING LIST: opens Substack with the address already filled in ================= -->
+		<!-- ================= 9. MAILING LIST: opens Substack with the address already filled in ================= -->
 		<section class="st-mail" aria-labelledby="mail-title">
 			<h2 id="mail-title">Mailing list</h2>
 			<div>
@@ -299,7 +322,7 @@
 			</div>
 		</section>
 
-		<!-- ================= 9. CONTACT: the number is a picture so simple bots can't read it ================= -->
+		<!-- ================= 10. CONTACT: the number is a picture so simple bots can't read it ================= -->
 		<section class="st-contact" aria-labelledby="contact-title">
 			<h2 id="contact-title">Rather talk?</h2>
 			<div>
