@@ -20,9 +20,9 @@
 	<script src="/js/translate.js?v=20261217en" defer></script>
 	<script src="/js/termine.js?v=20261227u" defer></script>
 	<script src="/js/nav.js?v=20261227u" defer></script>
-	<script src="/js/ears.js?v=20261227u" defer></script>
+	<script src="/js/ears.js?v=20261227x" defer></script>
 	<script src="/js/gallery.js?v=20261226b" defer></script>
-	<link rel="stylesheet" href="/css/main.css?v=20261227u">
+	<link rel="stylesheet" href="/css/main.css?v=20261227x">
 	<style>
 		.ws { --muted: var(--ink-soft); --soft: var(--tint, #FFF1EA); --bg: var(--paper); }
 		.ws h1 { margin: 40px 0 10px; }
@@ -31,29 +31,29 @@
 		.ws .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
 		.ws .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
 		.ws .tag { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); font-weight: 700; }
-		.ws .card h2 { font-family: Georgia, serif; font-size: 1.35rem; margin: 6px 0 8px; }
+		.ws .card h2 { font-family: inherit; letter-spacing: -.01em; font-size: 1.35rem; margin: 6px 0 8px; }
 		.ws .card p { margin: 0 0 12px; }
 		.ws .card ul { margin: 0 0 14px; padding-left: 18px; }
 		.ws .card li { margin: 4px 0; }
 		.ws .price { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .95rem; margin: 0 0 16px; }
 		.ws .actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 		.ws .box { background: var(--soft); border-radius: 14px; padding: 22px; margin: 28px 0 0; }
-		.ws .box h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 8px; }
+		.ws .box h2 { font-family: inherit; letter-spacing: -.01em; font-size: 1.3rem; margin: 0 0 8px; }
 		.ws .box p { margin: 0 0 8px; }
 		.ws .contact { margin: 28px 0 40px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-		.ws .contact strong { font-family: Georgia, serif; font-size: 1.15rem; }
+		.ws .contact strong { font-family: inherit; letter-spacing: -.01em; font-size: 1.15rem; }
 		.ws .phone { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 		.ws .phone-num { font-weight: 600; margin-right: 6px; }
 		.ws .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; }
 		.ws .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 		.ws .steps li::before { content: counter(s); display: flex; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 8px; }
-		.ws h2.sec { font-family: Georgia, serif; font-size: 1.5rem; margin: 44px 0 14px; }
-		.ws .amount { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; margin: 0 0 4px !important; }
+		.ws h2.sec { font-family: inherit; letter-spacing: -.01em; font-size: 1.5rem; margin: 44px 0 14px; }
+		.ws .amount { font-family: inherit; letter-spacing: -.01em; font-size: 2rem; font-weight: 700; margin: 0 0 4px !important; }
 		.ws .card--hi { border: 2px solid var(--accent); }
 		.ws .demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; }
 		.ws .demo { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink); }
 		.ws .demo:hover { border-color: var(--accent); }
-		.ws .demo b { display: block; font-family: Georgia, serif; font-size: 1.15rem; }
+		.ws .demo b { display: block; font-family: inherit; letter-spacing: -.01em; font-size: 1.15rem; }
 		.ws .demo small { color: var(--muted); }
 	</style>
 </head>

@@ -1,5 +1,4 @@
 /* gifts.css – holiday strip (js/gifts.js) and gift voucher (js/voucher.js) */
-@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
 
 /* ---------- strip ---------- */
 .gift-strip { padding: 22px 0; border-block: 1px solid var(--line); background: var(--card); overflow: hidden; }
@@ -35,7 +34,7 @@
 .voucher-body { display: flex; flex-direction: column; min-width: 0; padding: 4.5cqw 5cqw 3.6cqw; border-left: .5cqw dashed #D9CFC4; line-height: 1.25; }
 .voucher p { margin: 0; overflow-wrap: anywhere; }
 .voucher .v-occasion { font-size: 3.1cqw; font-weight: 700; color: #9A3412; }
-.voucher .v-to { font: 400 calc(7.4cqw * var(--fit, 1))/1.05 "Caveat Brush", cursive; margin-top: 1.4cqw; }
+.voucher .v-to { font: 700 calc(5.6cqw * var(--fit, 1))/1.1 var(--font-body); letter-spacing: -.02em; margin-top: 1.4cqw; }
 .voucher .v-from, .voucher .v-text { font-size: calc(2.9cqw * var(--fit, 1)); }
 .voucher .v-text { margin-top: 1.4cqw; white-space: pre-line; }
 .voucher .v-value { margin-top: auto; padding-top: 1.5cqw; display: flex; flex-direction: column; }

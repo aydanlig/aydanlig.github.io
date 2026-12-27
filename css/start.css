@@ -43,18 +43,17 @@
 .st-tile strong { justify-self: start; padding-bottom: .18em; }
 .st-tile:is(:hover, :focus-visible) strong, .st-index a:is(:hover, :focus-visible) { background-size: 100% .32em; }
 .st-tile:focus-visible, .st-index a:focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
-/* all other pages, lettered by brush */
-@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
-.st-index { list-style: none; margin: 0; padding: 4px clamp(14px, 1.8vw, 28px) 16px; display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 1.9vw, 34px); }
-.st-index li { margin: 0; }
-.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 400 1.5rem/1 "Caveat Brush", "Segoe Print", cursive; text-decoration: none; background-position: left 34px; }
+/* all other pages: 2, 4 or 8 columns, in line with the four pictures above */
+.st-index { list-style: none; margin: 0; padding: 4px 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-index li { margin: 0; padding: 0 clamp(14px, 1.8vw, 28px); }
+.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; background-position: left calc(50% + 15px); }
+@media (min-width: 760px) { .st-index { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1560px) { .st-index { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 
-/* laptops: name and price need two lines, the brush links still fit into one */
+/* laptops: name and price need two lines */
 @media (max-width: 1420px) {
 	.st-tile em { grid-area: auto; grid-column: 1 / -1; }
 	.st-tile-text { padding-bottom: 10px; }
-	.st-index { gap: 0 clamp(18px, 1.7vw, 24px); }
-	.st-index a { font-size: 1.36rem; }
 }
 
 /* 3. mission */
@@ -66,8 +65,8 @@
 .st-fold > div { display: grid; gap: 12px; padding: 8px 0 4px; max-width: 62ch; }
 .st-mission > div > p { font-size: 1.15rem; max-width: 56ch; }
 
-/* 5. scoreboard (css/board.css) */
-.st-board { padding: clamp(22px, 3vw, 36px) clamp(14px, 4vw, 56px); }
+/* 5. blue ticker: css/board.css. No thin lines around it, the colour is the edge */
+.start > .st-board, .start > section:has(+ .st-board) { border-bottom: 0; }
 
 /* 4. one evening */
 .st-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -133,8 +132,6 @@
 	.st-tile em { grid-area: auto; }
 	.st-tile strong, .st-tile em { grid-column: 1 / -1; }
 	.st-tile span span { font-size: .95rem; }
-	.st-index { gap: 0 26px; padding: 0 14px 14px; }
-	.st-index a { font-size: 1.5rem; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
 	.st-story > div { max-width: none; }
