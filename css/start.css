@@ -43,11 +43,10 @@
 .st-tile strong { justify-self: start; padding-bottom: .18em; }
 .st-tile:is(:hover, :focus-visible) strong, .st-index a:is(:hover, :focus-visible) { background-size: 100% .32em; }
 .st-tile:focus-visible, .st-index a:focus-visible { outline: 2px solid var(--fox); outline-offset: -3px; }
-/* all other pages, lettered by brush */
-@font-face { font-family: "Caveat Brush"; src: url("/css/fonts/caveat-brush-latin.woff2") format("woff2"); font-display: swap; }
+/* all other pages */
 .st-index { list-style: none; margin: 0; padding: 4px clamp(14px, 1.8vw, 28px) 16px; display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 1.9vw, 34px); }
 .st-index li { margin: 0; }
-.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 400 1.5rem/1 "Caveat Brush", "Segoe Print", cursive; text-decoration: none; background-position: left 34px; }
+.st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 400 1.5rem/1 var(--font-body); text-decoration: none; background-position: left 34px; }
 
 /* laptops: name and price need two lines, the brush links still fit into one */
 @media (max-width: 1420px) {

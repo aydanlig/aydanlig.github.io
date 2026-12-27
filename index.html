@@ -359,30 +359,8 @@
 		</div>
 	</footer>
 
-	<!-- EASTER EGG: clicking the logo on the homepage spins the page and flips the colors.
-	     Click again to go back to normal. On other pages the logo just links home. -->
-	<script>
-		(function () {
-			var overlay = document.createElement('div');
-			overlay.id = 'silly-overlay';
-			document.documentElement.appendChild(overlay);
-
-			var logo = document.querySelector('.logo');
-			var originalHTML = logo.innerHTML;
-
-			logo.addEventListener('click', function (e) {
-				var isHomePage = location.pathname === '/' || location.pathname === '/index.html';
-				if (!isHomePage) return;
-				e.preventDefault();
-
-				var isActive = overlay.classList.toggle('active');
-				document.body.classList.toggle('silly-spinning', isActive);
-				logo.innerHTML = isActive
-					? 'WOAH, WAS!? Warst du das? lol<small class="egg-hint">nochmal klicken, um die Farben zurückzudrehen</small>'
-					: originalHTML;
-			});
-		})();
-	</script>
+	<!-- Logo easter egg: many fast taps shake the logo, even more turn the colours of the page round -->
+	<script src="/js/logo-egg.js" defer></script>
 </body>
 
 </html>
