@@ -49,12 +49,14 @@
 @media (min-width: 1520px) { .start .w3 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c3, var(--c2)); } }
 @media (min-width: 2200px) { .start .w4 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c4, var(--c3, var(--c2))); } }
 @media (min-width: 2900px) { .start .w5 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c5); padding-inline: max(0px, (100% - 3900px) / 2); } }
-@media (max-width: 700px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; } }
+@media (max-width: 700px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { bottom: 84px; } }
 @media (max-width: 860px) { .st-slides { height: min(44svh, 56vw); } }
 @media (max-width: 700px) {
 	.st-slides { height: 44svh; }
 	.st-slides .jd-slide picture img { object-position: 50% 30%; }
-	.st-duo-cap { padding: 7px 12px 8px; font-size: .78rem; }
+	/* the quote as a strip under the two pictures, so nothing covers his portrait; the dots stay on the pictures */
+	.st-slides .jd-slide:has(.st-duo-cap) { grid-template-rows: minmax(0, 1fr) auto; }
+	.st-duo-cap { position: static; grid-column: 1 / -1; max-width: none; padding: 8px 18px 10px; font-size: .85rem; }
 	.st-duo-cap strong { font-size: min(1rem, 4.4vw); white-space: nowrap; }
 }
 .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(20px, 3.2vw, 36px) clamp(18px, 4vw, 56px); }
