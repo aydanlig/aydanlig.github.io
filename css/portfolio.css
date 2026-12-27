@@ -238,5 +238,10 @@
 /* Agenturen & Verlage: design pieces are shown whole on a light tile (no crop) */
 .pf-grid--fit img { aspect-ratio: 4 / 3; object-fit: contain; padding: 5%; background: var(--card); }
 .pf-grid--two img { object-fit: cover; padding: 0; }
+/* one single picture (Agenturen & Verlage) */
+html body .pf-grid.pf-grid--one { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+.pf-grid--one img { object-fit: cover; padding: 0; }
 /* the categories have centred headings, so their buttons stay centred too (main.css left-aligns .btn-row site-wide) */
 html body main section.pf-cat > .wrap > .btn-row { justify-content: center !important; text-align: center !important; }
+html body main section.pf-cat > .wrap > :is(.pf-cat-head, .pf-grid) { margin-inline: auto !important; }
+html body main section.pf-series.pf-cat > .wrap > :is(.pf-more, .pf-link) { text-align: center !important; margin-inline: auto !important; }

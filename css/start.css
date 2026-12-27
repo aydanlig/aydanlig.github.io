@@ -15,7 +15,10 @@
 .st-link:hover { color: var(--accent); }
 
 /* 1. photo + offer */
-.st-photo { display: block; width: 100%; height: min(64svh, 760px); object-fit: cover; object-position: 45% 24%; border-block: 1px solid var(--ln); }
+/* slider: base look in css/main.css ("HERO SLIDER"), here only the size and no dark layer */
+.st-slides { position: relative; inset: auto; z-index: 0; height: min(64svh, 760px); border-block: 1px solid var(--ln); overflow: hidden; }
+.st-slides .jd-slide::after { display: none; }
+.st-slides .jd-slide > * { position: absolute; inset: 0; left: 0; right: auto; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--pos, 50% 25%); -webkit-mask-image: none; mask-image: none; }
 .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(20px, 3.2vw, 36px) clamp(18px, 4vw, 56px); }
 .st-hero-row h1 { font-size: clamp(2rem, 4.6vw, 3.7rem); }
 .st-hero-row p { margin-top: .5em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink-soft); }
@@ -80,7 +83,8 @@
 
 @media (max-width: 860px) {
 	.st-hero-row, .st-story, .st-art, .st-mail, .st-contact { grid-template-columns: minmax(0, 1fr); }
-	.st-photo { height: 44svh; object-position: 52% 20%; }
+	.st-slides { height: 44svh; }
+	.st-slides .jd-slide > * { object-position: var(--m-pos, 50% 25%); }
 	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
 	.st-tiles, .st-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.st-tile:nth-child(2n) { border-right: 0; }

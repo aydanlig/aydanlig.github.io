@@ -10,8 +10,8 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261217en" defer></script>
-	<script src="/js/termine.js?v=20261227a" defer></script>
-	<script src="/js/nav.js?v=20261226s" defer></script>
+	<script src="/js/termine.js?v=20261227h" defer></script>
+	<script src="/js/nav.js?v=20261227h" defer></script>
 	<script src="/js/ears.js?v=20261226b" defer></script>
 	<!-- German date picker (self-hosted flatpickr, MIT license) -->
 	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
@@ -42,7 +42,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261226s">
+	<link rel="stylesheet" href="/css/main.css?v=20261227h">
 	<link rel="stylesheet" href="/css/events.css?v=20261220ua">
 	<script src="/js/ask-menu.js" defer></script>
 </head>
@@ -53,7 +53,7 @@
 	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
 	<div class="live-bar">
 		<div class="wrap">
-			<a href="/eventkalender/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Konzerte &amp; Events</span><span class="live-bar-more">Eventkalender →</span></a>
+			<a href="/eventkalender/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Konzerte &amp; Events</span><span class="live-bar-more">Alle →</span></a>
 		</div>
 	</div>
 	<header class="site-header">
@@ -126,7 +126,7 @@
 						<p>Ein mobiler Malworkshop, inspiriert von Methoden der Kunsttherapie. Ich bringe alles mit, Ihr Team malt frei drauflos. Am Ende hängt ein gemeinsames Kunstwerk in Ihren Räumen.</p>
 						<p class="kk-for"><strong>Ich bin spezialisiert auf kleine Kanzleien und kleine Teams.</strong></p>
 						<div class="btn-row"><a class="btn btn--fox" href="#anfrage-kleckerkasten">Workshop anfragen</a></div>
-						<a class="pilot-banner" href="#pilot"><strong>Pilot-Angebot: 20 € Rabatt pro Person für das erste Team</strong><span><strong>59 €</strong> statt 79 € pro Person – im Gegenzug Fotos &amp; eine kurze Bewertung. Details →</span></a>
+						<a class="pilot-banner" href="#pilot"><strong>Pilot-Preis für das erste Team: 59 € pro Person</strong><span>Danach 79 € pro Person – im Gegenzug Fotos &amp; eine kurze Bewertung. Details →</span></a>
 						<p class="villain-line">Laptops zu, Farbe an die Hände: ein halber Tag nebeneinander statt als Kachel im Video-Call. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
 						<p>
 							<strong>Auf Wunsch:</strong> individuelle Live-Porträts Ihrer Mitarbeitenden als persönliche
@@ -180,7 +180,7 @@
 								<th scope="row">Preis (½ Tag, ganzes Team)</th>
 								<td data-label="Team-Coaching-Workshop">ca. 800–1800 € zzgl. MwSt.</td>
 								<td data-label="Kunsttherapeutischer Team-Workshop">ab ca. 600 € zzgl. MwSt.</td>
-								<td data-label="Der Kleckerkasten" class="highlight"><strong>79 € pro Person</strong> · ab der 6. Person <strong>49 €</strong><br><small>Endpreis für den ganzen Workshop</small><br><span class="deal-inline">Pilot-Team: <s>79 €</s> <strong>59 €</strong> · ab der 6. Person <s>49 €</s> <strong>29 €</strong></span></td>
+								<td data-label="Der Kleckerkasten" class="highlight"><strong>79 € pro Person</strong> · ab der 6. Person <strong>49 €</strong><br><small>Endpreis für den ganzen Workshop</small><br><span class="deal-inline">Nur das erste Team: <strong>59 €</strong> · ab der 6. Person <strong>29 €</strong></span></td>
 							</tr>
 							<tr>
 								<th scope="row">Format</th>
@@ -207,15 +207,14 @@
 					<div class="pilot-grid">
 						<div>
 							<span class="tag tag--fox">Pilot-Angebot: nur für das erste Team</span>
-							<h3 class="kk-title">Pilot-Workshop: 20 € Rabatt pro Person für das erste Team</h3>
-							<!-- Crossed-out price = the real regular price after the pilot (§ 5 UWG: only show prices you actually charge) -->
+							<h3 class="kk-title">Pilot-Workshop: 59 € pro Person für das erste Team</h3>
+							<!-- No crossed-out prices here (Aydan, 27.12.2026): the regular price was never charged yet, so it stands below as "danach". -->
 							<div class="deal">
-								<span class="deal-badge">−20 €</span>
-								<div class="deal-row"><s class="deal-old">79</s><span class="deal-new">59</span><span class="deal-unit">pro Person</span></div>
-								<div class="deal-row"><s class="deal-old">49</s><span class="deal-new">29</span><span class="deal-unit">ab der 6. Person</span></div>
-								<small>Regulärer Preis nach dem Pilot: 79 € pro Person, ab der 6. Person 49 € · Endpreise für den ganzen Workshop</small>
+								<div class="deal-row"><span class="deal-new">59 €</span><span class="deal-unit">pro Person</span></div>
+								<div class="deal-row"><span class="deal-new">29 €</span><span class="deal-unit">ab der 6. Person</span></div>
+								<small>Danach: 79 € pro Person, ab der 6. Person 49 € · Endpreise für den ganzen Workshop</small>
 							</div>
-							<p>Das erste Team zahlt <strong>59 € statt 79 € pro Person</strong> (ab der 6. Person 29 €). Dafür bekomme ich Fotos vom Workshop und eine kurze Bewertung.</p>
+							<p>Im Gegenzug bekomme ich Fotos vom Workshop und eine kurze Bewertung.</p>
 						</div>
 						<div>
 							<strong>So funktioniert's:</strong>
@@ -360,7 +359,7 @@
 					<div><dt>Formate</dt><dd>Schnupper-Nachmittag, Werkstatt-Reihe (6 Nachmittage) oder Ferienwerkstatt (4 Tage).</dd></div>
 					<div><dt>Regulär</dt><dd><strong>480 € pro Workshop</strong> (3 Stunden, bis 15 Teilnehmende, Material inklusive) – üblich für angeleitete Zeichen- und Porträt-Workshops mit Profi-Material.</dd></div>
 					<div><dt>Mit Förderung</dt><dd>Für Sie kostenlos. Ich stelle den Antrag (Land Berlin, Bezirke, Stiftungen) – Sie geben nur eine kurze Kooperationszusage.</dd></div>
-					<div><dt>Ohne Förderung</dt><dd><s>480 €</s> Probe-Workshop 18 € pro Stunde plus 200 € Pauschale, kleines Budget ab 50 € plus Material.</dd></div>
+					<div><dt>Ohne Förderung</dt><dd>Probe-Workshop 18 € pro Stunde plus 200 € Pauschale, kleines Budget ab 50 € plus Material.</dd></div>
 				</dl>
 				<div class="price-facts-cta"><a class="btn btn--fox" href="mailto:aydan@smileyfoxyportraits.com?subject=Partner-Workshop">Für Ihre Einrichtung anfragen</a><p class="hint">Infoblätter: <a href="/downloads/infoblatt-kleckerkasten-teamworkshop.pdf">Kleckerkasten</a> · <a href="/downloads/infoblatt-portraets-privat-und-teams.pdf">Zeichnet euch gegenseitig</a> · <a href="/downloads/infoblatt-live-portraits-events.pdf">Live-Porträts</a></p></div>
 				<p class="hint pw-credit">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Kinderbibliothek_Stadtbibliothek_Erlangen_2023.jpg">Stadtbibliothek Erlangen</a> (CC BY-SA 4.0), Sam Hood (gemeinfrei), Reclus (CC0) – via Wikimedia Commons, Beispielbilder.</p>

@@ -173,16 +173,31 @@
 
 	// Bar above the header
 	var next = upcoming[0];
-	// Bar above the header: train-station ticker with the next dates (short: day · title · place)
+	// Bar above the header: train-station ticker with the next dates (only day + short name, the rest is in the calendar)
+	// Own short name for the bar: short / short_en in termine.js. Two long band names become "First band u. a."
+	function shortName(t) {
+		var own = pick(t, "short");
+		if (own) return own;
+		var s = pick(t, "title").replace(/\s*\([^)]*\)/g, "").split(" – ")[0]
+			.replace(/^Live[- ]portr(?:ä|ai)ts?\s+(?:beim|auf dem|auf der|im|in der|bei|zum|at the|at)\s+/i, "")
+			.replace(/\s+live gezeichnet$/i, "").replace(/^Drawing\s+(.+)\s+live$/i, "$1");
+		return t.kind === "konzert" && s.length > 26 && s.indexOf(" & ") > 0 ? s.split(" & ")[0] + (EN ? " & more" : " u. a.") : s;
+	}
 	document.querySelectorAll("[data-next-gig]").forEach(function (el) {
 		if (!next) return; // keep the static text
-		var items = upcoming.slice(0, 6).map(function (t) {
-			var p = parts(t), place = pick(t, "place").split(",")[0];
-			return '<span class="tk-item"><b>' + esc(p.day + " " + p.short) + "</b> " + esc(pick(t, "title").replace(/\s*\([^)]*\)/g, "").replace(/^Live-Porträts?\s+(beim|auf dem|auf der|im|in der|bei)\s+/i, "").replace(/\s+live gezeichnet$/i, "")) + (place ? ' <span class="tk-place">· ' + esc(place) + "</span>" : "") + "</span>";
-		}).join('<span class="tk-sep" aria-hidden="true">•</span>');
-		el.innerHTML = "<strong>" + (EN ? "Next dates:" : "Nächste Events:") + '</strong><span class="tk"><span class="tk-run">' + items + '<span class="tk-sep" aria-hidden="true">•</span><span aria-hidden="true">' + items + '<span class="tk-sep">•</span></span></span></span>';
+		var sep = '<span class="tk-sep" aria-hidden="true">•</span>';
+		var items = upcoming.slice(0, 5).map(function (t) {
+			var p = parts(t);
+			return '<span class="tk-item"><b>' + esc(p.day + " " + p.short) + "</b> " + esc(shortName(t)) + "</span>" + sep;
+		}).join("");
+		el.innerHTML = '<strong>Live:</strong><span class="tk"><span class="tk-run"><span class="tk-set">' + items + "</span></span></span>";
 		var run = el.querySelector(".tk-run");
-		requestAnimationFrame(function () { run.style.animationDuration = Math.max(30, run.scrollWidth / 2 / 24) + "s"; });
+		requestAnimationFrame(function () {
+			// repeat the dates until they fill the widest bar, then once more for the endless loop
+			var n = Math.max(1, Math.ceil(1200 / (run.firstChild.offsetWidth || 1200)));
+			run.insertAdjacentHTML("beforeend", new Array(2 * n).join('<span class="tk-set" aria-hidden="true">' + items + "</span>"));
+			run.style.animationDuration = run.offsetWidth / 2 / 34 + "s";   // 34 = speed in pixels per second
+		});
 		var a = el.closest("a");
 		if (a) a.setAttribute("href", (EN ? "/en/event-calendar/#" : "/eventkalender/#") + next._id);
 	});

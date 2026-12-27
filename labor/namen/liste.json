@@ -4,11 +4,6 @@
 {"f": "img/musik/cinnamon-4.jpg", "s": "/img/kacheln/cinnamon-4.jpg", "cat": "highlights", "name": "Three Guests", "context": "Company party at cinnamon", "media": ["Ink", "Water"], "minutes": 15},
 {"f": "img/fotos/spaghettaria-1a.jpg", "s": "/img/kacheln/spaghettaria-1a.jpg", "cat": "highlights", "name": "Head Chef", "context": "Team portraits, Spaghetteria", "media": [], "minutes": 30},
 {"f": "img/portfolio/insta-5-gross.jpg", "s": "/img/kacheln/insta-5.jpg", "cat": "highlights", "name": "", "context": "Practice session at The Castle", "media": ["Ink", "Watercolour"], "minutes": 20},
-{"f": "img/musik/heissa-1912-tusche.jpg", "s": "/img/kacheln/heissa-1912-tusche.jpg", "cat": "highlights", "name": "Four Guests", "context": "Holzmarkt", "media": ["Ink"], "minutes": 15},
-{"f": "img/musik/gelb-portraet-2.jpg", "s": "/img/kacheln/gelb-portraet-2.jpg", "cat": "highlights", "name": "Head Architect", "context": "GELB Architekten", "media": ["Ink"], "minutes": 25},
-{"f": "img/fotos/spaghettaria-3.jpg", "s": "/img/kacheln/spaghettaria-3.jpg", "cat": "highlights", "name": "Friendly Waiter", "context": "Team portraits, Spaghetteria", "media": ["Fountain Pen", "Brush"], "minutes": 25},
-{"f": "img/musik/gelb-portraet-4.jpg", "s": "/img/kacheln/gelb-portraet-4.jpg", "cat": "highlights", "name": "Person with Glasses", "context": "GELB Architekten", "media": ["Ink"], "minutes": 10},
-{"f": "img/musik/gelb-portraet-3.jpg", "s": "/img/kacheln/gelb-portraet-3.jpg", "cat": "highlights", "name": "Long Dark Hair", "context": "GELB Architekten", "media": ["Ink"], "minutes": 8},
 {"f": "img/kunst/fine-7.jpg", "s": "/img/kacheln/fine-7.jpg", "cat": "familie", "name": "The Kiss", "context": "€1 sketch, Mauerpark", "media": ["Ink"], "minutes": 3},
 {"f": "img/kunst/fine-1.jpg", "s": "/img/kacheln/fine-1.jpg", "cat": "familie", "name": "Father and Daughter", "context": "€1 sketch", "media": ["Ink"], "minutes": 4},
 {"f": "img/kunst/fine-5.jpg", "s": "/img/kacheln/fine-5.jpg", "cat": "familie", "name": "My First Family Drawing", "context": "Mauerpark", "media": ["Ink", "Watercolour"], "minutes": 20},
@@ -33,12 +28,8 @@
 {"f": "img/kunst/kunst-01.jpg", "s": "/img/kacheln/kunst-01.jpg", "cat": "schnellzeichnung", "name": "", "context": "Practice session at The Castle", "media": ["Ink", "Watercolour"], "minutes": 20},
 {"f": "img/fotos/gerahmtes-paar-4x5.jpg", "s": "/img/kacheln/gerahmtes-paar.jpg", "cat": "schnellzeichnung", "name": "Three Friends, Tourists", "context": "Mauerpark", "media": ["Ink", "Watercolour"], "minutes": 20},
 {"f": "img/kunst/tusche-mauerpark-1.jpg", "s": "/img/kacheln/tusche-mauerpark-1.jpg", "cat": "schnellzeichnung", "name": "Man with Glasses", "context": "Practice drawing at The Castle", "media": ["Ink"], "minutes": 15},
-{"f": "img/galerie/galerie-06.jpg", "s": "/img/kacheln/galerie-06.jpg", "cat": "schnellzeichnung", "name": "", "context": "Practice session at Creative Sessions", "media": ["Fineliner", "Marker"], "minutes": 10},
 {"f": "img/fotos/stand-mauerpark-skizzenbuch.jpg", "s": "/img/kacheln/stand-mauerpark-skizzenbuch.jpg", "cat": "schnellzeichnung", "name": "Drawing Live", "context": "My stand at Mauerpark", "media": ["Marker"], "minutes": 3},
 {"f": "img/kunst/skizze-07.jpg", "s": "/img/kacheln/skizze-07.jpg", "cat": "schnellzeichnung", "name": "“Pavel the Vampire”", "context": "Halloween practice session at Creative Sessions", "media": ["Watercolour", "Fineliner"], "minutes": 15},
-{"f": "img/kunst/skizze-04.jpg", "s": "/img/kacheln/skizze-04.jpg", "cat": "schnellzeichnung", "name": "Train Passenger Doodle", "context": "Tram, on the back of my business card, inspired by the journal in Life is Strange", "media": ["Fineliner"], "minutes": 5},
-{"f": "img/kunst/tusche-mauerpark-2.jpg", "s": "/img/kacheln/tusche-mauerpark-2.jpg", "cat": "schnellzeichnung", "name": "Man", "context": "The Castle", "media": ["Ink"], "minutes": 10},
-{"f": "img/kunst/tusche-mauerpark-4.jpg", "s": "/img/kacheln/tusche-mauerpark-4.jpg", "cat": "schnellzeichnung", "name": "“Not the Tech Founder Guy”", "context": "The Castle", "media": ["Marker"], "minutes": 15},
 {"f": "img/musik/band-61.jpg", "s": "/img/kacheln/band-61.jpg", "cat": "konzerte", "name": "The Whole 9-Man Band", "context": "Soul Syndicate, Junction Bar", "media": ["Ink"], "minutes": 45},
 {"f": "img/fotos/goldig-aquarell-1x1.jpg", "s": "/img/kacheln/goldig-aquarell.jpg", "cat": "konzerte", "name": "Musician in Orange and Sea Blue", "context": "Revolte Tanzbein", "media": ["Watercolour", "Fineliner"], "minutes": 5},
 {"f": "img/musik/band-53.jpg", "s": "/img/kacheln/band-53.jpg", "cat": "konzerte", "name": "Bassists and the Audience", "context": "The Haare, K19", "media": ["Ink", "Golden Ink"], "minutes": 15},
@@ -68,6 +59,5 @@
 {"f": "img/musik/band-10.jpg", "s": "/img/kacheln/band-10.jpg", "cat": "konzerte", "name": "The Whole Band", "context": "Schokoladen", "media": ["Watercolour"], "minutes": 15},
 {"f": "img/musik/band-20.jpg", "s": "/img/kacheln/band-20.jpg", "cat": "konzerte", "name": "Three Pictures in One Evening", "context": "Schokoladen", "media": ["Watercolour"], "minutes": 13},
 {"f": "img/musik/band-18.jpg", "s": "/img/kacheln/band-18.jpg", "cat": "konzerte", "name": "Musician in a Cap", "context": "Schokoladen", "media": ["Watercolour"], "minutes": 5},
-{"f": "img/first-cintiq-drawing-tablet-digital-art.png", "s": "/img/portfolio/illu-tiefsee.jpg", "cat": "illustration", "name": "My First Ever Digital Drawing", "context": "My childhood bedroom", "media": ["Digital"], "minutes": 30},
-{"f": "img/bad-minecraft-album-cover-art-aydan-ligon.jpg", "s": "/img/bad-minecraft-album-cover-art-aydan-ligon.jpg", "cat": "illustration", "name": "“Bad Minecraft”", "context": "Cover for my own song", "media": ["Digital", "Photoshop"], "minutes": 10}
+{"f": "img/first-cintiq-drawing-tablet-digital-art.png", "s": "/img/portfolio/illu-tiefsee.jpg", "cat": "illustration", "name": "My First Ever Digital Drawing", "context": "My childhood bedroom", "media": ["Digital"], "minutes": 30}
 ]

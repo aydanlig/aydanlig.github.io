@@ -11,12 +11,13 @@
    date:  "JJJJ-MM-TT" (year-month-day)
    time:  free text, e.g. "ab 17 Uhr" (optional)
    kind:  "markt" | "festival" | "konzert" | "event"
+   short / short_en: own short name for the thin bar above the header (optional), e.g. "Mauerpark"
    title / place: what people see (German); title_en / place_en: English (optional)
    map:   Google-Maps link (optional)
    info / info_en: extra line after the place, e.g. "ich zeichne Konzert-Skizzen" (optional)
    links: band pages, e.g. [["Bandcamp", "https://…"], ["Instagram", "https://…"]] (optional) – promote the bands who invite me
    img:   past dates only – drawings from that night, e.g. ["band-41", "band-42"] (files img/musik/NAME.jpg + NAME-klein.jpg)
-   pending: true → shows the "Angefragt / Pending" label (applied or asked, not confirmed yet). Delete the line once it's confirmed.
+   pending: true → applied or asked, not confirmed yet: NOT shown anywhere on the site. Confirmed? Delete "pending: true, " and the date appears.
    Done dates move by themselves into the "News: vergangene Events" cards on /eventkalender/ + /en/event-calendar/ (cancelled and pending ones are left out).
    Add img: [...] to a done date and its card shows the first drawing on top.
    ========================================================= */
@@ -79,6 +80,9 @@ window.TERMINE = [
 	{ pending: true, date: "2027-12-18", time: "18.–19.12., 12–20 Uhr", time_en: "18–19 Dec, 12–8 pm", kind: "markt", title: "Weihnachten in Westend", title_en: "Christmas in Westend", place: "Westend", info: "Live-Porträts", info_en: "live portraits" },
 ];
 
+/* Not confirmed yet = not shown (Aydan, 27.12.2026) */
+window.TERMINE = window.TERMINE.filter(function (t) { return !t.pending; });
+
 /* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead.
    MAUER_START: winter break, no Mauerpark Saturdays before this date. */
 (function () {
@@ -90,7 +94,7 @@ window.TERMINE = [
 	for (var i = 0; i < 53; i++, d.setDate(d.getDate() + 7)) {
 		var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 		if (iso < MAUER_START || booked[iso]) continue;
-		window.TERMINE.push({ mauer: true, date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
+		window.TERMINE.push({ mauer: true, date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", short: "Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
 	}
 	window.TERMINE.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
 })();
