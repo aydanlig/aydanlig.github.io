@@ -88,6 +88,8 @@
 h2.kk-title { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
 h3.kk-title { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
 @keyframes kk-pop { from { transform: rotate(-2deg) scale(0.6); opacity: 0; } to { transform: rotate(-2deg) scale(1); opacity: 1; } }
+/* small tablets: two narrow columns, the long word must fit into one */
+@media (min-width: 761px) and (max-width: 940px) { .kk-bam { font-size: 5.6vw; } }
 @media (prefers-reduced-motion: reduce) { .kk-bam { animation: none; } }
 
 /* Tablet widths (721–900 px): logo + menu + EN + "Anfragen ▾" did not fit in one row → tighter header */
