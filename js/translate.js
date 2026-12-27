@@ -19,15 +19,17 @@
 	var EN_PAGES = ['/', '/events.html', '/commission.html', '/about/', '/contact/', '/eventkalender/',
 		'/bezahlen.html', '/referenzen/', '/hallo/', '/danke.html', '/spenden/', '/hochzeit/', '/faq/',
 		'/infoblatt/', '/websites/', '/webdesign/', '/bestellt.html', '/labor/auktion.html',
-		'/gutschein/', '/gutschein/widerruf.html', '/mehr/', '/stimmen/', '/bewertung.html'];
-	// German pages whose English content is a section of another English page (no page of their own yet)
-	var EN_SECTION = { '/kleckerkasten/': '/en/events.html#kleckerkasten' };
+		'/gutschein/', '/gutschein/widerruf.html', '/mehr/', '/stimmen/', '/bewertung.html',
+		'/portfolio.html', '/kleckerkasten/', '/mitarbeiter-portraets/', '/einwilligung.html', '/konto.html',
+		'/projects/', '/ImpressumUndDatenschutz/Impressum.html'];
 
 	function clean(path) { return path.replace(/index\.html$/, ''); }
 	// Pages whose German and English paths differ (German path → English path, without /en)
 	var RENAMED = { '/eventkalender/': '/event-calendar/', '/hochzeit/': '/wedding/', '/labor/auktion.html': '/auction/',
 		'/gutschein/': '/voucher/', '/gutschein/widerruf.html': '/voucher/withdrawal.html',
-		'/mehr/': '/more/', '/stimmen/': '/voices/', '/bewertung.html': '/review.html' };
+		'/mehr/': '/more/', '/stimmen/': '/voices/', '/bewertung.html': '/review.html',
+		'/mitarbeiter-portraets/': '/staff-portraits/', '/einwilligung.html': '/consent.html', '/konto.html': '/account.html',
+		'/ImpressumUndDatenschutz/Impressum.html': '/legal-notice.html' };
 	function toEN(p) { return RENAMED[p] || p; }
 	function toDE(p) { for (var k in RENAMED) if (RENAMED[k] === p) return k; return p; }
 
@@ -52,9 +54,6 @@
 			} else if (EN_PAGES.indexOf(path) !== -1) {
 				// German page with a real English version: forms work there too
 				link.href = '/en' + toEN(path);
-				link.title = 'English version of this page';
-			} else if (EN_SECTION[path]) {
-				link.href = EN_SECTION[path];
 				link.title = 'English version of this page';
 			} else {
 				// No English version yet: Google Translate – without the #section (e.g. #kleckerkasten from the menu), so it opens at the top
