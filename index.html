@@ -14,6 +14,7 @@
 	<script src="/js/termine.js?v=20261227c" defer></script>
 	<script src="/js/termine-list.js?v=20261215b" defer></script>
 	<script src="/js/nav.js?v=20261227c" defer></script>
+	<script src="/js/hero-slides.js?v=1" defer></script>
 	<script src="/js/ears.js?v=20261226b" defer></script>
 	<script src="/js/concert-sections.js?v=1" defer></script><script src="/js/gallery.js?v=20261226b" defer></script>
 	<script src="/js/confirm-link.js" defer></script>
@@ -101,7 +102,7 @@
 	}
 	</script>
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227c">
+	<link rel="stylesheet" href="/css/main.css?v=20261227d">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261226k">
 	<script src="/js/gifts.js?v=20261226k" defer></script>
 </head>
@@ -168,11 +169,21 @@
 		<!-- ================= HERO (from the redesign, idea: jackiedroujko.com) =================
 		     LEFT: one big artwork with my name on top + animated "Portfolio ansehen" button.
 		     RIGHT: what I offer + the two main buttons.
-		     Swap the artwork: change the src of the <img> inside .jd-art (and the credit line). -->
+		     Swap the artwork: change or add a slide inside .jd-track (picture + data-credit). -->
 		<section class="hero hero--jd">
 			<div class="jd-grid">
 				<div class="jd-art">
-					<img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Ausdrucksstarkes Porträt in Aquarell und Fineliner von Aydan Lig'on: Mann mit Brille und Bart" width="960" height="1200" fetchpriority="high" decoding="async">
+					<!-- main picture = slider that moves by itself (js/hero-slides.js) -->
+					<div class="jd-slides" role="group" aria-label="Bilder: Live-Porträts von Aydan">
+						<div class="jd-track">
+							<div class="jd-slide" data-credit="Bild: in 25 Min. live gezeichnet, Mauerpark"><img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Ausdrucksstarkes Porträt in Aquarell und Fineliner von Aydan Lig'on: Mann mit Brille und Bart" width="960" height="1200" fetchpriority="high" decoding="async"></div>
+							<div class="jd-slide jd-slide--photo" data-credit="Tusche, live in 15 Min., GELB Architekten"><picture><source media="(min-width: 601px)" srcset="/img/fotos/gelb-hero-hoch.jpg" width="640" height="1366"><img src="/img/fotos/gelb-hero-4x5.jpg" alt="Architekt von GELB Architekten hält lächelnd sein live gezeichnetes Tusche-Porträt" width="960" height="1200" loading="lazy" decoding="async"></picture></div>
+							<div class="jd-slide jd-slide--photo" data-credit="Doppelporträt, live auf der cinnamon-Feier"><img src="/img/fotos/cinnamon-hero-4x5.jpg" alt="Zwei Gäste freuen sich über ihr live gezeichnetes Doppelporträt" width="960" height="1200" loading="lazy" decoding="async"></div>
+							<div class="jd-slide jd-slide--photo jd-slide--me" data-credit="Das bin ich, live auf der cinnamon-Feier"><picture><source media="(min-width: 601px)" srcset="/img/fotos/aydan-party-hoch.jpg" width="880" height="1200"><img src="/img/fotos/aydan-party-4x5.jpg" alt="Aydan Lig’on lächelt auf der Weihnachtsfeier von cinnamon, im Hintergrund die Feier" width="912" height="1140" loading="lazy" decoding="async"></picture></div>
+						</div>
+						<button type="button" class="jd-prev" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+						<button type="button" class="jd-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+					</div>
 					<p class="hero-hi">Hi, ich bin Aydan Lig'on</p>
 					<!-- Only ONE <h1> per page – my name + what I do -->
 					<h1 class="jd-name jd-offer">Live-Porträts für Events &amp; Teams <small>Nach Gefühl gezeichnet, keine Karikatur. Tusche &amp; Aquarell aus Berlin.</small></h1>
@@ -624,6 +635,7 @@ t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollL
 					<figure class="about-photo">
 						<img src="/img/fotos/aydan-profil.jpg" alt="Aydan Lig'on, der Künstler hinter SmileyFoxyPortraits" class="ph-img ph--natural" width="900" height="1200" loading="lazy" decoding="async">
 						<figcaption>Porträtkünstler aus Berlin · <br class="br-phone">Tusche &amp; Aquarell · Deutsch &amp; Englisch</figcaption>
+						<img class="about-party" src="/img/fotos/aydan-party-4x3.jpg" alt="Aydan Lig’on lächelt auf der Weihnachtsfeier von cinnamon, im Hintergrund die Feier" width="1280" height="960" loading="lazy" decoding="async">
 						<p class="story-link"><a href="/about/">Meine ganze Geschichte lesen →</a></p>
 					</figure>
 					<div>

@@ -354,5 +354,16 @@ window.SFP_CROPS = {
 			"z": 1.08
 		}
 	},
-	"phone": {}
+	"phone": {
+		"/referenzen/|stand-zelt-3x2.jpg": {
+			"x": 55,
+			"y": 50,
+			"z": 1
+		},
+		"/referenzen/|stand-tisch-3x2.jpg": {
+			"x": 90,
+			"y": 50,
+			"z": 1
+		}
+	}
 };
