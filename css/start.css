@@ -49,6 +49,14 @@
 .st-index li { margin: 0; }
 .st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 400 1.5rem/1 "Caveat Brush", "Segoe Print", cursive; text-decoration: none; background-position: left 34px; }
 
+/* laptops: name and price need two lines, the brush links still fit into one */
+@media (max-width: 1420px) {
+	.st-tile em { grid-area: auto; grid-column: 1 / -1; }
+	.st-tile-text { padding-bottom: 10px; }
+	.st-index { gap: 0 clamp(18px, 1.7vw, 24px); }
+	.st-index a { font-size: 1.36rem; }
+}
+
 /* 3. mission */
 .st-fold > summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .st-fold > summary::-webkit-details-marker { display: none; }
@@ -126,6 +134,7 @@
 	.st-tile strong, .st-tile em { grid-column: 1 / -1; }
 	.st-tile span span { font-size: .95rem; }
 	.st-index { gap: 0 26px; padding: 0 14px 14px; }
+	.st-index a { font-size: 1.5rem; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
 	.st-story > div { max-width: none; }
@@ -159,11 +168,11 @@
 .st-slides .st-duo-in img + img { object-position: 50% 26%; }
 .st-slides .jd-slide > .st-duo-cap { inset: auto 0 0 auto; width: auto; height: auto; margin: 0; padding: 10px 18px 12px; max-width: min(430px, 50%); background: #1C2242; color: #F7EFE8; font-size: .95rem; line-height: 1.3; }
 .st-duo-cap strong { display: block; font-size: 1.25rem; }
+@media (max-width: 1000px) { .st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; } }
 @media (max-width: 700px) {
 	.st-duo-in { grid-template-columns: 1fr 1fr; }
 	.st-slides .st-duo-in img { object-position: 44% 50%; }
 	.st-slides .st-duo-in img + img { object-position: 47% 50%; }
 	.st-slides .jd-slide > .st-duo-cap { max-width: 50%; padding: 7px 12px 8px; font-size: .78rem; }
 	.st-duo-cap strong { font-size: 1rem; }
-	.st-slides:has(.jd-dots i:first-child.is-on) .jd-dots { right: 50%; }
 }
