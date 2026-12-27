@@ -160,3 +160,11 @@ window.TERMINE = window.TERMINE.filter(function (t) { return !t.pending; });
 	}
 	if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
 })();
+
+/* English pages: the links under a date lead to the English pages */
+if (/^en/i.test(document.documentElement.lang)) window.TERMINE.forEach(function (t) {
+	(t.links || []).forEach(function (l) {
+		l[0] = { "Mehr dazu": "Read more", "Zeiten, Orte & Preise": "Times, places & prices" }[l[0]] || l[0];
+		l[1] = l[1].replace(/^\/eventkalender\//, "/en/event-calendar/").replace(/^\/referenzen\//, "/en/referenzen/");
+	});
+});
