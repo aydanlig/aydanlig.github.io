@@ -56,6 +56,10 @@
 	.st-tile em { grid-area: auto; grid-column: 1 / -1; }
 	.st-tile-text { padding-bottom: 10px; }
 }
+@media (max-width: 1560px) { /* English: "from €59 p.p." is longer */
+	html[lang="en"] .st-tile em { grid-area: auto; grid-column: 1 / -1; }
+	html[lang="en"] .st-tile-text { padding-bottom: 10px; }
+}
 
 /* 3. mission */
 .st-fold > summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
