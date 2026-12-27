@@ -69,20 +69,20 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "wedding": ["Weddings", "A portrait for every guest"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
-				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "wedding": ["Hochzeiten", "Ein Porträt für jeden Gast"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
+				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "staff": ["Staff portraits", "Live in your office or from photos"], "wedding": ["Weddings", "A portrait for every guest"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
+				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "staff": ["Mitarbeiter-Porträts", "Live im Büro oder nach Foto"], "wedding": ["Hochzeiten", "Ein Porträt für jeden Gast"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
 			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
 				var h = l.getAttribute("href"), k = /hochzeit|wedding/.test(h) ? "wedding" : /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});
-			/* two more offers that the phone's short "Anfragen" list leaves out */
-			var last = offers[offers.length - 1];
-			[["venues", EN ? "/en/more/#venues" : "/portfolio.html#venues"]].forEach(function (it) {
+			/* two more offers that the phone's short "Anfragen" list leaves out:
+			   staff portraits second (right after the events), concerts & clubs last */
+			[["staff", EN ? "/en/staff-portraits/" : "/mitarbeiter-portraets/", offers[0]], ["venues", EN ? "/en/more/#venues" : "/portfolio.html#venues", offers[offers.length - 1]]].forEach(function (it) {
 				var x = document.createElement("a");
 				x.href = it[1]; x.className = "nav-offer nav-phone-only"; x.innerHTML = nameAndDesc(it[0]);
-				last.parentNode.insertBefore(x, last.nextSibling); last = x;
+				it[2].parentNode.insertBefore(x, it[2].nextSibling);
 			});
 			g.addEventListener("click", function () {
 				var on = nav.classList.toggle("offers-open");
