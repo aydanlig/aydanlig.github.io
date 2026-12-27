@@ -24,27 +24,44 @@
 	function plus(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
 	function secondSunday(y, m) { var first = new Date(y, m, 1); return new Date(y, m, 1 + (7 - first.getDay()) % 7 + 7); }
 
-	// id = value in the "Anlass" list of the voucher form; dates as celebrated in Germany
+	function weekday(y, m, day, nth) { var first = new Date(y, m, 1); return new Date(y, m, 1 + (day - first.getDay() + 7) % 7 + 7 * (nth - 1)); }   // e.g. 4th Saturday
+	function lastSunday(y, m) { var last = new Date(y, m + 1, 0); return new Date(y, m, last.getDate() - last.getDay()); }
+
+	// Berlin's school enrolment day follows the school holidays, no rule works it out: add a year once berlin.de has the date (a year without a date is left out)
+	var SCHOOL = { 2027: '2027-08-21' };
+
+	// id = value in the "Anlass" list of the voucher form; dates as celebrated in Germany and Berlin
 	function holidays(y) {
-		var e = easter(y);
+		var e = easter(y), school = SCHOOL[y] ? new Date(SCHOOL[y] + 'T00:00:00') : null;
 		return [
 			['neujahr', 'Neujahr', 'New Year', new Date(y, 0, 1), 'zu Neujahr'],
 			['valentinstag', 'Valentinstag', 'Valentine’s Day', new Date(y, 1, 14), 'zum Valentinstag'],
 			['frauentag', 'Frauentag', 'Women’s Day', new Date(y, 2, 8), 'zum Frauentag'],
 			['ostern', 'Ostern', 'Easter', e, 'zu Ostern'],
+			['maifeiertag', '1. Mai in Berlin', 'May Day in Berlin', new Date(y, 4, 1), 'zum 1. Mai'],
 			['muttertag', 'Muttertag', 'Mother’s Day', secondSunday(y, 4), 'zum Muttertag'],
 			['vatertag', 'Vatertag', 'Father’s Day (Germany)', plus(e, 39), 'zum Vatertag'],
+			['karneval', 'Karneval der Kulturen', 'Carnival of Cultures', plus(e, 49), 'zum Karneval der Kulturen'],   // the parade is on Whit Sunday
+			['kindertag', 'Kindertag', 'Children’s Day', new Date(y, 5, 1), 'zum Kindertag'],
+			['musik', 'Fête de la Musique', 'Fête de la Musique', new Date(y, 5, 21), 'zur Fête de la Musique'],
+			['csd', 'CSD Berlin', 'Berlin Pride', weekday(y, 6, 6, 4), 'zum CSD'],   // 4th Saturday in July
 			['freundschaft', 'Tag der Freundschaft', 'Friendship Day', new Date(y, 6, 30), 'zum Tag der Freundschaft'],
+			['einschulung', 'Einschulung in Berlin', 'First day of school', school, 'zur Einschulung'],
+			['marathon', 'Berlin-Marathon', 'Berlin Marathon', lastSunday(y, 8), 'zum Berlin-Marathon'],
+			['einheit', 'Tag der Deutschen Einheit', 'German Unity Day', new Date(y, 9, 3), 'zum Tag der Deutschen Einheit'],
+			['grosseltern', 'Großelterntag', 'Grandparents’ Day', secondSunday(y, 9), 'zum Großelterntag'],
+			['halloween', 'Halloween', 'Halloween', new Date(y, 9, 31), 'zu Halloween'],
 			['nikolaus', 'Nikolaus', 'St Nicholas Day', new Date(y, 11, 6), 'zum Nikolaustag'],
 			['weihnachten', 'Weihnachten', 'Christmas', new Date(y, 11, 24), 'zu Weihnachten']
-		];
+		].filter(function (h) { return h[3]; });
 	}
 	function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
 	function days(d) { return Math.round((d - today()) / 864e5); }
 	function next() {
-		var t = today(), y = t.getFullYear();
+		var t = today(), y = t.getFullYear(), had = {};
 		return holidays(y).concat(holidays(y + 1)).filter(function (h) { return h[3] >= t; })
-			.sort(function (a, b) { return a[3] - b[3]; }).slice(0, 9)
+			.sort(function (a, b) { return a[3] - b[3]; })
+			.filter(function (h) { return had[h[0]] ? false : (had[h[0]] = true); })   // every day once, its next date
 			.map(function (h) { return { id: h[0], name: EN ? h[2] : h[1], date: h[3], days: days(h[3]), to: EN ? 'for ' + h[2].replace(' (Germany)', '') : h[4] }; });
 	}
 	function when(n) {
@@ -82,7 +99,37 @@
 
 	/* ---------- the wheel ---------- */
 	var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-	var REST = 4200, SIDE = 4;   // ms on one day; most days visible on each side of the middle
+	var REST = 4200, SIDE = 4, TURNS = 9;   // ms on one day; most days visible on each side of the middle; days per visit with the mouse wheel before the page scrolls on
+
+	/* ---------- "more gift ideas": a list that takes the place of the wheel (only data-mode="portrait") ----------
+	   Mostly private occasions, a few for companies. Add one: ['German', 'English', link]. */
+	var ORDER = HOME + '/commission.html#bestellen', EVENT = HOME + '/events.html#anfrage-event', TEAM = EN ? '/en/staff-portraits/' : '/mitarbeiter-portraets/';
+	var PRIVATE = [
+		['Geburtstag', 'Birthday', ORDER], ['Geburtstagsfeier live', 'Live at a birthday party', EVENT], ['Hochzeit', 'Wedding', EN ? '/en/wedding/' : '/hochzeit/'], ['Jahrestag', 'Anniversary', ORDER],
+		['Zur Geburt', 'New baby', ORDER], ['Oma und Opa', 'Grandma and grandpa', ORDER], ['Das Haustier', 'The family pet', ORDER], ['Neue Wohnung', 'New home', ORDER],
+		['Schul- oder Uniabschluss', 'Graduation', ORDER], ['Ruhestand', 'Retirement', ORDER], ['Abschied', 'Farewell', ORDER], ['Einfach Danke sagen', 'Just to say thank you', VOUCHER + '?anlass=danke#bestellen']
+	];
+	var WORK = [
+		['Mitarbeiter-Porträts', 'Staff portraits', TEAM], ['Restaurant-Eröffnung', 'Restaurant opening', EVENT], ['Neujahrsfeier im Team', 'New Year’s party with the team', EVENT], ['Firmenjubiläum', 'Company anniversary', EVENT]
+	];
+	function ideas(box, wheel, foot) {
+		function links(l) { return '<ul>' + l.map(function (i) { return '<li><a href="' + i[2] + '">' + i[EN ? 1 : 0] + '</a></li>'; }).join('') + '</ul>'; }
+		var list = document.createElement('div'), more = document.createElement('button');
+		list.className = 'gi'; list.id = 'gift-ideas'; list.hidden = true;
+		list.innerHTML = '<div class="gi-lists"><div><h3>' + (EN ? 'For your people' : 'Für deine Leute') + '</h3>' + links(PRIVATE) + '</div><div class="gi-work"><h3>' + (EN ? 'For your business' : 'Fürs Geschäft') + '</h3>' + links(WORK) + '</div></div>' +
+			'<p class="gi-live">' + (EN ? 'I also come to you: at your party, in your restaurant or at the office I draw your guests live.' : 'Ich komme auch zu dir: Auf deiner Feier, in deinem Restaurant oder im Büro zeichne ich deine Gäste live.') +
+			' <a href="' + HOME + '/events.html#live-events">' + (EN ? 'Live portraits for your event' : 'Live-Porträts für dein Event') + '</a></p>';
+		more.type = 'button'; more.className = 'gi-more'; more.setAttribute('aria-controls', 'gift-ideas');
+		function show(on) {
+			list.hidden = !on; wheel.hidden = foot.hidden = on; box.classList.toggle('is-ideas', on);
+			more.setAttribute('aria-expanded', on); more.textContent = on ? (EN ? 'Back to the gift days' : 'Zurück zu den Geschenktagen') : (EN ? 'More gift ideas' : 'Mehr Geschenkideen');
+		}
+		more.addEventListener('click', function () {
+			show(list.hidden);
+			if (box.getBoundingClientRect().top < 0) box.scrollIntoView();
+		});
+		box.appendChild(list); box.appendChild(more); show(false);
+	}
 
 	function strip(box) {
 		var mode = box.getAttribute('data-mode') || 'voucher', list = next(), n = list.length;
@@ -101,6 +148,7 @@
 				(o.second ? '<a class="gw-second" href="' + o.second.href + '">' + o.second.text + '</a>' : '') + '<p>' + o.note + '</p></div>';
 		}).join('');
 		box.appendChild(wheel); box.appendChild(foot); box.classList.add('has-wheel');
+		if (mode === 'portrait') ideas(box, wheel, foot);
 		var days = [].slice.call(wheel.querySelectorAll('.gw-day')), inside = [].slice.call(wheel.querySelector('.gw-window').children), offers = [].slice.call(foot.children);
 
 		var pos = 0, goal = 0, shown = -1, frame = 0, last = 0, speed = 0, W = 0, R = 0, STEP = 0, side = 0, grab = null;
@@ -111,7 +159,7 @@
 		function depth(a) { return 1 / (1 + (1 - Math.cos(a)) / 3); }   // further back = smaller
 		function at(a) { return Math.sin(a) * depth(a); }                // place on the wheel, times R
 		function size() {
-			if (W === wheel.clientWidth) return;
+			if (W === wheel.clientWidth || !wheel.clientWidth) return;   // 0 = hidden behind the gift ideas
 			W = wheel.clientWidth;
 			var w = days[0].offsetWidth, air = W < 620 ? 4 : 14, fits = false;
 			function half(a) { return w / 2 * Math.cos(a) * depth(a); }
@@ -157,14 +205,14 @@
 			});
 		}
 
-		/* mouse wheel and trackpad: only when the mouse was moved onto the wheel on purpose, and after one full turn the page scrolls on as usual */
+		/* mouse wheel and trackpad: only when the mouse was moved onto the wheel on purpose, and after a few days the page scrolls on as usual */
 		var scrolled = 0, armed = false, used = 0, from = null, tick = 0, rest;
 		window.addEventListener('scroll', function () { scrolled = Date.now(); }, { passive: true });
 		wheel.addEventListener('pointermove', function () { if (Date.now() - scrolled > 200) armed = true; });
 		wheel.addEventListener('pointerleave', function () { armed = false; used = 0; });
 		wheel.addEventListener('wheel', function (e) {
 			var across = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = across ? e.deltaX : e.deltaY;
-			if (!d || e.ctrlKey || (!across && (!armed || used >= n))) return;
+			if (!d || e.ctrlKey || (!across && (!armed || used >= TURNS))) return;
 			e.preventDefault(); byHand();
 			if (e.deltaMode) d *= 34;
 			var click = Math.abs(d) >= 60 && e.timeStamp - tick > 40; tick = e.timeStamp;   // one click of a mouse wheel = one day, a trackpad turns it smoothly

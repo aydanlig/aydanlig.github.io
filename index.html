@@ -100,8 +100,8 @@
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
 	<link rel="stylesheet" href="/css/start.css?v=20261227s">
 	<link rel="stylesheet" href="/css/board.css?v=20261227q">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261227q">
-	<script src="/js/gifts.js?v=20261227q" defer></script>
+	<link rel="stylesheet" href="/css/gifts.css?v=20261227t">
+	<script src="/js/gifts.js?v=20261227t" defer></script>
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /mehr/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/mehr/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/about/' + location.hash);</script>
@@ -281,14 +281,14 @@
 			</div>
 		</section>
 
-		<!-- ================= 5. SCOREBOARD: numbers count by themselves (js/counters.js?v=20261227q), next dates (js/start.js?v=20261227q), fox ears (js/ears.js?v=20261227q) ================= -->
+		<!-- ================= 5. SCOREBOARD: numbers count by themselves (js/counters.js?v=20261227q), next dates (js/start.js), fox ears (js/ears.js?v=20261227q) ================= -->
 		<section class="st-board has-ear-line" aria-label="In Zahlen">
 			<div class="board">
 				<div class="live-counters" aria-live="off">
 					<a href="/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Porträts, geschätzt</span></a>
 					<a href="/eventkalender/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events gemacht</span></a>
 				</div>
-				<!-- filled from js/termine.js (js/start.js?v=20261227q); a click opens the calendar with all dates -->
+				<!-- filled from js/termine.js (js/start.js); a click opens the calendar with all dates -->
 				<div class="ev-line" data-ev-line>
 					<span class="ev-label">Nächste</span>
 					<div class="ev-win"><a class="ev-item" href="/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div>
@@ -321,7 +321,7 @@
 			</div>
 		</div>
 
-		<!-- ================= 7. CLIENTS: a row of logos to scroll, swipe or drag, each one a link (js/start.js?v=20261227q). New client: copy one <li>. ================= -->
+		<!-- ================= 7. CLIENTS: a row of logos to scroll, swipe or drag, each one a link (js/start.js). New client: copy one <li>. ================= -->
 		<section class="st-clients" aria-label="Gezeichnet für">
 			<p class="st-kicker">Gezeichnet für</p>
 			<div class="lg-box" data-logos><div class="lg-track row-track">
