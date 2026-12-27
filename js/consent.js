@@ -26,7 +26,7 @@
 	var KEY = 'sfp-analytics';
 	var EN = (document.documentElement.lang || '').indexOf('en') === 0;
 	var PRIVATE = location.pathname.indexOf('/our-days') === 0; // private page: never tracked, no banner
-	var OPEN = /ImpressumUndDatenschutz|bezahlen|danke|bestellt|einwilligung|konto|thankyou|donate|spenden/i; // never block these
+	var OPEN = /ImpressumUndDatenschutz|bezahlen|danke|bestellt|einwilligung|consent|konto|account|legal-notice|thankyou|donate|spenden/i; // never block these
 
 	function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
 	function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) { } }
@@ -124,7 +124,7 @@
 			: 'Google Analytics zeigt mir, welche Seiten und Angebote gut ankommen. Dafür werden Statistik-Cookies gesetzt, nur mit Einwilligung.')
 			+ '</p><div class="cb-row"><button type="button" data-cb="no">' + (EN ? 'Decline' : 'Ablehnen') + '</button>'
 			+ '<button type="button" data-cb="yes">' + (EN ? 'Allow' : 'Erlauben') + '</button></div>'
-			+ '<p class="cb-legal"><a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">' + (EN ? 'Privacy, change any time' : 'Datenschutz, jederzeit änderbar') + '</a><a href="/ImpressumUndDatenschutz/Impressum.html">Impressum</a></p>';
+			+ '<p class="cb-legal"><a href="/ImpressumUndDatenschutz/Datenschutz.html#m134">' + (EN ? 'Privacy, change any time' : 'Datenschutz, jederzeit änderbar') + '</a><a href="' + (EN ? '/en/legal-notice.html' : '/ImpressumUndDatenschutz/Impressum.html') + '">' + (EN ? 'Legal notice' : 'Impressum') + '</a></p>';
 		scr.addEventListener('click', function (e) {
 			var v = e.target.getAttribute && e.target.getAttribute('data-cb');
 			if (!v) {
