@@ -11,6 +11,7 @@
    date:  "JJJJ-MM-TT" (year-month-day)
    time:  free text, e.g. "ab 17 Uhr" (optional)
    kind:  "markt" | "festival" | "konzert" | "event"
+   short / short_en: own short name for the thin bar above the header (optional), e.g. "Mauerpark"
    title / place: what people see (German); title_en / place_en: English (optional)
    map:   Google-Maps link (optional)
    info / info_en: extra line after the place, e.g. "ich zeichne Konzert-Skizzen" (optional)
@@ -90,7 +91,7 @@ window.TERMINE = [
 	for (var i = 0; i < 53; i++, d.setDate(d.getDate() + 7)) {
 		var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 		if (iso < MAUER_START || booked[iso]) continue;
-		window.TERMINE.push({ mauer: true, date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
+		window.TERMINE.push({ mauer: true, date: iso, time: "14–22 Uhr", time_en: "2–10 pm", kind: "markt", title: "1-€-Schnellskizzen im Mauerpark", short: "Mauerpark", title_en: "1-€ quick sketches at Mauerpark", place: "Mauerpark, Prenzlauer Berg", links: [["Zeiten, Orte & Preise", "/eventkalender/#jeden-samstag"]], map: "https://maps.google.com/?q=Mauerpark+Berlin" });
 	}
 	window.TERMINE.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
 })();
