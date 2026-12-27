@@ -167,11 +167,11 @@
 			var address = form.elements.address.value.trim();
 			var doorbell = form.elements.doorbell.value.trim();
 			if (!email && !phone && !address) {
-				form.querySelector('.bid-status').textContent = 'Bitte hinterlass eine Kontaktmöglichkeit: E-Mail, Telefon oder Lieferadresse.';
+				form.querySelector('.bid-status').textContent = EN ? 'Please leave a way to contact you: e-mail, phone or delivery address.' : 'Bitte hinterlass eine Kontaktmöglichkeit: E-Mail, Telefon oder Lieferadresse.';
 				return;
 			}
 			if (address && !doorbell) {
-				form.querySelector('.bid-status').textContent = 'Bitte gib bei Lieferung auch den Namen an der Klingel an.';
+				form.querySelector('.bid-status').textContent = EN ? 'For delivery, please also give the name on the doorbell.' : 'Bitte gib bei Lieferung auch den Namen an der Klingel an.';
 				return;
 			}
 			var amount = Number(form.elements.amount.value);

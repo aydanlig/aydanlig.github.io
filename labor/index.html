@@ -184,7 +184,7 @@
 					<p class="lead">Hilf mir zu entscheiden, was ich zuerst umsetze. Dauert 20 Sekunden – und wer seine E-Mail angibt, erfährt es als Erste:r.</p>
 				</div>
 				<div class="form-card">
-					<form action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
+					<form action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST" oninput="this.querySelector('[type=checkbox]').setCustomValidity('')" onsubmit="var c=this.querySelector('[type=checkbox]');if(!this.querySelector('[type=checkbox]:checked')&amp;&amp;!this.elements.Idee.value.trim()){event.preventDefault();c.setCustomValidity('Bitte wähle mindestens eine Sache aus oder schreib deine Idee dazu.');c.reportValidity()}">
 						<input type="hidden" name="_subject" value="Labor-Umfrage: Was würdest du kaufen?">
 						<input type="hidden" name="_template" value="table">
 						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/danke.html">
@@ -244,6 +244,7 @@
 				<div>
 					<h3>Angebote</h3>
 					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
+					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/hochzeit/">Hochzeiten</a></p>
 					<p><a href="/commission.html">Porträt nach Foto</a></p>
 					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
