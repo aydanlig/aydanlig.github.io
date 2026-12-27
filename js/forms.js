@@ -171,7 +171,9 @@
 			var booked = null, note = null;
 			if (input.hasAttribute('data-booked') && window.TERMINE) {
 				booked = {};
-				window.TERMINE.forEach(function (t) { booked[t.date] = t; });
+				/* only real bookings block a day: not the weekly Mauerpark Saturdays (mauer), not cancelled
+				   dates and not markets I have only applied for (pending) */
+				window.TERMINE.forEach(function (t) { if (!t.mauer && !t.cancelled && !t.pending) booked[t.date] = t; });
 				note = document.createElement('p');
 				note.className = 'hint booked-note';
 				note.hidden = true;
