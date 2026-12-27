@@ -4,7 +4,7 @@
    1. [data-ev-line]  the line in the blue ticker: the next dates from js/termine.js, 1 to 4 next to each other, as many as fit.
       It moves DOWN in steps: a pause to read, then the next dates. A click opens the calendar with all dates.
    2. [data-logos]    the client logos roll by themselves. Add a client: copy one <li> in the list.
-   3. [data-shelf]    the row of offer cards: the two arrows slide it. [data-next-date] = the calendar sheet with the next date.
+   3. [data-shelf]    the row of offer cards: the two arrows slide it.
    1 and 2 wait while the mouse or the keyboard is on them, and stand still for visitors who turned on "reduce motion".
    ========================================================= */
 (function () {
@@ -104,7 +104,7 @@
 		}
 	});
 
-	/* ---------- 3. offer cards and calendar sheet ---------- */
+	/* ---------- 3. offer cards ---------- */
 	document.querySelectorAll('[data-shelf]').forEach(function (row) {
 		var box = row.parentNode.querySelector('[data-shelf-arrows]'); if (!box) return;
 		var btn = box.querySelectorAll('button');
@@ -124,13 +124,5 @@
 		});
 		row.addEventListener('scroll', look, { passive: true });
 		window.addEventListener('resize', look); window.addEventListener('load', look); look();
-	});
-	document.querySelectorAll('[data-next-date]').forEach(function (el) {
-		var n = new Date(), today = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
-		var t = (window.TERMINE || []).filter(function (t) { return t.date >= today && !t.cancelled && !t.pending; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
-		if (!t) return;
-		var d = new Date(t.date + 'T12:00:00');
-		el.querySelector('small').textContent = d.toLocaleDateString(EN ? 'en-GB' : 'de-DE', { month: 'short' }).replace('.', '');
-		el.querySelector('b').textContent = d.getDate();
 	});
 })();
