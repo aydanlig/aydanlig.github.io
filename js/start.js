@@ -1,8 +1,8 @@
 /* =========================================================
    start.js – two moving bits on the start page and on /mehr/ (DE + EN)
 
-   1. [data-ev-line]  the line in the blue ticker: the next dates from js/termine.js, 1 to 4 next to each other, as many as fit.
-      It moves DOWN in steps: a pause to read, then the next dates. A click opens the calendar with all dates.
+   1. [data-ev-line]  one line under the scoreboard: the next dates from js/termine.js.
+      It moves DOWN in steps: one date, a pause to read it, then the next one. A click opens the calendar with all dates.
    2. [data-logos]    the client logos roll by themselves. Add a client: copy one <li> in the list.
    Both wait while the mouse or the keyboard is on them, and stand still for visitors who turned on "reduce motion".
    ========================================================= */
@@ -12,7 +12,7 @@
 	var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
 	/* ---------- 1. the line with the next dates ---------- */
-	var READ = 3600, SHOWN = 12, ROOM = 360;   // time to read one date (ms); how many dates before it starts again; width one date needs (px)
+	var READ = 3600, SHOWN = 14;   // time to read one date (ms); how many dates before it starts again
 	var DAYS = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 	function name(t) {
 		var own = EN && t.short_en || t.short; if (own) return own;
@@ -27,46 +27,21 @@
 		if (!win || !list.length) return;   // keeps the text from the page
 		var items = list.map(function (t) {
 			var d = new Date(t.date + 'T12:00:00'), n = name(t), p = ((EN && t.place_en) || t.place || '').split(',')[0];
-			return '<b>' + DAYS[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.</b> ' + esc(n) + (p && n.indexOf(p) < 0 ? ' <i>' + esc(p) + '</i>' : '');
+			return '<b>' + DAYS[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.</b> ' + esc(n) + (p && p !== n ? ' <i>' + esc(p) + '</i>' : '');
 		});
-		var at = 0, per = 0, cols = [], hold = false, seen = true;
-		// no room: leave out the place, then the second band ("A & B" becomes "A u. a.")
-		function fit(it) {
-			var tight = function () { return it.scrollWidth > it.clientWidth; }, p = it.querySelector('i'), n = it.lastChild;
-			if (p && tight()) { n = p.previousSibling; p.remove(); }
-			if (n && n.nodeType === 3 && tight() && n.data.indexOf(' & ') > 0) {
-				var first = n.data.split(' & ')[0];
-				n.data = first + (EN ? ' & more' : ' u. a.');
-				if (tight()) n.data = first;
-			}
-		}
-		// as many dates next to each other as fit (1 to 4)
-		function build() {
-			var n = Math.max(1, Math.min(4, Math.floor(win.clientWidth / ROOM), items.length));
-			if (n === per) return;
-			at = per ? Math.floor(at * per / n) : 0; per = n; cols = []; win.textContent = '';
-			for (var i = 0; i < n; i++) {
-				var col = document.createElement('span'); col.className = 'ev-col';
-				var it = document.createElement('span'); it.className = 'ev-item'; it.innerHTML = items[(at * n + i) % items.length];
-				col.appendChild(it); win.appendChild(col); cols.push(col);
-			}
-			cols.forEach(function (c) { fit(c.firstChild); });
-		}
-		build();
-		window.addEventListener('resize', build);
-		if (calm || items.length <= per) return;
-		function drop(col, html) {
-			var old = col.lastElementChild, next = document.createElement('span');
-			next.className = 'ev-item is-above'; next.innerHTML = html; col.appendChild(next); fit(next);
+		var at = 0, hold = false, seen = true, cur = document.createElement('span');
+		cur.className = 'ev-item'; cur.innerHTML = items[0]; win.textContent = ''; win.appendChild(cur);
+		if (calm || items.length < 2) return;
+		function step() {
+			at = (at + 1) % items.length;
+			var next = document.createElement('span'), old = cur;
+			next.className = 'ev-item is-above'; next.innerHTML = items[at]; win.appendChild(next);
 			void next.offsetWidth;
 			next.classList.remove('is-above'); old.classList.add('is-below');
+			cur = next;
 			setTimeout(function () { old.remove(); }, 700);
 		}
-		function step() {
-			at = (at + 1) % Math.floor(items.length / per);
-			cols.forEach(function (col, i) { setTimeout(function () { if (cols[i] === col) drop(col, items[at * per + i]); }, i * 140); });   // one after the other, left to right
-		}
-		(function wait() { setTimeout(function () { if (!hold && seen && !document.hidden) step(); wait(); }, READ + (per - 1) * 900); })();
+		setInterval(function () { if (!hold && seen && !document.hidden) step(); }, READ);
 		line.addEventListener('pointerenter', function (e) { hold = e.pointerType === 'mouse'; });
 		line.addEventListener('pointerleave', function () { hold = false; });
 		line.addEventListener('focus', function () { hold = line.matches(':focus-visible'); });

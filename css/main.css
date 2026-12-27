@@ -1663,7 +1663,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
    ========================================================= */
 
 /* Thin dark bar above the header: where & when I draw + next date */
-.live-bar { background: #1C2242; color: var(--on-dark, var(--paper)); font-size: 0.82rem; line-height: 1.3; }
+.live-bar { background: var(--night); color: var(--on-dark, var(--paper)); font-size: 0.82rem; line-height: 1.3; }
 .live-bar .wrap { padding-block: 7px; }
 .live-bar a { display: flex; align-items: center; gap: 10px; color: var(--on-dark, var(--paper)); text-decoration: none; min-width: 0; }
 .live-bar a:hover { color: #fff; }
@@ -1718,8 +1718,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .nav-more.open .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .nav-more.open .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
 @media (hover: hover) {
-	.nav-more:not(.enq-more):hover .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-	.nav-more:not(.enq-more):hover .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
+	.nav-more:hover .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+	.nav-more:hover .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
 }
 @media (max-width: 720px) {
 	.nav-more-menu { right: 0; }
@@ -2049,20 +2049,12 @@ button.mc-day { cursor: pointer; }
 /* Homepage hero credit: light drop shadow so it stays readable on the drawing */
 .art-credit { text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 8px rgba(0, 0, 0, .45); }
 
-/* Header "Anfragen" dropdown (js/nav.js; on the events, wedding and Kleckerkasten pages: details.ask-menu, js/ask-menu.js).
-   Opens and closes by click only. Closed: plain pill, arrow down. Open: orange edge, arrow up. Closing has no fade. */
+/* Header "Anfragen" dropdown (js/nav.js) */
 .enq-more { position: relative; }
 .enq-toggle { cursor: pointer; border: 0; font: inherit; }
-.site-header .btn.btn--small { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: auto; height: auto; padding: 0.5em 1.05em; border: 0; border-radius: 999px;
-	background: var(--plum); color: #F2EAE4; font-weight: 700; font-size: 0.88rem; white-space: nowrap; box-shadow: none; transform: none; transition: color .15s, background .15s; }
-@media (hover: hover) { .site-header .btn.btn--small:hover { background: var(--night); color: var(--fox); } }
-.site-header .enq-more.open > .enq-toggle.btn, .site-header .ask-menu[open] > summary.btn { transform: none; background: var(--night); color: var(--fox); box-shadow: 2px 3px 0 var(--fox); }
-/* the arrow is drawn, not typed: it turns exactly around its middle */
-.enq-toggle span, .ask-menu > summary span { flex: none; display: block; width: 8px; height: 6px; margin: 0; overflow: hidden; font-size: 0; background: currentColor; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .18s ease; }
-.enq-more.open .enq-toggle span, .ask-menu[open] > summary span { transform: rotate(180deg); }
-.enq-menu { animation: none; transition: none; }
-.enq-more.open .enq-menu { animation: menu-in .16s cubic-bezier(.22, 1, .36, 1); }
-@media (prefers-reduced-motion: reduce) { .enq-toggle span, .ask-menu > summary span { transition: none; } .enq-more.open .enq-menu { animation: none; } }
+.enq-toggle span { display: inline-block; font-size: .8em; transition: transform .2s; }
+.enq-more.open .enq-toggle { transform: none; }
+.enq-more.open .enq-toggle span { transform: rotate(180deg); }
 .enq-menu { min-width: 260px; width: max-content; max-width: calc(100vw - 24px); }
 .enq-menu a { display: block; padding: 9px 12px; border-radius: 8px; font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none; }
 .enq-menu a:hover, .enq-menu a:focus-visible { background: var(--tint, #FFF1EA); color: var(--accent); }
@@ -2070,6 +2062,8 @@ button.mc-day { cursor: pointer; }
    (personal consultation & contact) sits under a thin line, apart from the bookings */
 .enq-menu a:nth-child(2) { margin-bottom: 0; padding-bottom: 9px; border-bottom: 0; border-radius: 8px; }
 .enq-menu a:last-child { margin-top: 5px; padding-top: 11px; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+.site-header .enq-more:hover .enq-toggle, .site-header .enq-more.open .enq-toggle { transform: none; color: inherit; }
+.site-header .enq-more:hover .enq-toggle span { transform: rotate(180deg); }
 
 /* ---------- Apple-style polish (WWDC "Designing Fluid Interfaces" + UI typography) ---------- */
 /* instant press feedback: buttons react on press, not on release */
@@ -2106,8 +2100,7 @@ p, li { text-wrap: pretty; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: 0 0 0 4px rgba(226, 84, 27, 0.18); }
 .field input:user-invalid, .field textarea:user-invalid { border-color: #C2410C; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12); }
 /* dropdown menu grows out of its button (origin anchored to the trigger) */
-.nav-more-menu { transform-origin: top right; }
-.nav-more-menu:not(.enq-menu) { animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-more-menu { transform-origin: top right; animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes menu-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
 /* FAQ / collapsibles: open with a gentle fade instead of a jump */
 details[open] > :not(summary) { animation: fade-down 0.25s ease-out; }
@@ -2167,10 +2160,14 @@ main img.img-wait { opacity: 0; }
 .info::before, .info-tip::before { content: ""; position: absolute; inset: -12px; }
 
 /* ---------- Apple polish round 6 ---------- */
+/* header "Anfragen": a real pill button again (it inherited the 22 px round toggle style and overlapped "EN") */
+.site-header .enq-toggle.btn { width: auto; height: auto; padding: 0.5em 1.05em; border-radius: 999px; background: var(--plum); color: #F2EAE4;
+	font-weight: 700; font-size: 0.88rem; white-space: nowrap; gap: 4px; }
+.site-header .enq-more:hover .enq-toggle.btn, .site-header .enq-more.open .enq-toggle.btn { background: var(--night); color: var(--fox); }
 .site-header .enq-more { margin-left: 4px; }
-@media (max-width: 720px) { .site-header .btn.btn--small { padding: 0.42em 0.8em; font-size: 0.75rem; } }
-:root.theme-dark .site-header .btn.btn--small { background: var(--fox); color: var(--night); }
-:root.theme-dark .site-header .enq-more.open > .enq-toggle.btn, :root.theme-dark .site-header .ask-menu[open] > summary.btn { background: #FF8555; color: #1A1615; box-shadow: 2px 3px 0 #F7EFE8; }
+.enq-menu { transform-origin: top right; }
+@media (max-width: 720px) { .site-header .enq-toggle.btn { padding: 0.42em 0.8em; font-size: 0.75rem; } }
+:root.theme-dark .site-header .enq-toggle.btn { background: var(--fox); color: var(--night); }
 /* round 7: optional form fields folded (js/nav.js) */
 /* round 7: 4-step "how it works" rows sit 2 × 2 on phones instead of 4 tall cards */
 @media (max-width: 720px) { .story-steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; } .story-steps--4 > div { padding: 14px; } }
@@ -2629,7 +2626,7 @@ body.scrolled .to-top{opacity:1;visibility:visible;transform:none}
 .sc-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(rgba(0,0,0,.22) 1px, transparent 1.4px) 0 0 / 5px 5px; mix-blend-mode: multiply; opacity: .5; }
 .sc-slide figcaption { position: absolute; left: 12px; bottom: 12px; max-width: 75%; padding: 6px 10px; background: #FFE34D; color: #111; border: 3px solid #111; box-shadow: 4px 4px 0 #111; font-weight: 900; font-size: .78rem; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; transform: rotate(1deg); z-index: 2; }
 .sc-tag { position: absolute; top: -16px; left: -12px; z-index: 3; padding: 5px 12px; background: var(--fox); color: #111; border: 3px solid #111; box-shadow: 4px 4px 0 #111; font-weight: 900; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; transform: rotate(-3deg); }
-.sc-btn { position: absolute; top: 50%; z-index: 3; width: 38px; height: 38px; margin-top: -19px; display: grid; place-items: center; padding: 0; background: #fff; color: #111; border: 3px solid #111; border-radius: 50%; box-shadow: 3px 3px 0 #111; font: 900 1.4rem/1 var(--font-body); cursor: pointer; }
+.sc-btn { position: absolute; top: 50%; z-index: 3; width: 38px; height: 38px; margin-top: -19px; display: grid; place-items: center; padding: 0; background: #fff; color: #111; border: 3px solid #111; border-radius: 50%; box-shadow: 3px 3px 0 #111; font: 900 1.4rem/1 sans-serif; cursor: pointer; }
 .sc-btn:hover { background: #FFE34D; }
 .sc-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
 .sc-prev { left: 10px; } .sc-next { right: 10px; }
@@ -3105,13 +3102,14 @@ html body .footer-newsletter .nl-to{font-size:1.1rem;padding-left:10px}
 html body .footer-newsletter .nl-sig{height:24px;margin-right:10px}
 }
 html body .site-footer .footer-newsletter.nl-sub h3{text-align:left!important;align-self:flex-start}
-/* ===== Newsletter v3: black box, bar tilted along the frame's top line, purple right side ===== */
+/* ===== Newsletter v3: black box, bar tilted along the frame's top line, purple right side, handwriting font ===== */
+@font-face{font-family:"Aydan Hand";src:local("Segoe Print"),local("Bradley Hand"),local("Bradley Hand ITC");font-display:swap}
 html body .site-footer .footer-newsletter.nl-sub{background:#000!important}
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form{width:88%!important;margin:6px 0 0 5%!important;transform:rotate(-2.2deg)!important;transform-origin:left center;background:#000;overflow:hidden;position:relative;z-index:2;top:22px}
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form button,html body .footer-newsletter .nl-to,html body .footer-newsletter .nl-sig{background:#5a3a78!important;color:#f3e7dd!important}
-html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{border:0!important;box-shadow:none!important;padding:0 6px 0 16px!important;font:700 1.1rem/1 var(--font-body)!important;letter-spacing:0!important;text-transform:none!important}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form button{border:0!important;box-shadow:none!important;padding:0 6px 0 16px!important;font:400 1.35rem/1 "Aydan Hand","Segoe Print","Bradley Hand",cursive!important;letter-spacing:0!important;text-transform:none!important}
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form button:hover{background:#6c4891!important;color:#fff!important;transform:none!important}
-html body .footer-newsletter .nl-to{align-self:stretch;display:flex;align-items:center;padding:0 8px!important;font:700 1.1rem/1 var(--font-body)!important}
+html body .footer-newsletter .nl-to{align-self:stretch;display:flex;align-items:center;padding:0 8px!important;font:400 1.35rem/1 "Aydan Hand","Segoe Print","Bradley Hand",cursive!important}
 html body .footer-newsletter .nl-sig{align-self:stretch;height:auto!important;max-height:46px;object-fit:contain;padding:6px 14px 6px 0;margin:0!important;box-sizing:content-box}
 @media (max-width:600px){
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form{width:94%!important;margin-left:3%!important;top:10px;transform:rotate(-2deg)!important}
@@ -3138,7 +3136,7 @@ html body .footer-newsletter .nl-sig{filter:none!important}
 /* ===== Newsletter v5 (clean): "Abonnieren zu Aydan" is one button (text + signature inside) that fills the bar edge to edge ===== */
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form{padding:0!important;border-radius:12px!important;overflow:hidden}
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form input{padding:14px 18px!important}
-html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn{flex:none;display:inline-flex!important;align-items:center;justify-content:center;gap:.4em;align-self:stretch;min-height:52px;margin:0!important;padding:0 22px!important;border:0!important;border-radius:0!important;background:var(--fox,#FF6B35)!important;color:#1f171c!important;font:700 1.1rem/1 var(--font-body)!important;white-space:nowrap;cursor:pointer;transition:background-color .15s}
+html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn{flex:none;display:inline-flex!important;align-items:center;justify-content:center;gap:.4em;align-self:stretch;min-height:52px;margin:0!important;padding:0 22px!important;border:0!important;border-radius:0!important;background:var(--fox,#FF6B35)!important;color:#1f171c!important;font:400 1.3rem/1 "Aydan Hand","Segoe Print","Bradley Hand",cursive!important;white-space:nowrap;cursor:pointer;transition:background-color .15s}
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn:hover{background:#ff8452!important;color:#1f171c!important}
 html body .site-footer .footer-newsletter.nl-sub .newsletter-form .nl-btn:focus-visible{outline:3px solid #f3e7dd;outline-offset:-6px}
 html body .footer-newsletter .nl-btn .nl-to{display:inline;align-self:auto;padding:0!important;background:none!important;color:inherit!important;font:inherit!important}
@@ -3495,10 +3493,6 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 :root:not(.theme-dark) .section--dark > .ear-line :is(.el-line, .el-shape), :root:not(.theme-dark) .site-footer > .ear-line :is(.el-line, .el-shape) { stroke: none; }
 /* dark mode: a clearer line, so the black ears stand out from the dark page */
 :root.theme-dark .section--dark > .ear-line :is(.el-line, .el-shape), :root.theme-dark .site-footer > .ear-line :is(.el-line, .el-shape) { stroke: #636366; }
-/* the blue ticker (css/board.css): blue ears, orange inside */
-.st-board > .ear-line .el-shape { fill: #1C2242; stroke: none; }
-.st-board > .ear-line .el-line { stroke: none; }
-.st-board > .ear-line .el-inner { fill: #FF8A5C; }
 /* the original moves */
 .ears-wiggle > .ear-line .el-move { animation: ears-soft .9s ease-in-out 2; }
 .ears-wiggle-hard > .ear-line .el-move { animation: ears-perk .9s cubic-bezier(.3,1.4,.5,1) 1; }

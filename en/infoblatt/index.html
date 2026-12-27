@@ -22,20 +22,18 @@
 			:root { --ink: #F3ECE8; --muted: #B9A9B1; --bg: #171312; --card: #221C1A; --soft: #2C2421; --accent: #FF8A5C; --accent-dark: #FF8A5C; --line: #3A302C; }
 		}
 		* { box-sizing: border-box; }
-		body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
-		button { font-family: inherit; }
+		body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
 		a { color: var(--accent-dark); }
 		.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
 		header { border-bottom: 3px solid var(--accent); background: var(--card); }
 		header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
-		.logo-since { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .03em; color: var(--muted, #6b5b63); }
-		.logo { font-family: inherit; letter-spacing: -.01em; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+		.logo { font-family: Georgia, serif; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
 		.logo span { color: var(--accent-dark); }
 		.lang { font-size: .9rem; }
-		h1 { font-family: inherit; letter-spacing: -.01em; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 40px 0 10px; }
+		h1 { font-family: Georgia, serif; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 40px 0 10px; }
 		.lead { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 0 28px; }
 		.examples { margin: 0 0 28px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-		.examples summary { cursor: pointer; padding: 14px 20px; font-family: inherit; letter-spacing: -.01em; font-size: 1.15rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+		.examples summary { cursor: pointer; padding: 14px 20px; font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 		.examples summary::-webkit-details-marker { display: none; }
 		.examples summary::after { content: "+"; color: var(--accent-dark); font-size: 1.4rem; line-height: 1; }
 		.examples[open] summary::after { content: "–"; }
@@ -59,7 +57,7 @@
 		.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
 		.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
 		.tag { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); font-weight: 700; }
-		.card h2 { font-family: inherit; letter-spacing: -.01em; font-size: 1.35rem; margin: 6px 0 8px; }
+		.card h2 { font-family: Georgia, serif; font-size: 1.35rem; margin: 6px 0 8px; }
 		.card p { margin: 0 0 12px; }
 		.card ul { margin: 0 0 14px; padding-left: 18px; }
 		.card li { margin: 4px 0; }
@@ -70,16 +68,16 @@
 		.btn--ghost { background: transparent; color: var(--accent-dark); border: 1.5px solid var(--line); font-weight: 600; padding: 9px 16px; font-size: .95rem; }
 		.btn--ghost:hover { background: var(--soft); border-color: var(--accent); }
 		.box { background: var(--soft); border-radius: 14px; padding: 22px; margin: 28px 0 0; }
-		.box h2 { font-family: inherit; letter-spacing: -.01em; font-size: 1.3rem; margin: 0 0 8px; }
+		.box h2 { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 8px; }
 		.box p { margin: 0 0 8px; }
 		.contact { margin: 28px 0 40px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-		.contact strong { font-family: inherit; letter-spacing: -.01em; font-size: 1.15rem; }
+		.contact strong { font-family: Georgia, serif; font-size: 1.15rem; }
 		.phone { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 		.phone-num { font-weight: 600; margin-right: 6px; }
 		footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 18px 0 28px; }
 		footer a { color: var(--muted); }
 	</style>
-	<script src="/js/consent.js?v=20261227zf" defer></script>
+	<script src="/js/consent.js?v=20261227p" defer></script>
 </head>
 <body>
 
@@ -156,7 +154,7 @@
 				<p class="price">€79 per person · €49 from the 6th person · materials included</p>
 				<div class="actions">
 					<a class="btn" href="/downloads/info-sheet-kleckerkasten-team-workshop.pdf">Info sheet (PDF)</a>
-					<a class="btn btn--ghost" href="/en/kleckerkasten/#anfrage-kleckerkasten">Book this offer</a>
+					<a class="btn btn--ghost" href="/en/events.html#anfrage-kleckerkasten">Book this offer</a>
 				</div>
 			</section>
 		</div>
@@ -178,7 +176,7 @@
 	<footer>
 		<div class="wrap">
 			SmileyFoxyPortraits · Aydan Lig'on · Berlin · Final prices, no VAT charged under § 19 UStG (small business).<br>
-			<a href="/en/legal-notice.html">Legal notice (Impressum)</a> · <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy policy (German)</a>
+			<a href="/ImpressumUndDatenschutz/Impressum.html">Legal notice (Impressum)</a> · <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy policy</a>
 		</div>
 	</footer>
 

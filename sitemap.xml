@@ -38,10 +38,7 @@
   </url>
   <url>
     <loc>https://smileyfoxyportraits.com/kleckerkasten/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/kleckerkasten/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/kleckerkasten/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/kleckerkasten/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -178,20 +175,12 @@
   </url>
   <url>
     <loc>https://smileyfoxyportraits.com/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/projects/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/projects/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/projects/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-08</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/legal-notice.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-08</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
@@ -199,15 +188,7 @@
     <lastmod>2026-11-08</lastmod>
     <priority>0.2</priority>
   </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/mitarbeiter-portraets/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mitarbeiter-portraets/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/staff-portraits/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/mitarbeiter-portraets/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+  <url><loc>https://smileyfoxyportraits.com/mitarbeiter-portraets/</loc></url>
   <url>
     <loc>https://smileyfoxyportraits.com/faq/</loc>
   </url>
@@ -216,112 +197,25 @@
   </url>
   <url><loc>https://smileyfoxyportraits.com/gutschein/</loc></url>
   <url><loc>https://smileyfoxyportraits.com/en/voucher/</loc></url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/mehr/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mehr/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/more/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/mehr/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/more/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mehr/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/more/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/mehr/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/portfolio.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/portfolio.html"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/stimmen/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/stimmen/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voices/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/stimmen/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/voices/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/stimmen/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voices/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/stimmen/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/staff-portraits/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mitarbeiter-portraets/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/staff-portraits/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/mitarbeiter-portraets/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/kleckerkasten/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/kleckerkasten/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/kleckerkasten/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/kleckerkasten/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/portfolio.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/portfolio.html"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/projects/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/projects/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/projects/"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/konto.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/konto.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/konto.html"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/account.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/konto.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/konto.html"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/legal-notice.html</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/legal-notice.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html"/>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.2</priority>
-  </url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/mehr/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mehr/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/more/"/>
+	</url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/en/more/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/mehr/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/more/"/>
+	</url>
+  <url><loc>https://smileyfoxyportraits.com/portfolio.html</loc></url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/stimmen/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/stimmen/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voices/"/>
+	</url>
+	<url>
+		<loc>https://smileyfoxyportraits.com/en/voices/</loc>
+		<xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/stimmen/"/>
+		<xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/voices/"/>
+	</url>
 </urlset>
