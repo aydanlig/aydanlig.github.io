@@ -938,7 +938,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* Referenzen page: photo grids (click = lightbox), info-sheet links, placeholder text */
 .ref-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-/* photos (not drawings) sit two in a row on phones; .phone-wide = this one takes the whole row */
+/* pictures sit two in a row on phones; .phone-wide = this one takes the whole row */
 @media (max-width: 600px) {
 	.photo-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
 	.photo-grid .phone-wide { grid-column: 1 / -1; }
@@ -1541,6 +1541,11 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .jd-prev, .jd-next { position: absolute; top: 50%; z-index: 1; width: 44px; height: 44px; margin: -22px 0 0; padding: 0; border: 0; background: none; box-shadow: none; color: #fff; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
 .jd-prev { left: 4px; } .jd-next { right: 4px; }
 .jd-prev svg, .jd-next svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9)) drop-shadow(0 2px 6px rgba(0, 0, 0, .55)); }
+.jd-dots { position: absolute; right: 64px; bottom: 96px; z-index: 1; display: flex; gap: 7px; pointer-events: none; }
+.jd-dots i { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .5; box-shadow: 0 1px 4px rgba(0, 0, 0, .8); transition: opacity .3s, transform .3s; }
+.jd-dots i.is-on { opacity: 1; transform: scale(1.3); }
+@media (max-width: 900px) { .jd-dots { right: 40px; bottom: 64px; } }
+@media (max-width: 600px) { .jd-dots { left: 0; right: 0; bottom: 14px; justify-content: center; } }
 .jd-slide::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgba(15, 12, 17, .84) 0%, rgba(15, 12, 17, .58) 50%, rgba(15, 12, 17, .12) 100%); }
 .hero-hi { font-family: var(--font-head); font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.35rem); margin: 0 0 .3em; transform: rotate(-2deg); transform-origin: left; display: inline-block; color: #F2D9CC; }
 .jd-name { margin: 0; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: .92; letter-spacing: -0.03em; color: #FBF3EA; }
@@ -2741,6 +2746,12 @@ html[lang^="en"] .termin.is-cancelled .termin-date::after { content: " · cancel
 .lightbox .lb-back { width: auto !important; border-radius: 999px !important; padding: 0 16px 0 14px !important; font-size: .95rem !important; line-height: 1 !important; }
 .lightbox .lb-back::before { content: ""; width: 16px; height: 16px; margin-right: 6px; display: inline-block; vertical-align: -3px; background: currentColor; -webkit-mask: var(--chev-l) center / contain no-repeat; mask: var(--chev-l) center / contain no-repeat; }
 :root:root:root .lightbox .lb-back { display: inline-flex !important; align-items: center; }
+/* picture arrows everywhere: just a small white arrow with a drop shadow, no circle (27.12.2026) */
+:root:root:root .lightbox .lb-prev, :root:root:root .lightbox .lb-next, :root:root:root .stand-carousel .sc-btn, :root:root:root .stand-gallery .sg-prev, :root:root:root .stand-gallery .sg-next, .news-slides .ns-btn,
+:root:root:root .lightbox .lb-prev:hover, :root:root:root .lightbox .lb-next:hover, :root:root:root .stand-carousel .sc-btn:hover, :root:root:root .stand-gallery .sg-prev:hover, :root:root:root .stand-gallery .sg-next:hover, .news-slides .ns-btn:hover {
+	background: none !important; color: #fff !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .9)) drop-shadow(0 2px 6px rgba(0, 0, 0, .55)) !important; }
+:root:root:root .stand-carousel .sc-btn::before, :root:root:root .stand-gallery .sg-prev::before, :root:root:root .stand-gallery .sg-next::before, .news-slides .ns-btn::before { width: 20px; height: 20px; }
 /* auto-zoom photos: show they open big */
 img.lb-auto { cursor: zoom-in; }
 @media (hover: hover) { img.lb-auto { transition: filter .2s ease; } img.lb-auto:hover { filter: brightness(1.05); } }
@@ -3555,3 +3566,18 @@ html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-t
 /* group photo: show everyone, do not crop to a square */
 .live-intro > img.ph-whole { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; align-self: center; }
 html body .live-strip > img { aspect-ratio: 4 / 5 !important; height: auto !important; min-height: 0 !important; max-height: none !important; align-self: start; }
+
+/* Header between phone and wide desktop: logo no longer sticks to the bar above.
+   Up to 1000px: two tidy rows. From 1001px: everything fits on one row. */
+@media (min-width: 721px) and (max-width: 1000px) {
+	html body .site-header .wrap { flex-wrap: wrap; padding-block: 12px 8px; row-gap: 6px; }
+	html body .site-header .main-nav { order: 9; width: 100%; margin: 0; justify-content: space-between; gap: 12px; }
+	html body .site-header .main-nav ~ .lang-switch { margin-left: auto; }
+}
+@media (min-width: 1001px) and (max-width: 1279px) {
+	html body .site-header .wrap { flex-wrap: nowrap; gap: 14px; }
+	html body .site-header .main-nav { order: 0; width: auto; margin-left: auto; padding-bottom: 0; gap: 14px; flex-wrap: nowrap; }
+	html body .site-header .main-nav a { font-size: .9rem; white-space: nowrap; }
+}
+.party-photo img { max-width: 720px; display: block; }
+.party-photo figcaption { text-align: left; }
