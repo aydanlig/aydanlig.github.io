@@ -3567,25 +3567,6 @@ html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-t
 .live-intro > img.ph-whole { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; align-self: center; }
 html body .live-strip > img { aspect-ratio: 4 / 5 !important; height: auto !important; min-height: 0 !important; max-height: none !important; align-self: start; }
 
-/* ---------- Phone number as a picture (img/kontakt-nr.png), so simple bots can't read it ---------- */
-.nr-img { height: 1.35rem; width: auto; display: inline-block; vertical-align: middle; }
-:root.theme-dark .nr-img, .site-footer .nr-img { filter: invert(1) brightness(1.05); }
-.site-footer .nr-foot { display: flex; align-items: center; min-height: 44px; }
-.site-footer .nr-img { height: 1rem; }
-.nr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 1.2em; font-weight: 600; }
-html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 600px) { html body .site-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-
-/* ---------- Folded extras: <details class="fold"> ---------- */
-.folds { margin: 2.4em 0; border-top: 1px solid var(--line); }
-.fold { border-bottom: 1px solid var(--line); }
-.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 2px; font-size: 1.15rem; font-weight: 700; cursor: pointer; list-style: none; }
-.fold > summary::-webkit-details-marker { display: none; }
-.fold > summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 400; line-height: 1; color: var(--accent); }
-.fold[open] > summary::after { content: "–"; }
-.fold > summary:hover { color: var(--accent); }
-.fold-body { padding: 8px 0 32px; }
-
 /* Header between phone and wide desktop: logo no longer sticks to the bar above.
    Up to 1000px: two tidy rows. From 1001px: everything fits on one row. */
 @media (min-width: 721px) and (max-width: 1000px) {
@@ -3600,3 +3581,18 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 }
 .party-photo img { max-width: 720px; display: block; }
 .party-photo figcaption { text-align: left; }
+
+/* ---------- Phone number as a picture (img/kontakt-nr.png), so simple bots can't read it ---------- */
+.nr-img { height: 1.35rem; width: auto; display: inline-block; vertical-align: middle; }
+:root.theme-dark .nr-img { filter: invert(1) brightness(1.05); }
+.nr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 1.2em; font-weight: 600; }
+
+/* ---------- Folded extras: <details class="fold"> ---------- */
+.folds { margin: 2.4em 0; border-top: 1px solid var(--line); }
+.fold { border-bottom: 1px solid var(--line); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 2px; font-size: 1.15rem; font-weight: 700; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; flex: none; font-size: 1.7rem; font-weight: 400; line-height: 1; color: var(--accent); }
+.fold[open] > summary::after { content: "–"; }
+.fold > summary:hover { color: var(--accent); }
+.fold-body { padding: 8px 0 32px; }

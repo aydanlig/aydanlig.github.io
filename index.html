@@ -8,18 +8,26 @@
 	<!-- Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see /js/consent.js -->
 	<script src="/js/consent.js?v=20261209d" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
+	<script src="/js/fade.js" defer></script>
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261217en" defer></script>
-	<script src="/js/nav.js?v=20261227k" defer></script>
-	<script src="/js/hero-slides.js?v=20261227k" defer></script>
+	<script src="/js/termine.js?v=20261227r" defer></script>
+	<script src="/js/termine-list.js?v=20261215b" defer></script>
+	<script src="/js/nav.js?v=20261227r" defer></script>
+	<script src="/js/hero-slides.js?v=20261227r" defer></script>
 	<script src="/js/ears.js?v=20261226b" defer></script>
+	<script src="/js/concert-sections.js?v=1" defer></script><script src="/js/gallery.js?v=20261226b" defer></script>
+	<script src="/js/confirm-link.js" defer></script>
+	<script src="/js/smiley.js?v=20261226b" defer></script>
+	<script src="/js/mini-cal.js?v=20261211a" defer></script>
+	<script src="/js/home.js?v=20261226b" defer></script>
 
 	<!-- SEO: title + description are what Google shows in search results.
 	     Keep the title under ~60 characters, the description under ~155. -->
 	<!-- Brand + your name come first so Google matches both "SmileyFoxyPortraits" and "Aydan Lig'on" -->
-	<title>Live-Porträts für Events &amp; Teams in Berlin | SmileyFoxyPortraits</title>
+	<title>Live-Porträts für Events & Teams in Berlin – SmileyFoxyPortraits von Aydan Lig'on</title>
 	<meta name="description"
-		content="Aydan Lig'on zeichnet Ihre Gäste live in Tusche und Aquarell. Firmenfeiern ab 287 €, Hochzeiten ab 420 €, Porträts nach Foto ab 35 €. Keine Karikatur.">
+		content="Live-Porträts für Firmenfeiern, Events und Teams in Berlin: Aydan Lig'on zeichnet Gäste live in Tusche & Aquarell, Festpreise ab 287 €. Dazu Porträts nach Foto und samstags der Stand im Mauerpark.">
 	<meta name="author" content="Aydan Lig'on">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="https://smileyfoxyportraits.com/">
@@ -94,35 +102,41 @@
 	}
 	</script>
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227k">
-	<link rel="stylesheet" href="/css/start.css?v=20261227k">
-	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /mehr/ -->
-	<script>if (/^#(gegner|sechs-jahre|mauerpark|termine|ueber-mich|neugierige|meine-sicht|kunst|venues)$/.test(location.hash)) location.replace('/mehr/' + location.hash);</script>
+	<link rel="stylesheet" href="/css/main.css?v=20261227r">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261226k">
+	<script src="/js/gifts.js?v=20261226k" defer></script>
 </head>
 
-<body class="start-page">
+<body>
 
 	<!-- ================= HEADER (same on every new page) ================= -->
+	<!-- LIVE BAR: where & when I draw – the next date comes from js/termine.js -->
+	<div class="live-bar">
+		<div class="wrap">
+			<a href="/eventkalender/"><span class="live-bar-dot" aria-hidden="true"></span><span data-next-gig><strong>Live:</strong> Sa 14–22 Uhr Mauerpark · Do Ökomarkt Kollwitzplatz · Konzerte &amp; Events</span><span class="live-bar-more">Alle →</span></a>
+		</div>
+	</div>
 	<header class="site-header">
 		<div class="wrap">
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<button class="to-top" type="button" aria-label="Nach oben" title="Nach oben" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 			<nav class="main-nav" aria-label="Hauptmenü">
-				<a href="/events.html#live-events">Events</a>
-				<a href="/hochzeit/">Hochzeiten</a>
-				<a href="/commission.html">Porträts</a>
+				<a href="/events.html#live-events"><span class="nav-long">Firmen &amp; </span>Events</a>
+				<a href="/commission.html">Porträt<span class="nav-long">-Auftrag</span></a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
-				<a href="/portfolio.html" class="nav-ref">Portfolio</a>
+				<a href="/eventkalender/" class="nav-when">Eventkalender</a>
+				<a href="/referenzen/" class="nav-ref">Referenzen</a>
 				<div class="nav-more">
-					<a href="/mehr/">Mehr</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Über mich, Eventkalender, Referenzen und mehr"><span aria-hidden="true">▾</span></button>
+					<a href="/about/">Über mich</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Events, Referenzen, Blog und mehr"><span aria-hidden="true">▾</span></button>
 					<div class="nav-more-menu">
-						<a href="/about/">Über mich</a>
-						<a href="/eventkalender/">Eventkalender</a>
-						<a href="/referenzen/">Referenzen</a>
+						<a href="/hochzeit/">Hochzeiten</a>
 						<a href="/gutschein/">Gutscheine</a>
+						<a href="/events.html#saal">Bühne, Licht &amp; Saal</a>
+						<a href="/about/#bands">Bands, live gezeichnet</a>
+						<a href="/about/#blog">Blog</a>
+						<a href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
 						<a href="/faq/">Häufig gestellte Fragen</a>
-						<a href="/contact/">Kontakt</a>
-						<a href="/mehr/">Alles auf einen Blick</a>
+						<a href="/jobs/">Jobs: Mach mit</a>
 					</div>
 				</div>
 			</nav>
@@ -132,129 +146,612 @@
 	</header>
 
 
-		<main class="start">
+	<main>
 
-		<!-- START PAGE. Kept short on purpose: photo, signpost, one story, art, clients, mailing list, contact.
-		     Everything that used to be here lives on /mehr/. Styles: /css/start.css -->
+		<!-- ================= MOBILE QUICK START (phones only): Shop / Buchen / FAQ first =================
+		     Hidden on desktop. On phones it replaces the intro clutter (event banner, scroll prompt). -->
+		<style>
+		.m-quick{display:none}
+		@media(max-width:700px){
+		.m-quick{display:grid;gap:10px;padding:18px 16px 8px}
+		.m-quick-hi{margin:0 0 2px;font-size:.85rem;opacity:.75}
+		.m-quick-card{display:block;padding:14px 16px;border-radius:14px;border:1px solid rgba(127,127,127,.3);text-decoration:none;color:inherit}
+		.m-quick-card b{display:block;font-size:1.05rem}
+		.m-quick-card span{display:block;font-size:.82rem;opacity:.75;margin-top:2px}
+		.m-quick-card--main{background:var(--fox,#FF6B35);border-color:transparent;color:#fff}
+		.m-quick-card--main span{opacity:.9}
+		.m-quick-more{font-size:.82rem;text-align:center;padding:4px 0}
+		/* declutter: no sticky scroll prompt, no big event box, no roles list on phones */
+		:root:root .hero--jd .page-peek{display:none!important}
+		}
+		</style>
 
-		<!-- ================= 1. PHOTO + OFFER =================
-		     VIDEO: once the drawing video exists, replace the <img> in the first slide with
-		     <video src="/img/zeichnen.mp4" poster="/img/fotos/stand-mauerpark-zeichnen-3.jpg" autoplay muted loop playsinline></video> -->
-		<section class="st-hero" aria-labelledby="start-title">
-			<!-- moves on by itself (js/hero-slides.js). Add a picture: copy one <div class="jd-slide">. --m-pos / --pos = which part stays visible (phone / computer). -->
-			<div class="jd-slides st-slides" role="group" aria-label="Bilder: Aydan zeichnet live">
-				<div class="jd-track">
-					<div class="jd-slide" style="--pos:45% 24%;--m-pos:52% 20%"><img src="/img/fotos/stand-mauerpark-zeichnen-3.jpg" alt="Aydan Lig'on zeichnet am Stand im Mauerpark, mit Fuchsmütze und orangem Schal" width="1400" height="788" fetchpriority="high" decoding="async"></div>
-					<div class="jd-slide" style="--pos:50% 30%;--m-pos:50% 30%"><img src="/img/fotos/gelb-team-und-ich.jpg" alt="Aydan und das Team von GELB Architekten halten ihre live gezeichneten Porträts" width="1600" height="721" loading="lazy" decoding="async"></div>
-					<div class="jd-slide" style="--pos:50% 22%;--m-pos:62% 30%"><img src="/img/musik/cinnamon-1.jpg" alt="Zwei Gäste der cinnamon-Weihnachtsfeier halten lachend ihr live gezeichnetes Doppelporträt" width="1600" height="900" loading="lazy" decoding="async"></div>
-					<div class="jd-slide" style="--pos:50% 22%;--m-pos:35% 30%"><img src="/img/fotos/aydan-party-4x3.jpg" alt="Aydan Lig’on lächelt auf der Weihnachtsfeier von cinnamon, im Hintergrund die Feier" width="1280" height="960" loading="lazy" decoding="async"></div>
+		<!-- ================= HERO (from the redesign, idea: jackiedroujko.com) =================
+		     LEFT: one big artwork with my name on top + animated "Portfolio ansehen" button.
+		     RIGHT: what I offer + the two main buttons.
+		     Swap the artwork: change or add a slide inside .jd-track (picture + data-credit). -->
+		<section class="hero hero--jd">
+			<div class="jd-grid">
+				<div class="jd-art">
+					<!-- main picture = slider that moves by itself (js/hero-slides.js) -->
+					<div class="jd-slides" role="group" aria-label="Bilder: Live-Porträts von Aydan">
+						<div class="jd-track">
+							<div class="jd-slide" data-credit="Bild: in 25 Min. live gezeichnet, Mauerpark"><img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Ausdrucksstarkes Porträt in Aquarell und Fineliner von Aydan Lig'on: Mann mit Brille und Bart" width="960" height="1200" fetchpriority="high" decoding="async"></div>
+							<div class="jd-slide jd-slide--photo" data-credit="Tusche, live in 15 Min., GELB Architekten"><picture><source media="(min-width: 601px)" srcset="/img/fotos/gelb-hero-hoch.jpg" width="640" height="1366"><img src="/img/fotos/gelb-hero-4x5.jpg" alt="Architekt von GELB Architekten hält lächelnd sein live gezeichnetes Tusche-Porträt" width="960" height="1200" loading="lazy" decoding="async"></picture></div>
+							<div class="jd-slide jd-slide--photo" data-credit="Doppelporträt, live auf der cinnamon-Feier"><img src="/img/fotos/cinnamon-hero-4x5.jpg" alt="Zwei Gäste freuen sich über ihr live gezeichnetes Doppelporträt" width="960" height="1200" loading="lazy" decoding="async"></div>
+							<div class="jd-slide jd-slide--photo jd-slide--me" data-credit="Das bin ich, live auf der cinnamon-Feier"><picture><source media="(min-width: 601px)" srcset="/img/fotos/aydan-party-hoch.jpg" width="880" height="1200"><img src="/img/fotos/aydan-party-4x5.jpg" alt="Aydan Lig’on lächelt auf der Weihnachtsfeier von cinnamon, im Hintergrund die Feier" width="912" height="1140" loading="lazy" decoding="async"></picture></div>
+						</div>
+						<button type="button" class="jd-prev" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+						<button type="button" class="jd-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+						<span class="jd-dots" aria-hidden="true"></span>
+					</div>
+					<p class="hero-hi">Hi, ich bin Aydan Lig'on</p>
+					<!-- Only ONE <h1> per page – my name + what I do -->
+					<h1 class="jd-name jd-offer">Live-Porträts für Events &amp; Teams <small>Nach Gefühl gezeichnet, keine Karikatur. Tusche &amp; Aquarell aus Berlin.</small></h1>
+					<a class="btn-portfolio" href="/events.html#anfrage-event">Event anfragen <b aria-hidden="true">→</b></a><a class="hero-sec-link" href="/portfolio.html">Portfolio ansehen</a>
+					<div class="saturday-line"><strong data-mauer-next="after">Jeden Samstag 14–22 Uhr</strong> im Mauerpark, neben dem Photoautomaten · <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener" data-photoautomat>Karte</a></div>
+					<div class="next-dates">
+						<strong>Nächste Events</strong>
+						<div class="nd-cols">
+							<div class="nd-col"><span class="nd-kind">Konzerte</span><div class="nd-roll"><ul data-kind="konzert"></ul></div></div>
+							<div class="nd-col"><span class="nd-kind">Live-Märkte</span><div class="nd-roll"><ul data-kind="markt"></ul></div></div>
+						</div>
+						<a class="nd-all" href="#termine">alle Events ↓</a>
+					</div>
+					<span class="art-credit">Bild: in 25 Min. live gezeichnet, Mauerpark</span>
 				</div>
-				<span class="jd-dots" aria-hidden="true"></span>
-				<button type="button" class="jd-prev" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-				<button type="button" class="jd-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+
+				<!-- RIGHT: kept short on purpose (Jackie Droujko style) – one line, two buttons, where to find me -->
+				<div class="jd-side">
+					<div class="stand-gallery" style="position:relative;max-width:100%">
+				<div class="sg-track" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth">
+					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><img src="/img/musik/cinnamon-1.jpg" alt="Zwei Gäste mit ihrem live gezeichneten Doppelporträt, Weihnachtsfeier von cinnamon" loading="lazy" decoding="async" style="width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;display:block"><p style="margin:.6em 0 0"><strong>Live-Porträts für Events</strong> – Festivals, Partys, Hochzeiten, Firmenfeiern – ich bringe den Stand mit <a href="/events.html#live-events">Mehr dazu →</a></p></div>
+					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="Musiker mit ihren live gezeichneten Konzert-Porträts" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><img src="/img/fotos/pat-and-the-pissers-freunde.jpg" alt="Band und Fans mit Tusche-Skizzen im Schokoladen" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"></div><p style="margin:.6em 0 0"><strong>Live-Konzerte</strong> – Action-Porträts der Band, live während der Show gezeichnet <a href="/portfolio.html#konzerte">Mehr dazu →</a></p></div>
+					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="/img/fotos/stand-mauerpark-totale-klein.jpg" alt="Mein Stand im Mauerpark" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><img src="/img/fotos/stand-mauerpark-kundin-skizze-klein.jpg" alt="Glückliche Kundin mit ihrer 1-€-Skizze" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"></div><p style="margin:.6em 0 0"><strong>1-€-Schnellskizze</strong> – Samstags im Mauerpark – und auf Wunsch zeichne ich dort auch meine Hauptstile (siehe <a href="/commission.html">Porträt-Auftrag</a>) <a href="#mauerpark">Mehr dazu →</a></p></div>
+					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><img src="/img/platzhalter/kleckerkasten-nachstellung.svg" alt="Kleckerkasten-Bild wird nachgestellt – Fotos vom ersten Workshop folgen" loading="lazy" decoding="async" style="width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;display:block"><p style="margin:.6em 0 0"><strong>Kleckerkasten-Workshop</strong> – Teambuilding mit Aquarell – Pilot-Team 59 € p. P. <a href="/kleckerkasten/">Mehr dazu →</a></p></div>
+					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="Gerahmte Porträts an der Wand" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><img src="/img/fotos/paar-mit-tusche-portraet.jpg" alt="Glückliches Paar mit seinem Tusche-Porträt" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"></div><p style="margin:.6em 0 0"><strong>Porträt-Auftrag</strong> – Nach Foto oder live bei dir – gerahmt fürs Wohnzimmer <a href="/commission.html">Mehr dazu →</a></p></div>
+					<div class="sg-slide" style="flex:0 0 100%;scroll-snap-align:start"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img src="/img/fotos/gelb-portraet-uebergabe-hoch.jpg" alt="Ein Architekt von GELB Architekten mit seinem Tusche-Porträt" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"><img src="/img/musik/gelb-portraet-1.jpg" alt="Tusche-Porträt aus der Serie für GELB Architekten" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block"></div><p style="margin:.6em 0 0"><strong>Mitarbeiter-Porträts</strong> – Ihr Team im einheitlichen Stil, z. B. bei GELB Architekten <a href="/referenzen/#gelb">Mehr dazu →</a></p></div>
+					
+				</div>
+				<button type="button" class="sg-prev" aria-label="Zurück" style="position:absolute;left:8px;top:40%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:22px;cursor:pointer">‹</button>
+				<button type="button" class="sg-next" aria-label="Weiter" style="position:absolute;right:8px;top:40%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:22px;cursor:pointer">›</button>
+				<style>.sg-tabs{display:grid!important;gap:10px;margin-top:.9em}.sg-row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center}.sg-row>span{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7}.sg-row>div{display:flex;flex-wrap:wrap;gap:6px;min-width:0}.sg-row button{white-space:normal!important;text-align:left;max-width:100%}.sg-tabs button{font-size:.74em!important;padding:.38em .8em!important;min-height:0!important;line-height:1.25}@media(max-width:560px){.sg-row{grid-template-columns:1fr;gap:4px}}</style><div class="sg-tabs"><div class="sg-row"><span>Für Events</span><div><button type="button" class="btn btn--small" data-i="0"><img class="sg-th" src="/img/fotos/cinnamon-mit-gaesten.jpg" alt="" loading="lazy">Live-Porträts für Events</button><button type="button" class="btn btn--small btn--ghost" data-i="1"><img class="sg-th" src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="" loading="lazy">Live-Konzerte</button></div></div><div class="sg-row"><span>Für Firmen &amp; Teams</span><div><button type="button" class="btn btn--small btn--ghost" data-i="3"><img class="sg-th" src="/img/platzhalter/kleckerkasten-nachstellung.svg" alt="" loading="lazy">Kleckerkasten-Workshop</button><button type="button" class="btn btn--small btn--ghost" data-i="5"><img class="sg-th" src="/img/fotos/gelb-portraet-uebergabe-hoch.jpg" alt="" loading="lazy">Mitarbeiter-Porträts</button></div></div><div class="sg-row"><span>Für dich</span><div><button type="button" class="btn btn--small btn--ghost" data-i="2"><img class="sg-th" src="/img/fotos/stand-mauerpark-totale-klein.jpg" alt="" loading="lazy">1-€-Skizze von dir</button><button type="button" class="btn btn--small btn--ghost" data-i="4"><img class="sg-th" src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="" loading="lazy">Beauftrage mich</button></div></div></div>
+				</div>
+				<script>(function(){var c=document.currentScript.previousElementSibling,t=c.querySelector('.sg-track'),b=c.querySelectorAll('.sg-tabs button'),n=b.length,cur=0,lock=0,lt,auto,stop=function(){clearInterval(auto)};
+function go(i){lock=1;clearTimeout(lt);lt=setTimeout(function(){lock=0},900);cur=(i+n)%n;t.scrollLeft=cur*t.clientWidth;b.forEach(function(x,j){x.classList.toggle('btn--ghost',+x.dataset.i!==cur)});}
+c.querySelector('.sg-prev').onclick=function(){stop();go(cur-1)};c.querySelector('.sg-next').onclick=function(){stop();go(cur+1)};
+b.forEach(function(x){x.onclick=function(){stop();go(+x.dataset.i)}});t.addEventListener('pointerdown',stop);
+t.addEventListener('scroll',function(){if(lock)return;var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur){cur=i;b.forEach(function(x,j){x.classList.toggle('btn--ghost',+x.dataset.i!==cur)})}},{passive:true});})();</script><script>(function(){var r=document.querySelector('.sg-tabs'),down=false,moved=0,x0=0,s0=0;r.style.cursor='grab';r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=r.scrollLeft});window.addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-x0;if(Math.abs(d)>4){moved=1;r.style.cursor='grabbing';r.style.userSelect='none'}r.scrollLeft=s0-d});window.addEventListener('pointerup',function(){if(!down)return;down=false;r.style.cursor='grab';r.style.userSelect=''});r.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);r.addEventListener('dragstart',function(e){e.preventDefault()});var sl=document.querySelectorAll('.sg-slide');r.querySelectorAll('button').forEach(function(b){b.title='Doppelklick: zum Angebot'});r.addEventListener('dblclick',function(e){var b=e.target.closest('button');if(!b)return;var a=sl[+b.dataset.i].querySelectorAll('p a');if(a.length)location.href=a[a.length-1].href})})();</script><style>
+:root:root .stand-gallery .sg-prev,:root:root .stand-gallery .sg-next{background:none!important;box-shadow:none!important;color:#fff!important;width:36px!important;height:36px!important;font-size:30px!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.85))}
+:root:root .stand-gallery .sg-prev,:root:root .stand-gallery .sg-next{display:flex!important;align-items:center;justify-content:center;padding:0!important;line-height:1!important;transition:none!important}
+.sg-row,.sg-row>div{display:contents}.sg-row>span{display:none}
+.sg-tabs{display:flex!important;flex-wrap:wrap;gap:6px}
+.sg-th{display:none}
+@media(min-width:900px){
+.stand-gallery:not(.sg-b) .sg-tabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+.stand-gallery:not(.sg-b) .sg-tabs button{display:flex!important;flex-direction:column;align-items:stretch;gap:5px;padding:4px!important;border-radius:12px!important;text-align:center!important;width:auto!important;font-size:.72em!important}
+.stand-gallery:not(.sg-b) .sg-th{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+}
+</style><style>
+.hero--jd .jd-name.jd-offer{font-size:clamp(2rem,4.2vw,3.4rem)!important;line-height:1.04}.hero--jd .hero-sec-link{display:inline-block;margin-top:12px;color:#FBF3EA;font-weight:600;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){html body .hero--jd .jd-art .btn-portfolio,html body .hero--jd .jd-art .hero-sec-link{order:3}html body .hero--jd .hero-sec-link{text-align:center}html body .hero--jd .jd-art .next-dates{order:8;margin-top:18px!important}}#sechs-jahre .sj-lt,#sechs-jahre .sj-line,#sechs-jahre .sj-ticket{display:none!important}
+.hero--jd .jd-art .saturday-line{margin-top:28px!important}
+/* phones, light mode: the hero has no dark photo behind the text there, so its light text was invisible on cream */@media(max-width:600px){:root:not(.theme-dark) body .hero--jd .jd-name{color:var(--ink)}:root:not(.theme-dark) body .hero--jd .jd-name small{color:var(--ink-soft)}:root:not(.theme-dark) body .hero--jd .hero-sec-link{color:var(--ink)}:root:not(.theme-dark) body .hero--jd .art-credit{color:var(--ink-soft);text-shadow:none;opacity:1}:root:not(.theme-dark) body .hero--jd .jd-art .saturday-line{color:var(--ink);text-shadow:none}:root:not(.theme-dark) body .hero--jd .jd-art .saturday-line a{color:var(--accent)}}
+.hero--jd .page-peek{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;background:var(--bg,#151515);border-style:solid;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.hero--jd .page-peek{display:flex!important;align-items:center;gap:10px;padding:6px 14px!important;width:auto!important;max-width:min(100%,720px)}.hero--jd .page-peek .sh-title{flex:none;font-size:.68rem}.hero--jd .page-peek .sh-list{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}.hero--jd .page-peek b{font-size:1.15rem}
+@media(max-width:600px){.hero--jd .page-peek .sh-list{font-size:.75rem}}
+@media(max-width:900px){.hero--jd .art-credit{left:0!important;right:0!important;text-align:center;padding:0 12px}}
+/* top slider: arrows only, no mini tiles */:root .stand-gallery .sg-tabs{display:none!important}
+/* fit the first screen on laptops */@media(min-width:901px){.hero--jd .sg-slide img{height:clamp(240px,48svh,520px)!important;width:100%;object-fit:cover}.stand-gallery:not(.sg-b) .sg-th{aspect-ratio:16/9!important;max-height:11svh}.hero--jd .jd-name{font-size:clamp(2.6rem,7svh,4.6rem)!important}}@media(min-width:901px) and (max-height:900px){:root .hero--jd .jd-art .next-dates{display:none!important}}
+.scroll-tease{display:inline-flex!important;width:auto!important;align-self:flex-start;font-size:.9rem!important;align-items:center;gap:8px;margin-top:14px;padding:9px 18px;border-radius:999px;background:var(--fox,#FF6B35);color:#fff!important;font-weight:600;text-decoration:none;animation:tease-glow 2.4s ease-in-out infinite}
+.scroll-tease b{display:inline-block;animation:hint-bounce 2.2s ease-in-out infinite}
+.scroll-tease:hover{transform:translateY(-1px)}
+@keyframes tease-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,.55)}50%{box-shadow:0 0 0 10px rgba(255,107,53,0)}}
+@media(prefers-reduced-motion:reduce){.scroll-tease,.scroll-tease b{animation:none}}
+@media(max-width:600px){.sg-tabs{gap:5px!important}.sg-tabs button{font-size:.68rem!important;padding:5px 9px!important;line-height:1.25!important;white-space:normal!important;max-width:100%}}
+@media(max-width:380px){.sg-tabs button{font-size:.62rem!important;padding:4px 7px!important}}
+</style><script>(function(){var g=document.querySelector('.stand-gallery'),t=g.querySelector('.sg-track'),a=g.querySelectorAll('.sg-prev,.sg-next');function f(){var i=Math.round(t.scrollLeft/t.clientWidth),im=t.children[i]&&t.children[i].querySelector('img');if(im)a.forEach(function(x){x.style.top=(t.clientWidth*5/16)+'px'})}t.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f);f()})();</script>
+					
+						<!-- what else is on the page + arrow down (fills the empty space under the doors) -->
+				</div>
 			</div>
-			<div class="st-hero-row">
+			<a class="page-peek" href="#fuer-wen"><span class="sh-title">Weiter unten</span><span class="sh-list">Für wen? · Stimmen · Angebote &amp; Preise · Mauerpark · Termine · Über mich</span><b aria-hidden="true">↓</b></a>
+		</section>
+
+
+		<!-- HOLIDAY STRIP: the next holidays scroll by, dates come from /js/gifts.js (nothing to update by hand) -->
+		<div class="gift-strip" data-gift-strip data-href="/gutschein/">
+			<div class="wrap gift-strip-head">
+				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. Ab 55 € gibt es 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
+				<a class="btn btn--small btn--fox" href="/gutschein/#bestellen">Gutschein verschenken</a>
+			</div>
+		</div>
+
+		<!-- ================= DER GEGNER (20.12.2026): Bildschirmzeit und die Verbindung, die dabei verloren geht.
+		     Same phrase on every page: "Weg vom Bildschirm, hin zueinander." (EN: "Off the screen, back to each other.") ================= -->
+		<section class="section villain-sec" id="gegner" aria-labelledby="villain-title">
+			<div class="wrap">
+				<span class="eyebrow">Wogegen ich zeichne</span>
+				<h2 id="villain-title">Bildschirmzeit frisst unsere Verbindung.</h2>
+				<p class="lead">Wir sitzen zusammen und schauen aufs Handy. Was bleibt, sind Fotos, die dort verschwinden.</p>
+				<p>Beim Live-Porträt schaut dich jemand wirklich an. Danach hängt ein Bild an der Wand.</p>
+				<div class="villain-grid">
+					<div><strong>Hinschauen statt scrollen</strong><span>Beim Zeichnen schaue ich dich minutenlang an. Das passiert im Alltag kaum noch.</span></div>
+					<div><strong>Reden statt tippen</strong><span>Wie beim Lieblings-Barber: hinsetzen, quatschen, wohlfühlen. Auch Fremde kommen am Stand ins Gespräch – und du gehst mit deinem Porträt statt mit neuem Haarschnitt.</span></div>
+					<div><strong>An die Wand statt in die Cloud</strong><span>Ein Original auf Papier, das man anfassen, aufhängen und verschenken kann.</span></div>
+				</div>
+				<p class="villain-tag">Weg vom Bildschirm, hin zueinander.</p>
+			</div>
+		</section>
+
+		<!-- ================= FÜR WEN? Two paths: businesses & event planners (Sie) vs. private visitors (du) =================
+		     Left card = business path (Sie), right card = private path (du). Prices must match events.html / commission.html. -->
+		<section class="section paths-sec" id="fuer-wen" aria-labelledby="paths-title">
+			<div class="wrap">
+				<div class="center">
+					<span class="eyebrow">Für wen?</span>
+					<h2 id="paths-title">Für Firmen &amp; Events – oder ganz privat</h2>
+				</div>
+				<div class="cards cards--2" style="margin-left:auto;margin-right:auto">
+					<article class="card card--featured">
+						<span class="tag">Für Firmen &amp; Eventplanung</span>
+						<h3>Live-Porträts, Workshops &amp; Team-Porträts</h3>
+						<p>Für Firmenfeiern, Messen, Festivals und private Feiern: Ich bringe meinen Zeichenstand mit, Ihre Gäste nehmen ein Original mit nach Hause.</p>
+						<ul>
+							<li><a href="/events.html#live-events">Live-Event-Porträts</a> – Festpreise ab 287 €</li>
+							<li><a href="/kleckerkasten/">Kleckerkasten</a> – Malworkshop fürs Team, spezialisiert auf kleine Kanzleien und kleine Teams</li>
+							<li><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a> und <a href="/referenzen/">Referenzen</a></li>
+							<li>Antwort am selben Werktag</li>
+						</ul>
+						<div class="card-foot" style="display:flex;flex-direction:column;gap:12px;padding-top:18px"><a class="btn btn--fox" style="margin-top:0;align-self:stretch;text-align:center;justify-content:center" href="/events.html#anfrage-event">Event anfragen</a><a href="/events.html">Alle Angebote für Firmen →</a></div>
+					</article>
+					<article class="card">
+						<span class="tag">Privat</span>
+						<h3>Dein Porträt</h3>
+						<p>Nach deinem Foto oder live gezeichnet – als Geschenk oder einfach für dich.</p>
+						<ul>
+							<li><a href="/commission.html">Porträt-Auftrag</a> ab 35 € (A5)</li>
+							<li><a href="/gutschein/">Gutschein</a> für ein Porträt oder einen Workshop</li>
+							<li><a href="#mauerpark">Samstags im Mauerpark</a>: 1-€-Skizze</li>
+							<li><a href="#termine">Konzerte &amp; Märkte</a>, wo du mich triffst</li>
+						</ul>
+						<div class="card-foot" style="display:flex;flex-direction:column;gap:12px;padding-top:18px"><a class="btn btn--fox" style="margin-top:0;align-self:stretch;text-align:center;justify-content:center" href="/commission.html#bestellen">Porträt bestellen</a><a href="/portfolio.html">Portfolio ansehen →</a></div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- ================= SOCIAL PROOF: logos + testimonials ================= -->
+		<section class="section section--alt" aria-labelledby="proof-title">
+			<div class="wrap center">
+				<span class="eyebrow">Vertrauen</span>
+				<h2 id="proof-title">Gezeichnet für Menschen, Teams &amp; Marken</h2>
+
+				<!-- Swap each box for a logo: <img src="/img/logo-xyz.png" alt="Firmenname" class="ph-img ph--logo"> -->
+				<!-- Add more client logos later (see notizen/TODO.md): copy the Spaghetteria <a>…</a> block -->
+				<div class="proof-logos proof-logos--few">
+					<!-- Saunasplash has no logo, so their banner is used (shown in its own shape, links to their website) -->
+					<!-- Logo (their white logo, recoloured dark) + banner side by side; takes the space of 2 boxes -->
+					<a class="proof-logo proof-logo--wide" href="https://saunasplash.de" target="_blank" rel="noopener" title="Saunasplash-Festival">
+						<img src="/img/logos/saunasplash-logo.png" alt="Logo des Saunasplash-Festivals" width="263" height="300" loading="lazy" decoding="async">
+						<img src="/img/logos/saunasplash-banner.jpg" alt="Saunasplash ’26" width="900" height="266" loading="lazy" decoding="async">
+					</a>
+					<!-- Spaghetteria (Berlin branch closed 2024): asks before opening the link, see /js/confirm-link.js -->
+					<a class="proof-logo" href="https://www.spaghetteria.com" target="_blank" rel="noopener" title="Spaghetteria Pasta-bar (Berlin 2024 geschlossen, heute in Amsterdam)"
+						data-confirm="Hinweis: Die Spaghetteria in der Berliner Kollwitzstraße hat 2024 geschlossen – das Team, das ich gezeichnet habe, ist mit dem Restaurant nach Amsterdam umgezogen. Der Link führt zur Website der Spaghetteria in den Niederlanden. Weiter zur Website?">
+						<img src="/img/logos/spaghetteria-logo.jpg" alt="Logo der Spaghetteria Pasta-bar" width="765" height="385" loading="lazy" decoding="async">
+					</a>
+					<!-- CEVIL (musician, "Cinematic Pop"): drawn live in concert – she shared it and signed her album for me -->
+					<a class="proof-logo" href="https://cevil.de" target="_blank" rel="noopener" title="CEVIL – Cinematic Pop, live im Konzert gezeichnet">
+						<img src="/img/logos/cevil-logo.png" alt="Logo von CEVIL – Cinematic Pop" width="412" height="161" loading="lazy" decoding="async">
+					</a>
+					<!-- GELB Architekten, Potsdam: 5 team portraits live in the office, 15.12.2026 (their wordmark rebuilt as SVG, they have no logo file) -->
+					<a class="proof-logo" href="https://www.gelbarchitekten.de" target="_blank" rel="noopener" title="GELB Architekten, Potsdam – Team-Porträts live im Büro, Dez. 2026">
+						<img src="/img/logos/gelb-architekten-logo.svg" alt="Logo von GELB Architekten, Potsdam" width="480" height="140" loading="lazy" decoding="async">
+					</a>
+				</div>
+
+				<!-- SENJA WIDGET (switched off on purpose – the testimonials there are too personal for now).
+				     To show it again: delete this comment's start and end markers.
+				<script src="https://widget.senja.io/widget/fafd6464-279d-4513-b4ef-a8ec99af34cc/platform.js" type="text/javascript" async></script>
+				<div class="senja-embed" data-id="fafd6464-279d-4513-b4ef-a8ec99af34cc" data-mode="shadow" data-lazyload="false" style="display: block; width: 100%;"></div>
+				-->
+				<!-- TESTIMONIAL – one real reaction from Instagram: the same musician in both photos.
+				     NOTE TO SELF: same story as the orange watercolour series on the About page (band-15 + band-1).
+				     Paste his quote + first name. Get his OK first (smileyfoxyportraits.com/einwilligung.html). -->
+				<div class="quote-grid quote-grid--1">
+					<figure class="quote">
+						<div class="quote-photos">
+							<!-- each photo slowly fades into the drawing itself (js/fade.js) -->
+							<span class="fade-stack" data-fade="4500"><img src="/img/fotos/kunden-mit-aquarell-1x1.jpg" alt="Aydan und ein Musiker zeigen lachend sein Aquarell-Porträt, gezeichnet vor dem Schokoladen in Berlin" class="ph-img ph--1x1" width="1000" height="1000" loading="lazy" decoding="async"><img src="/img/fotos/goldig-aquarell-1x1.jpg" alt="Das Aquarell-Porträt des Musikers von Revolte Tanzbein im Skizzenbuch" class="ph-img ph--1x1" width="1000" height="1000" loading="lazy" decoding="async"></span>
+							<span class="fade-stack" data-fade="4500"><img src="/img/fotos/portraet-an-der-wand-1x1.jpg" alt="Dasselbe Porträt hängt jetzt gerahmt bei ihm zu Hause an der Wand" class="ph-img ph--1x1" width="1000" height="1000" loading="lazy" decoding="async"><img src="/img/fotos/goldig-tusche-1x1.jpg" alt="Die Tusche-Zeichnung, die gerahmt daneben an der Wand hängt" class="ph-img ph--1x1" width="1000" height="1000" loading="lazy" decoding="async"></span>
+						</div>
+						<p class="hint photo-desc">Ein Musiker der Band Revolte Tanzbein, live gezeichnet vor dem <a href="https://www.schokoladen-mitte.de/">Schokoladen</a> in Berlin, Aydans Lieblings-Konzertort. Heute hängt das Porträt gerahmt bei ihm zu Hause.</p>
+						<p>„Goldig ❤️ ❤️ ❤️“</p>
+						<cite>– Barbara, Ehefrau des gezeichneten Musikers von Revolte Tanzbein, auf Instagram (September 2026)</cite>
+					</figure>
+				</div>
+
+				<!-- HIDDEN for now (see notizen/TODO.md): show again once the Dankbarkeitswand has more reviews – remove "hidden" -->
+				<p style="margin-top:1.5em" hidden><a href="/thankyou/index.html">Alle Stimmen auf der Dankbarkeitswand ansehen →</a></p>
+			</div>
+		<div id="sechs-jahre" class="in-trust" style="margin-top:3em" aria-labelledby="years-title">
+			<div class="wrap">
+				<style>
+#sechs-jahre{--fx:var(--fox,#FF6B35);--fx2:var(--accent,#FF8A5C);--sjbg:var(--card,#FBF7F3);--brd:#0F0C11;--tl:#2a2230;--tl2:#211b24;--ln:var(--line,#3b3140);--mt:var(--ink-soft,#b9a9b2);--hand:"Aydan Hand","Segoe Print","Bradley Hand",cursive;--wob:16px 26px 14px 30px/30px 14px 26px 16px}
+#sechs-jahre .sj-head{text-align:center;margin-bottom:clamp(1.25rem,3vw,2rem)}
+#sechs-jahre .yh{margin:.2em 0 0;font-weight:700;letter-spacing:-.022em;line-height:1.05;font-size:clamp(2.2rem,5.5vw,3.6rem)}
+#sechs-jahre .yh span{display:inline}
+#sechs-jahre .yh .to{display:inline-block;font-family:var(--hand);font-weight:400;letter-spacing:0;color:var(--fx2);font-size:.8em;margin:0 .2em;transform:rotate(-6deg) translateY(-.05em)}
+#sechs-jahre .yh-lead{margin:.8rem auto 0;max-width:44ch}
+/* departure board */
+#sechs-jahre .live-counters{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(.5rem,2vw,1.25rem);background:var(--brd);color:#F2EAE4;--mt:#b9a9b2;border:1px solid #2c2733;border-radius:var(--radius,18px);padding:clamp(.5rem,1.5vw,.9rem);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);margin:0 0 clamp(2.25rem,5vw,3.5rem)}
+#sechs-jahre .live-counters::before,#sechs-jahre .live-counters::after{content:"";position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#2c2733;box-shadow:inset 0 1px 2px #000}
+#sechs-jahre .live-counters::before{left:10px}#sechs-jahre .live-counters::after{right:10px}
+#sechs-jahre .lc-link{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:.75rem .5rem;border-radius:12px;color:inherit;text-decoration:none;height:100%}
+#sechs-jahre .lc-link:hover{background:var(--tl2)}
+#sechs-jahre .lc-link:hover .lt{color:var(--fx)}
+#sechs-jahre .lc-link:focus-visible{outline:2px solid var(--fx);outline-offset:3px}
+#sechs-jahre .lt{display:block;text-align:center;font-weight:700;font-size:1.05rem;line-height:1.3}
+#sechs-jahre .lk{display:block;color:var(--mt);font-weight:400;font-size:.92rem}
+#sechs-jahre .live-counters b{display:flex;gap:6px;perspective:400px;min-height:var(--h)}
+#sechs-jahre .d{--h:clamp(2.6rem,5vw,3.8rem);position:relative;width:calc(var(--h)*.68);height:var(--h);font-weight:700;font-size:calc(var(--h)*.78);line-height:var(--h);color:var(--fx);text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,107,53,.45)}
+#sechs-jahre b{--h:clamp(2.6rem,5vw,3.8rem)}
+#sechs-jahre .d>span{position:absolute;left:0;right:0;height:50%;overflow:hidden}
+#sechs-jahre .d i{display:block;font-style:normal;height:var(--h)}
+#sechs-jahre .d .u,#sechs-jahre .d .fu{top:0;border-radius:8px 8px 0 0;background:linear-gradient(var(--tl),var(--tl2))}
+#sechs-jahre .d .l,#sechs-jahre .d .fl{bottom:0;border-radius:0 0 8px 8px;background:linear-gradient(#1f1b25,var(--tl))}
+#sechs-jahre .d .l i,#sechs-jahre .d .fl i{transform:translateY(-50%)}
+#sechs-jahre .d .fu{transform-origin:bottom;z-index:2;backface-visibility:hidden}
+#sechs-jahre .d .fl{transform-origin:top;z-index:2;backface-visibility:hidden;transform:rotateX(90deg)}
+#sechs-jahre .d::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--brd);z-index:3}
+#sechs-jahre .d.go .fu{animation:sjfu .13s ease-in forwards}
+#sechs-jahre .d.go .fl{animation:sjfl .13s .13s ease-out forwards}
+@keyframes sjfu{to{transform:rotateX(-90deg)}}
+@keyframes sjfl{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+#sechs-jahre .ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:6px;border-radius:50%;border:1px solid currentColor;font:700 9px/1 system-ui;vertical-align:2px;cursor:help;color:var(--mt)}
+#sechs-jahre .ib::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:210px;padding:8px 10px;border-radius:10px;background:#0d0b10;border:1px solid rgba(255,255,255,.12);color:#fff;font:500 12px/1.4 system-ui;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
+#sechs-jahre .ib:hover::after,#sechs-jahre .ib:focus::after{opacity:1}
+/* the line */
+#sechs-jahre .sj-lt{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+#sechs-jahre .sj-lt h3{margin:.2em 0 0;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.02em}
+#sechs-jahre .sj-lt p{margin:0;color:var(--mt);max-width:46ch}
+#sechs-jahre .sj-line{list-style:none;margin:0 0 clamp(2rem,5vw,3rem);padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+#sechs-jahre .sj-line::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--fx) 0 76%,transparent 76%),repeating-linear-gradient(90deg,var(--fx) 0 10px,transparent 10px 18px)}
+#sechs-jahre .sj-stop{position:relative;padding:2.8rem 1rem 0 0}
+#sechs-jahre .sj-stop::before{content:"";position:absolute;top:6px;left:0;width:24px;height:24px;border-radius:50%;background:var(--sjbg);border:5px solid var(--fx);box-sizing:border-box}
+#sechs-jahre .sj-stop.now::before{background:var(--fx);box-shadow:0 0 0 6px rgba(255,107,53,.25),0 0 24px var(--fx);animation:sjpulse 2.4s ease-in-out infinite}
+#sechs-jahre .sj-stop.future::before{border:3px dashed var(--fx2)}
+@keyframes sjpulse{50%{box-shadow:0 0 0 12px rgba(255,107,53,0),0 0 24px var(--fx)}}
+#sechs-jahre .sj-stop .num{display:block;font-weight:700;font-size:1.6rem;letter-spacing:-.02em;line-height:1;color:var(--fx2)}
+#sechs-jahre .sj-stop h4{margin:.35rem 0 .5rem;font-size:1.05rem;font-weight:700}
+#sechs-jahre .sj-stop p{margin:0;font-size:.95rem}
+#sechs-jahre .sj-stop.future .num{font-family:var(--hand);font-weight:400;font-size:1.7rem;color:var(--fx2)}
+/* ticket */
+#sechs-jahre .sj-ticket{display:grid;grid-template-columns:1.3fr 1fr;border-radius:var(--radius,18px);overflow:hidden;background:var(--paper,#17131A);border:1px solid var(--ln);text-align:left}
+#sechs-jahre .sj-ticket>div{padding:clamp(1.1rem,2.5vw,1.6rem)}
+#sechs-jahre .sj-why{display:grid;gap:1rem;align-content:start}
+#sechs-jahre .sj-why h4{margin:0 0 .3rem;font-size:1.3rem;font-weight:700;letter-spacing:-.012em}
+#sechs-jahre .sj-why p{margin:0;max-width:50ch;line-height:1.55}
+#sechs-jahre .sj-why strong{color:var(--ink)}
+#sechs-jahre .sj-goal{position:relative;background:var(--fx);color:#1a0f0a;border-left:2px dashed rgba(26,15,10,.35)}
+#sechs-jahre .sj-goal::before,#sechs-jahre .sj-goal::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--sjbg)}
+#sechs-jahre .sj-goal::before{top:-13px}#sechs-jahre .sj-goal::after{bottom:-13px}
+#sechs-jahre .sj-goal small{display:block;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+#sechs-jahre .sj-goal .big{display:block;font-weight:700;font-size:clamp(2.6rem,5vw,3.6rem);letter-spacing:-.04em;line-height:.9;margin:.15rem 0 .5rem}
+#sechs-jahre .sj-goal p{margin:0 0 .8rem;font-size:1.05rem;font-weight:600;line-height:1.35;color:#1a0f0a}
+#sechs-jahre .sj-goal ul{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+#sechs-jahre .sj-goal li{border:2px solid #1a0f0a;border-radius:var(--wob);padding:.2rem .8rem;font-weight:600;font-size:.9rem}
+@media(max-width:860px){
+ #sechs-jahre .live-counters{padding:.4rem}
+ #sechs-jahre .live-counters::before,#sechs-jahre .live-counters::after{display:none}
+ #sechs-jahre .sj-line{grid-template-columns:1fr;padding-left:.25rem}
+ #sechs-jahre .sj-line::before{left:12px;right:auto;top:0;bottom:0;width:6px;height:auto;background:linear-gradient(var(--fx) 0 80%,transparent 80%),repeating-linear-gradient(var(--fx) 0 10px,transparent 10px 18px)}
+ #sechs-jahre .sj-stop{padding:0 0 1.4rem 3rem}
+ #sechs-jahre .sj-stop::before{top:0;left:3px}
+ #sechs-jahre .sj-ticket{grid-template-columns:1fr}
+ #sechs-jahre .sj-goal{border-left:0;border-top:2px dashed rgba(26,15,10,.35)}
+ #sechs-jahre .sj-goal::before{top:-13px;left:-13px}
+ #sechs-jahre .sj-goal::after{top:-13px;bottom:auto;left:auto;right:-13px}
+}
+@media(max-width:600px){#sechs-jahre .sj-cta{flex-direction:column;align-items:stretch}#sechs-jahre .sj-cta .btn{width:100%;text-align:center}#sechs-jahre .sj-cta .btn--fox{order:-1}}
+@media(prefers-reduced-motion:reduce){#sechs-jahre .sj-stop.now::before{animation:none}}
+				</style>
+
+				<header class="sj-head">
+					<span class="eyebrow">Porträts seit 2020</span>
+					<h2 id="years-title" class="yh"><span>Vom Hobby</span><span class="to">zum</span><span>Gewerbe</span></h2>
+					<p class="lead yh-lead">Angefangen mit Skizzen von Fremden in der Bahn. Seit 2020 unterwegs.</p>
+				</header>
+
+				<div class="live-counters" aria-live="off">
+					<a href="/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1360</b><span class="lt">Porträts, geschätzt<span class="lk">im Portfolio ansehen</span></span></a>
+					<a href="/eventkalender/#vergangene" class="lc-link"><b data-count="events" data-pad="2">6</b><span class="lt">Events gemacht<span class="lk">alle im Kalender ansehen</span></span></a>
+				</div>
+
+				<div class="sj-lt">
+					<div><span class="eyebrow">Meine Geschichte</span><h3>Die Strecke bisher</h3></div>
+					<p>Jede Station ein Schritt weg vom Hobby. Die letzte steht noch aus.</p>
+				</div>
+
+				<ol class="sj-line">
+					<li class="sj-stop"><span class="num">2020</span><h4>Die ersten Porträts</h4>
+						<p>Am Grafiktablet. Seitdem lassen mich Gesichter nicht los.</p></li>
+					<li class="sj-stop"><span class="num">2023</span><h4>Erste Ausstellung</h4>
+						<p><a href="/projects/#gruppenausstellung-2023">Gruppenausstellung</a> bei Creative Sessions und eine Porträt-Serie für die Spaghetteria.</p></li>
+					<li class="sj-stop"><span class="num">2024</span><h4>Raus auf die Straße</h4>
+						<p>Mit eigenem Schild draußen. Der Start von SmileyFoxyPortraits.</p></li>
+					<li class="sj-stop now"><span class="num">Heute</span><h4>Was ich anbiete</h4>
+						<p><a href="/commission.html">Auftrags-</a> und <a href="/referenzen/#mitarbeiter-portraets">Mitarbeiter-Porträts</a>, <a href="/events.html#live-events">Live-Events</a> und der <a href="/kleckerkasten/">Kleckerkasten</a>.</p></li>
+					<li class="sj-stop future"><span class="num">2027</span><h4>Ziel</h4>
+						<p>Ganz von meiner Kunst leben.</p></li>
+				</ol>
+
+				<div class="sj-ticket">
+					<div class="sj-why">
+						<div>
+							<h4>Warum ich angefangen habe</h4>
+							<p>In der Bahn habe ich Fremde gezeichnet und ihnen die Porträts geschenkt. Ihr <strong>Lächeln</strong> hat mich glücklich gemacht, und manche haben mir aus Dankbarkeit sogar etwas bezahlt.</p>
+						</div>
+						<div>
+							<h4>Warum ich weitermache</h4>
+							<p>Ich will herausfinden, ob ich <strong>davon leben</strong> kann. Dafür gebe ich mir ein Jahr und 200&nbsp;%.</p>
+						</div>
+					</div>
+					<div class="sj-goal">
+						<small>Ziel</small>
+						<span class="big">2027</span>
+						<p>Von meiner Kunst leben und in Berlin für Qualität und Herzlichkeit bekannt sein.</p>
+						<small>Nächste Halte</small>
+						<ul><li>1.000 Follower</li><li>Eigene Galerie-Ausstellung</li><li>Erster Fanbrief</li></ul>
+					</div>
+				</div>
+
+				<p class="center sj-cta" style="margin-top:1.6em;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn--ghost" href="/about/">Meine ganze Geschichte</a> <a class="btn btn--ghost" href="/referenzen/">Alle Referenzen</a> <a class="btn btn--fox" href="/eventkalender/#termine">Komm vorbei: Events</a></p>
+			</div>
+			</div>
+		</section>
+
+		<!-- ================= THE 3 SERVICES ================= -->
+		<section class="section" id="angebote" aria-labelledby="services-title">
+			<div class="wrap">
+				<div class="center">
+					<span class="eyebrow">Angebote</span>
+					<h2 id="services-title">Momente, über die deine Gäste noch lange reden</h2>
+					<p class="lead">Ob 300 Gäste, ein Team, das mal durchatmen muss, oder ein ganz persönliches Geschenk.</p>
+				</div>
+
+				
+
+				<div class="cards">
+					<!-- Service 1 -->
+					<article class="card card--featured">
+						<span class="tag">Für Eventplaner &amp; Firmen</span>
+						<div class="style-cycle style-cycle--cover" aria-label="Beispiele: Live-Porträts und mein Zeichenstand auf Events"><img src="/img/musik/cinnamon-6.jpg" alt="" loading="lazy" decoding="async"><img src="/img/fotos/gelb-portraet-uebergabe-hoch.jpg" alt="" loading="lazy" decoding="async"><img src="/img/musik/cinnamon-2.jpg" alt="" loading="lazy" decoding="async"><img src="/img/musik/heissa-1912-gaeste.jpg" alt="" loading="lazy" decoding="async"></div>
+						<h3>Live-Event-Porträts</h3>
+						<p>Mein Zeichenstand wird zum Treffpunkt eurer Feier: Ich zeichne eure Gäste live, alle schauen zu und lachen mit – und jeder nimmt ein Original mit nach Hause.</p>
+						<ul>
+							<li>5–25 Min. pro Porträt</li>
+							<li>Berlin &amp; Umgebung</li>
+						</ul>
+						<p class="hint" style="margin:.2em 0 0;font-size:.9em"><strong>Passt zu:</strong> Neujahrsempfang, Sommerfest, Messestand, Hochzeit, Geburtstag</p><div class="card-foot" style="display:flex;flex-direction:column;gap:12px;padding-top:18px"><a class="btn btn--fox" style="margin-top:0;align-self:stretch;text-align:center;justify-content:center" href="/events.html#anfrage-event">Buchen</a><a href="/events.html#live-events" style="font-weight:700;align-self:center">Mehr Infos →</a></div>
+					</article>
+
+					<!-- Service 2 -->
+					<article class="card">
+						<div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:1px"><span class="tag">Für Teams &amp; HR</span><span class="tag tag--fox" style="white-space:nowrap">59 € fürs erste Team</span></div>
+						<img src="/img/platzhalter/kleckerkasten-nachstellung.svg" alt="Kleckerkasten-Bild wird nachgestellt – Fotos vom ersten Workshop folgen" class="ph-img ph--3x2" width="1200" height="800" loading="lazy" decoding="async">
+						<h3>Der Kleckerkasten</h3>
+						<p>Euer Team malt zusammen ein großes, buntes Bild fürs Büro. Ohne Vorkenntnisse. Gebucht für Januar 2027: <a href="https://www.sportsfreund-berlin.de/" target="_blank" rel="noopener">Sportsfreund Berlin ↗</a></p>
+						<p class="hint" style="margin:.2em 0 0;font-size:.9em"><strong>Passt zu:</strong> Teamtag, Onboarding, Abteilungsfeier, Offsite</p><div class="card-foot" style="display:flex;flex-direction:column;gap:12px;padding-top:18px"><a class="btn btn--fox" style="margin-top:0;align-self:stretch;text-align:center;justify-content:center" href="/kleckerkasten/#anfrage-kleckerkasten">Buchen</a><a href="/kleckerkasten/" style="font-weight:700;align-self:center">Mehr Infos →</a></div>
+					</article>
+
+					<!-- Service 3 -->
+					<article class="card">
+						<span class="tag">Privat &amp; für Firmen</span>
+						<div class="style-cycle" data-no-crop aria-label="Beispiele: Fineliner, Pinseltinte, Aquarell, Aquarell + Tusche"><img src="/img/galerie/galerie-01.jpg" alt="" loading="lazy" decoding="async"><img src="/img/fotos/tusche-portraet-4x5.jpg" alt="" loading="lazy" decoding="async"><img src="/img/kunst/kunst-06.jpg" alt="" loading="lazy" decoding="async"><img src="/img/kunst/kunst-02.jpg" alt="" loading="lazy" decoding="async"></div>
+						<h3>Auftrags-Porträts / <a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></h3>
+						<p>Nach deinem Foto – als Geschenk oder fürs ganze Team.</p>
+						<ul>
+							<li>A5 35 €, A4 ab 75 €, bis A2</li>
+							<li>Versand oder Abholung in Berlin</li>
+						</ul>
+						<p class="hint" style="margin:.2em 0 0;font-size:.9em"><strong>Passt zu:</strong> Geburtstag, Jubiläum, Abschied im Team, Teamseite der Website</p><div class="card-foot" style="display:flex;flex-direction:column;gap:12px;padding-top:18px"><a class="btn btn--fox" style="margin-top:0;align-self:stretch;text-align:center;justify-content:center" href="/commission.html#bestellen">Bestellen</a><a href="/commission.html" style="font-weight:700;align-self:center">Mehr Infos →</a></div>
+					</article>
+				</div>
+				<!-- For visitors who are curious about Aydan rather than the offers -->
+				<p class="center hint" style="margin-top:1.5em">Eher neugierig, wer hinter den Porträts steckt? <br class="br-phone"><a href="#neugierige">Hier geht's zu mehr über mich →</a></p>
+			</div>
+		</section>
+
+
+
+		<!-- ================= MAUERPARK: 1-€ portraits on Saturdays ================= -->
+		<section class="section section--dark" id="mauerpark" aria-labelledby="access-title">
+			<div class="wrap">
+				<div class="split">
+					<div>
+						<span class="eyebrow">Kunst für alle</span>
+						<h2 id="access-title">Samstags im Mauerpark: das 1-€-Porträt</h2>
+						<p class="big-quote" style="color:#F2EAE4">
+							„Kunst soll nicht nur etwas für wenige sein. Deshalb gibt es samstags im Mauerpark meine schnelle Skizze für einen Euro – damit wirklich jede:r, auch wer nur vorbeiläuft, ein Original mit nach Hause nehmen kann.“
+						</p>
+						<p>A6, in ca. 5 Minuten, nur samstags und nur live im Mauerpark. Ob ich da bin, siehst du in meiner Instagram-Story.</p>
+						<p><strong data-mauer-next="after">Jeden Samstag 14–22 Uhr</strong> im Mauerpark, direkt neben dem Photoautomaten (Bernauer Str. 53)<br>
+							<a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener" style="color:var(--fox)" data-photoautomat>Auf Google Maps ansehen ↗</a></p>
+						<div class="btn-row">
+							<a class="btn btn--fox" href="/eventkalender/">Zeiten &amp; Orte ansehen</a>
+							<a class="btn btn--ghost" style="color:#F2EAE4;border-color:#F2EAE4" href="https://www.instagram.com/smileyfoxyportraits">Instagram folgen</a>
+						</div>
+					</div>
+					<!-- Real 1-€ portraits as a small series: the first picture shows, the others when clicking (js/gallery.js).
+					     To add one: copy a hidden <a> line, change file name + data-alt, and raise the number in "▣ 3". -->
+					<div class="euro-set" data-lightbox>
+						<!-- Swipe row: swipe (phone) or use the dots; a tap opens the big view. To add a portrait: copy an <a>…</a> line. -->
+						<div class="swipe-track" data-set data-swipe>
+							<a href="/img/fotos/ein-euro-portraet.jpg"><img src="/img/fotos/ein-euro-portraet.jpg" alt="1-€-Porträt in Tusche: Vater und Tochter, sie lehnt den Kopf an seine Schulter" width="706" height="877" style="aspect-ratio: 1 / 1; object-position: 50% 20%" loading="lazy" decoding="async"></a>
+							<a href="/img/fotos/ein-euro-portraet-kuss.jpg"><img src="/img/fotos/ein-euro-portraet-kuss.jpg" alt="1-€-Porträt in schwarzem Marker: zwei Frauen küssen sich" width="1400" height="1050" loading="lazy" decoding="async"></a>
+							<a href="/img/fotos/ein-euro-skizze-muetze.jpg"><img src="/img/fotos/ein-euro-skizze-muetze.jpg" alt="Eine Frau mit Fellmütze hält ihre 1-€-Skizze in Tusche" width="900" height="1599" style="aspect-ratio: 1 / 1; object-position: 50% 20%" loading="lazy" decoding="async"></a>
+						</div>
+						<div class="swipe-dots" aria-label="Bild wählen"></div>
+						<p class="hint" style="color:#F2EAE4;text-align:center;margin-top:4px">Echte 1-€-Porträts · <span class="on-touch">wischen für mehr</span><span class="on-mouse">Pfeile oder Punkte für mehr</span></p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= LIVE ERLEBEN: next dates ================= -->
+		<section class="section">
+			<div class="wrap">
+				<div class="termine termine--compact" id="termine" aria-labelledby="termine-title">
+					<span class="eyebrow">Live erleben</span>
+					<h3 id="termine-title">Hier triffst du mich als Nächstes</h3>
+					<ul class="termine-list" data-auto>
+					<li class="termine-weekly"><span class="t-date">Jeden Sa</span><span class="t-what" data-mauer-next="end"><strong>Mauerpark</strong> · 14–22 Uhr, neben dem Photoautomaten · 1-€-Skizzen</span></li>
+				</ul>
+					<div data-mini-cal></div>
+					<p class="center hint">Spontane Events poste ich in meiner <a href="https://www.instagram.com/smileyfoxyportraits">Instagram-Story</a> · <a href="/eventkalender/">alle Orte &amp; Zeiten →</a></p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= NEXT DATES: where to meet me next (from my Todoist calendar) =================
+		     Add a date: copy one <li>…</li> and change data-date (YYYY-MM-DD), day, place and what.
+		     Dates in the past hide themselves automatically (small script at the bottom of this page). -->
+		
+		<script>
+			// hide dates that are already over (data-date = last day of the event)
+			(function () {
+				var today = new Date(); today.setHours(0, 0, 0, 0);
+				document.querySelectorAll('.termine-list li[data-date]').forEach(function (li) {
+					if (new Date(li.getAttribute('data-date') + 'T23:59:59') < today) li.remove();
+				});
+			})();
+		</script>
+
+		<!-- ================= STORY & MISSION ================= -->
+		<section class="section section--alt" id="ueber-mich" aria-labelledby="story-title">
+			<div class="wrap">
+				<div class="split">
+					<figure class="about-photo">
+						<img src="/img/fotos/aydan-profil.jpg" alt="Aydan Lig'on, der Künstler hinter SmileyFoxyPortraits" class="ph-img ph--natural" width="900" height="1200" loading="lazy" decoding="async">
+						<figcaption>Porträtkünstler aus Berlin · <br class="br-phone">Tusche &amp; Aquarell · Deutsch &amp; Englisch</figcaption>
+						<img class="about-party" src="/img/fotos/aydan-party-4x3.jpg" alt="Aydan Lig’on lächelt auf der Weihnachtsfeier von cinnamon, im Hintergrund die Feier" width="1280" height="960" loading="lazy" decoding="async">
+						<p class="story-link"><a href="/about/">Meine ganze Geschichte lesen →</a></p>
+					</figure>
+					<div>
+						<span class="eyebrow">Über mich · Meine Mission</span>
+						<h2 id="story-title">Hi, ich bin Aydan Lig'on – und Kunst ist meine Brücke zu Menschen. <span class="spinning-smiley" aria-hidden="true"></span></h2>
+						<p>Ich habe Fremde in der Bahn gezeichnet und ihnen die Porträts geschenkt. Ihr Lächeln hat daraus ein Business gemacht.</p>
+						<blockquote class="big-quote">„Ich zeichne nach Gefühl – und suche für jeden Menschen das Bild, das genau zu ihm passt.“</blockquote>
+						<p>Deshalb frage ich vorher nach dem Stil:</p>
+						<!-- STYLE MOODS: why I ask about the style (used on several pages – keep the wording in sync) -->
+						<div class="style-moods">
+							<a href="/commission.html#bestellen"><strong>Tusche &amp; Fineliner</strong><span>wirkt oft ernst, klar und ruhig</span></a>
+							<a href="/commission.html#bestellen"><strong>Aquarell</strong><span>verspielt, fröhlich und ein bisschen chaotisch</span></a>
+							<a href="/commission.html#bestellen"><strong>Beides gemischt</strong><span>vielschichtig – Strenge und Offenheit zugleich</span></a>
+						</div>
+					</div>
+				</div>
+				<!-- divider removed 2026-12-09 -->
+				<div id="neugierige" aria-labelledby="curious-title">
+				<span class="eyebrow">Für Neugierige</span>
+				<h3 id="curious-title">Noch mehr von mir</h3>
+				<div class="curious">
+					<a href="/about/index.html">
+						<strong>Meine ganze Geschichte</strong>
+						<span>Hintergrund, Ziele, Fragen und Antworten</span>
+					</a>
+					<a href="/projects/index.html">
+						<strong>Projekte</strong>
+						<span>Spiele, Musik, Animationen &amp; mehr</span>
+					</a>
+					<a href="/about/#blog">
+						<strong>Mein Blog</strong>
+						<span>Hinter den Kulissen, neue Bilder &amp; Events</span>
+					</a>
+				</div>
+				<details class="curious-more" id="meine-sicht">
+					<summary>Woran ich glaube: Echte Kunst berührt Menschen</summary>
+					<div class="prose">
+						<p class="lead">Ich glaube daran, dass Menschen echte Kunst schätzen. Gerade in Zeiten von KI bedeutet es etwas, wenn dich ein Mensch mit der Hand zeichnet.</p>
+						<p>Ein paar Minuten schaut dich jemand wirklich an. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
+				<blockquote class="big-quote">„Komm, lass uns zeichnen lassen. Daran erinnern wir uns für immer – und später macht uns das Bild so glücklich.“</blockquote>
+				<p>An Halloween wollte eine Frau an meinem Stand unbedingt gezeichnet werden, obwohl ihre Freundin „Nächstes Mal“ sagte. Ich habe beide gezeichnet, und sie sind glücklich weitergezogen.</p>
+				<p>Ich stehe für <strong>Ehrlichkeit</strong>, <strong>Gemeinschaft durch Kunst</strong> und <strong>KI mit Verstand</strong> – und gegen KI-„Kunst“, die Künstler:innen kopiert. <a href="/about/#haltung">Wofür ich stehe – und wogegen →</a></p>
+					</div>
+				</details>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 6 YEARS: short timeline (details on /referenzen/ and /projects/) ================= -->
+		
+
+		<!-- ================= BERLIN AESTHETIC ================= -->
+		<!-- PHOTO NOTE – the Berlin artworks are still being painted; delete this line once the grey boxes below are real pictures -->
+		<p class="photo-note photo-note--section" hidden>Die Berlin-Motive male ich gerade – die grauen Platzhalter ersetze ich bald durch die fertigen Bilder.</p>
+		<!-- HIDDEN until the Berlin artworks exist: delete the word "hidden" in the line below (and in the photo note above) -->
+		<section class="section" aria-labelledby="berlin-title" hidden>
+			<div class="wrap">
+				<div class="split split--reverse">
+					<div class="ph ph--4x5">Aquarell + Fineliner: Berlin bei Nacht / Morgengrauen [1200x1500]</div>
+					<div>
+						<span class="eyebrow">Berlin-Landschaften</span>
+						<h2 id="berlin-title">Berlin zwischen Tag und Nacht</h2>
+						<p>
+							In Aquarell und Fineliner halte ich fest, wie diese Stadt sich anfühlt: Streetart und Demos,
+							Nachtschwärmer auf dem Heimweg im Morgengrauen, die kleinen Eigenheiten an jeder Ecke.
+						</p>
+						<p>
+							Es ist die rohe Zufälligkeit Berlins – und das ehrliche Gefühl, hier aufgewachsen zu sein.
+						</p>
+						<a class="btn btn--ghost" href="/commission.html#warteliste">E-Mail-Liste &amp; Warteliste</a>
+					</div>
+				</div>
+
+				<div class="gallery">
+					<div class="ph ph--1x1">Berlin-Motiv: Streetart [1000x1000]</div>
+					<div class="ph ph--1x1">Berlin-Motiv: Nachtleben / Morgengrauen [1000x1000]</div>
+					<div class="ph ph--1x1">Berlin-Motiv: Demo / Straßenszene [1000x1000]</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= ART FOR EVERYONE ================= -->
+
+		<!-- ================= ORIGIN STORY VIDEO (switched off for now – see notizen/TODO.md) =================
+		     To show it again: record the reel, put it in below, and delete this line and the "END ORIGIN STORY" line.
+		<section class="section" aria-labelledby="reel-title">
+			<div class="wrap reel">
+				VIDEO: replace this box with your reel.
+				     YouTube (privacy-friendly): <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" ...></iframe>
+				     Or a self-hosted file: <video src="/img/reel.mp4" controls playsinline class="ph-img ph--9x16"></video>
+				<div class="ph ph--9x16">Reel: Aydans Origin Story – vom Zeichnen in der Bahn zum Business [1080x1920, Hochformat-Video]</div>
 				<div>
-					<h1 id="start-title">Live-Porträts für Events &amp; Teams</h1>
-					<p>Handgezeichnet in Tusche und Aquarell. Keine Karikatur.</p>
+					<span class="eyebrow">Die Geschichte in 60 Sekunden</span>
+					<h2 id="reel-title">Wie aus Bahn-Skizzen ein Business wurde</h2>
+					<p class="lead">
+						Fremde in der S-Bahn, ein geschenktes Porträt, ein überraschtes Lächeln – schau dir an, wie alles angefangen hat.
+					</p>
+					<div class="btn-row">
+						<a class="btn" href="https://www.instagram.com/smileyfoxyportraits/reels/">Mehr Reels auf Instagram</a>
+					</div>
 				</div>
-				<div class="st-hero-cta">
-					<a class="btn btn--fox" href="/events.html#anfrage-event">Event anfragen</a>
-					<a class="st-link" href="/portfolio.html">Portfolio ansehen</a>
+			</div>
+		</section>
+		 END ORIGIN STORY -->
+
+		<!-- ================= FINAL CALL TO ACTION ================= -->
+		<section class="section section--alt">
+			<div class="wrap center">
+				<h2>Mach dein Event zu dem, an das sich alle erinnern.</h2>
+				<p class="lead">Schreib mir kurz, was du vorhast – ich melde mich am selben Werktag.</p>
+				<div class="btn-row">
+					<a class="btn" href="/events.html#anfrage-event">Mich zum Event buchen</a>
+					<a class="btn btn--fox" href="/kleckerkasten/#anfrage-kleckerkasten">Kleckerkasten anfragen</a>
+					<a class="btn btn--ghost" href="/commission.html">Porträt bestellen</a>
 				</div>
-			</div>
-		</section>
-
-		<!-- ================= 2. SIGNPOST: the four offers + all other pages. Prices must match the offer pages. ================= -->
-		<nav class="st-nav" aria-label="Wegweiser">
-			<div class="st-tiles">
-				<a class="st-tile" href="/events.html">
-					<img src="/img/fotos/gelb-portraet-uebergabe-hoch.jpg" alt="Ein Architekt von GELB Architekten mit seinem Tusche-Porträt" width="901" height="1600" style="object-position:50% 55%" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Events</strong><span>Firmenfeier, Messe, Party</span><em>ab 287 €</em></span>
-				</a>
-				<a class="st-tile" href="/hochzeit/">
-					<img src="/img/kacheln/holzmarkt-1.jpg" alt="Ein Paar mit seinem live gezeichneten Porträt" width="675" height="900" style="object-position:50% 40%" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Hochzeiten</strong><span>Ein Gastgeschenk, das bleibt</span><em>ab 420 €</em></span>
-				</a>
-				<a class="st-tile" href="/commission.html">
-					<img src="/img/fotos/gerahmtes-paar-3x4.jpg" alt="Gerahmtes Porträt eines Paares, daneben Skizzen" width="675" height="900" style="object-position:50% 20%" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Porträts</strong><span>Nach deinem Foto</span><em>ab 35 €</em></span>
-				</a>
-				<a class="st-tile" href="/kleckerkasten/">
-					<img src="/img/fotos/aquarell-kleckse-4x5.jpg" alt="Bunte Aquarellkleckse auf Papier" width="1200" height="1500" style="object-position:50% 50%" loading="lazy" decoding="async">
-					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Malworkshop fürs Team</span><em>ab 59 € p. P.</em></span>
-				</a>
-			</div>
-			<ul class="st-index">
-				<li><a href="/portfolio.html">Portfolio</a></li>
-				<li><a href="/referenzen/">Referenzen</a></li>
-				<li><a href="/eventkalender/">Eventkalender</a></li>
-				<li><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></li>
-				<li><a href="/gutschein/">Gutscheine</a></li>
-				<li><a href="/about/">Über mich</a></li>
-				<li><a href="/faq/">Fragen &amp; Antworten</a></li>
-				<li><a href="/mehr/">Alles auf einen Blick</a></li>
-			</ul>
-		</nav>
-
-		<!-- ================= 3. ONE REAL EVENING ================= -->
-		<section class="st-story" aria-labelledby="story-title">
-			<img src="/img/fotos/cinnamon-mit-gaesten.jpg" alt="Aydan mit zwei lachenden Gästen und ihrem Doppelporträt bei der Weihnachtsfeier von cinnamon" width="1400" height="1050" loading="lazy" decoding="async">
-			<div>
-				<p class="st-kicker">Dezember 2026</p>
-				<h2 id="story-title">Weihnachtsfeier bei cinnamon</h2>
-				<p>Am 7. Dezember habe ich in Berlin-Mitte Gäste gezeichnet: einzeln, als Paar und in Gruppen. Der Abend wurde vor Ort verlängert, und jedes Porträt ging direkt mit nach Hause.</p>
-				<div class="st-actions"><a class="btn" href="/events.html#anfrage-event">Event anfragen</a><a class="st-link" href="/referenzen/#cinnamon">Den Abend ansehen</a></div>
-			</div>
-		</section>
-
-		<!-- ================= 4. ART ================= -->
-		<section class="st-art" aria-labelledby="art-title">
-			<div class="st-art-text">
-				<h2 id="art-title">Keine Karikatur.</h2>
-				<p>Ich zeichne dich so, wie du in dem Moment wirkst. Mit Gefühl, nie zum Auslachen.</p>
-				<a class="st-link" href="/portfolio.html">Alle Porträts ansehen</a>
-			</div>
-			<div class="st-art-row">
-				<img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Mann mit Brille und Bart in Aquarell und Fineliner" width="960" height="1200" loading="lazy" decoding="async">
-				<img src="/img/musik/gelb-portraet-3.jpg" alt="Tusche-Porträt einer Frau mit langen Haaren" width="1308" height="1600" loading="lazy" decoding="async">
-				<img src="/img/fotos/aquarell-gitarre-4x5.jpg" alt="Gitarrist mit langen Haaren in blauem Aquarell" width="1200" height="1500" loading="lazy" decoding="async">
-			</div>
-		</section>
-
-		<!-- ================= 5. CLIENTS ================= -->
-		<section class="st-clients" aria-label="Gezeichnet für">
-			<p class="st-kicker">Gezeichnet für</p>
-			<ul>
-				<li><a class="st-word" href="https://www.cinnamon.de" target="_blank" rel="noopener">cinnamon</a></li>
-				<li><a href="https://www.gelbarchitekten.de" target="_blank" rel="noopener"><img src="/img/logos/gelb-architekten-logo.svg" alt="GELB Architekten" width="480" height="140" loading="lazy" decoding="async"></a></li>
-				<li><a href="https://saunasplash.de" target="_blank" rel="noopener"><img src="/img/logos/saunasplash-banner.jpg" alt="Saunasplash-Festival" width="900" height="266" loading="lazy" decoding="async"></a></li>
-				<li><a href="https://cevil.de" target="_blank" rel="noopener"><img src="/img/logos/cevil-logo.png" alt="CEVIL" width="412" height="161" loading="lazy" decoding="async"></a></li>
-				<li><a href="https://www.spaghetteria.com" target="_blank" rel="noopener"><img src="/img/logos/spaghetteria-logo.jpg" alt="Spaghetteria Pasta-bar" width="765" height="385" loading="lazy" decoding="async"></a></li>
-			</ul>
-			<p class="st-quote">„this is the coolest thing ever“ <span>die Band CEVIL über ihre Live-Skizze</span></p>
-		</section>
-
-		<!-- ================= 6. MAILING LIST: opens Substack with the address already filled in ================= -->
-		<section class="st-mail" aria-labelledby="mail-title">
-			<h2 id="mail-title">E-Mail-Liste</h2>
-			<div>
-				<p>Neue Termine, Originale und Prints zuerst in deinem Postfach. Höchstens eine E-Mail im Monat.</p>
-				<form action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
-					<label class="sr-only" for="start-email">E-Mail-Adresse</label>
-					<input id="start-email" type="email" name="email" placeholder="deine@email.de" required autocomplete="email">
-					<button type="submit">Eintragen</button>
-				</form>
-				<p class="st-small">Die Anmeldung läuft über Substack. <a href="/ImpressumUndDatenschutz/Datenschutz.html#m17">Datenschutz</a></p>
-			</div>
-		</section>
-
-		<!-- ================= 7. CONTACT: the number is a picture so simple bots can't read it ================= -->
-		<section class="st-contact" aria-labelledby="contact-title">
-			<h2 id="contact-title">Lieber kurz sprechen?</h2>
-			<div>
-				<p>Ruf an oder schreib mir. Auf Anfragen antworte ich am selben Werktag.</p>
-				<p class="st-contact-line"><img class="nr-img" src="/img/kontakt-nr.png" alt="Telefonnummer als Bild, zum Schutz vor Werbeanrufen. Lieber schreiben? aydan@smileyfoxyportraits.com" width="570" height="62" loading="lazy" decoding="async"><a href="mailto:aydan@smileyfoxyportraits.com">aydan@<wbr>smileyfoxyportraits.com</a></p>
 			</div>
 		</section>
 
@@ -266,34 +763,61 @@
 		<div class="wrap">
 			<img class="footer-banner" src="/img/footer-aydan-fuchspfoten.jpg" alt="Tuschezeichnung von Aydan mit erhobenen Fuchspfoten und Fuchsohren-Mütze, gezeichnet von jemandem aus meinem Freundeskreis" width="800" height="362" loading="lazy" decoding="async">
 			<p class="footer-name">Aydan Jason Lig'on <span>Schnellzeichner aus Berlin</span></p>
+			<!-- NEWSLETTER BAND: the email field opens Substack with the address already filled in -->
+			<div class="footer-newsletter nl-sub">
+				<h3>Bleib in Kontakt</h3>
+				<p>Neue Termine, Originale &amp; Prints – zuerst in deinem Postfach.</p>
+				<form class="newsletter-form" action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
+					<label class="sr-only" for="footer-email">E-Mail-Adresse</label>
+					<input id="footer-email" type="email" name="email" placeholder="Deine E-Mail" required autocomplete="email">
+					<button class="btn btn--fox nl-btn" type="submit">Abonnieren <span class="nl-to">zu</span> <img class="nl-sig" src="/img/nl-signature-aydan.webp" alt="Aydan" width="182" height="56" loading="lazy" decoding="async"></button>
+				</form>
+				<p class="nl-note">Kostenlos · max. 1 E-Mail im Monat · <a href="https://aydanligon.substack.com/archive">Archiv lesen</a></p>
+			</div>
 
-			<!-- LINK COLUMNS: kept short on purpose. Everything else (donations, jobs, Discord, auction, projects …) is on /mehr/ -->
+			<!-- LINK COLUMNS: offers · about me · support · contact · legal -->
 			<div class="footer-grid">
 				<div>
-					<h3>Angebote</h3>
+					<h3>Kunst-Angebote</h3>
 					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
-					<p><a href="/hochzeit/">Hochzeiten</a></p>
-					<p><a href="/commission.html">Porträt nach Foto</a></p>
 					<p><a href="/kleckerkasten/">Kleckerkasten-Workshop</a></p>
+					<p><a href="/kleckerkasten/#partner">Für Bibliotheken, Schulen &amp; Jugendclubs</a></p>
+					<p><a href="/commission.html">Porträt-Auftrag</a></p>
 					<p><a href="/gutschein/">Gutscheine</a></p>
+					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
+					<p><a href="/labor/auktion.html">Kunst-Auktion</a></p>
 				</div>
 
 				<div>
 					<h3>Über mich</h3>
-					<p><a href="/portfolio.html">Portfolio</a></p>
 					<p><a href="/about/">Meine Geschichte</a></p>
-					<p><a href="/referenzen/">Referenzen</a></p>
+					<p><a href="/projects/index.html">Projekte</a></p>
+					<!-- HIDDEN until the Dankbarkeitswand is finished: <p><a href="/thankyou/index.html">Dankbarkeitswand &amp; Bewertungen</a></p> -->
+					<p><a href="/eventkalender/#termine">Nächste Events</a></p>
 					<p><a href="/eventkalender/">Eventkalender</a></p>
-					<p><a href="/mehr/">Alles auf einen Blick</a></p>
+					<p><a href="/referenzen/">Referenzen</a></p>
+					<p><a href="/faq/">Häufig gestellte Fragen (FAQ)</a></p>
+					<p><a href="/jobs/">Jobs: Mach mit</a></p>
+				</div>
+
+				<div>
+					<h3>Unterstützen</h3>
+					<p><a href="/spenden/">Spenden</a></p>
+					<p><a href="/bezahlen.html">Vor Ort bezahlen</a></p>
+					<h4 class="footer-sub">Kostenlos</h4>
+					<p><a href="https://tr.ee/u1wxA4" target="_blank" rel="noopener">Bewertung abgeben</a></p>
+					<p><a href="https://maps.app.goo.gl/RwXeujmtz1Rrzpx78" target="_blank" rel="noopener">Google-Bewertung mit Foto schreiben</a></p>
+					<p><a href="https://www.google.com/preferences/source?q=smileyfoxyportraits.com" target="_blank" rel="noopener">Bei Google als bevorzugte Quelle wählen</a></p>
+					<p><a href="/support-free/">Weitere kostenlose Wege</a></p>
 				</div>
 
 				<div>
 					<h3>Kontakt</h3>
-					<p><a href="/contact/">Kontakt &amp; Beratung</a></p>
-					<p><a href="mailto:aydan@smileyfoxyportraits.com">aydan@<wbr>smileyfoxyportraits.com</a></p>
-					<p class="nr-foot"><img class="nr-img" src="/img/kontakt-nr.png" alt="Telefonnummer als Bild, zum Schutz vor Werbeanrufen. Lieber schreiben? aydan@smileyfoxyportraits.com" width="570" height="62" loading="lazy" decoding="async"></p>
+					<p><a href="/contact/">Kontaktseite</a></p>
+					<p><a class="footer-pair" href="mailto:aydan@smileyfoxyportraits.com">Schreib mir eine E-Mail<br><span class="footer-mail">aydan@<wbr>smileyfoxyportraits.com</span></a></p>
 					<p><a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a></p>
-					<p><a href="/bezahlen.html">Vor Ort bezahlen</a></p>
+					<p><a href="https://discord.gg/pQaBQjBv4U">Discord</a><br><a class="footer-mail" href="https://discord.gg/pQaBQjBv4U">Aydan's Fox Den</a></p>
+					<p><a class="footer-pair" href="https://aydanligon.substack.com/subscribe">E-Mail-Liste<br><span class="footer-mail">max. 1 E-Mail im Monat</span></a></p>
 				</div>
 
 				<div class="footer-legal">
@@ -337,6 +861,36 @@
 			});
 		})();
 	</script>
+	<!-- Swipe rows: dots under the row, active dot follows the swiping -->
+	<script>
+		document.querySelectorAll('[data-swipe]').forEach(function (track) {
+			var dots = track.parentNode.querySelector('.swipe-dots'), slides = track.children;
+			Array.prototype.forEach.call(slides, function (slide, i) {
+				var b = document.createElement('button');
+				b.type = 'button'; b.setAttribute('aria-label', 'Bild ' + (i + 1));
+				b.addEventListener('click', function () { track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' }); });
+				dots.appendChild(b);
+			});
+			// arrows for mouse users (hidden on touch screens via CSS)
+			['‹', '›'].forEach(function (sign, k) {
+				var arrow = document.createElement('button');
+				arrow.type = 'button'; arrow.className = 'swipe-arrow swipe-arrow--' + (k ? 'next' : 'prev');
+				arrow.setAttribute('aria-label', k ? 'Nächstes Bild' : 'Vorheriges Bild'); arrow.textContent = sign;
+				arrow.addEventListener('click', function () { track.scrollBy({ left: (k ? 1 : -1) * track.clientWidth, behavior: 'smooth' }); });
+				track.parentNode.appendChild(arrow);
+			});
+			function mark() {
+				var i = Math.round(track.scrollLeft / track.clientWidth);
+				Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+			}
+			track.addEventListener('scroll', mark, { passive: true }); mark();
+		});
+	</script>
+	<script>
+		// hide the scroll hint once the visitor has started scrolling
+		addEventListener('scroll', function () { document.body.classList.toggle('scrolled', scrollY > 80); }, { passive: true });
+	</script>
+	<script src="/js/counters.js?v=20261216news2" defer></script>
 </body>
 
 </html>
