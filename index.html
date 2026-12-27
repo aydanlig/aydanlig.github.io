@@ -281,15 +281,19 @@
 			</div>
 		</section>
 
-		<!-- ================= 5. SCOREBOARD: numbers count by themselves (js/counters.js), one line of next dates (js/start.js) ================= -->
-		<section class="st-board" aria-label="In Zahlen">
+		<!-- ================= 5. SCOREBOARD: numbers count by themselves (js/counters.js), next dates (js/start.js), fox ears (js/ears.js) ================= -->
+		<section class="st-board has-ear-line" aria-label="In Zahlen">
 			<div class="board">
 				<div class="live-counters" aria-live="off">
 					<a href="/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Porträts, geschätzt</span></a>
 					<a href="/eventkalender/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events gemacht</span></a>
 				</div>
-				<!-- a click opens the calendar with all dates -->
-				<a class="ev-line" href="/eventkalender/#termine" data-ev-line><span class="ev-label">Nächste</span><span class="ev-win" aria-hidden="true"><span class="ev-item">Alle Termine im Kalender ansehen</span></span><span class="sr-only">Alle Termine im Kalender ansehen</span><span class="ev-more" aria-hidden="true">Alle</span></a>
+				<!-- filled from js/termine.js (js/start.js); a click opens the calendar with all dates -->
+				<div class="ev-line" data-ev-line>
+					<span class="ev-label">Nächste</span>
+					<div class="ev-win"><a class="ev-item" href="/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div>
+					<a class="ev-more" href="/eventkalender/#termine" aria-label="Alle Termine im Kalender ansehen">Alle</a>
+				</div>
 			</div>
 		</section>
 
@@ -304,6 +308,7 @@
 				<img src="/img/start/art-1.webp" alt="Mann mit Brille und Bart in Aquarell und Fineliner" width="640" height="800" loading="lazy" decoding="async">
 				<img src="/img/start/art-2.webp" alt="Tusche-Porträt einer Frau mit langen Haaren" width="640" height="800" loading="lazy" decoding="async">
 				<img src="/img/start/art-3.webp" alt="Gitarrist mit langen Haaren in blauem Aquarell" width="640" height="800" loading="lazy" decoding="async">
+				<img src="/img/start/art-4.webp" alt="Aquarell-Porträt in Pink und Orange: Frau mit Pony" width="600" height="750" loading="lazy" decoding="async">
 			</div>
 		</section>
 
@@ -316,16 +321,16 @@
 			</div>
 		</div>
 
-		<!-- ================= 7. CLIENTS: the logos roll by themselves (js/start.js). New client: copy one <li>. ================= -->
+		<!-- ================= 7. CLIENTS: a row of logos to scroll, swipe or drag, each one a link (js/start.js). New client: copy one <li>. ================= -->
 		<section class="st-clients" aria-label="Gezeichnet für">
-			<div class="lg-head"><p class="st-kicker">Gezeichnet für</p><button type="button" class="lg-pause" hidden aria-pressed="false" aria-label="Logos anhalten" data-stop="Logos anhalten" data-go="Logos weiterlaufen lassen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-stop" d="M8 5v14M16 5v14"/><path class="p-go" d="M8 5l11 7-11 7z"/></svg></button></div>
-			<div class="lg-box" data-logos><div class="lg-track">
-				<ul>
+			<p class="st-kicker">Gezeichnet für</p>
+			<div class="lg-box" data-logos><div class="lg-track row-track">
+				<ul class="row-set">
 					<li><a href="https://www.cinnamon.de" target="_blank" rel="noopener"><img src="/img/logos/cinnamon-logo.png" alt="cinnamon" width="656" height="160" decoding="async"></a></li>
 					<li><a href="https://www.gelbarchitekten.de" target="_blank" rel="noopener"><img src="/img/logos/gelb-architekten-logo.svg" alt="GELB Architekten" width="480" height="140" decoding="async"></a></li>
 					<li><a href="https://saunasplash.de" target="_blank" rel="noopener"><img src="/img/logos/saunasplash-banner.jpg" alt="Saunasplash-Festival" width="900" height="266" decoding="async"></a></li>
 					<li><a href="https://cevil.de" target="_blank" rel="noopener"><img src="/img/logos/cevil-logo.png" alt="CEVIL" width="412" height="161" decoding="async"></a></li>
-					<li><a href="https://www.spaghetteria.com" target="_blank" rel="noopener"><img class="lg-white" src="/img/logos/spaghetteria-logo.jpg" alt="Spaghetteria Pasta-bar" width="765" height="385" decoding="async"></a></li>
+					<li><a href="https://www.spaghetteria.com" target="_blank" rel="noopener"><img src="/img/logos/spaghetteria-logo.webp" alt="Spaghetteria Pasta-bar" width="765" height="385" decoding="async"></a></li>
 				</ul>
 			</div></div>
 			<p class="st-quote">„this is the coolest thing ever“ <span>die Band CEVIL über ihre Live-Skizze</span></p>
