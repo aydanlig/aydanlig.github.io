@@ -99,7 +99,7 @@
 	function place() {   // a spot on the wall: near the edges, never on words, not in the parts with their own show
 		for (var n = 0; n < 12; n++) {
 			var x = Math.random() < .5 ? rnd(.02, .14) : rnd(.86, .98), y = rnd(.14, .9), px = x * innerWidth, py = y * innerHeight, el = document.elementFromPoint(px, py);
-			if (all('.bill, .slip, .scrawl, .cal-wall, h2.ransom').some(function (b) { b = b.getBoundingClientRect(); return px > b.left - 50 && px < b.right + 50 && py > b.top - 50 && py < b.bottom + 50; })) continue;
+			if (all('.bill, .slip, .scrawl, .cal-wall, .win, h2.ransom').some(function (b) { b = b.getBoundingClientRect(); return px > b.left - 50 && px < b.right + 50 && py > b.top - 50 && py < b.bottom + 50; })) continue;
 			if (el && !el.closest('a, p, h1, h2, h3, li, time, button, .win, .bill, .mon, .tools, .bar, .pk, .zine, .gig, .keller, .schloss, .spiel, .foot')) return [x * root.clientWidth, y * innerHeight + scrollY];
 		}
 		return null;
