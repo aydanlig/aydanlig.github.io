@@ -59,7 +59,7 @@ window.BUEHNE = function (cv, ready) {
 	me.male = function (t, zoom, ruhe, nah) {   // nah 0 … 1: phones, at the end the stage comes closer
 		if (!me.bereit) return; var s = t / 1000, dt = t - lastT; lastT = t;
 		if (dt > 0 && dt < 400 && !ruhe) { slow = slow * .95 + dt * .05; if (slow > 46 && scale > .45) { scale *= .75; slow = 20; me.groesse(W, H, BH, UNTEN, QUER); } }   // slow machine: fewer points
-		zoom *= 1 + .3 * (nah || 0); var w = cv.width, h = cv.height, bh = BH * K * zoom, bw = bh * (QUER ? 1.7982 : 0.9348), cx = w * .5, cy = UNTEN * K * (1 - (nah || 0)) + BH * K * .4, x0 = cx - bw / 2, y0 = cy - bh * .4, floor = y0 + bh * .118;
+		zoom *= 1 + .3 * (nah || 0); var w = cv.width, h = cv.height, bh = BH * K * zoom, bw = bh * (QUER ? 1.7982 : 0.9348), cx = w * .5, cy = UNTEN * K * (1 - (nah || 0)) + BH * K * (.4 - (QUER ? .20 : .06) * Math.max(0, 1 - zoom)), x0 = cx - bw / 2, y0 = cy - bh * .4, floor = y0 + bh * .118;
 		gl.viewport(0, 0, w, h); gl.disable(gl.BLEND);
 		var S = new Float32Array(16), F = new Float32Array(12), G = new Float32Array(9), i, p, mid = w * .5, half = QUER ? Math.min(w * .42, bw * .33) : w * .42;
 		for (i = 0; i < 4; i++) {
