@@ -17,6 +17,7 @@
    info / info_en: extra line after the place, e.g. "ich zeichne Konzert-Skizzen" (optional)
    links: band pages, e.g. [["Bandcamp", "https://…"], ["Instagram", "https://…"]] (optional) – promote the bands who invite me
    img:   past dates only – drawings from that night, e.g. ["band-41", "band-42"] (files img/musik/NAME.jpg + NAME-klein.jpg)
+          The scoreboard on the start page shows them tiny: img/mini/NAME.webp, 144 x 144 px (without that file it takes NAME-klein.jpg).
    pending: true → applied or asked, not confirmed yet: NOT shown anywhere on the site. Confirmed? Delete "pending: true, " and the date appears.
    Done dates move by themselves into the "News: vergangene Events" cards on /eventkalender/ + /en/event-calendar/ (cancelled and pending ones are left out).
    Add img: [...] to a done date and its card shows the first drawing on top.

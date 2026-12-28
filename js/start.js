@@ -169,32 +169,91 @@
 	function name(t) {
 		var own = EN && t.short_en || t.short; if (own) return own;
 		return ((EN && t.title_en) || t.title).replace(/\s*\([^)]*\)/g, '').split(' – ')[0]
-			.replace(/^Live[- ]portr(?:ä|ai)ts?\s+(?:beim|auf dem|auf der|im|in der|bei|zum|at the|at)\s+/i, '')
+			.replace(/^Live[- ]portr(?:ä|ai)ts?\s+(?:beim|auf dem|auf der|im|in der|bei der|bei|zum|at the|at)\s+/i, '')
 			.replace(/\s+live gezeichnet$/i, '').replace(/^Drawing\s+(.+)\s+live$/i, '$1');
 	}
-	/* every list is copied once and rolls upwards; as soon as somebody scrolls or tabs into it, it is a plain list that ends where it ends */
-	function roll(box) {
-		var set = box.firstElementChild, copy = null, pos = 0, last = 0, hold = {}, seen = true, done = calm || set.offsetHeight <= box.clientHeight;
-		if (done) return;
-		copy = set.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); box.appendChild(copy);
-		function end() {
-			if (done) return; done = true;
-			set.style.transform = copy.style.transform = '';
-			var y = box.scrollTop % set.offsetHeight; copy.remove(); box.scrollTop = y;
+	/* an endless list: several copies one after the other, so it can be scrolled up and down without ever reaching an end.
+	   speed > 0: it also rolls upwards slowly by itself, waits while somebody scrolls, points at it or tabs through it, then goes on.
+	   With a mouse the page keeps scrolling over it, the list only takes the wheel once the mouse was moved onto it. */
+	function roll(box, speed) {
+		var set = box.firstElementChild, view = box.clientHeight, H = set.offsetHeight;
+		if (!H || H <= view + 4) return null;
+		var track = document.createElement('div'), n = Math.max(3, Math.ceil(2400 / H) | 1), mid = n >> 1, i, c;
+		for (i = 0; i < n; i++) {
+			c = i === mid ? set : set.cloneNode(true);
+			if (i !== mid) { c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); }
+			track.appendChild(c);
 		}
-		box.addEventListener('wheel', end, { passive: true }); box.addEventListener('touchmove', end, { passive: true }); box.addEventListener('focusin', end); box.addEventListener('keydown', end); box.addEventListener('ev-hold', end);
-		box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold.mouse = true; }); box.addEventListener('pointerleave', function () { hold.mouse = false; });
-		if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(box);
-		requestAnimationFrame(function step(now) {
-			if (done) return;
+		box.appendChild(track);
+		var pos = mid * H, mine = pos, touched = 0, used = 0, over = false, seen = false, last = 0, glide = null;
+		box.scrollTop = pos;
+		function middle() {   // back to the middle copy, nobody sees it because all copies are the same
+			H = set.offsetHeight; if (!H) return;
+			var y = box.scrollTop, to = mid * H + ((y % H) + H) % H;
+			if (Math.abs(to - y) > 1) { mine = to; box.scrollTop = to; if (glide !== null) glide += to - y; }
+			pos = box.scrollTop;
+		}
+		box.addEventListener('scroll', function () {
+			if (Math.abs(box.scrollTop - mine) < 2) return;   // moved by the list itself
+			used = Date.now(); pos = mine = box.scrollTop;
+			if (pos < view || pos > n * H - 2 * view) middle();
+			clearTimeout(touched); touched = setTimeout(middle, 220);
+		}, { passive: true });
+		box.addEventListener('pointerdown', function () { used = Date.now(); glide = null; });
+		box.addEventListener('wheel', function () { used = Date.now(); glide = null; }, { passive: true });
+		box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; }); box.addEventListener('pointerleave', function () { over = false; });
+		if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+			var page = 0;
+			window.addEventListener('scroll', function () { page = Date.now(); box.style.overflowY = 'hidden'; }, { passive: true });
+			box.addEventListener('pointermove', function () { if (Date.now() - page > 200) box.style.overflowY = ''; });
+			box.addEventListener('pointerdown', function () { box.style.overflowY = ''; });
+		}
+		if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(box); else seen = true;
+		if (window.ResizeObserver) new ResizeObserver(function () { view = box.clientHeight; middle(); }).observe(set);
+		if (!calm) requestAnimationFrame(function step(now) {
 			var dt = Math.min(60, now - (last || now)); last = now;
-			if (seen && !hold.mouse && !document.hidden) {
-				pos = (pos + dt * .016) % set.offsetHeight;   // 16 px per second
-				var whole = Math.floor(pos); box.scrollTop = whole;
-				set.style.transform = copy.style.transform = 'translateY(' + (whole - pos).toFixed(2) + 'px)';
+			if (glide !== null) {
+				pos += (glide - pos) * (1 - Math.exp(-dt / 140)); if (Math.abs(glide - pos) < .5) { pos = glide; glide = null; }
+				mine = Math.round(pos); box.scrollTop = mine;
+			} else if (speed && seen && !over && !document.hidden && Date.now() - used > 1800 && !box.contains(document.activeElement)) {
+				pos += dt * speed / 1000; if (pos >= (mid + 1) * H) pos -= H;
+				mine = Math.floor(pos); if (box.scrollTop !== mine) box.scrollTop = mine;
+				track.style.transform = 'translateY(' + (mine - pos).toFixed(2) + 'px)';
 			}
 			requestAnimationFrame(step);
 		});
+		return function (row) {   // brings one row of the middle copy into view
+			middle(); used = Date.now() + 6000;
+			var to = row.offsetTop - view / 2 + row.offsetHeight / 2, y = box.scrollTop;
+			to += Math.round((y - to) / H) * H;   // the copy that is nearest
+			to = Math.max(0, Math.min(n * H - view, to));
+			if (calm) { mine = to; box.scrollTop = to; } else { pos = y; glide = to; }
+			track.querySelectorAll('[data-date="' + row.getAttribute('data-date') + '"]').forEach(function (r) { r.classList.remove('is-hit'); void r.offsetWidth; r.classList.add('is-hit'); });
+		};
+	}
+	function toRow(box, go, date) {
+		var row = box && box.querySelector('div:not([aria-hidden]) > [data-date="' + date + '"]'); if (!row) return;
+		if (go) return go(row);
+		row.classList.remove('is-hit'); void row.offsetWidth; row.classList.add('is-hit');
+	}
+	/* tiny pictures of a past event: they change one after the other, only the ones on the screen (files: img/mini/NAME.webp, 144 x 144) */
+	function mini(n) { return '/img/mini/' + n.split('/').pop().replace(/\.\w+$/, '') + '.webp'; }
+	function small(n) { return n.charAt(0) === '/' ? n : '/img/musik/' + n + '-klein.jpg'; }   // no tiny one yet: the usual small picture
+	function pictures(box) {
+		var turn = 0, seen = false;
+		box.addEventListener('error', function (e) { var i = e.target; if (i.tagName === 'IMG' && i.dataset.big) { i.src = i.dataset.big; i.removeAttribute('data-big'); } }, true);
+		if (calm || !('IntersectionObserver' in window)) return;
+		new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(box);
+		setInterval(function () {
+			if (!seen || document.hidden) return;
+			var top = box.scrollTop, list = [].filter.call(box.querySelectorAll('[data-pics]'), function (p) { var y = p.parentNode.offsetTop; return y + 44 > top && y < top + box.clientHeight; });
+			if (!list.length) return;
+			var p = list[turn++ % list.length], all = p.getAttribute('data-pics').split('|'), k = (+p.dataset.at || 0) + 1, name = all[k % all.length];
+			if (all.length < 2) return;
+			var old = p.lastElementChild, img = new Image(); img.alt = ''; img.width = img.height = 44; img.dataset.big = small(name); img.className = 'is-new'; img.src = mini(name);
+			img.onload = function () { p.dataset.at = k; p.appendChild(img); void img.offsetWidth; img.className = ''; setTimeout(function () { if (old.parentNode === p) old.remove(); }, 700); };
+			img.onerror = function () { if (img.dataset.big) { var b = img.dataset.big; img.removeAttribute('data-big'); img.src = b; } };
+		}, 850);
 	}
 	var MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 	function pad(n) { return ('0' + n).slice(-2); }
@@ -204,7 +263,7 @@
 		return p && n.indexOf(p) < 0 && p.indexOf(n) < 0 ? p : (EN && t.time_en) || t.time || '';
 	}
 	document.querySelectorAll('[data-ev-cols]').forEach(function (cols) {
-		var href = cols.querySelector('.ev-more').getAttribute('href'), box = cols.querySelector('[data-ev-roll]'), cal = cols.querySelector('[data-ev-cal]'), note = cols.querySelector('[data-ev-note]');
+		var href = cols.querySelector('.ev-more').getAttribute('href'), box = cols.querySelector('[data-ev-roll]'), cal = cols.querySelector('[data-ev-cal]'), note = cols.querySelector('[data-ev-note]'), gonebox = cols.querySelector('[data-ev-past]'), go = null, back = null;
 		var now = new Date(), today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
 		var all = (window.TERMINE || []).filter(function (t) { return !t.cancelled && !t.pending; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 		if (!all.length) return;   // keeps the link from the page
@@ -216,7 +275,19 @@
 				var more = where(t);
 				return '<a class="ev-item" data-date="' + t.date + '" href="' + esc(href) + '"><b>' + when(t.date) + '</b><span class="ev-txt"><span>' + esc(name(t)) + '</span>' + (more ? ' <i>' + esc(more) + '</i>' : '') + '</span></a>';
 			}).join('') + '</div>';
-			roll(box);
+			go = roll(box, 16);
+		}
+
+		/* past events: the newest first, with tiny pictures from that day */
+		var gone = all.filter(function (t) { return t.date < today && !t.mauer; }).reverse();
+		if (gonebox && gone.length) {
+			var pastHref = cols.querySelector('.ev-more--past').getAttribute('href');
+			gonebox.innerHTML = '<div>' + gone.map(function (t) {
+				var pics = t.img || [], w = where(t);
+				return '<a class="ev-item ev-item--past" data-date="' + t.date + '" href="' + esc(pastHref) + '"><span class="ev-pic"' + (pics.length ? ' data-pics="' + esc(pics.join('|')) + '"><img src="' + esc(mini(pics[0])) + '" data-big="' + esc(small(pics[0])) + '" alt="" width="44" height="44" loading="lazy" decoding="async">' : '><i>^^</i>') + '</span>' +
+					'<span class="ev-txt"><span>' + esc(name(t)) + '</span> <i>' + when(t.date) + (w ? ', ' + esc(w) : '') + '</i></span></a>';
+			}).join('') + '</div>';
+			pictures(gonebox); back = roll(gonebox, 0);
 		}
 
 		/* the month: arrows go back to the first date there ever was and on to the last one */
@@ -245,10 +316,7 @@
 			var b = e.target.closest('[data-day]'); if (!b) return;
 			var k = b.getAttribute('data-day'), old = grid.querySelector('.is-picked'); if (old) old.classList.remove('is-picked');
 			b.classList.add('is-picked'); note.textContent = say(k);
-			var row = box.querySelector('[data-date="' + k + '"]'); if (!row) return;
-			box.dispatchEvent(new Event('ev-hold'));   // the list stops rolling and shows that date
-			box.scrollTop = row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2;
-			row.classList.remove('is-hit'); void row.offsetWidth; row.classList.add('is-hit');
+			if (k < today) toRow(gonebox, back, k); else toRow(box, go, k);   // the list shows that date
 		});
 		draw();
 	});

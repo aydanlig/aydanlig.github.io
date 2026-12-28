@@ -13,8 +13,8 @@
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/termine.js?v=20261227q" defer></script>
 	<script src="/js/nav.js?v=20261227q" defer></script>
-	<script src="/js/counters.js?v=20261227q" defer></script>
-	<script src="/js/start.js?v=20261228a" defer></script>
+	<script src="/js/counters.js?v=20261228h" defer></script>
+	<script src="/js/start.js?v=20261228h" defer></script>
 	<script src="/js/hero-slides.js?v=20261227q" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 
@@ -46,10 +46,10 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/start.css?v=20261228a">
-	<link rel="stylesheet" href="/css/board.css?v=20261228a">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261228a">
-	<script src="/js/gifts.js?v=20261228a" defer></script>
+	<link rel="stylesheet" href="/css/start.css?v=20261228h">
+	<link rel="stylesheet" href="/css/board.css?v=20261228h">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261228h">
+	<script src="/js/gifts.js?v=20261228h" defer></script>
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /en/more/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/en/more/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/en/about/' + location.hash);</script>
@@ -123,17 +123,17 @@
 					<!-- the GELB team + their portraits -->
 					<div class="jd-slide" style="--c2:72fr 28fr;--c3:70fr 30fr;--c4:55fr 22.5fr 22.5fr;--c5:40fr 15fr 15fr 15fr 15fr">
 						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-team-m.webp"><img src="/img/start/hero-team.webp" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" style="--pos:50% 30%" loading="lazy" decoding="async"></picture>
-						<img class="w2" src="/img/start/hero-w-gelb-5.webp" alt="Green watercolour portrait: man with a beard" width="900" height="1125" loading="lazy" decoding="async">
+						<img class="w2" src="/img/start/hero-w-gelb-mann.webp" alt="Client from GELB Architekten holding his ink portrait" width="790" height="1050" style="--pos:22% 40%" loading="lazy" decoding="async">
 						<img class="w4" src="/img/start/hero-w-gelb-2.webp" alt="Ink portrait: man with a beard" width="900" height="1199" loading="lazy" decoding="async">
 						<img class="w5" src="/img/start/hero-w-gelb-1.webp" alt="Ink portrait: man in a shirt with a slight smile" width="900" height="1185" loading="lazy" decoding="async">
 						<img class="w5" src="/img/start/hero-w-gelb-3.webp" alt="Ink portrait with splashes: woman with long dark hair" width="900" height="1101" loading="lazy" decoding="async">
 					</div>
 					<!-- drawing at Mauerpark -->
-					<div class="jd-slide" style="--c2:64fr 36fr;--c3:62fr 38fr;--c4:44fr 28fr 28fr;--c5:34fr 22fr 22fr 22fr">
-						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-stand-m.webp"><img src="/img/start/hero-stand.webp" alt="Aydan Lig'on drawing at the stand in Mauerpark, wearing a fox cap and an orange scarf" width="1400" height="788" style="--pos:45% 24%" loading="lazy" decoding="async"></picture>
-						<img class="w2" src="/img/start/hero-w-skizzenbuch.webp" alt="Aydan drawing in his sketchbook with a fineliner, at the Mauerpark stand" width="900" height="1600" style="--pos:50% 42%" loading="lazy" decoding="async">
-						<img class="w4" src="/img/start/hero-w-zeichnen.webp" alt="Aydan sitting and drawing at the Mauerpark stand" width="901" height="1600" style="--pos:50% 62%" loading="lazy" decoding="async">
-						<img class="w5" src="/img/start/hero-w-rahmen.webp" alt="Framed portraits at the Mauerpark stand" width="1060" height="901" loading="lazy" decoding="async">
+					<div class="jd-slide" style="--c2:60fr 40fr;--c4:44fr 30fr 26fr;--c5:34fr 24fr 24fr 18fr">
+						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-mauerpark-m.webp"><img src="/img/start/hero-mauerpark.webp" alt="Aydan Lig'on beaming next to his signs and portraits in Mauerpark" width="1800" height="1244" style="--pos:18% 14%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="/img/start/hero-w-lachen.webp" alt="Aydan laughing next to his folding chair and portrait sign in Mauerpark" width="900" height="820" style="--pos:30% 50%" loading="lazy" decoding="async">
+						<img class="w4" src="/img/start/hero-w-rahmen.webp" alt="Framed portraits at the Mauerpark stand" width="1060" height="901" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-zeichnen.webp" alt="Aydan sitting and drawing at the Mauerpark stand" width="901" height="1600" style="--pos:50% 62%" loading="lazy" decoding="async">
 					</div>
 					<!-- Aydan at events -->
 					<div class="jd-slide" style="--c2:70fr 30fr;--c3:50fr 25fr 25fr;--c4:40fr 20fr 20fr 20fr;--c5:32fr 17fr 17fr 17fr 17fr">
@@ -211,21 +211,26 @@
 			</div>
 		</section>
 
-		<!-- ================= 4. SCOREBOARD: numbers count by themselves (js/counters.js), next dates (js/start.js), fox ears (js/ears.js) ================= -->
+		<!-- ================= 4. SCOREBOARD: numbers count by themselves (js/counters.js), month, next and past events (js/start.js), fox ears (js/ears.js) ================= -->
 		<section class="st-board has-ear-line" aria-label="In numbers">
 			<div class="board">
-				<div class="live-counters" aria-live="off">
-					<a href="/en/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Portraits, estimated</span></a>
-					<a href="/en/event-calendar/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events done</span></a>
+				<div class="live-counters">
+					<div class="lc"><a href="/en/portfolio.html" class="lc-link"><b data-count="portraits">1409</b><span class="lt">Portraits, estimated</span></a><button class="lc-i" type="button" aria-label="How I work this out" aria-expanded="false" aria-controls="lc-how" hidden>i</button></div>
+					<div class="lc"><a href="/en/event-calendar/#vergangene" class="lc-link"><b data-count="events">15</b><span class="lt">Events done</span></a></div>
+					<div class="lc-how" id="lc-how" hidden><p><strong>Portraits:</strong> On 24 November 2026 I estimated how many I had drawn up to then: 1,360. Since then I add 10 a week on average, about one every 17 hours. The orange wheels show how far the next one is. It is an estimate, not an exact count.</p><p><strong>Events:</strong> all past dates from my calendar, without the cancelled ones.</p><button type="button">Close</button></div>
 				</div>
-				<!-- left: the next dates roll slowly, right: one month with arrows. Both filled from js/termine.js (js/start.js) -->
+				<!-- one month with arrows, the next dates (an endless list that rolls slowly), the past events with tiny pictures. All three filled from js/termine.js (js/start.js) -->
 				<div class="ev-cols" data-ev-cols>
+					<div class="ev-cal" data-ev-cal></div>
 					<div class="ev-list">
 						<div class="ev-head"><h2 class="ev-title">Next events</h2><a class="ev-more" href="/en/event-calendar/#termine">All events</a></div>
 						<div class="ev-roll" data-ev-roll><a class="ev-item" href="/en/event-calendar/#termine">See all dates in the calendar</a></div>
 						<p class="ev-note" data-ev-note></p>
 					</div>
-					<div class="ev-cal" data-ev-cal></div>
+					<div class="ev-list ev-list--past">
+						<div class="ev-head"><h2 class="ev-title">Past events</h2><a class="ev-more ev-more--past" href="/en/event-calendar/#vergangene">All pictures</a></div>
+						<div class="ev-roll" data-ev-past><a class="ev-item" href="/en/event-calendar/#vergangene">See past events with pictures</a></div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -239,9 +244,9 @@
 			</div>
 			<div class="st-art-row">
 				<img src="/img/start/art-1.webp" alt="Man with glasses and a beard in watercolour and fineliner" width="640" height="800" loading="lazy" decoding="async">
-				<img src="/img/start/art-2.webp" alt="Ink portrait of a woman with long hair" width="640" height="800" loading="lazy" decoding="async">
-				<img src="/img/start/art-3.webp" alt="Long-haired guitarist in blue watercolour" width="640" height="800" loading="lazy" decoding="async">
-				<img src="/img/start/art-4.webp" alt="Watercolour portrait in pink and orange: woman with a fringe" width="600" height="750" loading="lazy" decoding="async">
+				<img src="/img/start/art-gitarre.webp" alt="Long-haired guitarist in blue watercolour" width="1000" height="1250" loading="lazy" decoding="async">
+				<img src="/img/start/art-pink.webp" alt="Watercolour portrait in pink and orange: woman with a fringe" width="600" height="750" loading="lazy" decoding="async">
+				<img src="/img/start/art-tusche.webp" alt="Ink portrait of a woman with long hair" width="1000" height="1250" loading="lazy" decoding="async">
 			</div>
 			<!-- LOUD: the paper rips open and shows a bit of the punk page (/punk/), a click rolls the page up like wrapping paper. Look: css/loud.css, roll: js/loud.js -->
 			<a class="loud" href="/en/punk/" aria-label="The loud page: live concerts, calendar, blog and personal stuff">

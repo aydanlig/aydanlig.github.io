@@ -56,8 +56,8 @@
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
 	<link rel="stylesheet" href="/css/log.css?v=20261228a">
 	<script src="/js/log.js?v=20261228a" defer></script>
-	<link rel="stylesheet" href="/css/start.css?v=20261228a">
-	<link rel="stylesheet" href="/css/board.css?v=20261228a">
+	<link rel="stylesheet" href="/css/start.css?v=20261228h">
+	<link rel="stylesheet" href="/css/board.css?v=20261228h">
 	<link rel="stylesheet" href="/css/strecke.css?v=20261227y">
 </head>
 
@@ -172,18 +172,23 @@
 			<!-- the scoreboard runs over the full width (css/board.css) -->
 			<div class="st-board has-ear-line" role="group" aria-label="In Zahlen">
 				<div class="board">
-					<div class="live-counters" aria-live="off">
-						<a href="/portfolio.html" class="lc-link"><b data-count="portraits" data-pad="4">1407</b><span class="lt">Porträts, geschätzt</span></a>
-						<a href="/eventkalender/#vergangene" class="lc-link"><b data-count="events" data-pad="2">15</b><span class="lt">Events gemacht</span></a>
+					<div class="live-counters">
+						<div class="lc"><a href="/portfolio.html" class="lc-link"><b data-count="portraits">1409</b><span class="lt">Porträts, geschätzt</span></a><button class="lc-i" type="button" aria-label="So rechne ich" aria-expanded="false" aria-controls="lc-how" hidden>i</button></div>
+						<div class="lc"><a href="/eventkalender/#vergangene" class="lc-link"><b data-count="events">15</b><span class="lt">Events gemacht</span></a></div>
+						<div class="lc-how" id="lc-how" hidden><p><strong>Porträts:</strong> Am 24. November 2026 habe ich geschätzt, wie viele ich bis dahin gezeichnet habe: 1.360. Seitdem rechne ich im Schnitt 10 pro Woche dazu, also etwa alle 17 Stunden eins. Die orangen Rädchen zeigen, wie weit das nächste ist. Es ist eine Schätzung, keine genaue Zählung.</p><p><strong>Events:</strong> alle vergangenen Termine aus meinem Kalender, ohne die abgesagten.</p><button type="button">Schließen</button></div>
 					</div>
-					<!-- left: the next dates roll slowly, right: one month with arrows. Both filled from js/termine.js (js/start.js) -->
+					<!-- one month with arrows, the next dates (an endless list that rolls slowly), the past events with tiny pictures. All three filled from js/termine.js (js/start.js) -->
 					<div class="ev-cols" data-ev-cols>
+						<div class="ev-cal" data-ev-cal></div>
 						<div class="ev-list">
 							<div class="ev-head"><h2 class="ev-title">Nächste Events</h2><a class="ev-more" href="/eventkalender/#termine">Alle Events</a></div>
 							<div class="ev-roll" data-ev-roll><a class="ev-item" href="/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div>
 							<p class="ev-note" data-ev-note></p>
 						</div>
-						<div class="ev-cal" data-ev-cal></div>
+						<div class="ev-list ev-list--past">
+							<div class="ev-head"><h2 class="ev-title">Vergangene Events</h2><a class="ev-more ev-more--past" href="/eventkalender/#vergangene">Alle Bilder</a></div>
+							<div class="ev-roll" data-ev-past><a class="ev-item" href="/eventkalender/#vergangene">Vergangene Events mit Bildern ansehen</a></div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -388,8 +393,8 @@
 		// hide the scroll hint once the visitor has started scrolling
 		addEventListener('scroll', function () { document.body.classList.toggle('scrolled', scrollY > 80); }, { passive: true });
 	</script>
-	<script src="/js/counters.js?v=20261227q" defer></script>
-	<script src="/js/start.js?v=20261228a" defer></script>
+	<script src="/js/counters.js?v=20261228h" defer></script>
+	<script src="/js/start.js?v=20261228h" defer></script>
 </body>
 
 </html>
