@@ -1,7 +1,7 @@
 /* punk.js – the loud page.
    1. next shows as flyers, calendar and tapes, all from js/termine.js   2. everything with class "mv" and the windows can be dragged
    3. a click on an empty spot slaps a sticker on it, "Sprühdose" sprays   4. chaos runs by itself: throws things around, slaps stickers on the wall, sprays small ^^; "Aufräumen" stops it, "Chaos" starts it again
-   5. letters cut themselves new, two rows of drawings run by themselves, stars behind the mouse   6. "Bewegung anhalten"
+   5. letters cut themselves new, two rows of drawings run by themselves, ink drops behind the mouse   6. "Bewegung anhalten"
    Basement: js/keller.js, posters: js/plakate.js, bug + lock: js/schloss.js, 3D: js/spiel.js */
 (function () {
 	var root = document.documentElement, EN = root.lang === 'en';
@@ -198,7 +198,7 @@
 	var when = 0, k = 0;
 	if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', function (e) {
 		if (e.timeStamp - when < 45 || still() || spraying) return; when = e.timeStamp;
-		var s = document.createElement('i'); s.className = 'star'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.background = NEON[k++ % 3]; document.body.appendChild(s); s.addEventListener('animationend', function () { s.remove(); });
+		var s = document.createElement('i'); s.className = 'star'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.background = NEON[k++ % 3]; s.style.setProperty('--g', rnd(4, 13) + 'px'); s.style.setProperty('--dx', rnd(-26, 26) + 'px'); document.body.appendChild(s); s.addEventListener('animationend', function () { s.remove(); });
 	}, { passive: true });
 
 	/* ---------- 6. hold still ---------- */

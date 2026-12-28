@@ -68,6 +68,7 @@ html.glitch main { animation: gl .45s steps(1); } @keyframes gl { 0% { translate
 .spiel :focus-visible { outline-color: var(--p); box-shadow: none; }
 .foot--pc { background: var(--nacht); }
 
+@media (min-width: 961px) { .pc-view { position: sticky; top: 62px; align-self: start; height: min(100%, 100svh - 200px); min-height: min(100%, 380px); } }   /* always whole in the window, above the toolbox */
 @media (max-width: 960px) {
 	.pc { grid-template-columns: minmax(0, 1fr); } .pc-side { border-left: 0; border-top: 2px solid var(--kante); } .pc-view { min-height: 62svh; }
 }
