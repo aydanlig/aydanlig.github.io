@@ -77,5 +77,6 @@ html.glitch main { animation: gl .45s steps(1); } @keyframes gl { 0% { translate
 	.pc-time { grid-template-columns: minmax(0, 1fr); } .pc-now { justify-self: start; } .pc-files a { padding: 10px 12px; gap: 10px; } .pc-bar { gap: 13px; padding: 7px 10px; } .pc-side h2, .pc-side > p { margin-inline: 12px; } .pc-stat, .pc-tip { left: 10px; font-size: 1.15rem; } .pc-tip { display: none; } .pc-tasten button { font-size: 1.2rem; padding: 3px 11px 5px; } .pc-tasten { gap: 6px; }
 	.kaefer { width: 92px; height: 92px; left: 66%; top: 2.5%; } .haenger { width: 130px; height: 86px; }
 }
+@media (max-width: 370px) { .pc-bar span:last-of-type { display: none; } }
 html.calm .pc-tasten button:not([data-tu="render"]), html.calm .pc-tip { display: none; }
 @media (prefers-reduced-motion: reduce) { .schloss, .pc-tasten button:not([data-tu="render"]), .pc-tip { display: none; } }
