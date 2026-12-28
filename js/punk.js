@@ -1,7 +1,8 @@
 /* punk.js – the loud page.
    1. next shows as flyers, calendar and tapes, all from js/termine.js   2. everything with class "mv" and the windows can be dragged
-   3. a click on an empty spot slaps a sticker on it, "Sprühdose" sprays, "Chaos" throws everything around, "Aufräumen" tidies up
-   4. letters cut themselves new, two rows of drawings run by themselves, stars behind the mouse   5. "Bewegung anhalten" */
+   3. a click on an empty spot slaps a sticker on it, "Sprühdose" sprays   4. chaos runs by itself: throws things around, slaps stickers on the wall, sprays small ^^; "Aufräumen" stops it, "Chaos" starts it again
+   5. letters cut themselves new, two rows of drawings run by themselves, stars behind the mouse   6. "Bewegung anhalten"
+   Basement: js/keller.js, posters: js/plakate.js, bug + lock: js/schloss.js, 3D: js/spiel.js */
 (function () {
 	var root = document.documentElement, EN = root.lang === 'en';
 	var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,29 +61,55 @@
 	all('.win').forEach(function (w) { loose(w, w.querySelector('h2')); });
 
 	/* ---------- 3. mess ---------- */
-	var tools = $('[data-tools]'), can = $('[data-spray]'), tidy = $('[data-tidy]'), glued = [], tiles = {}, level = 0;
+	var tools = $('[data-tools]'), can = $('[data-spray]'), mess = $('[data-mess]'), glued = [], tiles = {}, level = 0, auto = true, WORT = EN ? ['Chaos', 'Tidy up'] : ['Chaos', 'Aufräumen'];
 	var STUCK = ['fuchs', EN ? 'loud' : 'laut', 'tinte', 'auge', 'faust', 'smiley', 'herz', 'blitz', 'euro', EN ? 'stamp' : 'stempel', 'gitarre', 'kassette', 'dose'], NEON = ['#FF2D95', '#B8FF1F', '#FF6B1A', '#0B0B0B'];
 	tools.hidden = false;
-	document.addEventListener('click', function (e) {   // slap a sticker on it
-		if (spraying || e.button || e.target.closest('a, button, .mv, .win h2, .tools, input') || String(getSelection())) return;
-		var i = document.createElement('img'), s = Math.min(170, innerWidth * .3) * rnd(.6, 1.1);
-		i.className = 'glued'; i.alt = ''; i.src = '/img/punk/st-' + STUCK[Math.floor(Math.random() * STUCK.length)] + '.webp';
-		i.style.cssText = 'width:' + s + 'px;left:' + e.pageX + 'px;top:' + e.pageY + 'px;--r:' + rnd(-35, 35) + 'deg'; document.body.appendChild(i); glued.push(i);
-		if (glued.length > 40) glued.shift().remove(); tidy.hidden = false;
+	function slap(x, y, w, by) {   // slap a sticker on it
+		var i = document.createElement('img');
+		i.className = 'glued' + (by ? ' auto' : ''); i.alt = ''; i.src = '/img/punk/st-' + STUCK[Math.floor(Math.random() * STUCK.length)] + '.webp';
+		i.style.cssText = 'width:' + w + 'px;left:' + x + 'px;top:' + y + 'px;--r:' + rnd(-35, 35) + 'deg'; document.body.appendChild(i); glued.push(i);
+		var mine = glued.filter(function (g) { return g.classList.contains('auto'); }); if (mine.length > 9) peel(mine[0]); else if (glued.length > 45) peel(glued[0]);
+	}
+	function peel(i) { glued.splice(glued.indexOf(i), 1); i.classList.add('weg'); setTimeout(function () { i.remove(); }, still() ? 0 : 600); }
+	document.addEventListener('click', function (e) {
+		if (spraying || e.button || e.target.closest('a, button, .mv, .win h2, .tools, input, dialog, .keller, .schloss, .spiel') || String(getSelection())) return;
+		slap(e.pageX, e.pageY, Math.min(170, innerWidth * .3) * rnd(.6, 1.1)); word();
 	});
-	$('[data-mess]').addEventListener('click', function () {
-		level = Math.min(3, level + 1); var W = innerWidth * .07 * level + 20;
-		all('.mv, .win, .gig, .mon, .zine, .bit, .big .r, h2 .r, .slip, .scrawl, .shout a').forEach(function (e) {
-			var k = e.classList.contains('r') ? .4 : /gig|win|bit|zine/.test(e.className) ? .55 : 1;
-			e.style.setProperty('--cx', rnd(-W, W) * k + 'px'); e.style.setProperty('--cy', rnd(-W, W) * k + 'px'); e.style.setProperty('--cr', rnd(-11, 11) * level * (k + .2) + 'deg');
+	/* chaos: level 1 … 3. soft = the automatic one: posters and stickers fly, everything you want to read only tilts a little */
+	function throwAll(lvl, soft) {
+		var W = innerWidth * .07 * lvl + 20;
+		all('.mv, .win, .gig, .mon, .zine, .pk, .big .r, h2 .r, .slip, .scrawl, .shout a').forEach(function (e) {
+			var b = soft && e.getBoundingClientRect(); if (soft && (b.bottom < -300 || b.top > innerHeight + 300)) return;
+			var letter = e.classList.contains('r'), read = /gig|win|pk|zine|mon|slip|scrawl/.test(e.className) || e.closest('.shout');
+			var k = letter ? .4 : read ? .55 : 1, turn = 11 * lvl * (k + .2); if (soft) { k = letter ? .05 : read ? .1 : e.closest('.stage .stage-text, .stage .pile--top') ? .12 : .62; turn = letter ? 6 : read ? 2.4 : 15; }
+			e.style.setProperty('--cx', rnd(-W, W) * k + 'px'); e.style.setProperty('--cy', rnd(-W, W) * k + 'px'); e.style.setProperty('--cr', rnd(-turn, turn) + 'deg');
 		});
-		root.classList.remove('boom'); void root.offsetWidth; root.classList.add('boom'); tidy.hidden = false;
-	});
-	tidy.addEventListener('click', function () {
+	}
+	function boom() { root.classList.remove('boom'); void root.offsetWidth; root.classList.add('boom'); }
+	function clean() {
 		level = 0; all('[style*="--c"]').forEach(function (e) { ['--cx', '--cy', '--cr'].forEach(function (v) { e.style.removeProperty(v); }); });
 		all('.mv, .win').forEach(function (e) { if (e.tidy) e.tidy(); });
-		glued.forEach(function (i) { i.remove(); }); glued = []; Object.keys(tiles).forEach(function (k) { tiles[k].canvas.remove(); }); tiles = {}; tidy.hidden = true;
-	});
+		glued.slice().forEach(peel); Object.keys(tiles).forEach(function (k) { tiles[k].canvas.remove(); }); tiles = {};
+	}
+	function word() { mess.textContent = WORT[+(auto || level > 0 || glued.length > 0 || Object.keys(tiles).length > 0)]; }
+	mess.addEventListener('click', function () { if (mess.textContent === WORT[1]) { auto = false; clean(); } else { auto = true; throwAll(level = 2); boom(); } word(); });
+	/* the clock of the automatic chaos */
+	var beat = 0;
+	function quiet() { return !auto || still() || document.hidden || spraying || $('dialog[open]') || $('.held') || String(getSelection()); }
+	function place() {   // a spot on the wall: near the edges, never on words, not in the parts with their own show
+		for (var n = 0; n < 12; n++) {
+			var x = Math.random() < .5 ? rnd(.02, .14) : rnd(.86, .98), y = rnd(.14, .9), px = x * innerWidth, py = y * innerHeight, el = document.elementFromPoint(px, py);
+			if (all('.bill, .slip, .scrawl, .cal-wall, h2.ransom').some(function (b) { b = b.getBoundingClientRect(); return px > b.left - 50 && px < b.right + 50 && py > b.top - 50 && py < b.bottom + 50; })) continue;
+			if (el && !el.closest('a, p, h1, h2, h3, li, time, button, .win, .bill, .mon, .tools, .bar, .pk, .zine, .gig, .keller, .schloss, .spiel, .foot')) return [x * root.clientWidth, y * innerHeight + scrollY];
+		}
+		return null;
+	}
+	setInterval(function () {
+		if (quiet()) return; var p, n = beat++ % 6;
+		if (n === 0 || n === 3) { throwAll(n ? 1.2 : 1, true); if (beat < 3) boom(); }
+		else if (n === 5) { if ((p = place())) tag(p[0], p[1], Math.min(120, innerWidth * .16) * rnd(.7, 1.1)); }
+		else if ((p = place())) slap(p[0], p[1], Math.min(140, innerWidth * .2) * rnd(.6, 1), true);
+	}, 1900);
 
 	/* the spray can: paints on canvas pieces that are only made where somebody sprays */
 	var spraying = false, sheet = null, color = 0, hand = null, H = 700;
@@ -93,12 +120,18 @@
 	}
 	function dot(x, y, r, c, a) { for (var n = Math.floor((y - r) / H); n <= Math.floor((y + r) / H); n++) { if (n < 0) continue; var t = tile(n); t.globalAlpha = a; t.fillStyle = c; t.beginPath(); t.arc(x, y - n * H, r, 0, 7); t.fill(); } }
 	function puff(x, y) { var c = NEON[color % 4]; for (var i = 0; i < 34; i++) { var a = rnd(0, 6.3), d = Math.pow(Math.random(), .7) * 40; dot(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(.6, 2.4), c, .85); } dot(x, y, 15, c, .3); dot(x, y, 9, c, .5); }
-	function drip(x, y) { var c = NEON[color % 4], len = rnd(50, 210), w = rnd(2, 5), d = 0; (function run() { if (d > len) { dot(x, y + d, w * 1.5, c, 1); return; } for (var i = 0; i < 4; i++) dot(x, y + (d += 1), w, c, 1); if (still()) run(); else requestAnimationFrame(run); })(); }
+	function tag(x, y, w) {   // the ^^ from the signature, one stroke
+		var P = [[-.5, .3], [-.24, -.3], [.02, .16], [.26, -.34], [.52, .34]], n = 0, c = color++; (function run() {
+			if (spraying) return; for (var j = 0; j < 3 && n <= 64; j++, n++) { var s = Math.min(3, Math.floor(n / 16)), f = n / 16 - s, u = x + w * (P[s][0] + (P[s + 1][0] - P[s][0]) * f), v = y + w * (P[s][1] + (P[s + 1][1] - P[s][1]) * f), q = NEON[c % 3]; for (var i = 0; i < 9; i++) dot(u + rnd(-w, w) * .1, v + rnd(-w, w) * .1, rnd(.6, 1.8), q, .8); dot(u, v, w * .045, q, .9); }
+			if (n <= 64) requestAnimationFrame(run); else { color = c % 3; drip(x + w * .02, y + w * .16, .4); drip(x + w * .52, y + w * .34, .6); color = c + 1; }
+		})();
+	}
+	function drip(x, y, k) { var c = NEON[color % 4], len = rnd(50, 210) * (k || 1), w = rnd(2, 5) * (k ? .7 : 1), d = 0; (function run() { if (d > len) { dot(x, y + d, w * 1.5, c, 1); return; } for (var i = 0; i < 4; i++) dot(x, y + (d += 1), w, c, 1); if (still()) run(); else requestAnimationFrame(run); })(); }
 	function setCan(on) {
 		spraying = on; can.setAttribute('aria-pressed', on); root.classList.toggle('spraying', on);
 		if (on && !sheet) {
 			sheet = document.createElement('div'); sheet.className = 'sheet';
-			sheet.addEventListener('pointerdown', function (e) { if (e.button) return; sheet.setPointerCapture(e.pointerId); hand = { x: e.pageX, y: e.pageY }; puff(e.pageX, e.pageY); drip(e.pageX + rnd(-8, 8), e.pageY); tidy.hidden = false; });
+			sheet.addEventListener('pointerdown', function (e) { if (e.button) return; sheet.setPointerCapture(e.pointerId); hand = { x: e.pageX, y: e.pageY }; puff(e.pageX, e.pageY); drip(e.pageX + rnd(-8, 8), e.pageY); word(); });
 			sheet.addEventListener('pointermove', function (e) {
 				if (!hand) return; var dx = e.pageX - hand.x, dy = e.pageY - hand.y, l = Math.hypot(dx, dy), n = Math.ceil(l / 9);
 				for (var i = 1; i <= n; i++) puff(hand.x + dx * i / n, hand.y + dy * i / n);
@@ -111,13 +144,14 @@
 	can.addEventListener('click', function () { setCan(!spraying); });
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && spraying) setCan(false); });
 
-	/* ---------- 4. alive ---------- */
-	var letters = all('.ransom .r');
+	/* ---------- 5. alive ---------- */
+	var letters = all('h2.ransom .r');   // the title stays as it is: readable
 	if (!calm) setInterval(function () {
 		if (still() || document.hidden) return;
 		for (var i = 0; i < 3; i++) { var r = letters[Math.floor(Math.random() * letters.length)]; r.className = 'r r' + Math.floor(Math.random() * 10); r.style.setProperty('--t', rnd(-14, 14) + 'deg'); }
 	}, 420);
-	all('.wall-run').forEach(function (run) {
+	all('.wall-run').forEach(function (run) { new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); roll(run); } }, { rootMargin: '100% 0px' }).observe(run); });
+	function roll(run) {
 		var row = run.firstElementChild, stop = calm, over = false, pos = 0, back = run.hasAttribute('data-back') ? -1 : 1; if (stop) return;
 		var copy = row.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
 		run.classList.add('runs'); run.appendChild(copy);
@@ -128,16 +162,16 @@
 			var w = row.offsetWidth; if (!over && !still()) { pos = (pos + back * Math.min(50, t - (last || t)) * .06 + w) % w; run.scrollLeft = pos; } else pos = run.scrollLeft;
 			last = t; requestAnimationFrame(step);
 		});
-	});
+	}
 	var when = 0, k = 0;
 	if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', function (e) {
 		if (e.timeStamp - when < 45 || still() || spraying) return; when = e.timeStamp;
 		var s = document.createElement('i'); s.className = 'star'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.background = NEON[k++ % 3]; document.body.appendChild(s); s.addEventListener('animationend', function () { s.remove(); });
 	}, { passive: true });
 
-	/* ---------- 5. hold still ---------- */
-	var btn = $('[data-calm]'), words = EN ? ['Hold still', 'Move again'] : ['Bewegung anhalten', 'Wieder bewegen'];
-	function set(on) { root.classList.toggle('calm', on); btn.setAttribute('aria-pressed', on); btn.textContent = words[+on]; try { localStorage.setItem('sfp-calm', on ? '1' : ''); } catch (x) { /* private mode */ } }
+	/* ---------- 6. hold still ---------- */
+	var btn = $('[data-calm]'), words = EN ? ['Hold still', 'Move again'] : ['Anhalten', 'Weiter'];
+	function set(on) { root.classList.toggle('calm', on); btn.setAttribute('aria-pressed', on); btn.textContent = words[+on]; window.dispatchEvent(new Event('ruhe')); try { localStorage.setItem('sfp-calm', on ? '1' : ''); } catch (x) { /* private mode */ } }
 	btn.addEventListener('click', function () { set(!root.classList.contains('calm')); });
 	try { if (localStorage.getItem('sfp-calm')) set(true); } catch (x) { /* private mode */ }
 })();

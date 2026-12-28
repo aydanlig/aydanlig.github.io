@@ -1,6 +1,6 @@
 /* =========================================================
    loud.css – start page, right next to "Keine Karikatur": the paper rips open for a moment and shows a bit of the punk page (/punk/).
-   A click fades over to it (js/loud.js). The rip shapes are made once, no need to edit them. Look of the page itself: css/punk.css
+   A click rolls the start page up like wrapping paper (js/loud.js). The rip shapes are made once, no need to edit them. Look of the page itself: css/punk.css
    ========================================================= */
 .loud { --o: #FF6B1A; --l: #B8FF1F; --p: #FF2D95; --k: #0B0B0B; --w: #FFF; --loud: Anton, Impact, "Arial Narrow Bold", sans-serif; --wet: Anton, Impact, sans-serif; --mark: Anton, Impact, sans-serif;
 	position: relative; display: block; align-self: stretch; min-height: 250px; color: var(--k); text-decoration: none; margin-right: calc(-1 * clamp(18px, 4vw, 56px)); }
@@ -49,9 +49,16 @@
 	@keyframes loud-twitch { 33% { transform: translateY(var(--d)) rotate(calc(var(--t) + 5deg)); } 66% { transform: translateY(calc(var(--d) - .04em)) rotate(calc(var(--t) - 5deg)); } }
 }
 
-/* the way over: the rip grows to the whole page while both fade (js/loud.js), and back. css/punk.css has the same lines. */
+/* start page <-> punk page: the page you leave is rolled up like wrapping paper and the other one lies underneath (js/loud.js moves the roll). Same lines in css/loud.css and css/punk.css. */
 @view-transition { navigation: auto; }
-html:active-view-transition-type(punk-in, punk-out) .loud-in { view-transition-name: loud; }
-html:active-view-transition-type(punk-in, punk-out)::view-transition-group(*), html:active-view-transition-type(punk-in, punk-out)::view-transition-old(*), html:active-view-transition-type(punk-in, punk-out)::view-transition-new(*) { animation-duration: .85s; }
-html.pk-leave body { animation: pk-fade .42s ease-in both; }
-@keyframes pk-fade { to { opacity: 0; } }
+.rolle { position: fixed; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; view-transition-name: rolle; }
+.rolle-bild, ::view-transition-group(rolle) { width: 190px; height: 156vh; transform-origin: 50% 50%; z-index: 9; box-shadow: 0 0 70px 26px rgba(0, 0, 0, .55); border-radius: 12px;
+	background: linear-gradient(90deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .1) 18%, rgba(255, 255, 255, .5) 34%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, .3) 74%, rgba(0, 0, 0, .8)),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110'%3E%3Crect width='150' height='110' fill='%23FF2D95'/%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23B8FF1F' d='M12 44L30 12l16 24 18-26 16 38'/%3E%3Cpath stroke='%230B0B0B' d='M84 98l18-32 16 24 18-26 12 30'/%3E%3C/g%3E%3C/svg%3E"); }
+::view-transition-old(rolle), ::view-transition-new(rolle) { display: none; }
+html:active-view-transition-type(punk-in, punk-out)::view-transition-old(root), html:active-view-transition-type(punk-in, punk-out)::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html:active-view-transition-type(punk-in)::view-transition-old(root), html:active-view-transition-type(punk-out)::view-transition-new(root) { z-index: 1; }
+/* browsers without page transitions: the roll sweeps over a neon sheet, then the page opens */
+.rolle-alt { position: fixed; inset: 0; z-index: 9999; overflow: hidden; } .rolle-alt > i { position: absolute; inset: 0; background: repeating-conic-gradient(#FF2D95 0 9deg, #FF6B1A 9deg 18deg, #B8FF1F 18deg 27deg); } .rolle-alt .rolle-bild { position: absolute; left: 0; top: 0; }
+html.pk-arrive body { animation: pk-fade .35s ease-out both; }
+@keyframes pk-fade { from { opacity: 0; } }
