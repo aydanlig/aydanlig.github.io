@@ -118,8 +118,9 @@
 		});
 	}
 	function boom() { root.classList.remove('boom'); void root.offsetWidth; root.classList.add('boom'); }
+	var era = 0;   // counts up when you tidy, unfinished spray stops then
 	function clean() {
-		level = 0; all('[style*="--c"]').forEach(function (e) { ['--cx', '--cy', '--cr'].forEach(function (v) { e.style.removeProperty(v); }); });
+		era++; level = 0; all('[style*="--c"]').forEach(function (e) { ['--cx', '--cy', '--cr'].forEach(function (v) { e.style.removeProperty(v); }); });
 		all('.mv, .win').forEach(function (e) { if (e.tidy) e.tidy(); });
 		glued.slice().forEach(peel); Object.keys(tiles).forEach(function (k) { tiles[k].canvas.remove(); }); tiles = {};
 	}
@@ -153,12 +154,12 @@
 	function dot(x, y, r, c, a) { for (var n = Math.floor((y - r) / H); n <= Math.floor((y + r) / H); n++) { if (n < 0) continue; var t = tile(n); t.globalAlpha = a; t.fillStyle = c; t.beginPath(); t.arc(x, y - n * H, r, 0, 7); t.fill(); } }
 	function puff(x, y) { var c = NEON[color % 4]; for (var i = 0; i < 34; i++) { var a = rnd(0, 6.3), d = Math.pow(Math.random(), .7) * 40; dot(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(.6, 2.4), c, .85); } dot(x, y, 15, c, .3); dot(x, y, 9, c, .5); }
 	function tag(x, y, w) {   // the ^^ from the signature, one stroke
-		var P = [[-.5, .3], [-.24, -.3], [.02, .16], [.26, -.34], [.52, .34]], n = 0, c = color++; (function run() {
-			if (spraying) return; for (var j = 0; j < 3 && n <= 64; j++, n++) { var s = Math.min(3, Math.floor(n / 16)), f = n / 16 - s, u = x + w * (P[s][0] + (P[s + 1][0] - P[s][0]) * f), v = y + w * (P[s][1] + (P[s + 1][1] - P[s][1]) * f), q = NEON[c % 3]; for (var i = 0; i < 9; i++) dot(u + rnd(-w, w) * .1, v + rnd(-w, w) * .1, rnd(.6, 1.8), q, .8); dot(u, v, w * .045, q, .9); }
+		var P = [[-.5, .3], [-.24, -.3], [.02, .16], [.26, -.34], [.52, .34]], n = 0, c = color++, my = era; (function run() {
+			if (spraying || my !== era) return; for (var j = 0; j < 3 && n <= 64; j++, n++) { var s = Math.min(3, Math.floor(n / 16)), f = n / 16 - s, u = x + w * (P[s][0] + (P[s + 1][0] - P[s][0]) * f), v = y + w * (P[s][1] + (P[s + 1][1] - P[s][1]) * f), q = NEON[c % 3]; for (var i = 0; i < 9; i++) dot(u + rnd(-w, w) * .1, v + rnd(-w, w) * .1, rnd(.6, 1.8), q, .8); dot(u, v, w * .045, q, .9); }
 			if (n <= 64) requestAnimationFrame(run); else { color = c % 3; drip(x + w * .02, y + w * .16, .4); drip(x + w * .52, y + w * .34, .6); color = c + 1; }
 		})();
 	}
-	function drip(x, y, k) { var c = NEON[color % 4], len = rnd(50, 210) * (k || 1), w = rnd(2, 5) * (k ? .7 : 1), d = 0; (function run() { if (d > len) { dot(x, y + d, w * 1.5, c, 1); return; } for (var i = 0; i < 4; i++) dot(x, y + (d += 1), w, c, 1); if (still()) run(); else requestAnimationFrame(run); })(); }
+	function drip(x, y, k) { var c = NEON[color % 4], len = rnd(50, 210) * (k || 1), w = rnd(2, 5) * (k ? .7 : 1), d = 0, my = era; (function run() { if (my !== era) return; if (d > len) { dot(x, y + d, w * 1.5, c, 1); return; } for (var i = 0; i < 4; i++) dot(x, y + (d += 1), w, c, 1); if (still()) run(); else requestAnimationFrame(run); })(); }
 	function setCan(on) {
 		spraying = on; can.setAttribute('aria-pressed', on); root.classList.toggle('spraying', on);
 		if (on && !sheet) {

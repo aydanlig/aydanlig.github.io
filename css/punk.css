@@ -29,6 +29,7 @@ main > section { position: relative; isolation: isolate; }
 .bar a, .foot .back, .foot button, .tools button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; background: var(--k); color: var(--w); text-decoration: none; font: 400 1.05rem/1.1 var(--type); border: 0; cursor: pointer; }
 .bar .back, .foot .back { background: var(--l); color: var(--k); transform: rotate(-1.5deg); }
 .bar a:hover, .foot button:hover { background: var(--p); color: var(--k); }
+.back i { font-style: normal; white-space: pre; } @media (max-width: 620px) { .bar .back i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .bar { align-items: center; } }
 .bar .back:hover, .foot .back:hover { background: var(--w); }
 .tools { position: fixed; z-index: 61; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; } .tools[hidden], .tools [hidden] { display: none; }
 .tools button { font: 400 1.15rem/1 var(--mark); background: var(--w); color: var(--k); box-shadow: 0 6px 16px rgba(0, 0, 0, .5); transform: rotate(-2deg); }

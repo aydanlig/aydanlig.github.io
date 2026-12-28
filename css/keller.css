@@ -55,7 +55,7 @@
 
 @media (max-aspect-ratio: 1/1) {
 	.an .kl-room { bottom: auto; height: 93svh; }
-	.kl-tisch { max-height: none; height: 15svh; aspect-ratio: auto; background-size: auto 118%; background-position: 78% 0; } .kl-glas { --gw: clamp(118px, 36vw, 280px); right: 0; bottom: 2svh; } .kl-glas--l { right: 14%; } .kl-pinsel { height: 46svh; bottom: 11svh; } .kl-lache { height: 19svh; }
+	.kl-tisch { max-height: none; height: 15svh; aspect-ratio: auto; background-size: auto 118%; background-position: 78% 0; } .kl-glas { --gw: clamp(118px, 36vw, 280px); right: 0; bottom: max(3svh, 62px); } .kl-glas--l { right: 14%; } .kl-pinsel { height: 46svh; bottom: 11svh; } .kl-lache { height: 19svh; }
 	.blatt { height: 30svh; } .an .blatt span { left: -10px; } .an .blatt.fertig span { opacity: 0; }
 	.an .kl-text { bottom: 14svh; }
 }
