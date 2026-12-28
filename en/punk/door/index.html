@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="tuer-seite">
+<!-- THE DOOR of the punk page: the bouncer asks who you are, four answers lead to four places. German version: /punk/tuer/ – keep both in sync.
+     Look: css/tuer.css, what the bouncer does: js/tuer.js. Without JavaScript the answers are normal links and both rooms are open below. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Meet the bouncer | Aydan Lig’on</title>
+	<meta name="description" content="Are you on the guest list? The way into my punk page. Venues invite me to draw live, bands say hi.">
+	<link rel="canonical" href="https://smileyfoxyportraits.com/en/punk/door/">
+	<link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/punk/tuer/">
+	<link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/punk/door/">
+	<link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/tuer/">
+	<meta name="theme-color" content="#0A0A12">
+	<link rel="icon" href="/favicon.png">
+	<link rel="preload" as="image" href="/img/punk/tuer/tuer-zu.webp" fetchpriority="high">
+	<link rel="stylesheet" href="/css/punk-torn.css">
+	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
+	<link rel="stylesheet" href="/css/tuer.css">
+	<script src="/js/loud.js"></script>
+	<script src="/js/consent.js?v=20261227q" defer></script>
+	<script src="/js/vendor/flatpickr.min.js" defer></script>
+	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
+	<script src="/js/forms.js?v=20261227q" defer></script>
+	<script src="/js/tuer.js" defer></script>
+</head>
+<body>
+	<header class="oben"><a class="back" href="/en/">Back<i> to the start page</i></a><nav aria-label="Entrance"><a href="/en/punk/">Straight in</a><a href="/punk/tuer/" lang="de">DE</a></nav></header>
+	<main>
+		<!-- 1. THE DOOR: rendered 3D pictures (img/punk/tuer/), the head of the bouncer comes in ten directions and follows the mouse -->
+		<section class="szene" data-szene aria-labelledby="tuer-titel">
+			<h1 class="nur-vorlesen" id="tuer-titel">The bouncer in front of Aydan’s punk basement</h1>
+			<div class="welt" data-welt aria-hidden="true">
+				<img class="t-zu" src="/img/punk/tuer/tuer-zu.webp" alt="" width="640" height="400" decoding="async" draggable="false"><i class="t-geht" data-geht></i><i class="t-auf" data-auf></i>
+				<i class="lampe"></i><i class="neon"></i><canvas data-regen></canvas>
+				<div class="kerl" data-kerl><i class="schatten"></i><img src="/img/punk/tuer/koerper.webp" alt="" width="640" height="1056" decoding="async" draggable="false"><i class="kopf" data-kopf></i></div>
+			</div>
+			<div class="rede">
+				<p class="sagt" data-sagt-er data-stups="No touching.|I have got all night.|The hat was a present.|So. Who are you?" aria-live="polite">Hold it. Who are you? Are you on the guest list?</p>
+				<ul class="antworten" data-antworten aria-label="Your answer"><li><a class="a a--ja" href="/en/punk/" data-antwort="liste" data-sagt="Confident. I like that. In you go."><b>I’m on the list.</b></a></li><li><a class="a a--aeh" href="/en/punk/" data-antwort="ticket" data-sagt="Show me. … That is a grocery receipt. Whatever, in you go."><b>Uh … I bought a ticket?</b></a></li><li><a class="a a--pass" href="#laden" data-antwort="laden" data-sagt="Oh, it’s you. There is mail for you. From the artist."><b>I work here.</b><small>venue, club, bar</small></a></li><li><a class="a a--band" href="#backstage" data-antwort="freund" data-sagt="Backstage is over there. Somebody with fox ears is waiting for you."><b>I’m on stage tonight.</b><small>band, singer, booker, punk poet</small></a></li></ul>
+			</div>
+			<i class="blende" data-blende aria-hidden="true"></i>
+		</section>
+
+		<!-- 2. VENUES: a letter from Aydan, photos of how it looks, the invitation -->
+		<section class="raum laden" id="laden" data-raum="laden" aria-labelledby="laden-titel" tabindex="-1">
+			<div class="brief"><i class="tape" aria-hidden="true"></i>
+				<h2 id="laden-titel">Invite me, I’ll draw your bands</h2>
+				<p>Hi! I’m Aydan, a live artist from Berlin. While the band plays, I sit on my folding chair at the side and draw them with fineliner, ink and watercolour. I don’t block anyone’s view. Usually about five finished drawings come out of one night.</p>
+				<p><strong>It costs you nothing. This is how it works best:</strong></p>
+				<ul><li>I’m on the guest list.</li><li>I may sell the drawings that night, to the band and the audience. Sometimes people even buy a portrait of themselves during the show.</li><li>I may show the night on Instagram and my website.</li><li>A free drink makes me very happy.</li></ul>
+				<p>That is already how it works with <a href="https://www.schokoladen-mitte.de/" target="_blank" rel="noopener">Schokoladen</a> in Ackerstraße.</p>
+				<p class="gruss">Aydan <img src="/img/punk/krone.webp" alt="" width="900" height="540" loading="lazy" decoding="async" draggable="false"></p>
+			</div>
+			<div class="fotos" aria-label="What it looks like" role="group"><figure class="foto f0"><img src="/img/musik/band-60.jpg" alt="All drawings of one night, at the edge of the stage at K19" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>All drawings of one night, at the edge of the stage at K19</figcaption></figure><figure class="foto f1"><img src="/img/musik/band-59.jpg" alt="Me with the sketches after the show" width="1200" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption>Me with the sketches after the show</figcaption></figure><figure class="foto f2"><img src="/img/musik/band-35.jpg" alt="Still wet, in the stage light" width="1600" height="739" loading="lazy" decoding="async" draggable="false"><figcaption>Still wet, in the stage light</figcaption></figure><figure class="foto f3"><img src="/img/musik/band-52.jpg" alt="At the merch table" width="1600" height="993" loading="lazy" decoding="async" draggable="false"><figcaption>At the merch table</figcaption></figure><figure class="foto f4"><img src="/img/musik/band-54.jpg" alt="The Haare, drawn while they played" width="1026" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption>The Haare, drawn while they played</figcaption></figure></div>
+			<div class="klemmbrett"><h3>Guest list</h3>
+					<form class="zettel" action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST" data-form="laden">
+						<input type="hidden" name="_subject" value="Invitation to a venue">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_captcha" value="false">
+						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/en/danke.html">
+						<input type="text" name="_honey" class="honig" tabindex="-1" autocomplete="off" aria-hidden="true">
+						<p class="feld"><label for="f-location-laden">Your venue</label><input type="text" id="f-location-laden" name="Location" required autocomplete="organization"></p><p class="feld"><label for="f-name-laden">Your name</label><input type="text" id="f-name-laden" name="Name" required autocomplete="name"></p><p class="feld"><label for="f-email-laden">E-Mail</label><input type="email" id="f-email-laden" name="email" required autocomplete="email"></p><p class="feld"><label for="f-adresse-laden">Address <small>optional</small></label><input type="text" id="f-adresse-laden" name="Adresse" placeholder="Street, city" autocomplete="street-address"></p><p class="feld"><label for="f-programm-laden">Website or programme <small>optional</small></label><input type="text" id="f-programm-laden" name="Programm" placeholder="https://" inputmode="url"></p><p class="feld"><label for="f-instagram-laden">Instagram <small>optional</small></label><input type="text" id="f-instagram-laden" name="Instagram" placeholder="@"></p><p class="feld"><label for="f-datum-laden">Which night? <small>optional</small></label><input type="text" id="f-datum-laden" name="Datum" data-date-field data-min-days="0"></p><p class="feld"><label for="f-wer-spielt-laden">Who is playing? <small>optional</small></label><input type="text" id="f-wer-spielt-laden" name="Wer spielt"></p><fieldset class="feld ganz"><legend>Fine with you</legend><label class="hak"><input type="checkbox" name="Gästeliste" value="yes" checked><span>Aydan is on the guest list</span></label><label class="hak"><input type="checkbox" name="Verkaufen" value="yes" checked><span>Aydan may sell the drawings on the spot</span></label><label class="hak"><input type="checkbox" name="Freigetränk" value="yes"><span>One drink is on the house</span></label></fieldset><p class="feld ganz"><label for="f-nachricht-laden">Anything else? <small>optional</small></label><textarea rows="4" id="f-nachricht-laden" name="Nachricht"></textarea></p>
+						<p class="feld ganz los"><button type="submit">Invite Aydan</button><small>Your details reach me by email, I only use them to reply. <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy (German)</a></small></p>
+					</form></div>
+			<p class="weiter"><a href="/en/punk/">Now into the show</a><a href="/en/portfolio.html">All concert drawings</a></p>
+		</section>
+
+		<!-- 3. BANDS: a friendship book, left page = Aydan, right page = you. The poster changes while you type (js/tuer.js) -->
+		<section class="raum backstage" id="backstage" data-raum="freund" aria-labelledby="freund-titel" tabindex="-1">
+			<h2 id="freund-titel">Are we friends yet?</h2>
+			<div class="buch">
+				<div class="seite seite--ich">
+					<div class="passfoto"><img src="/img/punk/ich.webp" alt="Aydan Lig’on with fox cap and tie" width="620" height="782" loading="lazy" decoding="async" draggable="false"></div>
+					<dl><div><dt>Name</dt><dd>Aydan Lig’on</dd></div><div><dt>I am a</dt><dd>live artist</dd></div><div><dt>Lives in</dt><dd>Berlin</dd></div><div><dt>Draws with</dt><dd>fineliner, ink, watercolour</dd></div><div><dt>Often found</dt><dd>at Schokoladen, on a folding chair at the side</dd></div><div><dt>My song</dt><dd><a href="https://smileyfoxyportraits.bandcamp.com/" target="_blank" rel="noopener">Bad Minecraft</a></dd></div><div><dt>My 3 Fs</dt><dd>family, fitness, freedom</dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener">@smileyfoxyportraits</a></dd></div><div><dt>E-Mail</dt><dd><a href="mailto:aydan@smileyfoxyportraits.com">aydan@<wbr>smileyfoxyportraits.com</a></dd></div><div><dt>Phone</dt><dd><img class="nr" src="/img/kontakt-nr.png" alt="Phone number as a picture, to keep advertising calls away" width="570" height="62" loading="lazy" decoding="async" draggable="false"></dd></div></dl>
+					<p class="notiz">I draw you live while you play. It is free for you. Feel free to post a photo of the drawings and tag me. The only thing I ask for: a spot on the guest list.</p>
+				</div>
+				<div class="seite seite--du"><h3>And you?</h3>
+					<form class="zettel" action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST" data-form="freund">
+						<input type="hidden" name="_subject" value="Are we friends yet?">
+						<input type="hidden" name="_template" value="table">
+						<input type="hidden" name="_captcha" value="false">
+						<input type="hidden" name="_next" value="https://smileyfoxyportraits.com/en/danke.html">
+						<input type="text" name="_honey" class="honig" tabindex="-1" autocomplete="off" aria-hidden="true">
+						<p class="feld"><label for="f-name-freund">Name or band</label><input type="text" id="f-name-freund" name="Name" required data-plakat="name" maxlength="60"></p><p class="feld"><label for="f-email-freund">E-Mail</label><input type="email" id="f-email-freund" name="email" required autocomplete="email"></p><fieldset class="feld ganz"><legend>I am a</legend><label class="chip"><input type="checkbox" name="Ich bin" value="Band"><span>band</span></label><label class="chip"><input type="checkbox" name="Ich bin" value="Singer"><span>singer</span></label><label class="chip"><input type="checkbox" name="Ich bin" value="Musician"><span>musician</span></label><label class="chip"><input type="checkbox" name="Ich bin" value="Booking"><span>booker</span></label><label class="chip"><input type="checkbox" name="Ich bin" value="Punk poet"><span>punk poet</span></label><label class="chip"><input type="checkbox" name="Ich bin" value="Something else"><span>something else</span></label></fieldset><p class="feld"><label for="f-instagram-freund">Instagram <small>optional</small></label><input type="text" id="f-instagram-freund" name="Instagram" placeholder="@"></p><p class="feld"><label for="f-musik-freund">Where to hear you <small>optional</small></label><input type="text" id="f-musik-freund" name="Musik" placeholder="Bandcamp, Spotify, YouTube"></p><p class="feld"><label for="f-klingt-wie-freund">Sounds like <small>optional</small></label><input type="text" id="f-klingt-wie-freund" name="Klingt wie" placeholder="Post-punk with an organ"></p><p class="feld"><label for="f-show-am-freund">Next show <small>optional</small></label><input type="text" id="f-show-am-freund" name="Show am" data-date-field data-min-days="0" data-plakat="datum"></p><p class="feld"><label for="f-location-freund">Venue <small>optional</small></label><input type="text" id="f-location-freund" name="Location" data-plakat="ort" maxlength="60"></p><p class="feld"><label for="f-uhrzeit-freund">Doors and start <small>optional</small></label><input type="text" id="f-uhrzeit-freund" name="Uhrzeit" placeholder="7 pm, 8 pm"></p><p class="feld ganz"><label for="f-adresse-freund">Address of the venue <small>optional</small></label><input type="text" id="f-adresse-freund" name="Adresse" placeholder="Street, city"></p><fieldset class="feld ganz"><legend>Invitation</legend><label class="hak"><input type="checkbox" name="Gästeliste" value="yes" checked><span>Aydan goes on the guest list and draws us live</span></label><label class="hak"><input type="checkbox" name="Nur Hallo sagen" value="yes"><span>I just want to say hi for now</span></label></fieldset><p class="feld ganz"><label for="f-nachricht-freund">What I still wanted to tell you <small>optional</small></label><textarea rows="4" id="f-nachricht-freund" name="Nachricht"></textarea></p>
+						<p class="feld ganz los"><button type="submit">Become friends</button><small>Your details reach me by email, I only use them to reply. <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy (German)</a></small></p>
+					</form></div>
+			</div>
+			<div class="extra">
+				<div class="plakat" aria-hidden="true" data-plakat-bild><img src="/img/punk/keller/farbe-53.webp" alt="" width="560" height="739" loading="lazy" decoding="async" draggable="false"><strong data-p="name">Your band</strong><span><b data-p="datum">Your show</b> <em data-p="ort">Your venue</em></span></div>
+				<div class="post"><h3>Mail from me</h3><p>Who I drew, where I sit next, and how I feel about it. My newsletter runs on Substack.</p>
+					<form action="https://aydanligon.substack.com/subscribe" method="get" target="_blank" rel="noopener"><label for="nl-mail">E-Mail</label><input id="nl-mail" type="email" name="email" required autocomplete="email"><button type="submit">Subscribe</button></form></div>
+			</div>
+			<p class="weiter"><a href="/en/punk/">Now into the show</a><a href="/en/portfolio.html">All concert drawings</a></p>
+		</section>
+	</main>
+	<footer class="unten"><p>© Aydan Lig’on · <a href="/en/legal-notice.html">Legal notice</a> · <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy (German)</a></p></footer>
+</body>
+</html>
