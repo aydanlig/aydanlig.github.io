@@ -1,37 +1,30 @@
 /* =========================================================
-   keller.css – punk page: the basement (stairs, concert, brush pen, ink bottle) and the ink that runs onto the calendar.
+   keller.css – punk page: K19 (bar, stairs, basement with the concert, brush pen, ink bottle) and the ink that runs onto the calendar.
    .an = js/keller.js is running: the picture stays put while you scroll through it. Without it (no JavaScript, "reduce motion"): one still picture.
-   The room, the stairs, the bottle and the pen are rendered 3D pictures (img/punk/keller/), the light on the band is drawn live (js/buehne.js).
+   The bar, the room, the bottle and the pen are rendered 3D pictures (img/punk/keller/), the light on the band is drawn live (js/buehne.js).
    ========================================================= */
 .keller { background: #050406; color: var(--w); }
 .kl { position: relative; min-height: 100svh; overflow: clip; padding: 90px 14px 26vh; display: grid; align-content: space-between; gap: 30px; }
-.keller.an { height: 500svh; } .keller.an .kl { position: sticky; top: 0; height: 100svh; min-height: 0; padding: 0; display: block; margin-top: -60px; }
+.keller.an { height: 645svh; } .keller.an .kl { position: sticky; top: 0; height: 100svh; min-height: 0; padding: 0; display: block; margin-top: -60px; }
 /* same height before the script has started, so nothing jumps and pictures far below do not load yet */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .keller { height: 500svh; } .schloss { height: 300svh; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .keller { height: 645svh; } .schloss { height: 300svh; } }
 .keller img { user-select: none; -webkit-user-select: none; }
 
 /* the room: a still picture, the live stage lies on top as soon as it is ready */
 .kl-room { position: absolute; inset: 0; background: #050406; }
-.kl-room img, .kl-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .kl-room img { object-fit: cover; object-position: 30% 100%; } .kl-room canvas { visibility: hidden; } .kl-room.live canvas { visibility: visible; } .kl-room.live img { visibility: hidden; }
+.kl-room img, .kl-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .kl-room img { object-fit: cover; object-position: 50% 100%; } .kl-room canvas { visibility: hidden; } .kl-room.live canvas { visibility: visible; } .kl-room.live img { visibility: hidden; }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .kl-room:not(.steht) img { display: none; } }   /* the still picture is only loaded when it is needed */
 
 /* wooden table, drawing board, sheets, open bottle, brush pen */
 .kl-tisch { position: absolute; left: 50%; bottom: 0; width: max(100%, 74svh); aspect-ratio: 1800 / 468; max-height: 25svh; transform: translateX(-50%); background: url(/img/punk/keller/tisch.webp) 50% 0 / 100% auto no-repeat; }
 .kl-tisch::after { content: ""; position: absolute; inset: 99% 0 auto; height: 40svh; background: #0B0605; }
-.kl-brett { display: none; } .an .kl-brett { display: block; position: absolute; left: 0; top: 0; z-index: 10; background: url(/img/punk/keller/brett.webp) 50% 50% / 115% 112% no-repeat; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .6)); transform-origin: 50% 50%; }
+.kl-brett { display: none; } .an .kl-brett { display: block; position: absolute; left: 0; top: 0; z-index: 10; background: url(/img/punk/keller/brett2.webp) 50% 50% / 100% 100% no-repeat; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, .6)); transform-origin: 50% 50%; }
 .kl-spritzer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 19; pointer-events: none; }
-.kl-glas { position: absolute; right: 2.5%; bottom: 3.4svh; width: var(--gw); aspect-ratio: 760 / 728; --gw: clamp(130px, 31svh, 380px); transform-origin: 9% 92%; z-index: 20; } .kl-glas--v { z-index: 22; pointer-events: none; }
+.kl-glas { position: absolute; right: calc(3.2% + min(71svh, 34.5vw) * 0.7271); bottom: 1.6svh; width: var(--gw); aspect-ratio: 604 / 733; --gw: clamp(120px, 25svh, 330px); transform-origin: 9% 92%; z-index: 20; } .kl-glas--v { z-index: 22; pointer-events: none; }
 .kl-glas img, .kl-pinsel img { width: 100%; height: 100%; }
 .kl-glas--h { filter: drop-shadow(0 14px 12px rgba(0, 0, 0, .55)); }
-.kl-glas--l { width: calc(var(--gw) * 1.22); aspect-ratio: 900 / 642; right: calc(2.5% + var(--gw) * .3); bottom: 2svh; transform-origin: 70% 90%; visibility: hidden; z-index: 22; } .keller:not(.an) .kl-glas--l { display: none; }
-.kl-etikett { position: absolute; left: 50%; bottom: 8.2%; width: 57%; transform: translateX(-50%); overflow: visible; filter: brightness(.93); }
-.et-ohr,.et-blatt { fill:#F4F1E8; stroke:none }
-.et-inn { fill:#0B0B0B }
-.et-rand { fill:none; stroke:#0B0B0B; stroke-width:3.5 }
-.et-a { font:400 44px Anton,Impact,sans-serif; letter-spacing:1px; fill:#0B0B0B }
-.et-b { font:400 25px Anton,Impact,sans-serif; letter-spacing:2px; fill:#0B0B0B }
-.an .et-ohr, .an .et-inn { pointer-events: auto; cursor: grab; touch-action: none; } .an [data-ohr]:active path { cursor: grabbing; }
+.kl-glas--l { width: calc(var(--gw) * 1.22); aspect-ratio: 740 / 566; right: calc(4% + min(71svh, 34.5vw) * 0.7271); bottom: 2svh; transform-origin: 70% 90%; visibility: hidden; z-index: 22; } .keller:not(.an) .kl-glas--l { display: none; }
 .kl-pinsel { position: absolute; right: 9%; bottom: 14svh; height: 64svh; aspect-ratio: 150 / 1375; transform: rotate(14deg); transform-origin: 50% 98.7%; z-index: 21; }
 .an .kl-pinsel { left: 0; top: 0; right: auto; bottom: auto; margin: 0; filter: drop-shadow(14px 18px 9px rgba(0, 0, 0, .38)); }
 .kl-lache { position: absolute; left: 0; bottom: 0; width: 100%; height: 24svh; z-index: 23; display: none; pointer-events: none; } .an .kl-lache { display: block; }
@@ -55,7 +48,7 @@
 
 @media (max-aspect-ratio: 1/1) {
 	.an .kl-room { bottom: auto; height: 93svh; }
-	.kl-tisch { max-height: none; height: 15svh; aspect-ratio: auto; background-size: auto 118%; background-position: 78% 0; } .kl-glas { --gw: clamp(118px, 36vw, 280px); right: 0; bottom: max(3svh, 62px); } .kl-glas--l { right: 14%; } .kl-pinsel { height: 46svh; bottom: 11svh; } .kl-lache { height: 19svh; }
+	.kl-tisch { max-height: none; height: 15svh; aspect-ratio: auto; background-size: auto 118%; background-position: 78% 0; } .kl-glas { --gw: clamp(118px, 34vw, 270px); right: 0; bottom: max(3svh, 62px); } .kl-glas--l { right: 14%; } .kl-pinsel { height: 46svh; bottom: 11svh; } .kl-lache { height: 19svh; }
 	.blatt { height: 30svh; } .an .blatt span { left: -10px; } .an .blatt.fertig span { opacity: 0; }
 	.an .kl-text { bottom: 14svh; }
 }

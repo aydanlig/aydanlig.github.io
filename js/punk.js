@@ -1,5 +1,5 @@
 /* punk.js – the loud page.
-   1. next shows as flyers, calendar and tapes, all from js/termine.js   2. everything with class "mv" and the windows can be dragged
+   1. next shows as posters and marker writing on the toilet wall, calendar and tapes, all from js/termine.js (the marker bleeds: js/wc.js)   2. everything with class "mv" and the windows can be dragged
    3. a click on an empty spot slaps a sticker on it, "Sprühdose" sprays   4. chaos runs by itself: throws things around, slaps stickers on the wall, sprays small ^^; "Aufräumen" stops it, "Chaos" starts it again
    5. letters cut themselves new, two rows of drawings run by themselves, ink drops behind the mouse   6. "Bewegung anhalten"
    Basement: js/keller.js, posters: js/plakate.js, bug + lock: js/schloss.js, 3D: js/spiel.js */
@@ -21,11 +21,11 @@
 	var now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 	var gigs = (window.TERMINE || []).filter(function (t) { return t.kind === 'konzert' && t.date >= today && !t.cancelled && !t.pending; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 	if (gigs.length) {
-		var R = [-2.2, 1.6, -.9, 2.4, -1.7, 1.1, -2.6], X = [0, 3.5, -1.5, 5, 1, -2, 4];   // crooked, but the same every time
+		var R = [-2.2, 1.4, -1.6, 2.1, -1.2, 1.8, -2.6], ART = ['b20', 'x43', 'b42', 'x46', 'x20', 'b43', 'x38', 'b5'];   // crooked, but the same every time. ART = his drawings on the posters
 		$('[data-gigs]').innerHTML = gigs.map(function (t, i) {
-			var d = new Date(t.date + 'T12:00:00'), place = (EN && t.place_en) || t.place || '', time = (EN && t.time_en) || t.time || '';
-			return '<li class="gig f' + i % 6 + '" style="--r:' + R[i % 7] + 'deg;--dx:' + X[i % 7] + '%" id="show-' + t.date + '" tabindex="-1"><time datetime="' + t.date + '">' + DAYS[d.getDay()] + '<b>' + d.getDate() + '</b>' + MONTHS[d.getMonth()].slice(0, 3) + '</time><div><strong>' + esc(name(t)) + '</strong><small>' +
-				(t.map ? '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + esc(place) + '</a>' : esc(place)) + (time ? ', ' + esc(time) : '') + '</small></div></li>';
+			var d = new Date(t.date + 'T12:00:00'), place = (EN && t.place_en) || t.place || '', time = (EN && t.time_en) || t.time || '', poster = i % 3 === (i % 6 < 3 ? 0 : 2), n = Math.floor(i / 3), nm = esc(name(t));
+			var when = '<time datetime="' + t.date + '"><span>' + DAYS[d.getDay()] + '</span> <b>' + d.getDate() + '.</b> <span>' + MONTHS[d.getMonth()].slice(0, 3) + '</span></time>', where = '<small>' + (t.map ? '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + esc(place) + '</a>' : esc(place)) + (time ? ', ' + esc(time) : '') + '</small>';
+			return '<li class="gig ' + (poster ? 'zettel z' + n % 4 : 'schmier s' + i % 4) + '" style="--r:' + R[i % 7] + 'deg" id="show-' + t.date + '" tabindex="-1">' + (poster ? '<i class="art" style="background-image:url(/img/punk/' + ART[n % 8] + '.webp)"></i>' + when + '<strong>' + nm + '</strong>' + where + '<em>' + (EN ? 'Drawn live by Aydan' : 'Live gezeichnet von Aydan') + '</em>' : '<div data-mk>' + when + '<strong>' + nm + '</strong></div>' + where) + '</li>';
 		}).join('');
 		/* the next three months that have a show, the show days circled by hand */
 		var by = {}; gigs.forEach(function (t) { (by[t.date.slice(0, 7)] = by[t.date.slice(0, 7)] || {})[+t.date.slice(8)] = t; });
@@ -33,8 +33,8 @@
 			var y = +m.slice(0, 4), mo = +m.slice(5) - 1, first = (new Date(y, mo, 1).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate(), h = '';
 			for (var i = 0; i < 7; i++) h += '<i>' + DAYS[(i + 1) % 7].slice(0, 2) + '</i>';
 			for (i = 0; i < first; i++) h += '<span></span>';
-			for (var d = 1; d <= n; d++) h += by[m][d] ? '<button type="button" data-day="' + by[m][d].date + '" aria-label="' + d + '. ' + MONTHS[mo] + ': ' + esc(name(by[m][d])) + '">' + d + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 12C36 2 6 22 8 52c2 34 48 44 74 28 24-16 18-58-14-68-20-6-40 0-52 10M60 6c30 2 40 26 34 50"/></svg></button>' : '<span>' + d + '</span>';
-			return '<div class="mon"><h3>' + MONTHS[mo] + ' ' + y + '</h3><div>' + h + '</div></div>';
+			for (var d = 1; d <= n; d++) h += by[m][d] ? '<button type="button" data-day="' + by[m][d].date + '" aria-label="' + d + '. ' + MONTHS[mo] + ': ' + esc(name(by[m][d])) + '">' + d + '</button>' : '<span>' + d + '</span>';
+			return '<div class="mon" data-mk-kal><h3>' + MONTHS[mo] + ' ' + y + '</h3><div>' + h + '</div></div>';
 		}).join('');
 		document.addEventListener('click', function (e) {
 			var b = e.target.closest('[data-day]'); if (!b) return;
@@ -60,15 +60,36 @@
 	all('.mv').forEach(function (c) { loose(c); });
 
 	/* ---------- the drawings on the wall ---------- */
-	/* the light of the copier runs over a sheet: on = colours come, off = it turns into a photocopy */
-	function scan(w, on, ms) {
-		var k = w.querySelector('.kop'), b = w.querySelector('.strich'), o = { duration: ms || 1500, easing: 'cubic-bezier(.4, .1, .5, 1)', fill: 'forwards' }; if (!k.animate) return;
-		k.animate({ clipPath: on ? ['inset(0 0 0 0)', 'inset(100% 0 0 0)'] : ['inset(0 0 100% 0)', 'inset(0 0 0 0)'] }, o); b.animate({ top: ['0%', '100%'], opacity: [0, 1, 1, 1, 0] }, { duration: o.duration, easing: o.easing }); w.kopie = !on;
+	/* a can of fixative flies over a black and white copy and sprays the colours out. No light, no gloss: only mist */
+	var works = all('.werk'), wand = $('[data-wand]'), dose = null, mist = null, mx = null, NEB = [], dran = false;
+	function kopie(w, da) {   // da = lay the black and white copy over it
+		var c = w.querySelector('.kop'), im = w.querySelector('img'); if (!im.naturalWidth) return false; c.width = Math.min(460, im.naturalWidth); c.height = Math.round(c.width * im.naturalHeight / im.naturalWidth); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+		if (da === 'gleich') { c.style.transition = 'none'; c.classList.add('da'); void c.offsetWidth; c.style.transition = ''; } else c.classList.add('da'); w.kopie = true; return true;
 	}
-	var works = all('.werk');
-	if (!still()) {
-		works.forEach(function (w, i) { w.querySelector('.kop').style.clipPath = 'none'; w.kopie = true; setTimeout(function () { w.querySelector('.kop').style.clipPath = ''; scan(w, true, 1700); }, 700 + i * 210); });
-		setInterval(function () { if (still() || document.hidden || scrollY > innerHeight || !works.length) return; var gone = works.filter(function (w) { return w.kopie; }); if (gone.length) scan(gone[0], true); else scan(works[Math.floor(Math.random() * works.length)], false); }, 3400);
+	function nebel() {   // the mist: soft dots that fly from the nozzle to the sheet and fade
+		if (!NEB.length) { mx.clearRect(0, 0, mist.width, mist.height); return; }
+		mx.clearRect(0, 0, mist.width, mist.height); for (var i = NEB.length - 1; i >= 0; i--) { var n = NEB[i]; n[5] -= .045; if (n[5] <= 0) { NEB.splice(i, 1); continue; } n[0] += n[2]; n[1] += n[3]; n[2] *= .93; n[3] = n[3] * .93 + .05; n[4] *= 1.03; mx.globalAlpha = n[5] * .46; mx.fillStyle = '#EDEAE2'; mx.beginPath(); mx.arc(n[0], n[1], n[4], 0, 7); mx.fill(); } mx.globalAlpha = 1;
+	}
+	function sprueh(w, ms) {
+		return new Promise(function (done) {
+			var c = w.querySelector('.kop'), x = c.getContext('2d'), W = c.width, H = c.height, ow = w.offsetWidth, oh = w.offsetHeight, ox = w.offsetLeft, oy = w.offsetTop, t0 = 0, last = 0, B = W * .30, R = 5; dran = true;
+			function pfad(k) { var q = k * R, z = Math.min(R - 1, Math.floor(q)), f = q - z; f = f * f * (3 - 2 * f); return [z % 2 ? .96 - .92 * f : .04 + .92 * f, (.06 + .88 * (z + f * .5) / (R - .5))]; }
+			dose.classList.add('da'); (function step(t) {
+				if (!t0) t0 = last = t; var k = Math.min(1, (t - t0) / ms), k0 = Math.max(0, Math.min(1, (last - t0) / ms)); last = t; x.globalCompositeOperation = 'destination-out';
+				for (var i = 0; i <= 7; i++) { var p = pfad(k0 + (k - k0) * i / 7), g = x.createRadialGradient(p[0] * W, p[1] * H, 0, p[0] * W, p[1] * H, B); g.addColorStop(0, 'rgba(0,0,0,.42)'); g.addColorStop(.55, 'rgba(0,0,0,.20)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(p[0] * W - B, p[1] * H - B, B * 2, B * 2); }
+				p = pfad(k); var px = ox + p[0] * ow, py = oy + p[1] * oh, dx = px + ow * .34, dy = py - oh * .05 + Math.sin(t / 60) * 1.5; dose.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (-20 + Math.sin(t / 170) * 5) + 'deg)';
+				var q = mist.width / mist.clientWidth || 1, nx = (dx + dose.offsetWidth * .42) * q, ny = (dy + dose.offsetWidth * .10) * q; for (i = 0; i < 5; i++) { var s = Math.random(), a = rnd(-.32, .32); NEB.push([nx + (px * q - nx) * s, ny + (py * q - ny) * s, (px * q - nx) * .07 + a * 5, (py * q - ny) * .07 + a * 7, (2 + s * ow * .045) * q, .55 + Math.random() * .45]); } nebel();
+				if (k < 1) requestAnimationFrame(step); else { c.classList.remove('da'); w.kopie = false; dran = false; dose.classList.remove('da'); (function rest() { nebel(); if (NEB.length && !dran) requestAnimationFrame(rest); })(); done(); }
+			})(performance.now());
+		});
+	}
+	if (!still() && wand && works.length) {
+		dose = new Image(); dose.className = 'fixdose'; dose.alt = ''; dose.src = '/img/punk/fix.webp'; dose.setAttribute('aria-hidden', 'true'); mist = document.createElement('canvas'); mist.className = 'nebel'; mist.setAttribute('aria-hidden', 'true'); wand.appendChild(mist); wand.appendChild(dose);
+		var gross = function () { mist.width = Math.min(1100, wand.clientWidth || innerWidth); mist.height = Math.round(mist.width * (wand.clientHeight || innerHeight) / (wand.clientWidth || innerWidth)); mx = mist.getContext('2d'); }; gross(); addEventListener('resize', gross);
+		var seen = works.filter(function (w) { return w.offsetWidth; }), reihe = seen.slice().sort(function (a, b) { return a.offsetLeft - b.offsetLeft || a.offsetTop - b.offsetTop; });
+		Promise.all(seen.map(function (w) { var i = w.querySelector('img'); return (i.decode ? i.decode() : Promise.resolve()).catch(function () {}).then(function () { kopie(w, 'gleich'); }); })).then(function () { setTimeout(function next() { var w = reihe.shift(); if (!w) return; if (still()) { w.querySelector('.kop').classList.remove('da'); next(); return; } sprueh(w, 820).then(next); }, 900); });
+		/* later: now and then one drawing goes back to black and white and gets sprayed again */
+		setInterval(function () { if (still() || document.hidden || scrollY > innerHeight || dran || reihe.length) return; var w = seen[Math.floor(Math.random() * seen.length)]; if (w.kopie || !kopie(w)) return; setTimeout(function () { if (!dran) sprueh(w, 1500); }, 1500); }, 6500);
 	}
 	/* a click shows it large (dragging does not) */
 	var big = $('[data-gross]'); works.forEach(function (w) {
@@ -110,7 +131,7 @@
 	/* chaos: level 1 … 3. soft = the automatic one: posters and stickers fly, everything you want to read only tilts a little */
 	function throwAll(lvl, soft) {
 		var W = innerWidth * .07 * lvl + 20;
-		all('.mv, .win, .gig, .mon, .zine, .pk, .big .r, h2 .r, .slip, .scrawl, .shout a').forEach(function (e) {
+		all('.mv, .win, .gig.zettel, .zine, .pk, .big .r, h2 .r, .slip, .scrawl, .shout a').forEach(function (e) {
 			var b = soft && e.getBoundingClientRect(); if (soft && (b.bottom < -300 || b.top > innerHeight + 300)) return;
 			var letter = e.classList.contains('r'), read = /gig|win|pk|zine|mon|slip|scrawl/.test(e.className) || e.closest('.shout');
 			var k = letter ? .4 : read ? .55 : 1, turn = 11 * lvl * (k + .2); if (soft) { k = letter ? .05 : read ? .1 : e.closest('.stage') ? .14 : .62; turn = letter ? 6 : read ? 2.4 : e.closest('.stage') ? 4 : 15; }
@@ -132,7 +153,7 @@
 	function place() {   // a spot on the wall: near the edges, never on words, not in the parts with their own show
 		for (var n = 0; n < 12; n++) {
 			var x = Math.random() < .5 ? rnd(.02, .14) : rnd(.86, .98), y = rnd(.14, .9), px = x * innerWidth, py = y * innerHeight, el = document.elementFromPoint(px, py);
-			if (all('.bill, .slip, .scrawl, .cal-wall, .win, h2.ransom').some(function (b) { b = b.getBoundingClientRect(); return px > b.left - 50 && px < b.right + 50 && py > b.top - 50 && py < b.bottom + 50; })) continue;
+			if (all('.bill, .slip, .scrawl, .cal-wall, .gigs, .win, h2.ransom').some(function (b) { b = b.getBoundingClientRect(); return px > b.left - 50 && px < b.right + 50 && py > b.top - 50 && py < b.bottom + 50; })) continue;
 			if (el && !el.closest('a, p, h1, h2, h3, li, time, button, .werk, .win, .bill, .mon, .tools, .bar, .pk, .zine, .gig, .keller, .schloss, .spiel, .foot')) return [x * root.clientWidth, y * innerHeight + scrollY];
 		}
 		return null;

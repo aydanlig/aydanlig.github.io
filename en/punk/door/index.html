@@ -13,47 +13,38 @@
 	<link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/tuer/">
 	<meta name="theme-color" content="#0A0A12">
 	<link rel="icon" href="/favicon.png">
-	<link rel="preload" as="image" href="/img/punk/tuer/tuer-zu.webp" fetchpriority="high">
+	<link rel="preload" as="image" href="/img/punk/tuer/strasse.webp" fetchpriority="high">
 	<link rel="stylesheet" href="/css/punk-torn.css">
 	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
-	<link rel="stylesheet" href="/css/tuer.css">
+	<link rel="stylesheet" href="/css/tuer.css?v=20261228n">
 	<script src="/js/loud.js"></script>
 	<script src="/js/consent.js?v=20261227q" defer></script>
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261227q" defer></script>
-	<script src="/js/tuer.js" defer></script>
+	<script src="/js/tuer.js?v=20261228n" defer></script>
 </head>
 <body>
 	<header class="oben"><a class="back" href="/en/">Back<i> to the start page</i></a><nav aria-label="Entrance"><a href="/en/punk/">Straight in</a><a href="/punk/tuer/" lang="de">DE</a></nav></header>
 	<main>
-		<!-- 1. THE DOOR: rendered 3D pictures (img/punk/tuer/), the head of the bouncer comes in ten directions and follows the mouse -->
+		<!-- 1. THE DOOR: the street at night, the door is open. js/tuer.js walks you in by itself (rendered pictures g-00 …), up to the bouncer behind his small desk.
+		     Each scene = empty room + three layers of coloured light that pulse + the bouncer (or Aydan as a fox) as a sequence of transparent pictures. -->
 		<section class="szene" data-szene aria-labelledby="tuer-titel">
-			<h1 class="nur-vorlesen" id="tuer-titel">The bouncer in front of Aydan’s punk basement</h1>
-			<div class="welt" data-welt aria-hidden="true">
-				<img class="t-zu" src="/img/punk/tuer/tuer-zu.webp" alt="" width="1600" height="1000" decoding="async" draggable="false"><i class="t-geht" data-geht></i><i class="t-auf" data-auf></i>
-				<i class="lampe"></i><i class="neon"></i><canvas data-regen></canvas>
-				<div class="kerl" data-kerl><i class="schatten"></i><img src="/img/punk/tuer/koerper.webp" alt="" width="640" height="1056" decoding="async" draggable="false"><i class="kopf" data-kopf></i></div>
-			</div>
+			<h1 class="nur-vorlesen" id="tuer-titel">The bouncer at the entrance of Aydan’s punk basement</h1>
+			<div class="welt" data-welt aria-hidden="true"><img class="still" src="/img/punk/tuer/still.webp" alt="" width="1600" height="1000" decoding="async" draggable="false"><div class="party" data-party="raum"></div><canvas data-kerl></canvas><img class="nah" data-nah="/img/punk/tuer/nah.webp" alt="" decoding="async" draggable="false"></div>
+			<div class="welt welt--fuchs" data-fuchs aria-hidden="true"><div class="party" data-party="fraum"></div><canvas data-fuchsbild></canvas></div>
+			<div class="welt welt--gang" data-gang aria-hidden="true"><img src="/img/punk/tuer/strasse.webp" alt="" width="1600" height="1000" decoding="async" draggable="false"><canvas></canvas></div>
 			<div class="rede">
-				<p class="sagt" data-sagt-er data-stups="No touching.|I have got all night.|The hat was a present.|So. Who are you?" aria-live="polite">Hold it. Who are you? Are you on the guest list?</p>
-				<ul class="antworten" data-antworten aria-label="Your answer"><li><a class="a a--ja" href="/en/punk/" data-antwort="liste" data-sagt="Confident. I like that. In you go."><b>I’m on the list.</b></a></li><li><a class="a a--aeh" href="/en/punk/" data-antwort="ticket" data-sagt="Show me. … That is a grocery receipt. Whatever, in you go."><b>Uh … I bought a ticket?</b></a></li><li><a class="a a--pass" href="#laden" data-antwort="laden" data-sagt="Oh, it’s you. There is mail for you. From the artist."><b>I work here.</b><small>venue, club, bar</small></a></li><li><a class="a a--band" href="#backstage" data-antwort="freund" data-sagt="Backstage is over there. Somebody with fox ears is waiting for you."><b>I’m on stage tonight.</b><small>band, singer, booker, punk poet</small></a></li></ul>
+				<p class="sagt" data-sagt-er data-stups="No touching.|I have got all night.|The hat was a present.|So. Are you on the list?" aria-live="polite">Evening! Come closer. Are you on the guest list?</p>
+				<ul class="antworten" data-antworten aria-label="Your answer"><li><a class="a a--ja" href="/en/punk/" data-antwort="liste" data-sagt="Confident. I like that. Give me your arm.|You’re in. Have fun down there."><b>I’m on the list.</b></a></li><li><a class="a a--aeh" href="/en/punk/" data-antwort="ticket" data-sagt="Show me. … That is a grocery receipt.|Fine. Give me your arm.|In you go."><b>Uh … I bought a ticket?</b></a></li><li><a class="a a--pass" href="#laden" data-antwort="laden" data-sagt="Oh, you work here! Go on through, the fox is waiting for you."><b>I work here.</b><small>venue, club, bar</small></a></li><li><a class="a a--band" href="#backstage" data-antwort="freund" data-sagt="Ah, you’re playing tonight. Fist!|Backstage is in the back. Tear it up."><b>I’m on stage tonight.</b><small>band, singer, booker, punk poet</small></a></li></ul>
+				<div class="fuchs-sagt" data-fuchs-rede hidden><p class="sagt" data-sagt-fuchs data-sagt="Hey! I’m Aydan. I draw bands live while they play. It costs you nothing.|Here, my clipboard. Fill it in and I’ll come over and draw." aria-live="polite"></p><p class="nimm"><button type="button" data-nimm>Take the clipboard</button><button type="button" data-zurueck>Back to the bouncer</button></p></div>
 			</div>
 			<i class="blende" data-blende aria-hidden="true"></i>
 		</section>
 
 		<!-- 2. VENUES: a letter from Aydan, photos of how it looks, the invitation -->
 		<section class="raum laden" id="laden" data-raum="laden" aria-labelledby="laden-titel" tabindex="-1">
-			<div class="brief"><i class="tape" aria-hidden="true"></i>
-				<h2 id="laden-titel">Invite me, I’ll draw your bands</h2>
-				<p>Hi! I’m Aydan, a live artist from Berlin. While the band plays, I sit on my folding chair at the side and draw them with fineliner, ink and watercolour. I don’t block anyone’s view. Usually about five finished drawings come out of one night.</p>
-				<p><strong>It costs you nothing. This is how it works best:</strong></p>
-				<ul><li>I’m on the guest list.</li><li>I may sell the drawings that night, to the band and the audience. Sometimes people even buy a portrait of themselves during the show.</li><li>I may show the night on Instagram and my website.</li><li>A free drink makes me very happy.</li></ul>
-				<p>I already have a deal like that with <a href="https://www.schokoladen-mitte.de/" target="_blank" rel="noopener">Schokoladen</a> in Ackerstraße: ticket, drawing, selling on the spot.</p>
-				<p class="gruss">Aydan <img src="/img/punk/krone.webp" alt="" width="900" height="540" loading="lazy" decoding="async" draggable="false"></p>
-			</div>
-			<div class="fotos" aria-label="What it looks like" role="group"><figure class="foto f0"><img src="/img/musik/band-60.jpg" alt="All drawings of one night, at the edge of the stage at K19" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>All drawings of one night, at the edge of the stage at K19</figcaption></figure><figure class="foto f1"><img src="/img/musik/band-59.jpg" alt="Me with the sketches after the show" width="1200" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption>Me with the sketches after the show</figcaption></figure><figure class="foto f2"><img src="/img/musik/band-35.jpg" alt="Still wet, in the stage light" width="1600" height="739" loading="lazy" decoding="async" draggable="false"><figcaption>Still wet, in the stage light</figcaption></figure><figure class="foto f3"><img src="/img/musik/band-52.jpg" alt="At the merch table" width="1600" height="993" loading="lazy" decoding="async" draggable="false"><figcaption>At the merch table</figcaption></figure><figure class="foto f4"><img src="/img/musik/band-54.jpg" alt="The Haare, drawn while they played" width="1026" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption>The Haare, drawn while they played</figcaption></figure></div>
-			<div class="klemmbrett"><h3>Guest list</h3>
+			<div class="klemmbrett"><i class="klammer" aria-hidden="true"></i><div class="bogen"><h2 id="laden-titel">Invite me, I’ll draw your bands</h2>
 					<form class="zettel" action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST" data-form="laden">
 						<input type="hidden" name="_subject" value="Invitation to a venue">
 						<input type="hidden" name="_template" value="table">
@@ -62,7 +53,16 @@
 						<input type="text" name="_honey" class="honig" tabindex="-1" autocomplete="off" aria-hidden="true">
 						<p class="feld"><label for="f-location-laden">Your venue</label><input type="text" id="f-location-laden" name="Location" required autocomplete="organization"></p><p class="feld"><label for="f-name-laden">Your name</label><input type="text" id="f-name-laden" name="Name" required autocomplete="name"></p><p class="feld"><label for="f-email-laden">Email</label><input type="email" id="f-email-laden" name="email" required autocomplete="email"></p><p class="feld"><label for="f-adresse-laden">Address <small>optional</small></label><input type="text" id="f-adresse-laden" name="Adresse" placeholder="Street, city" autocomplete="street-address"></p><p class="feld"><label for="f-programm-laden">Website or programme <small>optional</small></label><input type="text" id="f-programm-laden" name="Programm" placeholder="https://" inputmode="url"></p><p class="feld"><label for="f-instagram-laden">Instagram <small>optional</small></label><input type="text" id="f-instagram-laden" name="Instagram" placeholder="@"></p><p class="feld"><label for="f-datum-laden">Which night? <small>optional</small></label><input type="text" id="f-datum-laden" name="Datum" data-date-field data-min-days="0"></p><p class="feld"><label for="f-wer-spielt-laden">Who is playing? <small>optional</small></label><input type="text" id="f-wer-spielt-laden" name="Wer spielt"></p><fieldset class="feld ganz"><legend>What works for you</legend><label class="hak"><input type="checkbox" name="Gästeliste" value="yes" checked><span>Aydan is on the guest list</span></label><label class="hak"><input type="checkbox" name="Verkaufen" value="yes" checked><span>Aydan may sell the drawings on the spot</span></label><label class="hak"><input type="checkbox" name="Freigetränk" value="yes"><span>One drink is on the house</span></label></fieldset><p class="feld ganz"><label for="f-nachricht-laden">Anything else? <small>optional</small></label><textarea rows="4" id="f-nachricht-laden" name="Nachricht"></textarea></p>
 						<p class="feld ganz los"><button type="submit">Invite Aydan</button><small>Your details reach me by email, I only use them to reply. <a href="/ImpressumUndDatenschutz/Datenschutz.html">Privacy (German)</a></small></p>
-					</form></div>
+					</form></div></div>
+			<div class="brief"><i class="tape" aria-hidden="true"></i>
+				<h3>How it works with me</h3>
+				<p>Hi! I’m Aydan, a live artist from Berlin. While the band plays, I sit on my folding chair at the side and draw them with fineliner, ink and watercolour. I don’t block anyone’s view. Usually about five finished drawings come out of one night.</p>
+				<p><strong>It costs you nothing. This is how it works best:</strong></p>
+				<ul><li>I’m on the guest list.</li><li>I may sell the drawings that night, to the band and the audience. Sometimes people even buy a portrait of themselves during the show.</li><li>I may show the night on Instagram and my website.</li><li>A free drink makes me very happy.</li></ul>
+				<p>I already have a deal like that with <a href="https://www.schokoladen-mitte.de/" target="_blank" rel="noopener">Schokoladen</a> in Ackerstraße: ticket, drawing, selling on the spot.</p>
+				<p class="gruss">Aydan <img src="/img/punk/krone.webp" alt="" width="900" height="540" loading="lazy" decoding="async" draggable="false"></p>
+			</div>
+			<div class="fotos" aria-label="What it looks like" role="group"><figure class="foto f0"><img src="/img/musik/band-60.jpg" alt="All drawings of one night, at the edge of the stage at K19" width="1600" height="900" loading="lazy" decoding="async" draggable="false"><figcaption>All drawings of one night, at the edge of the stage at K19</figcaption></figure><figure class="foto f1"><img src="/img/musik/band-59.jpg" alt="Me with the sketches after the show" width="1200" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption>Me with the sketches after the show</figcaption></figure><figure class="foto f2"><img src="/img/musik/band-35.jpg" alt="Still wet, in the stage light" width="1600" height="739" loading="lazy" decoding="async" draggable="false"><figcaption>Still wet, in the stage light</figcaption></figure><figure class="foto f3"><img src="/img/musik/band-52.jpg" alt="At the merch table" width="1600" height="993" loading="lazy" decoding="async" draggable="false"><figcaption>At the merch table</figcaption></figure><figure class="foto f4"><img src="/img/musik/band-54.jpg" alt="The Haare, drawn while they played" width="1026" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption>The Haare, drawn while they played</figcaption></figure></div>
 			<p class="weiter"><a href="/en/punk/">Now into the show</a><a href="/en/portfolio.html">All concert drawings</a></p>
 		</section>
 
