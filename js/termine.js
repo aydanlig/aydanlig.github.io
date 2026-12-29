@@ -18,6 +18,8 @@
    links: band pages, e.g. [["Bandcamp", "https://…"], ["Instagram", "https://…"]] (optional) – promote the bands who invite me
    img:   past dates only – drawings from that night, e.g. ["band-41", "band-42"] (files img/musik/NAME.jpg + NAME-klein.jpg)
           The scoreboard on the start page shows them tiny: img/mini/NAME.webp, 144 x 144 px (without that file it takes NAME-klein.jpg).
+   punk:  every "konzert" gets the pink zigzag label "Punk live" (calendars, lists) and stands in the calendar of the punk page.
+          punk: false → a concert without the pink label (optional)
    pending: true → applied or asked, not confirmed yet: NOT shown anywhere on the site. Confirmed? Delete "pending: true, " and the date appears.
    Done dates move by themselves into the "News: vergangene Events" cards on /eventkalender/ + /en/event-calendar/ (cancelled and pending ones are left out).
    Add img: [...] to a done date and its card shows the first drawing on top.
@@ -83,6 +85,9 @@ window.TERMINE = [
 
 /* Not confirmed yet = not shown (Aydan, 27.12.2026) */
 window.TERMINE = window.TERMINE.filter(function (t) { return !t.pending; });
+
+/* Punk live = the concerts I draw at, the same ones as in the calendar of the punk page (js/punk.js: kind "konzert") */
+window.TERMINE.forEach(function (t) { t.punk = t.kind === "konzert" && t.punk !== false; });
 
 /* MAUERPARK – every Saturday with no other (non-cancelled) date above gets a Mauerpark entry, 12 months ahead.
    MAUER_START: winter break, no Mauerpark Saturdays before this date. */

@@ -10,13 +10,13 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
-	<script src="/js/termine.js?v=20261227q" defer></script>
-	<script src="/js/nav.js?v=20261227q" defer></script>
+	<script src="/js/termine.js?v=20261229b" defer></script>
+	<script src="/js/nav.js?v=20261229b" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/gallery.js?v=20261226b" defer></script>
 
-	<title>Über mich & FAQ | SmileyFoxyPortraits</title>
-	<meta name="description" content="Wer hinter SmileyFoxyPortraits steckt: Aydan Lig'on, Porträtkünstler:in aus Berlin – Geschichte, Ziele, Werte sowie Fragen und Antworten.">
+	<title>Über mich | SmileyFoxyPortraits</title>
+	<meta name="description" content="Wer hinter SmileyFoxyPortraits steckt: Aydan Lig'on, Porträtkünstler aus Berlin. Meine Geschichte, mein Ziel, wofür ich stehe, Musik und Blog.">
 	<meta name="author" content="Aydan Lig'on">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="https://smileyfoxyportraits.com/about/">
@@ -30,17 +30,19 @@
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://smileyfoxyportraits.com/about/">
-	<meta property="og:title" content="Über mich & FAQ | SmileyFoxyPortraits">
-	<meta property="og:description" content="Wer hinter SmileyFoxyPortraits steckt: Aydan Lig'on, Porträtkünstler:in aus Berlin – Geschichte, Ziele, Werte sowie Fragen und Antworten.">
+	<meta property="og:title" content="Über mich | SmileyFoxyPortraits">
+	<meta property="og:description" content="Wer hinter SmileyFoxyPortraits steckt: Aydan Lig'on, Porträtkünstler aus Berlin. Meine Geschichte, mein Ziel, wofür ich stehe, Musik und Blog.">
 	<meta property="og:image" content="https://smileyfoxyportraits.com/img/og-share.jpg?v=2">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
 	<link rel="stylesheet" href="/css/log.css?v=20261228a">
 	<script src="/js/log.js?v=20261228a" defer></script>
+	<!-- parts that moved to their own pages: old links go on -->
+	<script>(function () { var to = { termine: '/eventkalender/#termine', referenzen: '/referenzen/', faq: '/faq/', toc_10: '/faq/', bands: '/portfolio.html#bands', koennen: '/portfolio.html' }[location.hash.slice(1)]; if (to) location.replace(to); })();</script>
 </head>
 
 <body>
@@ -56,8 +58,7 @@
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events">Events</a>
-				<a href="/hochzeit/">Hochzeiten</a>
-				<a href="/commission.html">Porträts</a>
+				<a href="/commission.html">Auftragsporträts</a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/portfolio.html" class="nav-ref">Portfolio</a>
 				<div class="nav-more">
@@ -68,14 +69,25 @@
 						<a href="/referenzen/">Referenzen</a>
 						<a href="/stimmen/">Kundenstimmen</a>
 						<a href="/gutschein/">Gutscheine</a>
-						<a href="/faq/">Häufig gestellte Fragen</a>
+						<a href="/faq/">FAQ</a>
 						<a href="/contact/">Kontakt</a>
 						<a href="/mehr/">Alles auf einen Blick</a>
 					</div>
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="/en/about/">EN</a>
-			<a class="btn btn--small" href="/kleckerkasten/#anfrage-kleckerkasten">Anfragen</a>
+			<!-- ASK MENU: the same on every page. Look: css/main.css, closing: js/nav.js -->
+			<details class="ask-menu">
+				<summary class="btn btn--small">Anfragen <span aria-hidden="true">▾</span></summary>
+				<div class="ask-menu-list">
+					<a href="/events.html#anfrage-event"><strong>Live-Porträts fürs Event</strong><small>Festival, Firmenfeier, Messe, Party</small></a>
+					<a href="/contact/#beratung"><strong>Persönliche Beratung</strong><small>Fragen vorab, unverbindlich</small></a>
+					<a href="/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding mit Farbe</small></a>
+					<a href="/eventkalender/"><strong>Live-Porträt-Stand</strong><small>Eventkalender</small></a>
+					<a href="/commission.html"><strong>Auftragsporträt</strong><small>nach deinem Foto</small></a>
+					<a href="/labor/auktion.html"><strong>Auktion</strong><small>Original-Skizze ersteigern</small></a>
+				</div>
+			</details>
 		</div>
 	</header>
 
@@ -83,6 +95,7 @@
 
 	<main>
 
+		<!-- ABOUT: only about Aydan. No offers, no prices, no lists of events or references here, they have their own pages. -->
 		<!-- ================= INTRO ================= -->
 		<section class="section" style="padding-bottom:24px">
 			<div class="wrap split split--top">
@@ -90,19 +103,6 @@
 					<span class="eyebrow">Über mich</span>
 					<h1>Hi, ich bin Aydan.</h1>
 					<p class="lead">Ich zeichne, seit ich denken kann, und jedes neue Gesicht begeistert mich aufs Neue.</p>
-					<p style="margin:1em 0 1.2em"><a class="btn-portfolio" href="/portfolio.html">Mein Portfolio ansehen <b aria-hidden="true">→</b></a></p>
-					<!-- Jump links to the sections below -->
-					<nav class="toc" aria-label="Inhalt">
-						<a href="#termine">Events</a>
-						<a href="#referenzen">Referenzen</a>
-						<a href="#wer-bin-ich">Wer bin ich?</a>
-						<a href="#ziel">Mein Ziel</a>
-						<a href="#haltung">Haltung</a>
-						<a href="#bands">Bands live</a>
-						<a href="#blog">Blog</a>
-						<a href="#faq">Fragen</a>
-						<a href="#kontakt">Kontakt</a>
-					</nav>
 				</div>
 				<figure class="intro-photo">
 					<img src="/img/fotos/aydan-profil.jpg" alt="Aydan Lig'on, der Künstler hinter SmileyFoxyPortraits" width="900" height="1200" fetchpriority="high" decoding="async">
@@ -110,116 +110,6 @@
 				</figure>
 			</div>
 		</section>
-
-		<!-- ================= NÄCHSTE TERMINE – edit the list in js/termine.js ================= -->
-		<section class="section" id="termine" style="padding-block:8px 36px">
-			<div class="wrap">
-				<span class="eyebrow">Live erleben</span>
-				<h2 style="margin-top:0">Hier zeichne ich als Nächstes</h2>
-				<p>Märkte, Events und Bands, die ich live zeichne. Komm vorbei – und lass dich gleich mitzeichnen.
-					<span data-mauer-next="end">Jeden Samstag bin ich außerdem 14–22 Uhr im Mauerpark.</span></p>
-				<div data-termine data-limit="6">
-					<p class="hint">Die aktuellen Events stehen auf <a href="/eventkalender/">Eventkalender</a> und in meiner <a href="https://www.instagram.com/smileyfoxyportraits">Instagram-Story</a>.</p>
-				</div>
-			</div>
-		</section>
-
-		<!-- ================= REFERENZEN (proof for every offer) – full page: /referenzen/ ================= -->
-		<section class="section section--alt" id="referenzen" style="padding-block:40px">
-			<div class="wrap">
-				<span class="eyebrow">Referenzen</span>
-				<h2 style="margin-top:0">Erfahrung, die man sehen kann</h2>
-				<div class="cards">
-					<article class="card">
-						<img src="/img/fotos/cinnamon-mit-gaesten.jpg" alt="Ich mit zwei Gästen und ihrem Doppelporträt" class="ph-img ph--3x2" width="1400" height="1050" loading="lazy" decoding="async">
-						<h3>Weihnachtsfeier von cinnamon</h3>
-						<p>Gäste live gezeichnet auf einer Firmenfeier in Berlin-Mitte. Jedes Porträt ging direkt mit nach Hause.</p>
-						<a class="btn btn--ghost btn--small" href="/referenzen/#cinnamon">Der Abend in Bildern</a>
-					</article>
-					<article class="card">
-						<img src="/img/fotos/stand-zelt-3x2.jpg" alt="Mein Porträt-Stand nachts beim Saunasplash-Festival" class="ph-img ph--3x2" width="1200" height="800" loading="lazy" decoding="async">
-						<h3>Saunasplash-Festival</h3>
-						<p>Drei Tage live gezeichnet, 50+ Porträts für Gäste eines Festivals mit 1.500+ Besucher:innen – vom Mauerpark direkt aufs Festival.</p>
-						<a class="btn btn--ghost btn--small" href="/referenzen/#saunasplash">Die Geschichte</a>
-					</article>
-					<article class="card">
-						<img src="/img/fotos/spaghettaria-3-3x2.jpg" alt="Gerahmtes Mitarbeiter-Porträt an der Wand der Spaghetteria" class="ph-img ph--3x2" width="1000" height="667" loading="lazy" decoding="async">
-						<h3>Mitarbeiter-Porträts</h3>
-						<p>Bezahlte Porträt-Serie fürs ganze Team der Spaghetteria – entstanden im Kunst-Leistungskurs.</p>
-						<a class="btn btn--ghost btn--small" href="/referenzen/#mitarbeiter-portraets">Mehr erfahren</a>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<!-- ================= WORK IN PROGRESS: everything that is not finished yet lives here =================
-		     When something is done: delete its <li> and show the finished thing on its page. -->
-		<section class="section" id="in-arbeit" style="padding-block:36px">
-			<div class="wrap prose prose--full">
-				<span class="eyebrow">In Arbeit</span>
-				<h2 style="margin-top:0">Woran ich gerade arbeite</h2>
-				<ul class="wip-list">
-					<li><strong>Berliner Märkte:</strong> Mit meinem mobilen Porträt-Stand bin ich jetzt auch auf Märkten: donnerstags auf dem Ökomarkt am Kollwitzplatz – <a href="#termine">alle Events</a>.</li>
-					<li><strong>Auktion:</strong> Vier Original-Skizzen von Konzerten, ohne Startpreis – <a href="/labor/auktion.html">zur Auktion</a>.</li>
-					<li><strong>Pilot-Team für den Kleckerkasten:</strong> Das erste Team bekommt den Workshop für 59 € pro Person (danach 79 €) – <a href="/kleckerkasten/#pilot">mehr dazu</a>. Damit man sieht, wie er abläuft, stelle ich ihn gerade bei Freunden nach.</li>
-					<li><strong>„Berlin zwischen Tag und Nacht“:</strong> eine Aquarell-Serie über Streetart, Demos und Morgengrauen – später auch als Prints.</li>
-					<li><strong>Schmuck-Porträts:</strong> winzige Porträts als tragbares Schmuckstück. Du machst oder verkaufst Schmuck? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Schmuck-Portr%C3%A4ts">Schreib mir</a> – lass uns zusammen etwas machen.</li>
-					<li><strong>Prints &amp; Kollektionen:</strong> limitierte und unlimitierte Prints, als erste Kollektion die „Berlin Crazies“ – die schrägsten Gestalten der Stadt.</li>
-					<li><strong>Landschaften:</strong> Berlin in Tusche und Aquarell – nicht nur Gesichter, auch Orte.</li>
-					<li><strong>Meine Geschichte als Reel:</strong> vom Zeichnen in der S-Bahn bis heute – in 60 Sekunden.</li>
-				</ul>
-				<p class="hint">Neuigkeiten dazu zuerst über meine <a href="https://aydanligon.substack.com/subscribe">E-Mail-Liste</a> (höchstens eine E-Mail im Monat).</p>
-			</div>
-		</section>
-
-		<!-- ================= HAPPY FACES: polaroids, scroll sideways. Add one: copy a <figure class="polaroid">. ================= -->
-		<section class="section faces-sec" aria-labelledby="faces-title">
-			<div class="wrap">
-				<span class="eyebrow">Glückliche Gesichter</span>
-				<h2 id="faces-title">Fremde werden zu Freund:innen</h2>
-				<div class="polaroids">
-					<figure class="polaroid"><img src="/img/fotos/foxy-freundin.jpg" alt="Aydan und eine Freundin strahlen in rotem Licht und halten ihr Tusche-Porträt" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption>Sie fühlt sich so foxy wie ich ^^</figcaption></figure>
-					<figure class="polaroid"><img src="/img/fotos/pat-and-the-pissers-freunde.jpg" alt="Aydan mit zwei neuen Freund:innen nach dem Konzert, alle halten die live gezeichneten Skizzen" loading="lazy" decoding="async"><figcaption>Nach dem Konzert: neue Freund:innen mit ihren Skizzen</figcaption></figure>
-					<figure class="polaroid"><img src="/img/fotos/kunden-mit-aquarell-1x1.jpg" alt="Aydan und ein Musiker zeigen lachend sein Aquarell-Porträt" loading="lazy" decoding="async"></figure>
-					<figure class="polaroid"><img src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="Zwei Gäste halten lachend ihre frisch gezeichneten Porträts hoch" loading="lazy" decoding="async"></figure>
-					<figure class="polaroid"><img src="/img/musik/cevil-selfie.jpg" alt="Selfie: Aydan und die Musikerin CEVIL mit ihrem signierten Album" loading="lazy" decoding="async"></figure>
-					<figure class="polaroid"><img src="/img/fotos/aydan-mauerpark-1x1.jpg" alt="Aydan zeichnet im Mauerpark vor einer Graffitiwand" loading="lazy" decoding="async"></figure>
-					<figure class="polaroid"><img src="/img/fotos/dankbare-reaktion.jpg" alt="Instagram-Story einer dankbaren Person mit ihrem Porträt" loading="lazy" decoding="async"></figure>
-					<figure class="polaroid"><img src="/img/fotos/zeichnen-2024-2-blur.jpg" alt="Aydan zeichnet einen Jungen auf einer Steinbank" loading="lazy" decoding="async"></figure>
-					<figure class="polaroid"><img src="/img/fotos/paar-mit-tusche-portraet.jpg" alt="Ein Paar hält lächelnd sein live gezeichnetes Tusche-Porträt" loading="lazy" decoding="async" style="object-position:50% 18%"><figcaption>Zwei Fremde, ein Bild, ein Lächeln</figcaption></figure>
-					<figure class="polaroid"><img src="/img/fotos/ein-euro-skizze-muetze.jpg" alt="Eine Frau mit Fellmütze hält ihre 1-€-Tusche-Skizze" loading="lazy" decoding="async" style="object-position:50% 20%"><figcaption>1-€-Skizze, große Freude</figcaption></figure>
-					<!-- PLACEHOLDER: add your scanned polaroids here (copy a <figure>) -->
-				</div>
-			</div>
-		</section>
-
-		<!-- SUCCESS LOG: a short line, the button opens the pop-up (text: /about/, js/log.js) -->
-		<section class="log-strip" id="strecke" aria-label="Erfolgslog">
-			<div class="wrap">
-				<p><strong>Vom Hobby zum Gewerbe:</strong> erste Ausstellung 2023, seitdem Festival, Konzerte und Firmenfeiern.</p>
-				<a class="btn btn--small" href="/about/#erfolge" data-log>Erfolgslog öffnen</a>
-			</div>
-		</section>
-		<!-- SUCCESS LOG, the pop-up: this is the only place with its text (English: /en/about/). It opens from every link with data-log (js/log.js), other pages fetch it from here.
-		     Only things that are public already. Add one: copy an <li>. Look: css/log.css -->
-		<dialog class="log" id="erfolge" aria-labelledby="erfolge-title">
-			<div class="log-in">
-				<div class="log-head"><h2 id="erfolge-title">Mein Erfolgslog</h2><button type="button" class="log-x" data-log-close>Schließen</button></div>
-				<p class="log-sum">Bisher über 1.400 Porträts, geschätzt. Das war besonders:</p>
-				<ol class="log-list">
-				<li><span class="log-when">2020</span><div><h3>Die ersten Porträts</h3><p>Am Grafiktablet, und Skizzen von Fremden in der Bahn.</p></div></li>
-				<li><span class="log-when">2023</span><div><h3>Erste Ausstellung</h3><p>Eine Tusche-Zeichnung in der Gruppenausstellung „Berlin Things“ der Creative Sessions.</p></div></li>
-				<li><span class="log-when">2023</span><div><h3>Ein ganzes Team an der Wand</h3><p>Bezahlter Auftrag: das Team der Spaghetteria in Tusche und Aquarell, gerahmt im Restaurant. <a href="/mitarbeiter-portraets/">Team-Porträts</a></p><div class="log-pics"><img src="/img/log/spaghettaria-3.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Ohrring" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-2.webp" alt="Gerahmtes blaues Aquarell-Porträt an der Wand des Restaurants" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-1b.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Locken" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-1a.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Bart" width="360" height="450" loading="lazy" decoding="async"></div></div></li>
-				<li><span class="log-when">2024</span><div><h3>Raus auf die Straße</h3><p>Mit eigenem Schild draußen. Der Start von SmileyFoxyPortraits.</p></div></li>
-				<li><span class="log-when">Okt. 2026</span><div><h3>Saunasplash-Festival</h3><p>3 Tage, über 50 Porträts. <a href="/referenzen/#saunasplash">Bilder</a></p></div></li>
-				<li><span class="log-when">Nov. 2026</span><div><h3>Bands live gezeichnet</h3><p>Fünf Konzerte in zwei Wochen. Bei Soul Syndicate hängen die Zeichnungen jetzt an der Wand. <a href="/about/#bands">Bands</a></p></div></li>
-				<li><span class="log-when">Dez. 2026</span><div><h3>cinnamon und GELB Architekten</h3><p>Die eine Firma hat den Abend vor Ort verlängert, bei der anderen habe ich das ganze Team gezeichnet. <a href="/referenzen/#gelb">Bilder</a></p></div></li>
-				<li><span class="log-when">Als Nächstes</span><div><h3>BE NOISE Live Battle</h3><p>29. und 30. Januar 2027: Ich zeichne die Bands beim Wettbewerb.</p></div></li>
-				</ol>
-				<p class="log-goal">Ziel für 2027: ganz von meiner Kunst leben.</p>
-			</div>
-		</dialog>
-
 
 		<!-- ================= STORY (one block per topic) ================= -->
 		<div class="wrap prose prose--full">
@@ -245,18 +135,7 @@
 					<li><strong>Meine 3 F:</strong> Familie, Fitness und Freiheit.</li>
 					<li><strong>Was mich fasziniert:</strong> digitale Kunst, Videografie, Game Design, Psychologie und Unternehmertum.</li>
 					<li><strong>Zeichnen mit anderen:</strong> beim Castle Drawing Meetup in Berlin.</li>
-				</ul>
-			</section>
-
-			<!-- ================= WAS ICH KANN: range of skills (Dec 2026) ================= -->
-			<section class="prose-section" id="koennen">
-				<h2>Was ich kann</h2>
-				<ul>
-					<li><strong>Live-Porträts nach Gefühl:</strong> von der schnellen Skizze bis zum ausgearbeiteten Aquarell, vor Publikum gezeichnet. Keine Karikaturen, sondern Bilder, die zur Person passen. <a href="/events.html#live-events">Für Events</a></li>
-					<li><strong>Tusche, Fineliner &amp; Aquarell:</strong> Auftrags-Porträts nach Foto, auf Wunsch gerahmt. <a href="/commission.html">Porträt bestellen</a></li>
-					<li><strong>Workshops leiten:</strong> der Kleckerkasten für Teams und Partner-Workshops für Jugendclubs. <a href="/kleckerkasten/">Kleckerkasten</a></li>
-					<li><strong>Zweisprachig:</strong> Deutsch und Englisch, auch für internationale Gäste und Events im Ausland.</li>
-					<li><strong>Außerdem:</strong> 3D-Umzugsplanung und Websites für kleine Teams. <a href="/labor/">Im Labor ansehen</a></li>
+					<li><strong>Woran ich gerade male:</strong> „Berlin zwischen Tag und Nacht“, eine Aquarell-Serie über Streetart, Demos und Morgengrauen, und Berliner Landschaften in Tusche und Aquarell.</li>
 				</ul>
 			</section>
 
@@ -265,8 +144,10 @@
 				<h2>Warum ich das mache</h2>
 				<div class="side-photo">
 					<img src="/img/fotos/dankbare-reaktion.jpg" alt="Instagram-Story einer gezeichneten Person, die sich bei SmileyFoxyPortraits für ihr Porträt bedankt" width="682" height="1200" loading="lazy" decoding="async">
-					<p>Manchmal bekomme ich Tage später so eine Nachricht. Genau dafür mache ich das.</p>
-					<p>Beim Zeichnen schaue ich jemanden minutenlang an, und oft kommen wir ins Gespräch. Diese Verbindung will ich zurückbringen.</p>
+					<div>
+						<p>Manchmal bekomme ich Tage später so eine Nachricht. Genau dafür mache ich das.</p>
+						<p>Beim Zeichnen schaue ich jemanden minutenlang an, und oft kommen wir ins Gespräch. Diese Verbindung will ich zurückbringen.</p>
+					</div>
 				</div>
 			</section>
 
@@ -302,115 +183,89 @@
 					</div>
 				</div>
 			</section>
+		</div>
 
-			<!-- ================= FÜR NEUGIERIGE: BANDS, LIVE GEZEICHNET =================
-			     Thumbnails (img/musik/band-N-klein.jpg, 600x600) open the large picture (band-N.jpg)
-			     in a lightbox (js/gallery.js). To add one: copy an <a>…</a> line.
-			     A <div class="band-set" data-set> is a carousel: the first link shows in the grid,
-			     the hidden links (data-alt = description, data-caption = text below) only when clicking through. -->
-			<section class="prose-section" id="bands">
-				<span class="eyebrow">Für Neugierige · Musik</span>
-				<h2>Bands, live gezeichnet</h2>
-				<p>Während die Band spielt, zeichne ich sie, mitten im Bühnenlicht. Klick auf ein Bild, um es groß zu sehen. Bilder mit ▣ sind kleine Serien.</p>
-				<div class="band-grid" data-lightbox>
-					<!-- NEWEST (Oct/Nov 2026), in order of how much I like them: Robber Robber, Studio 20, Soul Clear, Moving as a Giant (band-24 … band-40) -->
-					<!-- NEWEST (Nov 2026): YUMNUT 9.11., Bureau de Change + Mad Kitten 11.11., Pat and the Pissers + The Haare 12.11. (band-41 … band-60) -->
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-41.jpg" data-caption="¡YUMNUT!WORLDWIDE! im Schokoladen – Tusche auf pinkem Aquarell"><img src="/img/musik/band-41-klein.jpg" alt="Bassist mit Lockenkopf in Tusche auf pinkem Grund" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 6</span></a>
-						<a href="/img/musik/band-42.jpg" data-alt="Gitarrist in Tusche auf pinkem Aquarell" data-caption="Gitarrist in Tusche auf pinkem Aquarell · ¡YUMNUT!WORLDWIDE! im Schokoladen – Tusche auf pinkem Aquarell" hidden></a>
-						<a href="/img/musik/band-43.jpg" data-alt="Bassist in Tusche, im pinken Licht" data-caption="Bassist in Tusche, im pinken Licht · ¡YUMNUT!WORLDWIDE! im Schokoladen – Tusche auf pinkem Aquarell" hidden></a>
-						<a href="/img/musik/band-44.jpg" data-alt="Schlagzeuger hinter der großen Trommel" data-caption="Schlagzeuger hinter der großen Trommel · ¡YUMNUT!WORLDWIDE! im Schokoladen – Tusche auf pinkem Aquarell" hidden></a>
-						<a href="/img/musik/band-45.jpg" data-alt="Sänger am Mikro, mit Tusche-Tropfen" data-caption="Sänger am Mikro, mit Tusche-Tropfen · ¡YUMNUT!WORLDWIDE! im Schokoladen – Tusche auf pinkem Aquarell" hidden></a>
-						<a href="/img/musik/band-46.jpg" data-alt="Die ganze Band im Skizzenbuch" data-caption="Die ganze Band im Skizzenbuch · ¡YUMNUT!WORLDWIDE! im Schokoladen – Tusche auf pinkem Aquarell" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-47.jpg" data-caption="Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente"><img src="/img/musik/band-47-klein.jpg" alt="Gitarristin im orangen Kleid, Tusche & Aquarell" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 7</span></a>
-						<a href="/img/musik/band-48.jpg" data-alt="Sängerin im Scheinwerferlicht, Tusche & Wasser" data-caption="Sängerin im Scheinwerferlicht, Tusche & Wasser · Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente" hidden></a>
-						<a href="/img/musik/band-49.jpg" data-alt="Drei Musiker in schnellen Tusche-Linien" data-caption="Drei Musiker in schnellen Tusche-Linien · Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente" hidden></a>
-						<a href="/img/musik/band-50.jpg" data-alt="Gitarristin in verwischter Tusche" data-caption="Gitarristin in verwischter Tusche · Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente" hidden></a>
-						<a href="/img/musik/band-51.jpg" data-alt="Schlagzeuger in Tusche & Wasser" data-caption="Schlagzeuger in Tusche & Wasser · Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente" hidden></a>
-						<a href="/img/musik/band-56.jpg" data-alt="Schlagzeuger von Mad Kitten in Tusche, gebogen im Bühnenlicht" data-caption="Schlagzeuger von Mad Kitten in Tusche, gebogen im Bühnenlicht · Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente" hidden></a>
-						<a href="/img/musik/band-52.jpg" data-alt="Alle Skizzen des Abends am Merch-Tisch" data-caption="Alle Skizzen des Abends am Merch-Tisch · Bureau de Change & Mad Kitten im Schokoladen (11.11.) – Tusche, Wasser & orange Akzente" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-57.jpg" data-caption="Pat and the Pissers (12.11.) – Tusche, Wasser & brauner Marker"><img src="/img/musik/band-57-klein.jpg" alt="Gitarrist in braunem Marker – „8 minutes of bangers“" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 4</span></a>
-						<a href="/img/musik/band-55.jpg" data-alt="Gitarrist und Sänger in schwarzer Tusche" data-caption="Gitarrist und Sänger in schwarzer Tusche · Pat and the Pissers (12.11.) – Tusche, Wasser & brauner Marker" hidden></a>
-						<a href="/img/musik/band-59.jpg" data-alt="Ich mit allen Skizzen des Abends (The Haare & Pat and the Pissers)" data-caption="Ich mit allen Skizzen des Abends (The Haare & Pat and the Pissers) · Pat and the Pissers (12.11.) – Tusche, Wasser & brauner Marker" hidden></a>
-						<a href="/img/musik/band-60.jpg" data-alt="Alle Skizzen des Abends nebeneinander an der Bühne" data-caption="Alle Skizzen des Abends nebeneinander an der Bühne · Pat and the Pissers (12.11.) – Tusche, Wasser & brauner Marker" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-53.jpg" data-caption="The Haare im K19 (12.11.) – Tusche & Wasser"><img src="/img/musik/band-53-klein.jpg" alt="Sänger mit Kontrabass im Hintergrund, Tusche & Wasser" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 3</span></a>
-						<a href="/img/musik/band-54.jpg" data-alt="Dieselbe Skizze an der Bühne aufgehängt" data-caption="Dieselbe Skizze an der Bühne aufgehängt · The Haare im K19 (12.11.) – Tusche & Wasser" hidden></a>
-						<a href="/img/musik/band-58.jpg" data-alt="Tusche-Skizze mit Becken im Vordergrund" data-caption="Tusche-Skizze mit Becken im Vordergrund · The Haare im K19 (12.11.) – Tusche & Wasser" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-61.jpg" data-caption="Soul Syndicate in der Junction Bar (13.11.) – Tusche & oranger Marker"><img src="/img/musik/band-61-klein.jpg" alt="Die ganze Band Soul Syndicate mit Bläsern in Tusche" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 2</span></a>
-						<a href="/img/musik/band-62.jpg" data-alt="Sänger von Soul Syndicate in Tusche und Orange" data-caption="Sänger von Soul Syndicate in Tusche und Orange · Soul Syndicate in der Junction Bar (13.11.) – Tusche & oranger Marker" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-29.jpg" data-caption="Robber Robber im Schokoladen – Tusche & oranger Marker"><img src="/img/musik/band-29-klein.jpg" alt="Tusche-Skizze des Bassisten von Robber Robber" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 6</span></a>
-						<a href="/img/musik/band-27.jpg" data-alt="Tusche & oranger Marker: die Band auf der Bühne (Robber Robber)" data-caption="Tusche & oranger Marker: die Band auf der Bühne · Robber Robber im Schokoladen – Tusche & oranger Marker" hidden></a>
-						<a href="/img/musik/band-28.jpg" data-alt="Tusche-Skizze mit dem Schriftzug „Why do you think this’d be easy“ (Robber Robber)" data-caption="Tusche-Skizze mit dem Schriftzug „Why do you think this’d be easy“ · Robber Robber im Schokoladen – Tusche & oranger Marker" hidden></a>
-						<a href="/img/musik/band-30.jpg" data-alt="Tusche & oranger Marker: der Schlagzeuger (Robber Robber)" data-caption="Tusche & oranger Marker: der Schlagzeuger · Robber Robber im Schokoladen – Tusche & oranger Marker" hidden></a>
-						<a href="/img/musik/band-31.jpg" data-alt="Alle Skizzen des Abends auf dem Tisch (Robber Robber)" data-caption="Alle Skizzen des Abends auf dem Tisch · Robber Robber im Schokoladen – Tusche & oranger Marker" hidden></a>
-						<a href="/img/musik/band-32.jpg" data-alt="Tusche-Skizze der ganzen Band (Robber Robber)" data-caption="Tusche-Skizze der ganzen Band · Robber Robber im Schokoladen – Tusche & oranger Marker" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-24.jpg" data-caption="Studio 20 im Schokoladen – oranger Sharpie, Tusche & flüssige Tusche"><img src="/img/musik/band-24-klein.jpg" alt="Konzertskizze von Studio 20 im Schokoladen in orangem Sharpie" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 3</span></a>
-						<a href="/img/musik/band-25.jpg" data-alt="Tusche & flüssige Tusche: der Gitarrist (Studio 20)" data-caption="Tusche & flüssige Tusche: der Gitarrist · Studio 20 im Schokoladen – oranger Sharpie, Tusche & flüssige Tusche" hidden></a>
-						<a href="/img/musik/band-26.jpg" data-alt="Oranger Marker: der Schlagzeuger (Studio 20)" data-caption="Oranger Marker: der Schlagzeuger · Studio 20 im Schokoladen – oranger Sharpie, Tusche & flüssige Tusche" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-36.jpg" data-caption="Soul Clear (Shoegaze/Post-Punk, Berlin) – Tusche & Wasser, mit dem Schwamm verwischt"><img src="/img/musik/band-36-klein.jpg" alt="Bassist von Soul Clear in Tusche und Wasser, mit dem Schwamm verwischt" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 4</span></a>
-						<a href="/img/musik/band-33.jpg" data-alt="Sänger in verwischter Tusche (Soul Clear)" data-caption="Sänger in verwischter Tusche · Soul Clear (Shoegaze/Post-Punk, Berlin) – Tusche & Wasser, mit dem Schwamm verwischt" hidden></a>
-						<a href="/img/musik/band-34.jpg" data-alt="Gitarrist in Tusche auf orange-braunem Grund (Soul Clear)" data-caption="Gitarrist in Tusche auf orange-braunem Grund · Soul Clear (Shoegaze/Post-Punk, Berlin) – Tusche & Wasser, mit dem Schwamm verwischt" hidden></a>
-						<a href="/img/musik/band-35.jpg" data-alt="Die Skizzen des Abends nebeneinander im Bühnenlicht (Soul Clear)" data-caption="Die Skizzen des Abends nebeneinander im Bühnenlicht · Soul Clear (Shoegaze/Post-Punk, Berlin) – Tusche & Wasser, mit dem Schwamm verwischt" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-39.jpg" data-caption="Moving as a Giant (Fuzz/Noise-Rock, Slowenien) – Tusche & Wasser, mit dem Schwamm verwischt"><img src="/img/musik/band-39-klein.jpg" alt="Musiker von Moving as a Giant mit Brille in Tusche, im pinken Bühnenlicht" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 4</span></a>
-						<a href="/img/musik/band-38.jpg" data-alt="Gitarrist in verwischter Tusche, im blauen Licht (Moving as a Giant)" data-caption="Gitarrist in verwischter Tusche, im blauen Licht · Moving as a Giant (Fuzz/Noise-Rock, Slowenien) – Tusche & Wasser, mit dem Schwamm verwischt" hidden></a>
-						<a href="/img/musik/band-40.jpg" data-alt="Keyboarder in Tusche, auf dem Keyboard liegend (Moving as a Giant)" data-caption="Keyboarder in Tusche, auf dem Keyboard liegend · Moving as a Giant (Fuzz/Noise-Rock, Slowenien) – Tusche & Wasser, mit dem Schwamm verwischt" hidden></a>
-						<a href="/img/musik/band-37.jpg" data-alt="Selfie: ich und die Person, die ich gezeichnet habe (Moving as a Giant)" data-caption="Selfie: ich und die Person, die ich gezeichnet habe · Moving as a Giant (Fuzz/Noise-Rock, Slowenien) – Tusche & Wasser, mit dem Schwamm verwischt" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-8.jpg"><img src="/img/musik/band-8-klein.jpg" alt="Vier blaue Konzertskizzen" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 4</span></a>
-						<a href="/img/musik/band-9.jpg" data-alt="Blaue Tusche-Skizze mit Schriftzug" hidden></a>
-						<a href="/img/musik/band-10.jpg" data-alt="Blaue Aquarell-Skizze einer Band" hidden></a>
-						<a href="/img/musik/band-11.jpg" data-alt="Hand hält blaue Konzertskizzen neben dem Aquarellkasten" hidden></a>
-					</div>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-3.jpg" data-caption="Live im Konzert gezeichnet …"><img src="/img/musik/band-3-klein.jpg" alt="Live-Skizze von CEVIL im pinken Bühnenlicht" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 4</span></a>
-						<a href="/img/musik/band-7.jpg" data-alt="Dieselbe Skizze, von CEVIL auf Instagram geteilt: „this is the coolest thing ever“" data-caption="… und von CEVIL auf Instagram geteilt." hidden></a>
-						<a href="/img/musik/cevil-selfie.jpg" data-alt="Selfie: Aydan und CEVIL nach dem Konzert, mit ihrem signierten Album" data-caption="Nach dem Konzert: CEVIL hat mir ihr Album signiert …" hidden></a>
-						<a href="/img/musik/cevil-album.jpg" data-alt="Das signierte Album „favourite girl“ von CEVIL: „For Aydan from Cevi“" data-caption="… „favourite girl“, mit Widmung." hidden></a>
-					</div>
-					<!-- NOTE TO SELF: this series also belongs together with two photos on Wo & wann ich zeichne:
-					     portraet-an-der-wand-1x1.jpg (the portrait framed at their place) and kunden-mit-aquarell-1x1.jpg (him holding it, Schokoladen) -->
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-15.jpg" data-caption="Der Musiker hat sein Porträt auf Instagram geteilt …"><img src="/img/musik/band-15-klein.jpg" alt="Rot-oranges Aquarell eines Musikers, von ihm auf Instagram geteilt" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 3</span></a>
-						<a href="/img/musik/band-1.jpg" data-alt="Tusche-Zeichnung: Aydan und der Musiker, der sein Aquarell-Porträt hochhält" data-caption="… und hier eine Tusche-Zeichnung von uns beiden, wie er es hochhält." hidden></a>
-						<a href="/img/musik/revolte-tanzbein-story.jpg" data-alt="Instagram-Story der Band Revolte Tanzbein, die mein Foto mit dem Musiker und seinem Porträt teilt" data-caption="… und die Band Revolte Tanzbein hat es in ihrer Story geteilt." hidden></a>
-					</div>
-					<a href="/img/musik/band-4.jpg"><img src="/img/musik/band-4-klein.jpg" alt="Band live auf der Bühne, davor gehaltene Zeichnungen" width="600" height="600" loading="lazy" decoding="async"></a>
-					<a href="/img/musik/band-5.jpg"><img src="/img/musik/band-5-klein.jpg" alt="Bunte Aquarell-Skizzen von Musiker:innen" width="600" height="600" loading="lazy" decoding="async"></a>
-					<a href="/img/musik/band-6.jpg"><img src="/img/musik/band-6-klein.jpg" alt="Drei Aquarell-Porträts von Musikern" width="600" height="600" loading="lazy" decoding="async"></a>
-					<div class="band-set" data-set>
-						<a href="/img/musik/band-22.jpg"><img src="/img/musik/band-22-klein.jpg" alt="Konzertskizzen und Aquarellkasten" width="600" height="600" loading="lazy" decoding="async"><span class="set-badge">▣ 6</span></a>
-						<a href="/img/musik/band-2.jpg" data-alt="Blaues Aquarell eines Gitarristen" hidden></a>
-						<a href="/img/musik/band-18.jpg" data-alt="Musiker mit Mütze, daneben der Aquarellkasten" hidden></a>
-						<a href="/img/musik/band-16.jpg" data-alt="Fineliner-Skizze eines Gitarristen" hidden></a>
-						<a href="/img/musik/band-17.jpg" data-alt="Tusche-Porträt einer Musikerin" hidden></a>
-						<a href="/img/musik/band-21.jpg" data-alt="Viele Konzertskizzen nebeneinander" hidden></a>
-						<!-- MISSING SKETCH of this concert: save it as img/musik/band-23.jpg, copy the line above,
-						     change the number and the data-alt text, and change "▣ 6" to "▣ 7" -->
-					</div>
-					<a href="/img/musik/band-12.jpg"><img src="/img/musik/band-12-klein.jpg" alt="Zarte Aquarell-Skizzen auf einem Holztisch" width="600" height="600" loading="lazy" decoding="async"></a>
-					<a href="/img/musik/band-13.jpg"><img src="/img/musik/band-13-klein.jpg" alt="Musikerin hält ihr live gezeichnetes Porträt" width="600" height="600" loading="lazy" decoding="async"></a>
-					<a href="/img/musik/band-14.jpg"><img src="/img/musik/band-14-klein.jpg" alt="Blaue Skizze einer Gitarristin" width="600" height="600" loading="lazy" decoding="async"></a>
-					<a href="/img/musik/band-19.jpg"><img src="/img/musik/band-19-klein.jpg" alt="Drei Aquarell-Skizzen in Händen" width="600" height="600" loading="lazy" decoding="async"></a>
-					<a href="/img/musik/band-20.jpg"><img src="/img/musik/band-20-klein.jpg" alt="Drei Konzertskizzen in orangem Licht" width="600" height="600" loading="lazy" decoding="async"></a>
+		<!-- SUCCESS LOG: a short line, the button opens the pop-up (text: /about/, js/log.js) -->
+			<section class="log-strip" id="strecke" aria-label="Erfolgslog">
+			<div class="wrap">
+				<p><strong>Vom Hobby zum Gewerbe:</strong> erste Ausstellung 2023, seitdem Festival, Konzerte und Firmenfeiern.</p>
+				<a class="btn btn--small" href="/about/#erfolge" data-log>Erfolgslog öffnen</a>
+			</div>
+		</section>
+		<!-- SUCCESS LOG, the pop-up: this is the only place with its text (English: /en/about/). It opens from every link with data-log (js/log.js), other pages fetch it from here.
+		     Only things that are public already. Add one: copy an <li>. Look: css/log.css -->
+			<dialog class="log" id="erfolge" aria-labelledby="erfolge-title">
+			<div class="log-in">
+				<div class="log-head"><h2 id="erfolge-title">Mein Erfolgslog</h2><button type="button" class="log-x" data-log-close>Schließen</button></div>
+				<p class="log-sum">Bisher über 1.400 Porträts, geschätzt. Das war besonders:</p>
+				<ol class="log-list">
+				<li><span class="log-when">2020</span><div><h3>Die ersten Porträts</h3><p>Am Grafiktablet, und Skizzen von Fremden in der Bahn.</p></div></li>
+				<li><span class="log-when">2023</span><div><h3>Erste Ausstellung</h3><p>Eine Tusche-Zeichnung in der Gruppenausstellung „Berlin Things“ der Creative Sessions.</p></div></li>
+				<li><span class="log-when">2023</span><div><h3>Ein ganzes Team an der Wand</h3><p>Bezahlter Auftrag: das Team der Spaghetteria in Tusche und Aquarell, gerahmt im Restaurant. <a href="/mitarbeiter-portraets/">Team-Porträts</a></p><div class="log-pics"><img src="/img/log/spaghettaria-3.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Ohrring" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-2.webp" alt="Gerahmtes blaues Aquarell-Porträt an der Wand des Restaurants" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-1b.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Locken" width="360" height="450" loading="lazy" decoding="async"><img src="/img/log/spaghettaria-1a.webp" alt="Gerahmtes Aquarell-Porträt eines Mannes mit Bart" width="360" height="450" loading="lazy" decoding="async"></div></div></li>
+				<li><span class="log-when">2024</span><div><h3>Raus auf die Straße</h3><p>Mit eigenem Schild draußen. Der Start von SmileyFoxyPortraits.</p></div></li>
+				<li><span class="log-when">Okt. 2026</span><div><h3>Saunasplash-Festival</h3><p>3 Tage, über 50 Porträts. <a href="/referenzen/#saunasplash">Bilder</a></p></div></li>
+				<li><span class="log-when">Nov. 2026</span><div><h3>Bands live gezeichnet</h3><p>Fünf Konzerte in zwei Wochen. Bei Soul Syndicate hängen die Zeichnungen jetzt an der Wand. <a href="/portfolio.html#bands">Bands</a></p></div></li>
+				<li><span class="log-when">Dez. 2026</span><div><h3>cinnamon und GELB Architekten</h3><p>Die eine Firma hat den Abend vor Ort verlängert, bei der anderen habe ich das ganze Team gezeichnet. <a href="/referenzen/#gelb">Bilder</a></p></div></li>
+				<li><span class="log-when">Als Nächstes</span><div><h3>BE NOISE Live Battle</h3><p>29. und 30. Januar 2027: Ich zeichne die Bands beim Wettbewerb.</p></div></li>
+				</ol>
+				<p class="log-goal">Ziel für 2027: ganz von meiner Kunst leben.</p>
+			</div>
+		</dialog>
+
+		<!-- ================= HAPPY FACES: polaroids, scroll sideways. Add one: copy a <figure class="polaroid">. ================= -->
+		<section class="section faces-sec" aria-labelledby="faces-title">
+			<div class="wrap">
+				<span class="eyebrow">Glückliche Gesichter</span>
+				<h2 id="faces-title">Fremde werden zu Freund:innen</h2>
+				<div class="polaroids">
+					<figure class="polaroid"><img src="/img/fotos/foxy-freundin.jpg" alt="Aydan und eine Freundin strahlen in rotem Licht und halten ihr Tusche-Porträt" loading="lazy" decoding="async" style="object-position:50% 30%"><figcaption>Sie fühlt sich so foxy wie ich ^^</figcaption></figure>
+					<figure class="polaroid"><img src="/img/fotos/pat-and-the-pissers-freunde.jpg" alt="Aydan mit zwei neuen Freund:innen nach dem Konzert, alle halten die live gezeichneten Skizzen" loading="lazy" decoding="async"><figcaption>Nach dem Konzert: neue Freund:innen mit ihren Skizzen</figcaption></figure>
+					<figure class="polaroid"><img src="/img/fotos/kunden-mit-aquarell-1x1.jpg" alt="Aydan und ein Musiker zeigen lachend sein Aquarell-Porträt" loading="lazy" decoding="async"></figure>
+					<figure class="polaroid"><img src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="Zwei Gäste halten lachend ihre frisch gezeichneten Porträts hoch" loading="lazy" decoding="async"></figure>
+					<figure class="polaroid"><img src="/img/musik/cevil-selfie.jpg" alt="Selfie: Aydan und die Musikerin CEVIL mit ihrem signierten Album" loading="lazy" decoding="async"></figure>
+					<figure class="polaroid"><img src="/img/fotos/aydan-mauerpark-1x1.jpg" alt="Aydan zeichnet im Mauerpark vor einer Graffitiwand" loading="lazy" decoding="async"></figure>
+					<figure class="polaroid"><img src="/img/fotos/dankbare-reaktion.jpg" alt="Instagram-Story einer dankbaren Person mit ihrem Porträt" loading="lazy" decoding="async"></figure>
+					<figure class="polaroid"><img src="/img/fotos/zeichnen-2024-2-blur.jpg" alt="Aydan zeichnet einen Jungen auf einer Steinbank" loading="lazy" decoding="async"></figure>
+					<figure class="polaroid"><img src="/img/fotos/paar-mit-tusche-portraet.jpg" alt="Ein Paar hält lächelnd sein live gezeichnetes Tusche-Porträt" loading="lazy" decoding="async" style="object-position:50% 18%"><figcaption>Zwei Fremde, ein Bild, ein Lächeln</figcaption></figure>
+					<figure class="polaroid"><img src="/img/fotos/ein-euro-skizze-muetze.jpg" alt="Eine Frau mit Fellmütze hält ihre 1-€-Tusche-Skizze" loading="lazy" decoding="async" style="object-position:50% 20%"><figcaption>1-€-Skizze, große Freude</figcaption></figure>
+					<!-- PLACEHOLDER: add your scanned polaroids here (copy a <figure>) -->
 				</div>
-				<p class="hint band-credits">Neu gezeichnet – hört mal rein: <strong>Robber Robber</strong> (<a href="https://www.instagram.com/robberrobber.info/" target="_blank" rel="noopener">Instagram</a>) · <strong>Studio 20</strong> (<a href="https://www.instagram.com/studio20.archive/" target="_blank" rel="noopener">Instagram</a>) · <strong>Soul Clear</strong> (<a href="https://soulclear.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.instagram.com/soulclearsoulclearsoulclear/" target="_blank" rel="noopener">Instagram</a>) · <strong>Moving as a Giant</strong> (<a href="https://kaparecords.bandcamp.com/album/moving-as-a-giant" target="_blank" rel="noopener">Bandcamp</a>, <a href="https://www.instagram.com/movingasagiant/" target="_blank" rel="noopener">Instagram</a>)</p>
+			</div>
+		</section>
+
+		<div class="wrap prose prose--full">
+			<!-- ================= MUSIK =================
+			     One <div class="music"> block per song. To add a song: remove the comment markers around
+			     the template below and fill in cover image, title, text and the Bandcamp track number
+			     (Bandcamp: Share/Embed -> the number after "track="). -->
+			<section class="prose-section" id="musik">
+				<h2>Musik</h2>
+				<div class="music">
+					<img src="/img/bad-minecraft-album-cover-art-aydan-ligon.jpg" alt="Albumcover „Bad Minecraft“, gezeichnet von Aydan Lig’on" width="1000" height="833" loading="lazy" decoding="async">
+					<div>
+						<span class="eyebrow">Song</span>
+						<h4>Bad Minecraft</h4>
+						<p>Wenn ich nicht zeichne, mache ich Musik – angstgetrieben, ehrlich, ein bisschen kaputt.</p>
+						<!-- Click-to-load: Bandcamp only loads after this click (no cookies before) -->
+						<button class="btn btn--fox btn--small" type="button" data-embed-title="Bad Minecraft auf Bandcamp"
+							data-embed-src="https://bandcamp.com/EmbeddedPlayer/track=4190176389/size=small/bgcol=0f0c11/linkcol=ff6b35/transparent=true/">▶ Song anhören (Bandcamp)</button>
+						<p style="margin-top:8px"><a href="https://smileyfoxyportraits.bandcamp.com/">Auf Bandcamp anhören →</a></p>
+					</div>
+				</div>
+
+				<!-- TEMPLATE FOR THE NEXT SONG (remove this line and the closing marker at the end to show it)
+				<div class="music">
+					<img src="/img/COVER-FILE-NAME.png" alt="Cover: SONG TITLE" loading="lazy">
+					<div>
+						<span class="eyebrow">Song</span>
+						<h4>SONG TITLE</h4>
+						<p>Ein Satz über den Song.</p>
+						<button class="btn btn--fox btn--small" type="button" data-embed-title="SONG TITLE auf Bandcamp"
+							data-embed-src="https://bandcamp.com/EmbeddedPlayer/track=TRACK-NUMBER/size=small/bgcol=0f0c11/linkcol=ff6b35/transparent=true/">▶ Song anhören (Bandcamp)</button>
+						<p style="margin-top:8px"><a href="https://smileyfoxyportraits.bandcamp.com/">Auf Bandcamp anhören →</a></p>
+					</div>
+				</div>
+				END OF TEMPLATE -->
 			</section>
 
 			<!-- ================= BLOG (Substack) – selected posts. Add new ones on top: copy one <li>…</li> ================= -->
@@ -464,56 +319,30 @@
 					</ul>
 					<p class="hint archive-empty" hidden>Nichts gefunden – probier ein anderes Wort.</p>
 				</details>
-
-				<!-- Substack's own sign-up box: only loads after a click (no data goes to Substack before that) -->
-				<div class="archive-subscribe">
-					<p><strong>Neue Beiträge per E-Mail?</strong> Höchstens eine E-Mail im Monat.</p>
-					<button class="btn btn--fox btn--small" type="button" data-embed-title="In die E-Mail-Liste eintragen (Substack)"
-						data-embed-src="https://aydanligon.substack.com/embed"
-						data-embed-style="width:100%;max-width:480px;height:320px;border:1px solid #E2D6CE;border-radius:12px;background:#fff">Anmeldefeld von Substack laden</button>
-					<p class="hint">Oder direkt auf <a href="https://aydanligon.substack.com/archive">Substack lesen</a>.</p>
-				</div>
+				<p class="hint">Alles direkt auf <a href="https://aydanligon.substack.com/archive">Substack lesen</a>.</p>
 			</section>
 
-			<!-- ================= MUSIK =================
-			     One <div class="music"> block per song. To add a song: remove the comment markers around
-			     the template below and fill in cover image, title, text and the Bandcamp track number
-			     (Bandcamp: Share/Embed -> the number after "track="). -->
-			<section class="prose-section" id="musik">
-				<h2>Musik</h2>
-				<div class="music">
-					<img src="/img/bad-minecraft-album-cover-art-aydan-ligon.jpg" alt="Albumcover „Bad Minecraft“, gezeichnet von Aydan Lig’on" width="1000" height="833" loading="lazy" decoding="async">
-					<div>
-						<span class="eyebrow">Song</span>
-						<h4>Bad Minecraft</h4>
-						<p>Wenn ich nicht zeichne, mache ich Musik – angstgetrieben, ehrlich, ein bisschen kaputt.</p>
-						<!-- Click-to-load: Bandcamp only loads after this click (no cookies before) -->
-						<button class="btn btn--fox btn--small" type="button" data-embed-title="Bad Minecraft auf Bandcamp"
-							data-embed-src="https://bandcamp.com/EmbeddedPlayer/track=4190176389/size=small/bgcol=0f0c11/linkcol=ff6b35/transparent=true/">▶ Song anhören (Bandcamp)</button>
-						<p style="margin-top:8px"><a href="https://smileyfoxyportraits.bandcamp.com/">Auf Bandcamp anhören →</a></p>
-					</div>
+			<!-- FOR THE CURIOUS -->
+			<section class="prose-section" id="neugierige">
+				<h2>Für Neugierige: noch mehr von mir</h2>
+				<div class="curious curious--1">
+					<a href="/projects/index.html">
+						<strong>Projekte</strong>
+						<span>Spiele, Musik, Animationen &amp; mehr</span>
+					</a>
 				</div>
-
-				<!-- TEMPLATE FOR THE NEXT SONG (remove this line and the closing marker at the end to show it)
-				<div class="music">
-					<img src="/img/COVER-FILE-NAME.png" alt="Cover: SONG TITLE" loading="lazy">
-					<div>
-						<span class="eyebrow">Song</span>
-						<h4>SONG TITLE</h4>
-						<p>Ein Satz über den Song.</p>
-						<button class="btn btn--fox btn--small" type="button" data-embed-title="SONG TITLE auf Bandcamp"
-							data-embed-src="https://bandcamp.com/EmbeddedPlayer/track=TRACK-NUMBER/size=small/bgcol=0f0c11/linkcol=ff6b35/transparent=true/">▶ Song anhören (Bandcamp)</button>
-						<p style="margin-top:8px"><a href="https://smileyfoxyportraits.bandcamp.com/">Auf Bandcamp anhören →</a></p>
+				<details class="curious-more" id="meine-sicht">
+					<summary>Woran ich glaube: Echte Kunst berührt Menschen</summary>
+					<div class="prose">
+						<p class="lead">Ich glaube daran, dass Menschen echte Kunst schätzen. Gerade in Zeiten von KI bedeutet es etwas, wenn dich ein Mensch mit der Hand zeichnet.</p>
+						<p>Ein paar Minuten schaut dich jemand wirklich an. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
+				<blockquote class="big-quote">„Komm, lass uns zeichnen lassen. Daran erinnern wir uns für immer – und später macht uns das Bild so glücklich.“</blockquote>
+				<p>An Halloween wollte eine Frau an meinem Stand unbedingt gezeichnet werden, obwohl ihre Freundin „Nächstes Mal“ sagte. Ich habe beide gezeichnet, und sie sind glücklich weitergezogen.</p>
+				<p>Ich stehe für <strong>Ehrlichkeit</strong>, <strong>Gemeinschaft durch Kunst</strong> und <strong>KI mit Verstand</strong> – und gegen KI-„Kunst“, die Künstler:innen kopiert. <a href="#haltung">Wofür ich stehe – und wogegen →</a></p>
 					</div>
-				</div>
-				END OF TEMPLATE -->
-			</section>
-
-			<!-- ================= LEARN EM' UP (toggleable link list) =================
-			     To add a tool: copy one <li>…</li> line in the right group. -->
-			<section class="prose-section faq" id="lernen">
-				<h2>Lern-Tools</h2>
-				<details>
+				</details>
+				<!-- LEARNING TOOLS: /learnemup/ forwards here. To add one: copy one <li>…</li> line in the right group. -->
+				<details class="curious-more" id="lernen">
 					<summary>Kostenlose Lern-Tools, die ich selbst nutze</summary>
 					<h3>Gewohnheiten</h3>
 					<ul>
@@ -541,10 +370,6 @@
 				</details>
 			</section>
 
-			<!-- ================= FAQ (each question opens on click) =================
-			     The empty spans keep old links (#toc_10, #toc_15) working. -->
-			<section class="prose-section" id="faq"><h2>Fragen und Antworten</h2><p>Antworten zu Aufträgen, Events, Bezahlung, Bildrechten und mehr findest du gesammelt im <a href="/faq/">FAQ</a>.</p></section>
-
 			<section class="prose-section" id="kontakt">
 				<span id="toc_15"></span>
 				<h2>Lass uns schreiben!</h2>
@@ -554,34 +379,7 @@
 					Schreib mir an dieselbe Adresse, ich entferne es.
 				</p>
 			</section>
-			<!-- FOR THE CURIOUS: moved here from the start page -->
-			<section class="prose-section" id="neugierige">
-				<h2>Für Neugierige: noch mehr von mir</h2>
-				<div class="curious curious--2">
-					<a href="/projects/index.html">
-						<strong>Projekte</strong>
-						<span>Spiele, Musik, Animationen &amp; mehr</span>
-					</a>
-					<a href="#blog">
-						<strong>Mein Blog</strong>
-						<span>Hinter den Kulissen, neue Bilder &amp; Events</span>
-					</a>
-				</div>
-				<details class="curious-more" id="meine-sicht">
-					<summary>Woran ich glaube: Echte Kunst berührt Menschen</summary>
-					<div class="prose">
-						<p class="lead">Ich glaube daran, dass Menschen echte Kunst schätzen. Gerade in Zeiten von KI bedeutet es etwas, wenn dich ein Mensch mit der Hand zeichnet.</p>
-						<p>Ein paar Minuten schaut dich jemand wirklich an. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
-				<blockquote class="big-quote">„Komm, lass uns zeichnen lassen. Daran erinnern wir uns für immer – und später macht uns das Bild so glücklich.“</blockquote>
-				<p>An Halloween wollte eine Frau an meinem Stand unbedingt gezeichnet werden, obwohl ihre Freundin „Nächstes Mal“ sagte. Ich habe beide gezeichnet, und sie sind glücklich weitergezogen.</p>
-				<p>Ich stehe für <strong>Ehrlichkeit</strong>, <strong>Gemeinschaft durch Kunst</strong> und <strong>KI mit Verstand</strong> – und gegen KI-„Kunst“, die Künstler:innen kopiert. <a href="#haltung">Wofür ich stehe – und wogegen →</a></p>
-					</div>
-				</details>
-			</section>
-			<!-- Tiny, low-key link to the hidden lab pages (/labor/) – easy to remove again -->
-			<p class="hint" style="font-size:0.8rem;margin:0 0 2em"><a href="/labor/" rel="nofollow" style="color:inherit">psst … woran ich gerade arbeite →</a></p>
 		</div>
-
 	</main>
 
 	<!-- Blog archive search: hides posts that don't match the typed words -->

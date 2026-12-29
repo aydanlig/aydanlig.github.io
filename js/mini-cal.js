@@ -10,12 +10,12 @@
 		open: 'Show calendar', close: 'Hide calendar', hint: 'Hover over or tap a marked day',
 		days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
 		months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-		sat: 'Mauerpark · 2–10 pm, next to the photo booth · €1 sketches', more: 'All dates & places →', link: '/en/event-calendar/'
+		sat: 'Mauerpark · 2–10 pm, next to the photo booth · €1 sketches', more: 'All dates & places →', link: '/en/event-calendar/', punk: '/en/punk/#termine', other: 'Event or market', gig: 'concert I draw at'
 	} : {
 		open: 'Kalender ausklappen', close: 'Kalender einklappen', hint: 'Fahr über einen markierten Tag oder tipp ihn an',
 		days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
 		months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-		sat: 'Mauerpark · 14–22 Uhr, neben dem Photoautomaten · 1-€-Skizzen', more: 'Alle Orte & Zeiten →', link: '/eventkalender/'
+		sat: 'Mauerpark · 14–22 Uhr, neben dem Photoautomaten · 1-€-Skizzen', more: 'Alle Orte & Zeiten →', link: '/eventkalender/', punk: '/punk/#termine', other: 'Event oder Markt', gig: 'Konzert, auf dem ich zeichne'
 	};
 	function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 	function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -51,6 +51,7 @@
 				if (+d === +today) cls += ' is-today';
 				if (byDay[k]) cls += past ? ' is-done' + (byDay[k].some(function (t) { return t.img && t.img.length; }) ? ' has-img' : '') : ' has-event';
 				else if (!past && d.getDay() === 6) cls += ' is-sat';
+				if (byDay[k] && byDay[k].some(function (t) { return t.punk && !t.cancelled; })) cls += ' is-punk';
 				var hit = byDay[k] || (!past && d.getDay() === 6);
 				html += hit ? '<button type="button" class="' + cls + '" data-day="' + k + '">' + d.getDate() + '</button>'
 					: '<span class="' + cls + '">' + d.getDate() + '</span>';
@@ -58,7 +59,7 @@
 			}
 			html += '</div></div>';
 		});
-		html += '</div>' + (months.length > 3 ? '<button type="button" class="mc-expand" aria-expanded="false">' + (EN ? 'More months ▾' : 'Mehr Monate ▾') + '</button>' : '') + '<div class="mc-snip" aria-live="polite">' + T.hint + '</div></div>';
+		html += '</div>' + (months.length > 3 ? '<button type="button" class="mc-expand" aria-expanded="false">' + (EN ? 'More months ▾' : 'Mehr Monate ▾') + '</button>' : '') + '<p class="mc-key"><span class="mc-k mc-k--punk"></span><a href="' + T.punk + '">Punk live</a>: ' + T.gig + ' <span class="mc-k mc-k--on"></span>' + T.other + ' <span class="mc-k mc-k--sat"></span>Mauerpark</p><div class="mc-snip" aria-live="polite">' + T.hint + '</div></div>';
 		box.className = 'mini-cal is-short';
 		box.innerHTML = html;
 
@@ -71,7 +72,7 @@
 				var time = EN && t.time_en ? t.time_en : t.time;
 				var pics = (t.img || []).slice(0, 4).map(function (n) { return '<img src="/img/musik/' + esc(n) + '-klein.jpg" alt="" loading="lazy">'; }).join('');
 				if (d < today && !pics) return '<li><strong>' + esc(title) + '</strong></li>'; // past without drawings: title only
-				return '<li>' + (pics ? '<span class="mc-pics">' + pics + '</span>' : '') + '<strong>' + esc(title) + '</strong>' + (t.pending ? ' <em class="t-pending">' + (EN ? 'pending' : 'angefragt') + '</em>' : '') + '<br>' + esc(place) + (time ? ' · ' + esc(time) : '') +
+				return '<li>' + (t.punk ? '<em class="punk-tag">Punk live</em> ' : '') + (pics ? '<span class="mc-pics">' + pics + '</span>' : '') + '<strong>' + esc(title) + '</strong>' + (t.pending ? ' <em class="t-pending">' + (EN ? 'pending' : 'angefragt') + '</em>' : '') + '<br>' + esc(place) + (time ? ' · ' + esc(time) : '') +
 					(t.map ? ' · <a href="' + esc(t.map) + '" target="_blank" rel="noopener">Map ↗</a>' : '') + '</li>';
 			});
 			if (!items.length || (d.getDay() === 6 && d >= today)) items.push('<li>' + esc(T.sat) + '</li>');

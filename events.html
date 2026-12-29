@@ -12,8 +12,8 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
-	<script src="/js/termine.js?v=20261227q" defer></script>
-	<script src="/js/nav.js?v=20261227q" defer></script>
+	<script src="/js/termine.js?v=20261229b" defer></script>
+	<script src="/js/nav.js?v=20261229b" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<!-- German date picker (self-hosted flatpickr, MIT license) -->
@@ -47,9 +47,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/events.css?v=20261227q">
-	<script src="/js/ask-menu.js?v=20261227q" defer></script>
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
+	<link rel="stylesheet" href="/css/events.css?v=20261229b">
 	<script type="application/ld+json">
 	{"@context": "https://schema.org", "@type": "Service", "serviceType": "Live-Porträts für Events", "name": "Live-Porträts für Events", "description": "Live gezeichnete Porträts in Tusche & Aquarell für Firmenfeiern, Messen, Festivals und private Feiern in Berlin. Jeder Gast nimmt ein Original mit.", "inLanguage": "de", "url": "https://smileyfoxyportraits.com/events.html", "areaServed": {"@type": "City", "name": "Berlin"}, "provider": {"@type": "ProfessionalService", "name": "SmileyFoxyPortraits", "url": "https://smileyfoxyportraits.com/", "founder": {"@type": "Person", "name": "Aydan Lig'on"}}, "offers": [{"@type": "Offer", "name": "Kompakt · 2 Std.", "description": "2 Stunden Live-Zeichnen, ca. 5–16 Porträts", "price": "287", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}, {"@type": "Offer", "name": "Kompakt · 4 Std.", "description": "4 Stunden Live-Zeichnen, ca. 20–32 Porträts", "price": "456", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}, {"@type": "Offer", "name": "Event", "description": "6 Stunden Live-Zeichnen, ca. 30–48 Porträts", "price": "648", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}, {"@type": "Offer", "name": "Messe & Festival", "description": "pro Tag (8 Stunden), ca. 40–64 Porträts", "price": "816", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}]}
 	</script>
@@ -69,8 +68,7 @@
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events">Events</a>
-				<a href="/hochzeit/">Hochzeiten</a>
-				<a href="/commission.html">Porträts</a>
+				<a href="/commission.html">Auftragsporträts</a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/portfolio.html" class="nav-ref">Portfolio</a>
 				<div class="nav-more">
@@ -81,14 +79,14 @@
 						<a href="/referenzen/">Referenzen</a>
 						<a href="/stimmen/">Kundenstimmen</a>
 						<a href="/gutschein/">Gutscheine</a>
-						<a href="/faq/">Häufig gestellte Fragen</a>
+						<a href="/faq/">FAQ</a>
 						<a href="/contact/">Kontakt</a>
 						<a href="/mehr/">Alles auf einen Blick</a>
 					</div>
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="/en/events.html">EN</a>
-			<!-- ANFRAGEN DROPDOWN – styles in /css/events.css, closing logic in /js/ask-menu.js -->
+			<!-- ASK MENU: the same on every page. Look: css/main.css, closing: js/nav.js -->
 			<details class="ask-menu">
 				<summary class="btn btn--small">Anfragen <span aria-hidden="true">▾</span></summary>
 				<div class="ask-menu-list">
@@ -139,9 +137,10 @@
 						<p class="lead">Jeder Gast nimmt ein handgezeichnetes Original mit nach Hause. Keine Karikaturen.</p>
 					<p class="villain-line">Alle feiern zusammen, und jede:r schaut aufs Handy. An meinem Stand kommen Ihre Gäste ins Gespräch. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
 						<div class="btn-row">
-							<a class="btn" href="#anfrage-event">Event anfragen</a>
+							<a class="btn btn--fox" href="#anfrage-event">Event anfragen</a>
 							<a class="btn btn--ghost" href="#pakete">Pakete &amp; Preise</a>
 						</div>
+						<p class="ask-sub">Unverbindlich · Antwort am selben Werktag</p>
 						<ul class="live-stats" aria-label="Erfahrung in Zahlen">
 							<li><strong>50+</strong><span>Porträts am Saunasplash</span></li>
 							<li><strong>6</strong><span>Konzertabende live gezeichnet</span></li>
@@ -162,7 +161,8 @@
 						<p>Am 7. Dezember in Berlin-Mitte: Gäste einzeln, als Paar und in Gruppen. Jedes Porträt ging direkt mit nach Hause.</p>
 						<p>So kann es auch auf Ihrer Weihnachtsfeier, Ihrem Neujahrsempfang oder Kick-off aussehen.</p>
 						<p class="hint">Tippen Sie auf ein Foto, um es groß zu sehen.</p>
-						<div class="btn-row"><a class="btn" href="#anfrage-event">Event anfragen</a><a class="btn btn--ghost" href="/referenzen/#cinnamon">Mehr vom Abend</a></div>
+						<div class="btn-row"><a class="btn btn--fox" href="#anfrage-event">Event anfragen</a><a class="btn btn--ghost" href="/referenzen/#cinnamon">Mehr vom Abend</a></div>
+						<p class="ask-sub">Unverbindlich · Antwort am selben Werktag</p>
 					</div>
 					<div class="stand-carousel" aria-roledescription="carousel" aria-label="Beispiel-Event „Weihnachtsfeier bei cinnamon“ in 7 Fotos">
 						<span class="sc-tag">Beispiel-Event</span>
@@ -252,16 +252,16 @@
 				<!-- DETAILS for those who want them, folded so the page stays short -->
 				<div class="folds">
 					<details class="fold" id="stile">
-						<summary>Meine fünf Zeichenstile</summary>
+						<summary>Meine vier Zeichenstile</summary>
 						<div class="fold-body">
 				<div class="style-pick style-pick--all">
 					<div><span class="style-time">ca. 3–5 Min.</span><h4>Fineliner + Highlight</h4><p>Bis zu 12 Gäste pro Stunde. Schnelle Linien, ein Farbakzent.</p></div>
 					<div><span class="style-time">ca. 5 Min.</span><h4>Pinseltinte</h4><p>Locker und ausdrucksstark in schwarzer Tusche.</p></div>
-					<div><span class="style-time">ca. 5–10 Min.</span><h4>Tusche auf Farbgrund</h4><p>Tusche auf vorgemaltem Aquarellgrund – z.&nbsp;B. pink oder blau.</p></div>
 					<div><span class="style-time">ca. 10–25 Min.</span><h4>Aquarell + Tusche</h4><p>2–6 Gäste pro Stunde. Verspielt, farbig, reif für den Rahmen.</p></div>
 					<div><span class="style-time">ca. 3–25 Min.</span><h4>Reines Aquarell</h4><p>Wild und chaotisch in 3 Minuten oder fein ausgearbeitet in 25. Weich und farbig, ohne Linien.</p></div>
 				</div>
 				<p class="center hint">Sie wählen vorab einen Stil – oder Ihre Gäste suchen sich vor Ort selbst einen aus.</p>
+				<p class="style-extra"><strong>Extra auf Wunsch: farbiger Grund.</strong> Ich male das Papier vorher mit Aquarell an, zum Beispiel in Pink oder Blau, und zeichne vor Ort mit Tusche darauf. Schreiben Sie es einfach in die Anfrage.</p>
 						</div>
 					</details>
 					<details class="fold">
@@ -300,7 +300,8 @@
 							zwischen den Tischen, vor der Bühne. Und ich bringe mein eigenes Licht mit.
 						</p>
 						<p>Wie auf meinen Konzertabenden: Die Skizzen hängen noch am selben Abend, und Ihre Gäste sehen die Wand wachsen.</p>
-						<div class="btn-row"><a class="btn" href="#anfrage-event">Saal-Format anfragen</a><a class="btn btn--ghost" href="/about/#bands">Konzert-Skizzen ansehen</a></div>
+						<div class="btn-row"><a class="btn btn--fox" href="#anfrage-event">Saal-Format anfragen</a><a class="btn btn--ghost" href="/portfolio.html#bands">Konzert-Skizzen ansehen</a></div>
+						<p class="ask-sub">Unverbindlich · Antwort am selben Werktag</p>
 					</div>
 					<img src="/img/musik/heissa-2012-rahmen.jpg" alt="Drei gerahmte Porträts auf meinem Stand beim Heissa Holzmarkt" class="ph-img ph--natural photo-framed" width="1600" height="901" loading="lazy" decoding="async">
 				</div>
@@ -552,7 +553,7 @@
 							Mit dem Absenden stimmen Sie zu, dass Ihre Angaben zur Bearbeitung der Anfrage verwendet werden.
 							Details in der <a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutzerklärung</a>.
 						</p>
-						<button class="btn" type="submit">Event unverbindlich anfragen</button>
+						<button class="btn btn--fox" type="submit">Event unverbindlich anfragen</button>
 						<p class="hint" style="margin-top:10px">Kostenlos &amp; unverbindlich · Antwort am selben Werktag</p>
 					</form>
 				</div>
@@ -631,13 +632,6 @@
 
 	<script src="/js/gallery.js?v=20261226b" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
-	<!-- a link to a folded part (e.g. #saal) opens it -->
-	<script>
-		(function () {
-			function open() { var d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); d = d && d.closest('details'); if (d && !d.open) { d.open = true; d.scrollIntoView(); } }
-			open(); addEventListener('hashchange', open);
-		})();
-	</script>
 </body>
 
 </html>

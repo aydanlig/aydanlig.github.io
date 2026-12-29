@@ -104,9 +104,9 @@
 
 /* ---------- FILMS (6 reels, Instagram loads only after a click – js/consent.js) ---------- */
 .films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin: 1.6em 0 1.4em; }
-.film h3 { color: #FBF3EA; margin: 14px 0 6px; font-size: 1.2rem; }
-.film p { color: #E7DCE1; font-size: 0.96rem; margin-bottom: 0.5em; }
-.film > a { color: var(--fox); font-weight: 700; }
+.film h3 { color: var(--ink); margin: 14px 0 6px; font-size: 1.2rem; }
+.film p { color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 0.5em; }
+.film > a { color: var(--accent); font-weight: 700; }
 .film-play { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 620px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: #000; }
 .film-play img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease, opacity .3s ease; opacity: 0.9; }
 .film-play--wide img { object-fit: contain; }
