@@ -37,7 +37,7 @@ window.GANG = function (cv) {
 		var im = I[name]; if (!im || !im.naturalWidth) return; var iw = im.naturalWidth, ih = im.naturalHeight, i, j, n = 3, m = 2, lap = 1.2;
 		function at(a, b) { return cam([tl[0] + u[0] * a + v[0] * b, tl[1] + u[1] * a + v[1] * b, tl[2] + u[2] * a + v[2] * b]); }
 		var e = [at(0, 0), at(1, 0), at(0, 1), at(1, 1)]; if (e.every(function (q) { return q[2] < .3 || Math.abs(q[0]) > q[2] * W / F * 1.1 + 2.5; })) return;
-		if (e.some(function (q) { return q[2] < .6; })) { n = 12; m = 10; lap = 4; } else { var g = e.map(flat), sw = Math.max(Math.abs(g[1][0] - g[0][0]), Math.abs(g[3][0] - g[2][0])), sh = Math.max(Math.abs(g[2][1] - g[0][1]), Math.abs(g[3][1] - g[1][1])); n = Math.max(3, Math.min(im === I.regal ? 40 : 12, Math.ceil(sw / 46))); m = Math.max(1, Math.min(12, Math.ceil(sh / (v[1] ? 70 : 24)))); }
+		if (e.some(function (q) { return q[2] < .6; })) { n = 9; m = 7; lap = 4; } else { var g = e.map(flat), sw = Math.max(Math.abs(g[1][0] - g[0][0]), Math.abs(g[3][0] - g[2][0])), sh = Math.max(Math.abs(g[2][1] - g[0][1]), Math.abs(g[3][1] - g[1][1])); n = Math.max(3, Math.min(im === I.regal ? 40 : 12, Math.ceil(sw / 66))); m = Math.max(1, Math.min(12, Math.ceil(sh / (v[1] ? 90 : 30)))); }
 		var w = iw / n, h = ih / m;
 		for (j = 0; j < m; j++) for (i = 0; i < n; i++) {
 			var p = at(i / n, j / m), q = at((i + 1) / n, j / m), r = at(i / n, (j + 1) / m); var lo = Math.min(p[2], q[2], r[2]); if (lo < .3 || Math.max(p[2], q[2], r[2]) / lo > 1.45) continue;
@@ -56,12 +56,14 @@ window.GANG = function (cv) {
 	/* a whole wall of bricks: o = corner, u = direction along the wall, w metres long, from height y0 to y1. m(x) = lowest height that shows at x (stairs) */
 	var STEIN = ['#241d20', '#2a2125', '#1f191c', '#2d2327', '#251c21'];
 	function bricks(o, u, w, y0, y1, seed) {
-		var bw = .5, bh = .215, s = seed, W2 = W / F * .5 + .15;
+		var bw = .5, bh = .215, s = seed, W2 = W / F * .5 + .15, P = STEIN.map(function () { return new Path2D(); });   // one path per shade: much faster than brick by brick
 		for (var r = 0; r * bh < y1 - y0; r++) for (var q = r % 2 ? -.5 : 0; q * bw < w; q++) {
 			s = (s * 16807) % 2147483647; var a = Math.max(0, q * bw) + .012, b = Math.min(w, (q + 1) * bw) - .012, y = y0 + r * bh + .012, z = Math.min(y1, y + bh - .024); if (b - a < .04 || z - y < .03) continue;
 			var m = cam([o[0] + u[0] * (a + b) / 2, y, o[2] + u[2] * (a + b) / 2]); if (m[2] < -.3 || Math.abs(m[0]) > Math.max(.5, m[2]) * W2 + .6) continue;
-			poly([[o[0] + u[0] * a, y, o[2] + u[2] * a], [o[0] + u[0] * b, y, o[2] + u[2] * b], [o[0] + u[0] * b, z, o[2] + u[2] * b], [o[0] + u[0] * a, z, o[2] + u[2] * a]], STEIN[s % 5], NIX);
+			var k = clip([cam([o[0] + u[0] * a, y, o[2] + u[2] * a]), cam([o[0] + u[0] * b, y, o[2] + u[2] * b]), cam([o[0] + u[0] * b, z, o[2] + u[2] * b]), cam([o[0] + u[0] * a, z, o[2] + u[2] * a])]); if (k.length < 3) continue;
+			for (var i = 0, l = P[s % 5]; i < k.length; i++) l[i ? 'lineTo' : 'moveTo'](W / 2 + k[i][0] / k[i][2] * F, H / 2 - k[i][1] / k[i][2] * F); l.closePath();
 		}
+		P.forEach(function (l, i) { c.fillStyle = STEIN[i]; c.fill(l); });
 	}
 	var NIX = { line: false };
 	var FUGE = '#0c0a0b';

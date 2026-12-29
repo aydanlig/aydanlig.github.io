@@ -15,9 +15,9 @@
 	var oben = window.OBEN;
 
 	/* the walk. S = 0 … 1. The lines shake about six times a second, also when nobody scrolls */
-	var walk = null, was = -1, wasTick = -1;
+	var walk = null, was = -1, wasTick = -1, slow = 16, before = 0, fine = 1;   // fine: slow phones get the walk in fewer pixels
 	function start() { if (walk || !window.GANG) return; walk = GANG(tc); if (W) measure(); }
-	function stairs(S, t, calm) { if (!walk) return; var tick = calm ? 0 : Math.floor(t / 170); if (Math.abs(S - was) < .0004 && tick === wasTick && !walk.neu) return; was = S; wasTick = tick; walk.male(S, tick, calm ? 1 : t / 1000); }
+	function stairs(S, t, calm) { if (!walk) return; var tick = calm || fine < .7 ? 0 : Math.floor(t / 170); if (Math.abs(S - was) < .0004 && tick === wasTick && !walk.neu) return; was = S; wasTick = tick; walk.male(S, tick, calm ? 1 : t / 1000); var d = t - before; before = t; if (d < 400) slow += (d - slow) * .15; if (slow > 42 && fine > .5) { fine *= .7; slow = 16; measure(); } }
 
 	/* sheets: canvas = ink that appears under the brush */
 	var sheets = [].map.call(sec.querySelectorAll('.blatt'), function (el) {
@@ -40,7 +40,7 @@
 	/* where things are */
 	var W, H, wide, jar, G;
 	function measure() {
-		W = kl.clientWidth; H = kl.clientHeight; wide = W > H; var gw = gh.offsetWidth; if (walk) { var d = Math.min(1.5, devicePixelRatio || 1), g = Math.min(1, 1700 / (W * d)) * d; walk.masse(W * g, H * g); was = -1; }
+		W = kl.clientWidth; H = kl.clientHeight; wide = W > H; var gw = gh.offsetWidth; if (walk) { var d = Math.min(1.5, devicePixelRatio || 1), g = Math.min(1, 1700 / (W * d)) * d * fine; walk.masse(W * g, H * g); was = -1; }
 		jar = { x: gh.offsetLeft + gw * .5, y: gh.offsetTop + gh.offsetHeight * .26, h: gh.offsetHeight }; pinsel.h = pinsel.offsetHeight; pinsel.w = pinsel.offsetWidth;
 		var SH = wide ? Math.min(H * .62, W * .42) : Math.min(H * .44, W * .84);
 		G = { cx: wide ? W * .755 : W * .46, cy: wide ? H * .55 : H * .665, SH: SH };
