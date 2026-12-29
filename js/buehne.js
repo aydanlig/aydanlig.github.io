@@ -26,6 +26,16 @@ window.BUEHNE = function (cv, ready) {
 		/* the crowd jumps, each row on its own beat */
 		[['leute-1', .42, .085, .84, 0], ['leute-2', .42, .065, .63, .3], ['leute-3', .47, -.02, .72, .5], ['leute-4', .47, -.04, .84, .2]].forEach(function (r) { var rh = bh * r[1], rw = rh * 3.158, n = Math.ceil(w / rw / 2 - .5) * 2 + 1, hop = ruhe ? 0 : Math.pow(Math.sin((s + r[4]) / r[3] * Math.PI / 2), 2) * bh * .042, y = base - bh * r[2] - hop, k; for (k = 0; k < n; k++) c.drawImage(T[r[0]], cx - rw * n / 2 + k * rw, y - rh, rw + 1, rh); c.fillStyle = '#0B0610'; });
 		if (base < h) { c.fillStyle = '#0B0610'; c.fillRect(0, base - bh * .01, w, h); }
+		/* tall windows (phones): the crowd goes on towards us, so nothing stays empty under the stage. Every row is bigger and closer */
+		for (var y0 = base, g = .44, m = 0; !QUER && y0 < h - bh * .02 && m < 6; m++) {
+			var qh = bh * g, qw = qh * 3.158; y0 += qh * .36;
+			[0, 1].forEach(function (v) {   // two pictures per row, moved against each other, so there are no holes
+				var a0 = cx - qw / 2 + ([.11, -.23, .31, -.08][m % 4] + v * .47) * qw, y1 = y0 + v * bh * .03 - (ruhe ? 0 : Math.pow(Math.sin((s + m * .27 + v * .4) / (.7 + m * .05) * Math.PI / 2), 2) * bh * .04), q;
+				for (q = -2; q < 3; q++) if (a0 + q * qw < w && a0 + (q + 1) * qw > 0) c.drawImage(T['leute-' + [4, 1, 3, 2][(m + v * 2) % 4]], a0 + q * qw, y1 - qh, qw + 1, qh);
+				c.fillStyle = '#0B0610'; c.fillRect(0, y1 - bh * .01, w, h);
+			});
+			g *= 1.12;
+		}
 	};
 	return me;
 };
