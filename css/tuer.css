@@ -108,7 +108,7 @@ img, svg, canvas { display: block; max-width: 100%; } a { color: inherit; } h1, 
 @media (max-width: 860px) { .laden, .buch, .extra { grid-template-columns: minmax(0, 1fr); } .extra { justify-items: center; } }
 /* small phones, and phones held sideways */
 @media (max-height: 640px) and (max-aspect-ratio: 1/1) { .szene { --oben: 98px; } .sagt, .fuchs-sagt .sagt { font-size: 1.05rem; padding: 10px 14px; } }
-@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .szene { min-height: 300px; } .sagt { font-size: 1.05rem; padding: 9px 14px; min-height: 0; } .antworten { gap: 18px; bottom: 14px; } .a { padding: 8px 14px; } .a--pass { padding: 28px 12px 8px; } .a small { display: none; } .a--ja b, .a--pass b, .a--band b { font-size: 1.12rem; } .a--aeh b { font-size: .95rem; } .fuchs-sagt .sagt { bottom: auto; top: 64px; } .nimm { bottom: 14px; } .nimm button { min-height: 46px; font-size: 1.2rem; padding: 4px 18px; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .szene { min-height: 300px; } .sagt { bottom: auto; top: 62px; font-size: 1.05rem; padding: 9px 14px; min-height: 0; } .antworten { gap: 18px; bottom: 14px; } .a { padding: 8px 14px; } .a--pass { padding: 28px 12px 8px; } .a small { display: none; } .a--ja b, .a--pass b, .a--band b { font-size: 1.12rem; } .a--aeh b { font-size: .95rem; } .fuchs-sagt .sagt { bottom: auto; } .nimm { bottom: 14px; } .nimm button { min-height: 46px; font-size: 1.2rem; padding: 4px 18px; } }
 
 @media (prefers-reduced-motion: no-preference) {
 	.l0 { animation: tanz .62s ease-in-out infinite alternate; } .l1 { animation: tanz .74s ease-in-out -.3s infinite alternate; } @keyframes tanz { to { translate: 0 -1.7%; } } .im-raum .lage { animation-play-state: paused; }
