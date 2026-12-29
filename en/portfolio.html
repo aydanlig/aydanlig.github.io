@@ -10,6 +10,7 @@
 	     Pictures: small copies in img/portfolio/ (fast), the click opens the original (js/gallery.js).
 	     Add a picture: copy one <a>…</a> line inside a .pf-wall and change href (original), src (small copy) and alt. -->
 	<title>Portfolio | SmileyFoxyPortraits – Aydan Lig'on</title>
+	<link rel="preload" as="image" href="/img/start/portfolio.webp" imagesrcset="/img/start/portfolio-640.webp 640w, /img/start/portfolio.webp 960w" imagesizes="(max-width: 900px) 92vw, 480px" fetchpriority="high">
 	<meta name="description" content="Portfolio of Aydan Lig'on (SmileyFoxyPortraits): handmade live portraits in watercolour and ink, concert drawings, commissions, films and references from Berlin.">
 	<meta name="author" content="Aydan Lig'on">
 	<meta name="robots" content="index, follow">
@@ -33,15 +34,15 @@
 	<meta property="og:image:height" content="630">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261229b">
-	<link rel="stylesheet" href="/css/portfolio.css?v=20261229b">
-	<script src="/js/consent.js?v=20261227q" defer></script>
+	<link rel="stylesheet" href="/css/main.css?v=20261229c">
+	<link rel="stylesheet" href="/css/portfolio.css?v=20261229c">
+	<script src="/js/consent.js?v=20261229c" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/fade.js" defer></script>
-	<script src="/js/termine.js?v=20261229b" defer></script>
-	<script src="/js/nav.js?v=20261229b" defer></script>
+	<script src="/js/termine.js?v=20261229c" defer></script>
+	<script src="/js/nav.js?v=20261229c" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/gallery.js?v=20261226b" defer></script>
 	<script src="/js/masonry.js?v=20261216a" defer></script>
@@ -115,7 +116,7 @@
 					</ul>
 				</div>
 				<figure class="pf-hero-art" data-lightbox>
-					<a href="/img/fotos/aquarell-fineliner-detail-4x5.jpg"><img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Portrait in ink and watercolour: man with glasses and beard in front of a blue watercolour wash" width="960" height="1200" fetchpriority="high" decoding="async"></a>
+					<a href="/img/fotos/aquarell-fineliner-detail-4x5.jpg"><img src="/img/start/portfolio.webp" srcset="/img/start/portfolio-640.webp 640w, /img/start/portfolio.webp 960w" sizes="(max-width: 900px) 92vw, 480px" alt="Portrait in ink and watercolour: man with glasses and beard in front of a blue watercolour wash" width="960" height="1200" fetchpriority="high" decoding="async"></a>
 					<figcaption>Ink &amp; watercolour, painted live</figcaption>
 				</figure>
 				<aside class="pf-story" aria-labelledby="story-title">
@@ -465,7 +466,7 @@
 				<!-- MORE ART: folded away, opens with "Mehr Kunst ansehen". Click = big view (js/gallery.js).
 				     The first tile (class="hl") is the big highlight piece. To add a picture: put it in img/kunst/ and copy one <a>…</a> line. -->
 				<details class="gallery-more">
-					<summary><span class="gallery-tease" aria-hidden="true"><img src="/img/galerie/galerie-04.jpg" alt="" decoding="async"><img src="/img/kunst/insta-2.jpg" alt="" decoding="async"><img src="/img/kunst/kunst-09b.jpg" alt="" decoding="async"><img src="/img/galerie/galerie-01.jpg" alt="" decoding="async"><img src="/img/kunst/insta-3.jpg" alt="" decoding="async"><img src="/img/kunst/insta-5.jpg" alt="" decoding="async"></span><span class="gm-pill">See more art &amp; concert drawings <span>(48 pictures)</span></span></summary>
+					<summary><span class="gallery-tease" aria-hidden="true"><img src="/img/klein/tease-galerie-04.webp" loading="lazy" alt="" decoding="async"><img src="/img/klein/tease-insta-2.webp" loading="lazy" alt="" decoding="async"><img src="/img/klein/tease-kunst-09b.webp" loading="lazy" alt="" decoding="async"><img src="/img/klein/tease-galerie-01.webp" loading="lazy" alt="" decoding="async"><img src="/img/klein/tease-insta-3.webp" loading="lazy" alt="" decoding="async"><img src="/img/klein/tease-insta-5.webp" loading="lazy" alt="" decoding="async"></span><span class="gm-pill">See more art &amp; concert drawings <span>(48 pictures)</span></span></summary>
 					<div class="gallery-grid" data-lightbox>
 						<a class="hl" href="/img/kunst/kunst-02.jpg"><img src="/img/kunst/kunst-02.jpg" alt="Ink portrait of a man with glasses and beard, blue watercolour wash" loading="lazy" decoding="async"></a>
 						<a href="/img/musik/mokka-milch-1.jpg"><img src="/img/musik/mokka-milch-1.jpg" alt="Ink drawing at Café Mokka Milch: three guests at a table" width="1600" height="1089" loading="lazy" decoding="async"></a>

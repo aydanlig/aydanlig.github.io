@@ -3622,3 +3622,4 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 .mc-k--punk { width: 26px; height: 26px; background: var(--punk-ring) center / contain no-repeat; }
 .mc-k--on { background: #FF6B35; }
 .mc-k--sat { background: rgba(255, 107, 53, .28); }
+@media (max-width: 600px) { html body .site-footer .footer-newsletter.nl-sub::after { background-image: url(/img/newsletter-banner-drawing-m.webp); } }
