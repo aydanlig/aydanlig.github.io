@@ -342,22 +342,4 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/punk/tuer/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/punk/tuer/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/punk/door/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/tuer/"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://smileyfoxyportraits.com/en/punk/door/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://smileyfoxyportraits.com/punk/tuer/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://smileyfoxyportraits.com/en/punk/door/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://smileyfoxyportraits.com/punk/tuer/"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
 </urlset>

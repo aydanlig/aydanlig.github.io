@@ -32,7 +32,7 @@
 			for (var i = 0; i < 16; i++) (function (i) { setTimeout(function () { ghost(x - 60 + i * 26, y - 40 + i * 20); }, i * 38); })(i);
 			blocks(true, function () { arrive(); blocks(false); });
 		}
-		function arrive() { bug.remove(); goal.scrollIntoView({ behavior: 'auto', block: 'start' }); goal.focus({ preventScroll: true }); }
+		function arrive() { bug.remove(); HIN(goal); goal.focus({ preventScroll: true }); }
 		function blocks(fill, done) {   // the window breaks into pixels, dark, and comes back
 			var c = document.createElement('canvas'), W = c.width = Math.max(14, Math.round(innerWidth / 46)), H = c.height = Math.max(14, Math.round(innerHeight / 46)), g = c.getContext('2d'), order = [], t0 = 0; c.className = 'absturz'; document.body.appendChild(c);
 			for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) order.push([i, j, clamp(Math.random() * .62 + (fill ? 1 - j / H : j / H) * .3)]);
@@ -51,7 +51,7 @@
 		function size() { W = pix.width = Math.max(12, Math.round(lock.clientWidth / 54)); H = pix.height = Math.max(10, Math.round(innerHeight / 54)); th = []; was = []; for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) { th.push(clamp(Math.random() * .7 + (1 - j / H) * .28)); was.push(0); } }
 		function frame(t) {
 			if (!near) return; requestAnimationFrame(frame);
-			var p = clamp(-lock.getBoundingClientRect().top / (innerHeight * 2)) * 2, n = Math.max(0, Math.min(cells.length, Math.floor((p - .1) / .118))), d = clamp((p - .55) / 1.2), roll = !still() && t > next; if (roll) next = t + 110;
+			var p = clamp(-OBEN(lock) / (innerHeight * 2)) * 2, n = Math.max(0, Math.min(cells.length, Math.floor((p - .1) / .118))), d = clamp((p - .55) / 1.2), roll = !still() && t > next; if (roll) next = t + 110;
 			cells.forEach(function (c, i) { var zu = i < n, b = c.firstChild; c.classList.toggle('zu', zu); if (zu) { if (b.textContent !== word[i]) b.textContent = word[i]; } else if (roll || !b.textContent || b.textContent === word[i]) b.textContent = CH[Math.floor(Math.random() * CH.length)]; });
 			lock.classList.toggle('offen', n === cells.length); var open = n === cells.length, s = open ? '^^ ' + say[1] : say[0] + ' ' + Math.round(n / cells.length * 100) + ' %'; if (log.textContent !== s) log.textContent = s;
 			g.clearRect(0, 0, W, H);

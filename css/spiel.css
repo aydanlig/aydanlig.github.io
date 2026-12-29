@@ -26,14 +26,14 @@ html.glitch main { animation: gl .45s steps(1); } @keyframes gl { 0% { translate
 
 /* the lock */
 .schloss { background: var(--o); color: var(--k); }
-.sl { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center; background: var(--o) url(/img/punk/flach/rollo.webp) 50% 0 / 1300px; }
+.sl { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center; background: var(--o) var(--dirt); }
 .schloss.an { height: 300svh; } .schloss.an .sl { position: sticky; top: 0; height: 100svh; }
 .sl-wand { position: absolute; inset: 0; }
 .sl canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 .sl-mitte { position: relative; z-index: 3; display: grid; justify-items: center; gap: 26px; width: 100%; padding: 0 12px; }
-.offen .sl-hint { opacity: 0; } .sl-hint { transition: opacity .3s; padding: 12px 22px; background: var(--w) var(--papier); color: var(--k); clip-path: var(--torn3); max-width: 34ch; text-align: center; transform: rotate(-1.6deg); font-size: 1.25rem; }
+.offen .sl-hint { opacity: 0; } .sl-hint { transition: opacity .3s; padding: 12px 22px; background: var(--w) var(--fine); color: var(--k); clip-path: var(--torn3); max-width: 34ch; text-align: center; transform: rotate(-1.6deg); font-size: 1.25rem; }
 .sl-pass { display: flex; flex-wrap: nowrap; justify-content: center; gap: clamp(3px, .6vw, 10px); font-size: clamp(1.7rem, 8.2vw, 8.6rem); }
-.sl-pass i { display: grid; place-items: center; width: .84em; height: 1.24em; background: var(--w) var(--papier); background-blend-mode: multiply; color: var(--k); font: 400 1em/1 var(--loud); box-shadow: 0 .09em .14em rgba(0, 0, 0, .55); transform: rotate(var(--t, 0deg)); }
+.sl-pass i { display: grid; place-items: center; width: .84em; height: 1.24em; background: var(--w) var(--dirt); color: var(--k); font: 400 1em/1 var(--loud); box-shadow: .05em .07em 0 var(--k); transform: rotate(var(--t, 0deg)); }
 .sl-pass i:nth-child(3n) { --t: 4deg; background-color: var(--l); } .sl-pass i:nth-child(3n+1) { --t: -5deg; font-family: var(--mark); } .sl-pass i:nth-child(5n+2) { --t: 3deg; background: var(--k); color: var(--p); } .sl-pass i:nth-child(4n) { background-color: var(--p); }
 .sl-pass i b { font-weight: 400; }
 .sl-pass i.zu { --t: 0deg; background: #0D1122; color: var(--l); font-family: var(--term); box-shadow: 0 0 0 3px var(--l); } .sl-pass i.zu b { font-size: 1.22em; }
@@ -49,9 +49,7 @@ html.glitch main { animation: gl .45s steps(1); } @keyframes gl { 0% { translate
 .pc-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } .pc-view canvas:active { cursor: grabbing; }
 .pc-view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .2) 2px 4px); }
 .pc-ersatz { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; } .no3d .pc-ersatz { display: block; } .no3d canvas, .no3d .pc-stat, .no3d .pc-tip { display: none; }
-.pc-stat, .pc-tip { position: absolute; z-index: 2; left: 16px; top: 12px; color: var(--l); white-space: pre; line-height: 1.1; } .pc-tip { top: auto; bottom: 66px; color: #C6CCEE; }
-[data-stil="3"] :is(.pc-stat, .pc-tip) { color: #17131F; } .pc-tasten { position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; } .pc-tasten button { min-height: 44px; padding: 4px 16px 6px; border: 2px solid #4A5486; background: #10142A; color: #E9ECFF; font: 400 1.4rem/1 var(--term); cursor: pointer; } .pc-tasten button:hover, .pc-tasten [aria-pressed="true"] { background: var(--l); border-color: var(--l); color: #0B0E1B; } .pc-tasten button:active { translate: 0 2px; } .pc-tasten [data-tu="render"] { border-color: var(--p); }
-.pc-blase { position: absolute; z-index: 4; left: 0; top: 0; padding: 8px 14px 10px; background: #F6F4EE; color: #0B0E1B; font: 400 1.6rem/1.05 var(--term); pointer-events: none; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); } .pc-blase[hidden] { display: none; } .pc-blase::after { content: ""; position: absolute; left: 18%; top: 100%; width: 16px; height: 14px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); } .no3d .pc-tasten, .no3d .pc-blase { display: none; }
+.pc-stat, .pc-tip { position: absolute; z-index: 2; left: 16px; top: 12px; color: var(--l); white-space: pre; line-height: 1.1; } .pc-tip { top: auto; bottom: 10px; color: #A9B1DA; }
 .pc-side { border-left: 2px solid var(--kante); padding: 20px 0 0; display: flex; flex-direction: column; }
 .pc-side h2 { margin: 0 20px; font: 400 clamp(3.4rem, 5.4vw, 6rem)/.86 var(--term); color: var(--l); text-shadow: .045em 0 0 var(--p); } .pc-side > p { margin: 10px 20px 18px; max-width: 34ch; }
 .pc-files { flex: 1; display: grid; align-content: stretch; border-top: 2px solid var(--kante); }
@@ -68,15 +66,12 @@ html.glitch main { animation: gl .45s steps(1); } @keyframes gl { 0% { translate
 .spiel :focus-visible { outline-color: var(--p); box-shadow: none; }
 .foot--pc { background: var(--nacht); }
 
-@media (min-width: 961px) { .pc-view { position: sticky; top: 62px; align-self: start; height: min(100%, 100svh - 200px); min-height: min(100%, 380px); } }   /* always whole in the window, above the toolbox */
 @media (max-width: 960px) {
 	.pc { grid-template-columns: minmax(0, 1fr); } .pc-side { border-left: 0; border-top: 2px solid var(--kante); } .pc-view { min-height: 62svh; }
 }
 @media (max-width: 560px) {
 	.sl-pass { font-size: 9.8vw; }
-	.pc-time { grid-template-columns: minmax(0, 1fr); } .pc-now { justify-self: start; } .pc-files a { padding: 10px 12px; gap: 10px; } .pc-bar { gap: 13px; padding: 7px 10px; } .pc-side h2, .pc-side > p { margin-inline: 12px; } .pc-stat, .pc-tip { left: 10px; font-size: 1.15rem; } .pc-tip { display: none; } .pc-tasten button { font-size: 1.2rem; padding: 3px 11px 5px; } .pc-tasten { gap: 6px; }
+	.pc-time { grid-template-columns: minmax(0, 1fr); } .pc-now { justify-self: start; } .pc-files a { padding: 10px 12px; gap: 10px; } .pc-bar { gap: 13px; padding: 7px 10px; } .pc-side h2, .pc-side > p { margin-inline: 12px; } .pc-stat, .pc-tip { left: 10px; font-size: 1.15rem; }
 	.kaefer { width: 92px; height: 92px; left: 66%; top: 2.5%; } .haenger { width: 130px; height: 86px; }
 }
-@media (max-width: 370px) { .pc-bar span:last-of-type { display: none; } }
-html.calm .pc-tasten button:not([data-tu="render"]), html.calm .pc-tip { display: none; }
-@media (prefers-reduced-motion: reduce) { .schloss, .pc-tasten button:not([data-tu="render"]), .pc-tip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .schloss { display: none; } }
