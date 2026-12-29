@@ -10,6 +10,7 @@
 
    2. After consent these events go to Google Analytics (never names, e-mail addresses or message texts):
       generate_lead    a form really arrived (thank-you page)      form = event / hochzeit / kleckerkasten / bestellung …
+      form_sent        other forms (review, job, consent, venue …): NOT a sale, so it never mixes with generate_lead
       cta_click        click on a button that leads to a form      label, target
       offer_click      one of the four offers on the start page    offer
       package_click    "2 Std. anfragen" …                         package
@@ -61,7 +62,7 @@
 		if (/instagram\.com/i.test(href)) return track('contact_click', { method: 'instagram' });
 		if (a.classList.contains('st-tile')) return track('offer_click', { offer: words(a.querySelector('strong') || a) });
 		if (a.hasAttribute('data-paket')) return track('package_click', { package: a.getAttribute('data-paket') });
-		if (/#(anfrage|bestellen)/.test(href)) track('cta_click', { label: words(a), target: href.replace(/^https?:\/\/[^/]+/, '').split('?')[0] });
+		if (/#(anfrage|bestellen|formular|terminanfrage)/.test(href)) track('cta_click', { label: words(a), target: href.replace(/^https?:\/\/[^/]+/, '').split('?')[0] });
 	}, true);
 
 	// a form was sent: remember which one, count it on the thank-you page (= it really arrived)
@@ -71,7 +72,10 @@
 		if (/substack\.com/.test(f.action)) return track('newsletter_click');
 		if (!/formsubmit\.co/.test(f.action)) return;
 		var sub = f.querySelector('[name="_subject"]'), t = sub ? sub.value : '';
-		var kind = /Hochzeit/i.test(t) ? 'hochzeit' : /Kleckerkasten/i.test(t) ? 'kleckerkasten' : /Gutschein/i.test(t) ? 'gutschein' : /BESTELLUNG/i.test(t) ? 'bestellung' : /Event/i.test(t) ? 'event' : /Mitarbeiter/i.test(t) ? 'mitarbeiter' : 'kontakt';
+		var kind = /WIDERRUF/.test(t) ? '-widerruf' : /Bewertung/.test(t) ? '-bewertung' : /Bewerbung|Partner/.test(t) ? '-bewerbung' : /Einwilligung/.test(t) ? '-einwilligung' : /Kundenkonto/.test(t) ? '-kundenkonto'
+			: /Freunde|friends/i.test(t) ? '-freunde' : /Einladung|Invitation/.test(t) ? '-location'   // "-" = not a sale
+			: /Hochzeit/i.test(t) ? 'hochzeit' : /Kleckerkasten/i.test(t) ? 'kleckerkasten' : /Gutschein/i.test(t) ? 'gutschein' : /BESTELLUNG/.test(t) ? 'bestellung' : /Live-Portr\S*-Termin/.test(t) ? 'live-termin'
+			: /Event/i.test(t) ? 'event' : /Mitarbeiter/i.test(t) ? 'mitarbeiter' : /Umzug/i.test(t) ? 'umzugsdesign' : '-sonstiges';
 		try { sessionStorage.setItem('sfp-lead', JSON.stringify({ form: kind, page: location.pathname, language: EN ? 'en' : 'de' })); } catch (err) { }
 	});
 	function sendLead() {
@@ -80,7 +84,7 @@
 			var d = JSON.parse(sessionStorage.getItem('sfp-lead') || 'null');
 			if (!d) return;
 			sessionStorage.removeItem('sfp-lead');
-			track('generate_lead', { form: d.form, form_page: d.page, form_language: d.language });
+			track(d.form.charAt(0) === '-' ? 'form_sent' : 'generate_lead', { form: d.form.replace(/^-/, ''), form_page: d.page, form_language: d.language });
 		} catch (e) { }
 	}
 

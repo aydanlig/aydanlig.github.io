@@ -7,7 +7,7 @@
 
 	<!-- ENGLISH VERSION of /hochzeit/ – keep both in sync when the content changes.
 	     Form field names (name="…") stay German on purpose, so request e-mails look the same in both languages. -->
-	<script src="/js/consent.js?v=20261227q" defer></script>
+	<script src="/js/consent.js?v=20261229b" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
@@ -45,7 +45,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
 	<link rel="stylesheet" href="/css/events.css?v=20261227q">
 	<link rel="stylesheet" href="/css/navigator.css?v=20261226b">
 	<script src="/js/ask-menu.js?v=20261227q" defer></script>
@@ -123,11 +123,11 @@
 				<h2 class="center">Couples and guests I have drawn</h2>
 				<p class="center hint" style="margin:0 auto 1.4em">All my own work, drawn live.</p>
 				<div class="hz-pics" data-lightbox>
-					<a href="/img/fotos/paar-mit-tusche-portraet.jpg"><img src="/img/fotos/paar-mit-tusche-portraet.jpg" alt="A couple smiling and holding their live-drawn ink portrait" width="900" height="1547" style="object-position:50% 40%" loading="lazy" decoding="async"><span>Drawn live, ink</span></a>
-					<a href="/img/musik/cinnamon-6.jpg"><img src="/img/musik/cinnamon-6.jpg" alt="A couple with their full-length portrait in ink" width="900" height="1600" style="object-position:50% 38%" loading="lazy" decoding="async"><span>Live at a company party</span></a>
-					<a href="/img/kunst/fine-7.jpg"><img src="/img/kunst/fine-7.jpg" alt="€1 ink sketch: two people kissing" width="1202" height="810" style="object-position:48% 50%" loading="lazy" decoding="async"><span>€1 sketch, 3 minutes</span></a>
-					<a href="/img/musik/cinnamon-1.jpg"><img src="/img/musik/cinnamon-1.jpg" alt="Two guests laughing with their live-drawn double portrait in ink" width="1600" height="900" style="object-position:57% 50%" loading="lazy" decoding="async"><span>Double portrait, live at a party</span></a>
-					<a class="hz-full" href="/img/musik/cinnamon-3.jpg"><img src="/img/musik/cinnamon-3.jpg" alt="The whole double portrait in ink: two guests side by side" width="1600" height="900" loading="lazy" decoding="async"><span>The finished double portrait, ink</span></a>
+					<a href="/img/fotos/paar-mit-tusche-portraet.jpg"><img data-full="/img/fotos/paar-mit-tusche-portraet.jpg" src="/img/klein/paar-mit-tusche-portraet.jpg" alt="A couple smiling and holding their live-drawn ink portrait" width="900" height="1547" style="object-position:50% 40%" loading="lazy" decoding="async"><span>Drawn live, ink</span></a>
+					<a href="/img/musik/cinnamon-6.jpg"><img data-full="/img/musik/cinnamon-6.jpg" src="/img/klein/cinnamon-6.jpg" alt="A couple with their full-length portrait in ink" width="900" height="1600" style="object-position:50% 38%" loading="lazy" decoding="async"><span>Live at a company party</span></a>
+					<a href="/img/kunst/fine-7.jpg"><img data-full="/img/kunst/fine-7.jpg" src="/img/klein/fine-7.jpg" alt="€1 ink sketch: two people kissing" width="1202" height="810" style="object-position:48% 50%" loading="lazy" decoding="async"><span>€1 sketch, 3 minutes</span></a>
+					<a href="/img/musik/cinnamon-1.jpg"><img data-full="/img/musik/cinnamon-1.jpg" src="/img/klein/cinnamon-1.jpg" alt="Two guests laughing with their live-drawn double portrait in ink" width="1600" height="900" style="object-position:57% 50%" loading="lazy" decoding="async"><span>Double portrait, live at a party</span></a>
+					<a class="hz-full" href="/img/musik/cinnamon-3.jpg"><img data-full="/img/musik/cinnamon-3.jpg" src="/img/klein/cinnamon-3.jpg" alt="The whole double portrait in ink: two guests side by side" width="1600" height="900" loading="lazy" decoding="async"><span>The finished double portrait, ink</span></a>
 				</div>
 				<ul class="hz-facts"><li><strong>50+</strong> portraits at the Saunasplash festival in 3 days</li><li><strong>2</strong> company parties in December 2026: cinnamon and GELB Architekten</li><li><strong>2020</strong> is when I started drawing people</li></ul>
 				<p class="center"><a href="/en/referenzen/">See my references →</a></p>
@@ -309,6 +309,7 @@
 				<div class="form-card" id="anfrage-hochzeit">
 					<h3>Ask about your wedding</h3>
 					<p class="hint">Free &amp; no obligation – I'll reply the same working day with a fixed offer.</p>
+					<p class="form-proof">“Thank you so much for all the beautiful artworks you gave our guests.”<br><strong>cinnamon</strong>, after their party in December 2026 (translated).<br>I draw alone, so every wedding day is available only once.</p>
 					<p class="nr-line">Rather call? <img class="nr-img" src="/img/kontakt-nr.png" alt="Phone number shown as a picture to keep spam calls away. Prefer to write? aydan@smileyfoxyportraits.com" width="570" height="62" loading="lazy" decoding="async"></p>
 					<form action="https://formsubmit.co/aydan@smileyfoxyportraits.com" method="POST">
 						<input type="hidden" name="_subject" value="Neue Hochzeits-Anfrage – EN">
@@ -332,13 +333,23 @@
 								<input id="hz-date" type="text" name="Datum" placeholder="DD.MM.YYYY" autocomplete="off" required data-date-field data-booked data-min-days="2">
 							</div>
 							<div class="field">
-								<label for="hz-location">Venue / place *</label>
-								<input id="hz-location" name="Ort" required placeholder="e.g. Gut XY, Brandenburg">
+								<label for="hz-location">Venue / place <span class="hint">(if you already know it)</span></label>
+								<input id="hz-location" name="Ort" placeholder="e.g. Gut XY, Brandenburg">
 							</div>
 							<div class="field">
 								<label for="hz-guests">Number of guests</label>
 								<input id="hz-guests" type="number" name="Gaeste" min="1" placeholder="e.g. 80">
 							</div>
+							<div class="field full">
+								<label for="hz-msg">What would you like?</label>
+								<textarea id="hz-msg" name="Nachricht" rows="4" placeholder="Wedding colours, guestbook, first dance, indoors or outdoors …"></textarea>
+							</div>
+						</div>
+
+						<!-- OPTIONAL, folded: short forms get sent more often -->
+						<details class="form-more">
+							<summary>More details <span class="hint">(optional: package, time, phone …)</span></summary>
+							<div class="form-grid">
 							<div class="field">
 								<label for="hz-pack">Package</label>
 								<select id="hz-pack" name="Paket">
@@ -357,10 +368,6 @@
 								<input id="hz-phone" type="tel" name="Telefon" autocomplete="tel">
 							</div>
 							<div class="field full">
-								<label for="hz-msg">What would you like?</label>
-								<textarea id="hz-msg" name="Nachricht" rows="4" placeholder="Wedding colours, guestbook, first dance, indoors or outdoors …"></textarea>
-							</div>
-							<div class="field full">
 								<label class="choice"><input type="checkbox" name="Nachzeichnen" value="Ja – 25 € pro Person"><span>Draw guests who miss out from a photo afterwards (+€25 per person)</span></label>
 							</div>
 							<div class="field full">
@@ -369,7 +376,9 @@
 									<span>We got a card from Aydan (€25 off)</span>
 								</label>
 							</div>
-						</div>
+							</div>
+						</details>
+
 						<p class="form-legal">
 							By sending this form you agree that your details are used to handle your enquiry.
 							Details in the <a href="/ImpressumUndDatenschutz/Datenschutz.html">privacy policy</a> (German).

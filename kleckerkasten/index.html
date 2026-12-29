@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<!-- Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see /js/consent.js -->
-	<script src="/js/consent.js?v=20261227q" defer></script>
+	<script src="/js/consent.js?v=20261229b" defer></script>
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
@@ -45,7 +45,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
 	<link rel="stylesheet" href="/css/events.css?v=20261227q">
 	<script src="/js/ask-menu.js?v=20261227q" defer></script>
 </head>
@@ -260,20 +260,38 @@
 								<input id="kk-name" name="Name" required autocomplete="name">
 							</div>
 							<div class="field">
-								<label for="kk-company">Unternehmen *</label>
-								<input id="kk-company" name="Unternehmen" required autocomplete="organization">
+								<label for="kk-company">Unternehmen</label>
+								<input id="kk-company" name="Unternehmen" autocomplete="organization">
 							</div>
 							<div class="field">
 								<label for="kk-email">E-Mail *</label>
 								<input id="kk-email" type="email" name="email" required autocomplete="email">
 							</div>
 							<div class="field">
-								<label for="kk-role">Ihre Rolle</label>
-								<input id="kk-role" name="Rolle" placeholder="z. B. Personalabteilung, Teamleitung, Büromanagement">
-							</div>
-							<div class="field">
 								<label for="kk-phone">Telefon (für den Rückruf)</label>
 								<input id="kk-phone" type="tel" name="Telefon" autocomplete="tel">
+							</div>
+							<div class="field">
+								<label for="kk-size">Teamgröße *</label>
+								<input id="kk-size" type="number" name="Teamgroesse" min="1" required placeholder="z. B. 8">
+							</div>
+							<div class="field">
+								<label for="kk-date">Wunschtermin</label>
+								<input id="kk-date" type="text" name="Wunschtermin" placeholder="TT.MM.JJJJ" autocomplete="off" data-date-field data-booked data-min-days="2">
+							</div>
+							<div class="field full">
+								<label for="kk-msg">Nachricht / sonstige Wünsche</label>
+								<textarea id="kk-msg" name="Nachricht" rows="4" placeholder="Was beschäftigt Ihr Team gerade?"></textarea>
+							</div>
+						</div>
+
+						<!-- OPTIONAL, folded: short forms get sent more often -->
+						<details class="form-more">
+							<summary>Weitere Angaben <span class="hint">(optional: Ort, Ziel, Gutschein-Code …)</span></summary>
+							<div class="form-grid">
+							<div class="field">
+								<label for="kk-role">Ihre Rolle</label>
+								<input id="kk-role" name="Rolle" placeholder="z. B. Personalabteilung, Teamleitung, Büromanagement">
 							</div>
 							<div class="field">
 								<!-- ?-bubble: hover (mouse) or tap (phone) shows the text; .info-tip in css/main.css -->
@@ -287,14 +305,6 @@
 									<option>Ja – nur Zeichenmaterial nach Bedarf</option>
 									<option>Vielleicht – bitte beraten</option>
 								</select>
-							</div>
-							<div class="field">
-								<label for="kk-size">Teamgröße *</label>
-								<input id="kk-size" type="number" name="Teamgroesse" min="1" required placeholder="z. B. 8">
-							</div>
-							<div class="field">
-								<label for="kk-date">Wunschtermin</label>
-								<input id="kk-date" type="text" name="Wunschtermin" placeholder="TT.MM.JJJJ" autocomplete="off" data-date-field data-booked data-min-days="2">
 							</div>
 							<div class="field">
 								<label for="kk-place">Ort</label>
@@ -314,7 +324,6 @@
 									<option>Feier / Teamtag</option>
 								</select>
 							</div>
-							<!-- Optional: commission portraits from photos on top of the event / workshop -->
 							<div class="field full">
 								<label class="choice">
 									<input type="checkbox" id="kk-addon" name="Auftrags-Portraets" value="Ja – bitte beraten">
@@ -332,11 +341,8 @@
 								<input id="kk-voucher" name="Gutschein-Code" autocomplete="off" maxlength="30">
 								<p class="hint"><a href="/gutschein/?fuer=workshop#bestellen">Diesen Workshop als Gutschein verschenken</a></p>
 							</div>
-							<div class="field full">
-								<label for="kk-msg">Nachricht / sonstige Wünsche</label>
-								<textarea id="kk-msg" name="Nachricht" rows="4" placeholder="Was beschäftigt Ihr Team gerade?"></textarea>
 							</div>
-						</div>
+						</details>
 
 						<p class="form-legal">
 							Mit dem Absenden stimmen Sie zu, dass Ihre Angaben zur Bearbeitung der Anfrage verwendet werden.
