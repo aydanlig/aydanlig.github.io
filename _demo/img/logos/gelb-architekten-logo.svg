@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" width="480" height="140" role="img" aria-label="GELB Architekten Potsdam">
+  <!-- GELB Architekten's wordmark as on gelbarchitekten.de: grey Avenir capitals on their yellow (#FFD000).
+       Plain text, so Apple devices show real Avenir; textLength keeps the line widths the same with any fallback font. -->
+  <rect width="480" height="140" fill="#FFD000"/>
+  <text x="24" y="70" textLength="432" lengthAdjust="spacing" fill="#606060" font-family="'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="800">GELB ARCHITEKTEN</text>
+  <text x="25" y="106" textLength="150" lengthAdjust="spacing" fill="#606060" font-family="'Avenir Next', Avenir, 'Nunito Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="300">POTSDAM</text>
+</svg>

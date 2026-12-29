@@ -1,0 +1,58 @@
+/* =========================================================
+   wc.css – punk page: the next shows hang in the toilet of K19. js/wc.js opens the door while you scroll and lets the marker bleed, js/punk.js writes the dates (from js/termine.js).
+   .an = js/wc.js is running. Without it (no JavaScript, "reduce motion"): no door, the tiled wall is there at once and the writing is plain text.
+   Rendered pictures: img/punk/wc/ (wall with an empty doorway, door, room, tiles, row of urinals). One tile = 72 px, the patterns fit together.
+   ========================================================= */
+.shows { position: relative; background: #8E918A; color: #0D0C10; }
+.wc-gang { position: relative; height: 100svh; } .an > .wc-gang { height: 330svh; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .wc-gang { height: 330svh; } }
+.wc-bild { position: sticky; top: 0; height: 100svh; overflow: clip; background: #060509; --bw: max(100vw, 160svh); }
+.wc-raum, .wc-nah { position: absolute; left: 50%; top: 50%; width: var(--bw); height: calc(var(--bw) * .625); margin: calc(var(--bw) * -.3125) 0 0 calc(var(--bw) / -2); will-change: transform; }
+.wc-raum { background: url(../img/punk/wc/raum.webp) 50% 50% / 100% 100%; transform-origin: 56.5% 56%; } .wc-nah { transform-origin: 50% 57%; visibility: hidden; perspective: calc(var(--bw) * 1.1); perspective-origin: 50% 52%; } .an .wc-nah { visibility: visible; }
+.wc-wand { position: absolute; inset: 0; background: url(../img/punk/wc/wand.webp) 50% 50% / 100% 100%; pointer-events: none; }
+.wc-tuer { position: absolute; left: var(--tl, 39.44%); top: var(--tt, 22.13%); width: var(--tw, 21.11%); height: var(--th, 75.91%); transform-origin: 0 50%; will-change: transform; } .wc-tuer img { width: 100%; height: 100%; }
+.wc-tuer::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dunkel, 0); }
+.wc-nah .tropf { position: absolute; inset: 0; height: 100%; max-height: none; z-index: 3; }
+.wc-ruf { position: absolute; z-index: 4; left: 50%; bottom: 5%; width: max-content; max-width: 92vw; margin: 0; transform: translateX(-50%) rotate(-3deg); padding: 6px 22px 10px; background: var(--l); color: var(--k); font: 400 clamp(2rem, 4.4vw, 4.6rem)/1.05 var(--mark); box-shadow: 0 16px 30px rgba(0, 0, 0, .6); }
+
+/* the tiled wall */
+.wc-fliesen { position: relative; padding: clamp(150px, 16vw, 250px) clamp(14px, 5vw, 90px) 0; background: #8E918A url(../img/punk/wc/fliesen.webp) 50% calc(100% + 10px) / 1152px 1118px; overflow: clip; isolation: isolate; scroll-margin-top: 0; }
+.wc-fliesen::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 900px at 50% 460px, rgba(255, 255, 240, .16), transparent), linear-gradient(90deg, rgba(8, 5, 12, .42), transparent 18%, transparent 82%, rgba(8, 5, 12, .42)); pointer-events: none; }
+.wc-kleber img { position: absolute; max-width: none; height: auto; pointer-events: none; } .wc-kleber { position: absolute; inset: 0; z-index: 0; overflow: clip; }
+.k1 { right: -10%; top: -150px; width: clamp(400px, 36vw, 700px); } .k2 { left: -19%; top: 27%; width: clamp(300px, 27vw, 540px); } .k3 { left: 50%; bottom: 640px; width: max(1180px, 88vw); margin-left: calc(max(1180px, 88vw) / -2); } .k4 { right: -17%; top: 50%; width: clamp(320px, 29vw, 560px); transform: rotate(178deg); } .k6 { left: 14%; top: -110px; width: clamp(560px, 47vw, 900px); transform: rotate(181deg); } .k5 { left: -14%; bottom: 700px; width: clamp(360px, 33vw, 640px); transform: rotate(-8deg); }
+.wc-fuss { position: relative; z-index: 1; height: 860px; margin: -60px calc(clamp(14px, 5vw, 90px) * -1) 0; background: url(../img/punk/wc/fuss.webp) 50% 100% / 2304px 860px repeat-x; -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
+
+/* written with a fat marker. .mk-an = js/wc.js has painted it on a canvas (the ink soaks and runs), the real text stays for reading and copying */
+.edding { position: relative; z-index: 3; width: fit-content; margin: 0; font: 400 clamp(3.4rem, 10.4vw, 11rem)/.98 var(--mark); color: var(--tinte, #0D0C10); transform: rotate(-2.5deg); }
+[data-mk], [data-mk-kal] { position: relative; } .mk { position: absolute; pointer-events: none; z-index: 0; max-width: none; } .mk-an .w { color: transparent; } .mk-an .w::selection { color: var(--k); background: var(--l); }
+
+.shows-grid { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr); gap: 40px clamp(64px, 9.4vw, 170px); align-items: start; margin-top: clamp(40px, 5vw, 80px); }
+.gigs { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 34px clamp(56px, 7.4vw, 128px); margin: 0; padding: 0; list-style: none; }
+.gigs, .cal-wall { --streif: url(../img/punk/wc/bombe-4.webp); } .gigs { position: relative; } .gigs::before, .cal-wall::before { content: ""; position: absolute; z-index: 0; top: -30px; bottom: -40px; left: 50%; width: 128px; margin-left: -64px; background: var(--streif) 50% 0 / 128px auto repeat-y; pointer-events: none; }   /* sticker columns in the gaps */
+.cal-wall::before { left: calc(clamp(64px, 9.4vw, 170px) / -2); background-position: 50% -520px; }
+.gig { position: relative; min-width: 0; transform: translate(var(--cx, 0px), var(--cy, 0px)) rotate(calc(var(--r, 0deg) + var(--cr, 0deg))); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); } .gig:focus { outline: 0; }
+.gig time { font-style: normal; } .gig strong { font-weight: 400; overflow-wrap: anywhere; } .gig small { font: 400 1.08rem/1.35 var(--type); }
+/* scribbled on the tiles */
+.schmier { align-self: center; padding: 6px 4px 40px; --tinte: #0D0C10; } .schmier time { display: block; font: 400 clamp(1.5rem, 2vw, 2.1rem)/1.1 var(--mark); color: var(--tinte); } .schmier time b { font-weight: 400; } .schmier strong { display: block; margin-top: 4px; font: 400 clamp(1.8rem, 2.75vw, 3.7rem)/1.02 var(--mark); color: var(--tinte); }
+.schmier small { position: relative; z-index: 2; display: inline-block; margin-top: 12px; padding: 5px 12px 6px; background: rgba(244, 241, 232, .94) var(--papier); color: var(--k); transform: rotate(-1.2deg); box-shadow: 0 3px 6px rgba(0, 0, 0, .4); }
+.s1 { --tinte: #C4005F; } .s2 { --tinte: #0D0C10; } .s3 { --tinte: #16218F; }
+/* glued on as posters */
+.zettel.gig { grid-row: span 2; display: grid; grid-template-columns: 1fr auto; align-content: end; min-height: clamp(430px, 37vw, 620px); padding: 20px 20px 18px; color: var(--k); background: var(--c, var(--p)); box-shadow: 0 16px 26px rgba(0, 0, 0, .42), 0 2px 3px rgba(0, 0, 0, .5); clip-path: polygon(0 .6%, 12% 0, 31% .8%, 55% .1%, 78% .9%, 100% 0, 99.4% 22%, 100% 47%, 99.2% 71%, 100% 99%, 82% 100%, 61% 99.2%, 40% 100%, 17% 99.3%, 0 100%, .7% 76%, 0 49%, .8% 24%); isolation: isolate; }
+.zettel .art { position: absolute; inset: 0; z-index: -2; background: 50% 20% / cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.9) brightness(1.22); } .zettel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/punk/flaeche/papier.webp) 0 0 / 760px; mix-blend-mode: multiply; opacity: .85; }
+.zettel time { position: absolute; right: 16px; top: 18px; display: grid; justify-items: center; width: 112px; aspect-ratio: 1; align-content: center; border-radius: 50%; background: var(--k); color: var(--w); font: 400 1.25rem/1 var(--loud); transform: rotate(9deg); } .zettel time b { font: 400 2.9rem/.95 var(--loud); color: var(--c); }
+.zettel strong { grid-column: 1 / -1; justify-self: start; padding: 6px 12px 9px; background: var(--k); color: var(--c); font: 400 clamp(2.1rem, 3.5vw, 3.9rem)/1.02 var(--loud); text-transform: uppercase; } .zettel small { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 5px 10px; background: var(--w); } .zettel em { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 3px 10px 5px; background: var(--k); color: var(--w); font: 400 1.06rem/1.2 var(--mark); }
+.z0 { --c: var(--p); } .z1 { --c: var(--l); } .z1 strong { font-family: var(--wet); text-transform: none; } .z2 { --c: var(--o); } .z2 strong { background: var(--w); color: var(--k); transform: rotate(-2deg); } .z3 { --c: #F4F1E8; } .z3 time b { color: var(--p); } .z3 time { background: var(--k); }
+.gig a { color: inherit; } .zettel:hover { transform: rotate(0) scale(1.02); z-index: 4; }
+.gig.hit { animation: hit .24s steps(2) 4; z-index: 4; } @keyframes hit { 50% { translate: 7px 3px; scale: 1.05; } }
+
+/* the calendar: numbers in marker, lines and rings are painted by js/wc.js */
+.cal-wall { display: grid; gap: 56px; position: sticky; top: 70px; }
+.mon { --tinte: #0D0C10; color: var(--tinte); transform: rotate(1.2deg); } .mon:nth-child(2) { --tinte: #C4005F; transform: rotate(-1.6deg); } .mon:nth-child(3) { --tinte: #16218F; transform: rotate(.8deg); }
+.mon h3 { margin: 0 0 8px; font: 400 clamp(1.9rem, 2.6vw, 2.8rem)/1 var(--mark); } .mon > div { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(7, 1fr); }
+.mon > div > * { display: grid; place-items: center; aspect-ratio: 1.12; font: 400 clamp(1.05rem, 1.35vw, 1.4rem)/1 var(--mark); text-shadow: 0 0 2px currentColor; } .mon > div > i { font-style: normal; aspect-ratio: 1.9; font-size: .98rem; }
+.mon:not(.mk-an) > div > * { border: 2px solid; margin: -1px; } .mon button { position: relative; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font-size: clamp(1.2rem, 1.6vw, 1.7rem) !important; } .mon:not(.mk-an) button { background: var(--l); } .mon button:hover { color: #E0006F; }
+.shows .shout { z-index: 4; margin: 150px 0 220px; }
+
+@media (max-width: 1080px) { .cal-wall::before { display: none; } .shows-grid { grid-template-columns: minmax(0, 1fr); } .cal-wall { position: static; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); } .zettel.gig { min-height: clamp(400px, 56vw, 620px); } .schmier strong { font-size: clamp(1.9rem, 5vw, 3.4rem); } }
+@media (max-width: 640px) { .gigs::before { left: auto; right: -84px; margin: 0; } .gigs { grid-template-columns: minmax(0, 1fr); gap: 26px; } .zettel.gig { grid-row: auto; min-height: 92vw; width: 86%; justify-self: center; } .schmier { padding-bottom: 26px; } .schmier strong { font-size: clamp(2.1rem, 10vw, 3rem); } .zettel strong { font-size: clamp(2.1rem, 10vw, 3.2rem); } .k3 { bottom: 520px; } .wc-fuss { background-size: 1690px 631px; height: 631px; } .wc-fliesen { background-size: 845px 820px; background-position: 50% calc(100% + 7.4px); } .edding { font-size: clamp(3.1rem, 16vw, 5rem); line-height: 1.22; } }
+@media (max-aspect-ratio: 1/1) { .wc-ruf { bottom: 9%; } }

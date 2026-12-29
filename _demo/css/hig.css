@@ -1,0 +1,18 @@
+/* Apple Human Interface Guidelines pass (2026-12-09):
+   44x44 pt minimum tap targets, text never under 11 pt, safe areas, reduced motion, visible focus. */
+.cookie-banner button,.sfp-share .btn,.sfp-share__foot button{min-height:44px}
+.cookie-banner a,.sfp-share__foot button{display:inline-block;padding:12px 0;margin:-12px 0}
+.live-bar a{padding-top:14px!important;padding-bottom:14px!important;margin-top:-14px;margin-bottom:-14px}
+.cookie-screen{padding-bottom:env(safe-area-inset-bottom)}
+#tb{bottom:max(16px,env(safe-area-inset-bottom))}
+#tb .x,.sfp-share__x{width:44px!important;height:44px!important;top:2px!important;right:2px!important}
+.m-quick a{min-height:44px}
+html body .stand-gallery .sg-prev,html body .stand-gallery .sg-next{width:44px!important;height:44px!important}
+html body .stand-gallery .sg-tabs button{font-size:max(11px,.72em)!important;min-height:44px}
+.site-header button,.site-header a{position:relative}
+.site-header button::before,.site-header a::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+:focus-visible{outline:3px solid #ffb38a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html body .stand-gallery .sg-tabs button{position:relative}
+html body .stand-gallery .sg-tabs button::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+html body .stand-gallery .sg-prev::after,html body .stand-gallery .sg-next::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}

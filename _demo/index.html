@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="de">
+
+<head><meta name="robots" content="noindex">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Cookie-free visitor counter (GoatCounter) + click-to-load embeds: see js/consent.js -->
+	
+	<link rel="stylesheet" href="css/hig.css">
+	<script src="js/mail-reveal.js" defer></script>
+	<script src="js/translate.js" defer></script>
+	<script src="js/termine.js" defer></script>
+	<script src="js/nav.js" defer></script>
+	<script src="js/counters.js" defer></script>
+	<script src="js/start.js" defer></script>
+	<script src="js/hero-slides.js" defer></script>
+	<script src="js/ears.js" defer></script>
+
+	<!-- SEO: title + description are what Google shows in search results.
+	     Keep the title under ~60 characters, the description under ~155. -->
+	<!-- Brand + your name come first so Google matches both "SmileyFoxyPortraits" and "Aydan Lig'on" -->
+	<title>Live-Porträts für Events &amp; Teams in Berlin | SmileyFoxyPortraits</title>
+	<meta name="description"
+		content="Aydan Lig'on zeichnet Ihre Gäste live in Tusche und Aquarell. Firmenfeiern ab 287 €, Hochzeiten ab 420 €, Porträts nach Foto ab 35 €. Keine Karikatur.">
+	<meta name="author" content="Aydan Lig'on">
+	<meta name="robots" content="index, follow">
+	
+	
+	
+	<link rel="icon" href="https://smileyfoxyportraits.com/favicon.ico" sizes="48x48">
+	<link rel="icon" type="image/png" sizes="192x192" href="https://smileyfoxyportraits.com/favicon-192.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="https://smileyfoxyportraits.com/favicon.png">
+	<link rel="apple-touch-icon" href="https://smileyfoxyportraits.com/apple-touch-icon.png">
+
+	<!-- Social cards: what shows up when the link is shared on WhatsApp, Instagram, etc.
+	     TODO: replace og:image with a new 1200x630 image when you have one. -->
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="de_DE">
+	<meta property="og:url" content="https://smileyfoxyportraits.com/">
+	<meta property="og:site_name" content="SmileyFoxyPortraits">
+	<meta property="og:title" content="SmileyFoxyPortraits von Aydan Lig'on – Porträts in Tusche & Aquarell, Berlin">
+	<meta property="og:description"
+		content="Schnellzeichner für Events, expressive Teamevents und Auftrags-Porträts – gezeichnet nach Gefühl, passend zu jedem Menschen.">
+	<meta property="og:image" content="https://smileyfoxyportraits.com/img/og-share.jpg?v=2">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="SmileyFoxyPortraits von Aydan Lig'on – Porträts in Tusche & Aquarell, Berlin">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<!-- Structured data: tells Google who you are (person), what the business is,
+	     and how the site is named – so searches for your name OR the brand find this page.
+	     "alternateName" covers spellings people might type. -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebSite",
+				"@id": "https://smileyfoxyportraits.com/#website",
+				"name": "SmileyFoxyPortraits",
+				"alternateName": ["Smiley Foxy Portraits", "Aydan Lig'on"],
+				"url": "https://smileyfoxyportraits.com/",
+				"publisher": { "@id": "https://smileyfoxyportraits.com/#business" }
+			},
+			{
+				"@type": "Person",
+				"@id": "https://smileyfoxyportraits.com/#aydan",
+				"name": "Aydan Lig'on",
+				"alternateName": ["Aydan Ligon", "Aydan Lig on"],
+				"jobTitle": "Künstler & Live-Porträtzeichner",
+				"url": "https://smileyfoxyportraits.com/",
+				"email": "aydan@smileyfoxyportraits.com",
+				"sameAs": [
+					"https://www.instagram.com/smileyfoxyportraits",
+					"https://aydanligon.substack.com/",
+					"https://smileyfoxyportraits.bandcamp.com/",
+					"https://linktr.ee/SmileyFoxyPortraits"
+				]
+			},
+			{
+				"@type": "ProfessionalService",
+				"@id": "https://smileyfoxyportraits.com/#business",
+				"name": "SmileyFoxyPortraits",
+				"alternateName": "Smiley Foxy Portraits",
+				"sameAs": ["https://www.instagram.com/smileyfoxyportraits"],
+				"logo": "https://smileyfoxyportraits.com/favicon-192.png",
+				"image": "https://smileyfoxyportraits.com/img/thumb-aydan-1x1.jpg",
+				"url": "https://smileyfoxyportraits.com/",
+				"email": "aydan@smileyfoxyportraits.com",
+				"founder": { "@id": "https://smileyfoxyportraits.com/#aydan" },
+				"areaServed": "Berlin",
+				"address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
+				"description": "Live-Porträtkunst für Events, expressive Teambuilding-Workshops und Auftrags-Porträts in Berlin."
+			}
+		]
+	}
+	</script>
+
+	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="css/start.css">
+	<link rel="stylesheet" href="css/board.css">
+	<link rel="stylesheet" href="css/gifts.css">
+	<script src="js/gifts.js" defer></script>
+	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /mehr/ -->
+	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/mehr/' + location.hash);</script>
+	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/about/' + location.hash);</script>
+	<link rel="stylesheet" href="css/punk-torn.css">
+	<link rel="stylesheet" href="css/loud.css">
+	<script src="js/loud.js"></script>
+</head>
+
+<body class="start-page">
+
+	<!-- ================= HEADER (same on every new page) ================= -->
+	<header class="site-header">
+		<div class="wrap">
+			<a class="logo" href="index.html">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
+			<button class="to-top" type="button" aria-label="Nach oben" title="Nach oben" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+			<nav class="main-nav" aria-label="Hauptmenü">
+				<a href="https://smileyfoxyportraits.com/events.html#live-events">Events</a>
+				<a href="https://smileyfoxyportraits.com/hochzeit/">Hochzeiten</a>
+				<a href="https://smileyfoxyportraits.com/commission.html">Porträts</a>
+				<a href="https://smileyfoxyportraits.com/kleckerkasten/">Kleckerkasten</a>
+				<a href="https://smileyfoxyportraits.com/portfolio.html" class="nav-ref">Portfolio</a>
+				<div class="nav-more">
+					<a href="https://smileyfoxyportraits.com/mehr/">Mehr</a><button class="nav-more-toggle" type="button" aria-expanded="false" aria-label="Mehr anzeigen: Über mich, Eventkalender, Referenzen und mehr"><span aria-hidden="true">▾</span></button>
+					<div class="nav-more-menu">
+						<a href="https://smileyfoxyportraits.com/about/">Über mich</a>
+						<a href="https://smileyfoxyportraits.com/eventkalender/">Eventkalender</a>
+						<a href="https://smileyfoxyportraits.com/referenzen/">Referenzen</a>
+						<a href="https://smileyfoxyportraits.com/stimmen/">Kundenstimmen</a>
+						<a href="https://smileyfoxyportraits.com/gutschein/">Gutscheine</a>
+						<a href="https://smileyfoxyportraits.com/faq/">Häufig gestellte Fragen</a>
+						<a href="https://smileyfoxyportraits.com/contact/">Kontakt</a>
+						<a href="https://smileyfoxyportraits.com/mehr/">Alles auf einen Blick</a>
+					</div>
+				</div>
+			</nav>
+			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="start-en.html">EN</a>
+			<a class="btn btn--small" href="https://smileyfoxyportraits.com/kleckerkasten/#anfrage-kleckerkasten">Anfragen</a>
+		</div>
+	</header>
+
+
+		<main class="start">
+
+		<!-- START PAGE. Kept short on purpose: photo, signpost, one story, art, clients, mailing list, contact.
+		     Everything that used to be here lives on /mehr/. Styles: css/start.css -->
+
+		<!-- ================= 1. PHOTO + OFFER =================
+		     VIDEO: once the drawing video exists, replace the <img> in the first slide with
+		     <video src="img/zeichnen.mp4" poster="img/fotos/stand-mauerpark-zeichnen-3.jpg" autoplay muted loop playsinline></video> -->
+		<section class="st-hero" aria-labelledby="start-title">
+			<!-- moves on by itself (js/hero-slides.js?v=20261227q). Most visitors only see the FIRST slide, so it shows the strongest drawing and the reaction to it.
+			     Wide screens show more pictures next to each other instead of blowing one up: class w2 = from 1200 px wide, w3 = 1520, w4 = 2200, w5 = 2900;
+			     --c1 … --c5 = how the width is shared at these sizes. A picture must never be wider than its file. --pos = which part stays visible. NAME-m.webp = phone, square. -->
+			<div class="jd-slides st-slides" role="group" aria-label="Bilder: Aydan zeichnet live">
+				<div class="jd-track">
+					<!-- picture + reaction side by side: the drawing on the left, his face on the right -->
+					<div class="jd-slide" style="--c1:46fr 54fr;--c3:32fr 40fr 28fr;--c4:24fr 22fr 30fr 24fr;--c5:20fr 20fr 17fr 23fr 20fr">
+						<img class="w5" src="img/art/aquarell-gitarrist-980.webp" alt="Gitarrist mit langen Haaren in blauem Aquarell" width="980" height="1405" style="--pos:50% 30%" loading="lazy" decoding="async">
+						<img class="w4" src="img/start/hero-w-musiker.webp" alt="Musiker mit ihren live gezeichneten Konzert-Porträts" width="1000" height="1250" style="--pos:50% 60%" loading="lazy" decoding="async">
+						<img src="img/start/revolte-bild.webp" alt="Aquarell in Orange und Dunkelblau: der Gitarrist von Revolte Tanzbein" width="714" height="950" style="--pos:44% 38%" fetchpriority="high" decoding="async">
+						<img src="img/start/revolte-reaktion.webp" alt="Aydan und der Gitarrist von Revolte Tanzbein lachen, er hält sein frisch gemaltes Porträt" width="1000" height="1333" style="--pos:25% 26%" fetchpriority="high" decoding="async">
+						<img class="w3" src="img/start/hero-w-revolte-tusche.webp" alt="Tusche-Zeichnung: Aydan mit dem Gitarristen von Revolte Tanzbein" width="1000" height="1000" style="--pos:50% 50%" loading="lazy" decoding="async">
+						<p class="st-duo-cap"><strong>„Goldig ❤️ ❤️ ❤️“</strong> <span>Barbara über das Porträt ihres Mannes von Revolte Tanzbein</span></p>
+					</div>
+					<!-- guests at cinnamon + their drawing -->
+					<div class="jd-slide" style="--c2:1fr 1fr;--c5:39fr 39fr 22fr">
+						<picture><source media="(max-width: 700px)" srcset="img/start/hero-gaeste-m.webp"><img src="img/start/hero-gaeste.webp" alt="Zwei Gäste der cinnamon-Weihnachtsfeier halten lachend ihr live gezeichnetes Doppelporträt" width="1600" height="900" style="--pos:50% 24%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="img/start/hero-w-cinnamon-tusche.webp" alt="Das ganze Doppelporträt in Tusche: zwei Gäste nebeneinander" width="1600" height="900" style="--pos:40% 50%" loading="lazy" decoding="async">
+						<img class="w5" src="img/start/hero-w-paar.webp" alt="Ein Paar hält lächelnd sein live gezeichnetes Tusche-Porträt" width="900" height="1547" style="--pos:50% 14%" loading="lazy" decoding="async">
+					</div>
+					<!-- the GELB team + their portraits -->
+					<div class="jd-slide" style="--c2:72fr 28fr;--c3:70fr 30fr;--c4:55fr 22.5fr 22.5fr;--c5:40fr 15fr 15fr 15fr 15fr">
+						<picture><source media="(max-width: 700px)" srcset="img/start/hero-team-m.webp"><img src="img/start/hero-team.webp" alt="Aydan und das Team von GELB Architekten halten ihre live gezeichneten Porträts" width="1600" height="721" style="--pos:50% 30%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="img/start/hero-w-gelb-mann.webp" alt="Kunde von GELB Architekten hält sein Tusche-Porträt" width="790" height="1050" style="--pos:22% 40%" loading="lazy" decoding="async">
+						<img class="w4" src="img/start/hero-w-gelb-2.webp" alt="Tusche-Porträt: Mann mit Bart" width="900" height="1199" loading="lazy" decoding="async">
+						<img class="w5" src="img/start/hero-w-gelb-1.webp" alt="Tusche-Porträt: Mann im Hemd mit leichtem Lächeln" width="900" height="1185" loading="lazy" decoding="async">
+						<img class="w5" src="img/start/hero-w-gelb-3.webp" alt="Tusche-Porträt mit Spritzern: Frau mit langen dunklen Haaren" width="900" height="1101" loading="lazy" decoding="async">
+					</div>
+					<!-- drawing at Mauerpark -->
+					<div class="jd-slide" style="--c2:60fr 40fr;--c4:44fr 30fr 26fr;--c5:34fr 24fr 24fr 18fr">
+						<picture><source media="(max-width: 700px)" srcset="img/start/hero-mauerpark-m.webp"><img src="img/start/hero-mauerpark.webp" alt="Aydan Lig'on strahlt neben seinen Schildern und Porträts im Mauerpark" width="1800" height="1244" style="--pos:18% 14%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="img/start/hero-w-lachen.webp" alt="Aydan lacht neben Klappstuhl und Porträt-Schild im Mauerpark" width="900" height="820" style="--pos:30% 50%" loading="lazy" decoding="async">
+						<img class="w4" src="img/start/hero-w-rahmen.webp" alt="Gerahmte Porträts am Stand im Mauerpark" width="1060" height="901" loading="lazy" decoding="async">
+						<img class="w5" src="img/start/hero-w-zeichnen.webp" alt="Aydan zeichnet im Sitzen am Stand im Mauerpark" width="901" height="1600" style="--pos:50% 62%" loading="lazy" decoding="async">
+					</div>
+					<!-- Aydan at events -->
+					<div class="jd-slide" style="--c2:70fr 30fr;--c3:50fr 25fr 25fr;--c4:40fr 20fr 20fr 20fr;--c5:32fr 17fr 17fr 17fr 17fr">
+						<picture><source media="(max-width: 700px)" srcset="img/start/hero-aydan-m.webp"><img src="img/start/hero-aydan.webp" alt="Aydan Lig’on lächelt auf der Weihnachtsfeier von cinnamon, im Hintergrund die Feier" width="1280" height="960" style="--pos:50% 22%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="img/start/hero-w-cinnamon-gruppe.webp" alt="Drei Gäste der Firmenfeier bei cinnamon, davor ihr Gruppenporträt in Tusche" width="900" height="1600" style="--pos:50% 64%" loading="lazy" decoding="async">
+						<img class="w3" src="img/start/hero-w-cinnamon-gruppe-tusche.webp" alt="Tusche-Zeichnung: drei Gäste der Firmenfeier bei cinnamon" width="900" height="1600" style="--pos:50% 46%" loading="lazy" decoding="async">
+						<img class="w4" src="img/start/hero-w-cinnamon-foto.webp" alt="Ein frisch gezeichnetes Porträt wird fotografiert" width="900" height="1600" style="--pos:50% 40%" loading="lazy" decoding="async">
+						<img class="w5" src="img/start/hero-w-cevil.webp" alt="Selfie: Aydan und CEVIL nach dem Konzert, mit ihrem signierten Album" width="900" height="1200" style="--pos:50% 30%" loading="lazy" decoding="async">
+					</div>
+				</div>
+				<span class="jd-dots" aria-hidden="true"></span>
+				<button type="button" class="jd-prev" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+				<button type="button" class="jd-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+			</div>
+			<div class="st-hero-row">
+				<div>
+					<h1 id="start-title">Live-Porträts für Events &amp; Teams</h1>
+					<p>Handgezeichnet in Tusche und Aquarell. Keine Karikatur.</p>
+				</div>
+				<div class="st-hero-cta">
+					<a class="btn btn--fox" href="https://smileyfoxyportraits.com/events.html#anfrage-event">Event anfragen</a>
+					<a class="st-link" href="https://smileyfoxyportraits.com/portfolio.html">Portfolio ansehen</a>
+					<p class="st-proof">Zuletzt gebucht von <strong>cinnamon</strong> und <strong>GELB Architekten</strong><br>Ab 287 € · unverbindlich · Antwort am selben Werktag</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 2. SIGNPOST: the five offers + eight links to the other pages. Prices must match the offer pages. ================= -->
+		<nav class="st-nav" aria-label="Wegweiser">
+			<div class="st-tiles">
+				<a class="st-tile" href="https://smileyfoxyportraits.com/events.html">
+					<picture><source media="(min-width: 2200px), (max-width: 639px)" srcset="img/start/tile-events-breit.webp"><img src="img/start/tile-events.webp" alt="Ein Architekt von GELB Architekten mit seinem Tusche-Porträt" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<span class="st-tile-text"><strong>Events</strong><span>Firmenfeier, Messe, Party</span><em>ab 287 €</em></span>
+				</a>
+				<a class="st-tile" href="https://smileyfoxyportraits.com/mitarbeiter-portraets/">
+					<picture><source media="(min-width: 2200px)" srcset="img/start/tile-team-breit.webp"><img src="img/start/tile-team.webp" alt="Drei aus dem Team von GELB Architekten mit ihren live gezeichneten Porträts" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<span class="st-tile-text"><strong>Mitarbeiter-Porträts</strong><span>Live im Büro oder nach Foto</span><em>auf Anfrage</em></span>
+				</a>
+				<a class="st-tile" href="https://smileyfoxyportraits.com/hochzeit/">
+					<picture><source media="(min-width: 2200px)" srcset="img/start/tile-hochzeit-breit.webp"><img src="img/start/tile-hochzeit.webp" alt="Ein Paar mit seinem live gezeichneten Porträt" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<span class="st-tile-text"><strong>Hochzeiten</strong><span>Ein Gastgeschenk, das bleibt</span><em>ab 420 €</em></span>
+				</a>
+				<a class="st-tile" href="https://smileyfoxyportraits.com/commission.html">
+					<picture><source media="(min-width: 2200px)" srcset="img/start/tile-portraet-breit.webp"><img src="img/start/tile-portraet.webp" alt="Gerahmtes Porträt eines Paares, daneben Skizzen" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<span class="st-tile-text"><strong>Porträts</strong><span>Nach deinem Foto</span><em>ab 35 €</em></span>
+				</a>
+				<a class="st-tile" href="https://smileyfoxyportraits.com/kleckerkasten/">
+					<picture><source media="(min-width: 2200px)" srcset="img/start/tile-kleckerkasten-breit.webp"><img src="img/start/tile-kleckerkasten.webp" alt="Bunte Aquarellkleckse auf Papier" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Malworkshop fürs Team</span><em>ab 59 € p. P.</em></span>
+				</a>
+			</div>
+			<!-- 8 links: 2 or 4 next to each other, on computers one line (css/start.css?v=20261227q). Keep the number at 8, so no gap is left. -->
+			<ul class="st-index">
+				<li><a href="https://smileyfoxyportraits.com/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></li>
+				<li><a href="https://smileyfoxyportraits.com/portfolio.html">Portfolio</a></li>
+				<li><a href="https://smileyfoxyportraits.com/referenzen/">Referenzen</a></li>
+				<li><a href="https://smileyfoxyportraits.com/stimmen/">Kundenstimmen</a></li>
+				<li><a href="https://smileyfoxyportraits.com/eventkalender/">Eventkalender</a></li>
+				<li><a href="https://smileyfoxyportraits.com/gutschein/">Gutscheine</a></li>
+				<li><a href="https://smileyfoxyportraits.com/about/">Über mich</a></li>
+				<li><a href="https://smileyfoxyportraits.com/faq/">Fragen &amp; Antworten</a></li>
+			</ul>
+		</nav>
+
+		<!-- ================= 3. ONE REAL EVENING ================= -->
+		<section class="st-story" aria-labelledby="story-title">
+			<img src="img/start/cinnamon-selfie.webp" srcset="img/start/cinnamon-selfie-800.webp 800w, img/start/cinnamon-selfie.webp 1400w" sizes="(max-width: 860px) 100vw, (max-width: 2199px) 54vw, 1100px" alt="Aydan mit zwei lachenden Gästen und ihrem Doppelporträt bei der Weihnachtsfeier von cinnamon" width="1400" height="1050" loading="lazy" decoding="async">
+			<img class="w4" src="img/start/cinnamon-zu-zweit.webp" alt="Ein Paar mit seinem Ganzkörper-Porträt in Tusche" width="900" height="1200" loading="lazy" decoding="async">
+			<img class="w5" src="img/start/cinnamon-gruppe.webp" alt="Aydan mit drei Gästen auf einer Holzbank, er hält ihr Gruppenporträt" width="900" height="1200" loading="lazy" decoding="async">
+			<div>
+				<p class="st-kicker">Dezember 2026</p>
+				<h2 id="story-title">Weihnachtsfeier bei cinnamon</h2>
+				<p>Am 7. Dezember habe ich in Berlin-Mitte Gäste gezeichnet: einzeln, als Paar und in Gruppen. Der Abend wurde vor Ort verlängert, und jedes Porträt ging direkt mit nach Hause.</p>
+				<div class="st-actions"><a class="btn" href="https://smileyfoxyportraits.com/events.html#anfrage-event">Event anfragen</a><a class="st-link" href="https://smileyfoxyportraits.com/referenzen/#cinnamon">Den Abend ansehen</a></div>
+			</div>
+		</section>
+
+		<!-- ================= 4. SCOREBOARD: numbers count by themselves (js/counters.js), month, next and past events (js/start.js), fox ears (js/ears.js) ================= -->
+		<section class="st-board has-ear-line" aria-label="In Zahlen">
+			<div class="board">
+				<div class="live-counters">
+					<div class="lc"><a href="https://smileyfoxyportraits.com/portfolio.html" class="lc-link"><b data-count="portraits">1409</b><span class="lt">Porträts, geschätzt</span></a><button class="lc-i" type="button" aria-label="So rechne ich" aria-expanded="false" aria-controls="lc-how" hidden>i</button></div>
+					<div class="lc"><a href="https://smileyfoxyportraits.com/eventkalender/#vergangene" class="lc-link"><b data-count="events">15</b><span class="lt">Events gemacht</span></a></div>
+					<div class="lc-how" id="lc-how" hidden><p><strong>Porträts:</strong> Am 24. November 2026 habe ich geschätzt, wie viele ich bis dahin gezeichnet habe: 1.360. Seitdem rechne ich im Schnitt 10 pro Woche dazu, also etwa alle 17 Stunden eins. Die orangen Rädchen zeigen, wie weit das nächste ist. Es ist eine Schätzung, keine genaue Zählung.</p><p><strong>Events:</strong> alle vergangenen Termine aus meinem Kalender, ohne die abgesagten.</p><button type="button">Schließen</button></div>
+				</div>
+				<!-- one month with arrows, the next dates (an endless list that rolls slowly), the past events with tiny pictures. All three filled from js/termine.js (js/start.js) -->
+				<div class="ev-cols" data-ev-cols>
+					<div class="ev-cal" data-ev-cal></div>
+					<div class="ev-list">
+						<div class="ev-head"><h2 class="ev-title">Nächste Events</h2><a class="ev-more" href="https://smileyfoxyportraits.com/eventkalender/#termine">Alle Events</a></div>
+						<div class="ev-roll" data-ev-roll><a class="ev-item" href="https://smileyfoxyportraits.com/eventkalender/#termine">Alle Termine im Kalender ansehen</a></div>
+						<p class="ev-note" data-ev-note></p>
+					</div>
+					<div class="ev-list ev-list--past">
+						<div class="ev-head"><h2 class="ev-title">Vergangene Events</h2><a class="ev-more ev-more--past" href="https://smileyfoxyportraits.com/eventkalender/#vergangene">Alle Bilder</a></div>
+						<div class="ev-roll" data-ev-past><a class="ev-item" href="https://smileyfoxyportraits.com/eventkalender/#vergangene">Vergangene Events mit Bildern ansehen</a></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= 5. ART ================= -->
+		<section class="st-art" aria-labelledby="art-title">
+			<div class="st-art-text">
+				<h2 id="art-title">Keine Karikatur.</h2>
+				<p>Ich zeichne dich so, wie du in dem Moment wirkst. Mit Gefühl, nie zum Auslachen.</p>
+				<a class="st-link" href="https://smileyfoxyportraits.com/portfolio.html">Alle Porträts ansehen</a>
+			</div>
+			<div class="st-art-row">
+				<img src="img/start/art-1.webp" alt="Mann mit Brille und Bart in Aquarell und Fineliner" width="640" height="800" loading="lazy" decoding="async">
+				<img src="img/start/art-gitarre.webp" alt="Gitarrist mit langen Haaren in blauem Aquarell" width="1000" height="1250" loading="lazy" decoding="async">
+				<img src="img/start/art-pink.webp" alt="Aquarell-Porträt in Pink und Orange: Frau mit Pony" width="600" height="750" loading="lazy" decoding="async">
+				<img src="img/start/art-tusche.webp" alt="Tusche-Porträt einer Frau mit langen Haaren" width="1000" height="1250" loading="lazy" decoding="async">
+			</div>
+			<!-- LOUD: the paper rips open and shows the door of the punk page with the bouncer, a click walks you up to it. Look: css/loud.css, transitions: js/loud.js -->
+			<a class="loud" href="door.html" aria-label="Triff den Türsteher: der Eingang zur Punk-Seite mit Live-Konzerten, Kalender, Blog und Persönlichem">
+				<span class="loud-rim" aria-hidden="true"></span>
+				<span class="loud-in" aria-hidden="true"><span class="loud-tuer"></span></span>
+				<span class="loud-word" aria-hidden="true"><span class="rw"><i class="r r0" style="--t:-0.5deg;--d:0.06em;--s:0.89">T</i><i class="r r2" style="--t:8.1deg;--d:0.01em;--s:1.09">r</i><i class="r r0" style="--t:2.9deg;--d:-0.09em;--s:1.03">I</i><i class="r r7" style="--t:0.5deg;--d:-0.07em;--s:1.05">f</i><i class="r r1" style="--t:-8.6deg;--d:0.10em;--s:0.98">f</i></span> <span class="rw"><i class="r r3" style="--t:-5.3deg;--d:-0.03em;--s:1.05">D</i><i class="r r6" style="--t:1.5deg;--d:0.01em;--s:1.18">E</i><i class="r r2" style="--t:-2.6deg;--d:-0.07em;--s:1.14">n</i></span> <span class="rw"><i class="r r6" style="--t:-8.5deg;--d:0.06em;--s:1.15">T</i><i class="r r3" style="--t:-5.3deg;--d:-0.02em;--s:0.97">Ü</i><i class="r r5" style="--t:2.5deg;--d:-0.07em;--s:0.85">r</i><i class="r r4" style="--t:-3.0deg;--d:-0.02em;--s:1.07">s</i><i class="r r5" style="--t:8.3deg;--d:0.11em;--s:1.20">t</i><i class="r r4" style="--t:7.1deg;--d:0.01em;--s:1.17">e</i><i class="r r1" style="--t:-5.9deg;--d:-0.11em;--s:1.12">h</i><i class="r r5" style="--t:3.5deg;--d:-0.09em;--s:0.98">e</i><i class="r r4" style="--t:2.7deg;--d:0.12em;--s:0.91">r</i></span></span>
+			</a>
+			<!-- /LOUD -->
+		</section>
+
+		<!-- ================= GIFT DAYS (between the art and the clients): leads to the portrait order. Dates and wheel: js/gifts.js, look: css/gifts.css ================= -->
+		<div class="gift-strip" role="region" data-gift-strip data-mode="portrait" aria-label="Ein Porträt zum Verschenken">
+			<div class="wrap gift-strip-head">
+				<h2>Ein Porträt zum Verschenken.</h2>
+				<p>Dreh das Rad auf den Tag, ich male das Bild dazu. Ab 35 €.</p>
+				<a class="btn btn--small btn--fox" href="https://smileyfoxyportraits.com/commission.html#bestellen">Porträt bestellen</a>
+			</div>
+		</div>
+
+		<!-- ================= 6. CLIENTS: a row of logos to scroll, swipe or drag, each one a link (js/start.js). New client: copy one <li>. ================= -->
+		<section class="st-clients" aria-label="Gezeichnet für">
+			<p class="st-kicker">Gezeichnet für</p>
+			<div class="lg-box" data-logos><div class="lg-track row-track">
+				<ul class="row-set">
+					<li><a href="https://www.cinnamon.de" target="_blank" rel="noopener"><img src="img/logos/cinnamon-logo.png" alt="cinnamon" width="656" height="160" decoding="async"></a></li>
+					<li><a href="https://www.gelbarchitekten.de" target="_blank" rel="noopener"><img src="img/logos/gelb-architekten-logo.svg" alt="GELB Architekten" width="480" height="140" decoding="async"></a></li>
+					<li><a href="https://saunasplash.de" target="_blank" rel="noopener"><img src="img/logos/saunasplash-banner.jpg" alt="Saunasplash-Festival" width="900" height="266" decoding="async"></a></li>
+					<li><a href="https://cevil.de" target="_blank" rel="noopener"><img src="img/logos/cevil-logo.png" alt="CEVIL" width="412" height="161" decoding="async"></a></li>
+					<li><a href="https://www.spaghetteria.com" target="_blank" rel="noopener"><img src="img/logos/spaghetteria-logo.webp" alt="Spaghetteria Pasta-bar" width="765" height="385" decoding="async"></a></li>
+				</ul>
+			</div></div>
+			<p class="st-quote">„this is the coolest thing ever“ <span>die Band CEVIL über ihre Live-Skizze</span></p>
+			<a class="st-link" href="https://smileyfoxyportraits.com/stimmen/">Alle Kundenstimmen</a>
+		</section>
+
+		<!-- ================= 7. OUTSIDE: the €1 portrait at Mauerpark + the invitation to film. The Saturday note comes from js/termine.js (data-mauer-next) ================= -->
+		<section class="st-out" aria-label="Draußen im Mauerpark">
+			<div>
+				<div class="st-out-pics">
+					<img src="img/start/euro-1.webp" alt="Eine Frau mit Fellmütze hält ihre 1-€-Skizze in Tusche" width="600" height="1000" loading="lazy" decoding="async">
+					<img src="img/start/euro-2.webp" alt="1-€-Porträt in Tusche: Vater und Tochter" width="526" height="877" loading="lazy" decoding="async">
+					<img src="img/start/euro-3.webp" alt="1-€-Porträt: zwei Frauen küssen sich" width="541" height="903" loading="lazy" decoding="async">
+				</div>
+				<h2>Samstags im Mauerpark: das 1-€-Porträt.</h2>
+				<p>A6, live gezeichnet in ca. 5 Minuten. <strong data-mauer-next="after">Jeden Samstag 14–22 Uhr</strong> neben dem Photoautomaten. <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener">Karte</a></p>
+				<p>Bin ich diesen Samstag wirklich da? Schau vorher kurz in meine Instagram-Story.</p>
+				<a class="st-insta" href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Meine Story auf Instagram</span></a>
+			</div>
+			<div>
+				<img class="st-out-stand" src="img/start/stand.webp" srcset="img/start/stand-800.webp 800w, img/start/stand.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" alt="Aydan zeichnet einen Gast an seinem Stand neben dem Photoautomaten im Mauerpark" width="1400" height="788" loading="lazy" decoding="async">
+				<h2>Film mich gern.</h2>
+				<p>Fotos und Videos von mir und meinem Stand sind draußen ausdrücklich erwünscht. Markier mich bitte, oder empfiehl mich weiter, wenn du für andere drehst.</p>
+				<p>Lust auf ein spontanes Reel oder einen Pressebeitrag? Komm einfach vorbei, ich mag das. Machst du ein Instagram-Reel? Lad mich gern zur Collab ein, mit jemandem vom Kunstmarkt habe ich das schon gemacht.</p>
+				<p><strong>Machst du selbst Kunst?</strong> Sag Bescheid, wenn du eine Collab möchtest oder ich dich empfehlen soll. Das mache ich gern.</p>
+				<div class="st-collab"><a class="btn btn--small btn--fox" href="https://ig.me/m/smileyfoxyportraits" target="_blank" rel="noopener">Zur Collab einladen</a>
+				<a class="st-insta" href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Aydan Lig'on <b>@smileyfoxyportraits</b></span></a></div>
+			</div>
+		</section>
+
+		<!-- ================= 8. MISSION: short text + three boxes, the rest opens with a click ================= -->
+		<section class="st-mission" id="mission" aria-labelledby="mission-title">
+			<h2 id="mission-title"><span id="gegner"></span>Weg vom Bildschirm, hin zueinander.</h2>
+			<div>
+				<p>Beim Live-Porträt schaut dich ein paar Minuten lang jemand wirklich an. Danach hängt ein Bild an der Wand, kein Foto, das im Handy verschwindet.</p>
+				<div class="villain-grid">
+					<div><strong>Hinschauen statt scrollen</strong><span>Beim Zeichnen schaue ich dich minutenlang an. Das passiert im Alltag kaum noch.</span></div>
+					<div><strong>Reden statt tippen</strong><span>Wie beim Lieblings-Barber: hinsetzen, quatschen, wohlfühlen. Auch Fremde kommen am Stand ins Gespräch – und du gehst mit deinem Porträt statt mit neuem Haarschnitt.</span></div>
+					<div><strong>An die Wand statt in die Cloud</strong><span>Ein Original auf Papier, das man anfassen, aufhängen und verschenken kann.</span></div>
+				</div>
+				<details class="st-fold">
+					<summary><span class="when-shut">Meine ganze Mission lesen</span><span class="when-open">Mission zuklappen</span></summary>
+					<div>
+						<p>Wir sitzen zusammen und schauen aufs Handy. Bildschirmzeit frisst unsere Verbindung. Dagegen zeichne ich.</p>
+						<p><strong>Kunst für alle.</strong> Deshalb gibt es samstags im Mauerpark meine schnelle Skizze für einen Euro.</p>
+						<p>Ich stehe für Ehrlichkeit, Gemeinschaft durch Kunst und KI mit Verstand. <a href="https://smileyfoxyportraits.com/about/#haltung">Wofür ich stehe, und wogegen</a></p>
+					</div>
+				</details>
+			</div>
+		</section>
+
+		<!-- ================= 9. MAILING LIST: opens Substack with the address already filled in ================= -->
+		<section class="st-mail" aria-labelledby="mail-title">
+			<h2 id="mail-title">E-Mail-Liste</h2>
+			<div>
+				<p>Neue Termine, Originale und Prints zuerst in deinem Postfach. Höchstens eine E-Mail im Monat.</p>
+				<form action="https://aydanligon.substack.com/subscribe" method="get" target="_blank">
+					<label class="sr-only" for="start-email">E-Mail-Adresse</label>
+					<input id="start-email" type="email" name="email" placeholder="deine@email.de" required autocomplete="email">
+					<button type="submit">Eintragen</button>
+				</form>
+				<p class="st-small">Die Anmeldung läuft über Substack. <a href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Datenschutz.html#m17">Datenschutz</a></p>
+			</div>
+		</section>
+
+		<!-- ================= 10. CONTACT: the number is a picture so simple bots can't read it ================= -->
+		<section class="st-contact" aria-labelledby="contact-title">
+			<h2 id="contact-title">Lieber kurz sprechen?</h2>
+			<div>
+				<p>Ruf an oder schreib mir. Auf Anfragen antworte ich am selben Werktag.</p>
+				<p class="st-contact-line"><img class="nr-img" src="img/kontakt-nr.png" alt="Telefonnummer als Bild, zum Schutz vor Werbeanrufen. Lieber schreiben? aydan@smileyfoxyportraits.com" width="570" height="62" loading="lazy" decoding="async"><a href="mailto:aydan@smileyfoxyportraits.com">aydan@<wbr>smileyfoxyportraits.com</a></p>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- ================= FOOTER (same on every new page) =================
+	     All old links are kept: legal, social, support pages, FAQ. -->
+	<footer class="site-footer">
+		<div class="wrap">
+			<img class="footer-banner" src="img/footer-aydan-fuchspfoten.jpg" alt="Tuschezeichnung von Aydan mit erhobenen Fuchspfoten und Fuchsohren-Mütze, gezeichnet von jemandem aus meinem Freundeskreis" width="800" height="362" loading="lazy" decoding="async">
+			<p class="footer-name">Aydan Jason Lig'on <span>Schnellzeichner aus Berlin</span></p>
+
+			<!-- LINK COLUMNS: kept short on purpose. Everything else (donations, jobs, Discord, auction, projects …) is on /mehr/ -->
+			<div class="footer-grid">
+				<div>
+					<h3>Angebote</h3>
+					<p><a href="https://smileyfoxyportraits.com/events.html#live-events">Live-Porträts für Events</a></p>
+					<p><a href="https://smileyfoxyportraits.com/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
+					<p><a href="https://smileyfoxyportraits.com/hochzeit/">Hochzeiten</a></p>
+					<p><a href="https://smileyfoxyportraits.com/commission.html">Porträt nach Foto</a></p>
+					<p><a href="https://smileyfoxyportraits.com/kleckerkasten/">Kleckerkasten-Workshop</a></p>
+					<p><a href="https://smileyfoxyportraits.com/gutschein/">Gutscheine</a></p>
+				</div>
+
+				<div>
+					<h3>Über mich</h3>
+					<p><a href="https://smileyfoxyportraits.com/portfolio.html">Portfolio</a></p>
+					<p><a href="https://smileyfoxyportraits.com/about/">Meine Geschichte</a></p>
+					<p><a href="https://smileyfoxyportraits.com/referenzen/">Referenzen</a></p>
+					<p><a href="https://smileyfoxyportraits.com/stimmen/">Kundenstimmen</a></p>
+					<p><a href="https://smileyfoxyportraits.com/eventkalender/">Eventkalender</a></p>
+					<p><a href="https://smileyfoxyportraits.com/mehr/">Alles auf einen Blick</a></p>
+				</div>
+
+				<div>
+					<h3>Kontakt</h3>
+					<p><a href="https://smileyfoxyportraits.com/contact/">Kontakt &amp; Beratung</a></p>
+					<p><a href="mailto:aydan@smileyfoxyportraits.com">aydan@<wbr>smileyfoxyportraits.com</a></p>
+					<p class="nr-foot"><img class="nr-img" src="img/kontakt-nr.png" alt="Telefonnummer als Bild, zum Schutz vor Werbeanrufen. Lieber schreiben? aydan@smileyfoxyportraits.com" width="570" height="62" loading="lazy" decoding="async"></p>
+					<p><a href="https://www.instagram.com/smileyfoxyportraits">Instagram</a></p>
+					<p><a href="https://smileyfoxyportraits.com/bezahlen.html">Vor Ort bezahlen</a></p>
+				</div>
+
+				<div class="footer-legal">
+					<h3>Rechtliches</h3>
+					<p><a href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Impressum.html">Impressum</a></p>
+					<p><a href="https://smileyfoxyportraits.com/ImpressumUndDatenschutz/Datenschutz.html">Datenschutzerklärung</a></p>
+					<p><a href="https://smileyfoxyportraits.com/einwilligung.html">Einwilligung Foto &amp; Video</a></p>
+					<p><a href="https://smileyfoxyportraits.com/about/#kontakt">Löschanfragen</a></p>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<span>© SmileyFoxyPortraits · Aydan Lig'on · Berlin</span>
+				<a href="#">↑ nach oben</a>
+			</div>
+
+		</div>
+	</footer>
+
+	<!-- Logo easter egg: many fast taps shake the logo, even more turn the colours of the page round -->
+	<script src="js/logo-egg.js" defer></script>
+</body>
+
+</html>
