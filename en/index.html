@@ -13,7 +13,7 @@
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/termine.js?v=20261227q" defer></script>
 	<script src="/js/nav.js?v=20261227q" defer></script>
-	<script src="/js/counters.js?v=20261228h" defer></script>
+	<script src="/js/counters.js?v=20261229b" defer></script>
 	<script src="/js/start.js?v=20261228h" defer></script>
 	<script src="/js/hero-slides.js?v=20261227q" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
@@ -46,10 +46,10 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/start.css?v=20261229a">
-	<link rel="stylesheet" href="/css/board.css?v=20261228h">
-	<link rel="stylesheet" href="/css/gifts.css?v=20261228h">
-	<script src="/js/gifts.js?v=20261228h" defer></script>
+	<link rel="stylesheet" href="/css/start.css?v=20261229b">
+	<link rel="stylesheet" href="/css/board.css?v=20261229b">
+	<link rel="stylesheet" href="/css/gifts.css?v=20261229b">
+	<script src="/js/gifts.js?v=20261229b" defer></script>
 	<!-- old links to parts of the long start page (#mauerpark, #termine, #ueber-mich …) go on to /en/more/ -->
 	<script>if (/^#(sechs-jahre|mauerpark|termine|ueber-mich|kunst|venues)$/.test(location.hash)) location.replace('/en/more/' + location.hash);</script>
 	<script>if (/^#(neugierige|meine-sicht)$/.test(location.hash)) location.replace('/en/about/' + location.hash);</script>
@@ -120,13 +120,13 @@
 						<img class="w2" src="/img/start/hero-w-cinnamon-tusche.webp" alt="The whole double portrait in ink: two guests side by side" width="1600" height="900" style="--pos:40% 50%" loading="lazy" decoding="async">
 						<img class="w5" src="/img/start/hero-w-paar.webp" alt="A couple smiling and holding their live-drawn ink portrait" width="900" height="1547" style="--pos:50% 14%" loading="lazy" decoding="async">
 					</div>
-					<!-- the GELB team + their portraits -->
-					<div class="jd-slide" style="--c2:72fr 28fr;--c3:70fr 30fr;--c4:55fr 22.5fr 22.5fr;--c5:40fr 15fr 15fr 15fr 15fr">
-						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-team-m.webp"><img src="/img/start/hero-team.webp" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" style="--pos:50% 30%" loading="lazy" decoding="async"></picture>
+					<!-- the GELB team + their portraits. jd-stack: on phones the whole photo on top (--top = its height), three pictures (class m) below it -->
+					<div class="jd-slide jd-stack" style="--top:45.1vw;--c2:72fr 28fr;--c3:70fr 30fr;--c4:55fr 22.5fr 22.5fr;--c5:40fr 15fr 15fr 15fr 15fr">
+						<img class="top" src="/img/start/hero-team.webp" alt="Aydan and the GELB Architekten team holding their live-drawn portraits" width="1600" height="721" style="--pos:50% 30%" loading="lazy" decoding="async">
 						<img class="w2" src="/img/start/hero-w-gelb-mann.webp" alt="Client from GELB Architekten holding his ink portrait" width="790" height="1050" style="--pos:22% 40%" loading="lazy" decoding="async">
-						<img class="w4" src="/img/start/hero-w-gelb-2.webp" alt="Ink portrait: man with a beard" width="900" height="1199" loading="lazy" decoding="async">
-						<img class="w5" src="/img/start/hero-w-gelb-1.webp" alt="Ink portrait: man in a shirt with a slight smile" width="900" height="1185" loading="lazy" decoding="async">
-						<img class="w5" src="/img/start/hero-w-gelb-3.webp" alt="Ink portrait with splashes: woman with long dark hair" width="900" height="1101" loading="lazy" decoding="async">
+						<img class="w4 m" src="/img/start/hero-w-gelb-2.webp" alt="Ink portrait: man with a beard" width="900" height="1199" loading="lazy" decoding="async">
+						<img class="w5 m" src="/img/start/hero-w-gelb-1.webp" alt="Ink portrait: man in a shirt with a slight smile" width="900" height="1185" loading="lazy" decoding="async">
+						<img class="w5 m" src="/img/start/hero-w-gelb-3.webp" alt="Ink portrait with splashes: woman with long dark hair" width="900" height="1101" loading="lazy" decoding="async">
 					</div>
 					<!-- proof: €1 portraits in a grid, with the woman who holds hers -->
 					<div class="jd-slide">
@@ -141,11 +141,11 @@
 						<p class="st-beweis-cap">€1 portraits: drawn live in about 5 minutes</p>
 					</div>
 					<!-- Aydan at events -->
-					<div class="jd-slide" style="--c2:70fr 30fr;--c3:50fr 25fr 25fr;--c4:40fr 20fr 20fr 20fr;--c5:32fr 17fr 17fr 17fr 17fr">
-						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-aydan-m.webp"><img src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1280" height="960" style="--pos:50% 22%" loading="lazy" decoding="async"></picture>
-						<img class="w2" src="/img/start/hero-w-cinnamon-gruppe.webp" alt="Three guests at the cinnamon company party, in front of them their group portrait in ink" width="900" height="1600" style="--pos:50% 64%" loading="lazy" decoding="async">
-						<img class="w3" src="/img/start/hero-w-cinnamon-gruppe-tusche.webp" alt="Ink drawing: three guests at the cinnamon company party" width="900" height="1600" style="--pos:50% 46%" loading="lazy" decoding="async">
-						<img class="w4" src="/img/start/hero-w-cinnamon-foto.webp" alt="A freshly drawn portrait being photographed" width="900" height="1600" style="--pos:50% 40%" loading="lazy" decoding="async">
+					<div class="jd-slide jd-stack jd-stack--2" style="--top:60vw;--c1:66fr 34fr;--c2:70fr 30fr;--c3:60fr 20fr 20fr;--c4:46fr 18fr 18fr 18fr;--c5:36fr 16fr 16fr 16fr 16fr">
+						<img class="top" src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1600" height="1200" style="--pos:50% 26%" loading="lazy" decoding="async">
+						<img class="w2 m" src="/img/start/hero-w-cinnamon-gruppe.webp" alt="Three guests at the cinnamon company party, in front of them their group portrait in ink" width="900" height="1600" style="--pos:50% 64%" loading="lazy" decoding="async">
+						<img class="w3 m" src="/img/start/hero-w-cinnamon-gruppe-tusche.webp" alt="Ink drawing: three guests at the cinnamon company party" width="900" height="1600" style="--pos:50% 46%" loading="lazy" decoding="async">
+						<img class="w4 m" src="/img/start/hero-w-cinnamon-foto.webp" alt="A freshly drawn portrait being photographed" width="900" height="1600" style="--pos:50% 40%" loading="lazy" decoding="async">
 						<img class="w5" src="/img/start/hero-w-cevil.webp" alt="Selfie: Aydan and CEVIL after the concert, with her signed album" width="900" height="1200" style="--pos:50% 30%" loading="lazy" decoding="async">
 					</div>
 				</div>
@@ -159,14 +159,13 @@
 					<p>Hand-drawn in ink and watercolour. No caricatures.</p>
 				</div>
 				<div class="st-hero-cta">
-					<a class="btn btn--fox" href="/en/events.html#anfrage-event">Request your event</a>
-					<a class="st-link" href="/en/portfolio.html">See the portfolio</a>
-					<p class="st-proof">Recently booked by <strong>cinnamon</strong> and <strong>GELB Architekten</strong><br>From €287 · no obligation · reply the same working day</p>
+					<div class="btn-row"><a class="btn btn--fox" href="/en/events.html#anfrage-event">Request your event</a><a class="btn btn--ghost" href="/en/events.html#pakete">Packages &amp; prices</a></div>
+					<p class="hero-facts">From €287 fixed price · reply the same working day<br>Recently booked by <strong>cinnamon</strong> and <strong>GELB Architekten</strong></p>
 				</div>
 			</div>
 		</section>
 
-		<!-- ================= 2. SIGNPOST: the five offers + eight links to the other pages. Prices must match the offer pages. ================= -->
+		<!-- ================= 2. SIGNPOST: the five offers + four links to the other pages. Prices must match the offer pages. ================= -->
 		<nav class="st-nav" aria-label="Find your way">
 			<div class="st-tiles">
 				<a class="st-tile" href="/en/events.html">
@@ -183,23 +182,19 @@
 				</a>
 				<a class="st-tile" href="/en/commission.html">
 					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-portraet-breit.webp"><img src="/img/start/tile-portraet.webp" alt="Framed portrait of a couple next to sketches" width="640" height="640" loading="lazy" decoding="async"></picture>
-					<span class="st-tile-text"><strong>Portraits</strong><span>From your photo</span><em>from €35</em></span>
+					<span class="st-tile-text"><strong>Commissions</strong><span>From your photo</span><em>from €35</em></span>
 				</a>
 				<a class="st-tile" href="/en/kleckerkasten/">
-					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-kleckerkasten-breit.webp"><img src="/img/start/tile-kleckerkasten.webp" alt="Colourful watercolour blots on paper" width="640" height="640" loading="lazy" decoding="async"></picture>
+					<picture><source media="(min-width: 2200px)" srcset="/img/start/tile-kleckerkasten-breit-en.webp"><img src="/img/start/tile-kleckerkasten-en.webp" alt="Kleckerkasten photo being recreated, pictures from the first workshop coming soon" width="640" height="640" loading="lazy" decoding="async"></picture>
 					<span class="st-tile-text"><strong>Kleckerkasten</strong><span>Painting workshop for teams</span><em>from €59 p.p.</em></span>
 				</a>
 			</div>
-			<!-- 8 links: 2 or 4 next to each other, on computers one line (css/start.css?v=20261227q). Keep the number at 8, so no gap is left. -->
+			<!-- 4 links: 2 x 2 on phones, one line from 760 px. Only pages that have no tile and no other link nearby. Keep the number at 4, so no gap is left. -->
 			<ul class="st-index">
-				<li><a href="/en/staff-portraits/">Staff portraits</a></li>
-				<li><a href="/en/portfolio.html">Portfolio</a></li>
 				<li><a href="/en/referenzen/">References</a></li>
-				<li><a href="/en/voices/">Customer voices</a></li>
-				<li><a href="/en/event-calendar/">Event calendar</a></li>
 				<li><a href="/en/voucher/">Gift vouchers</a></li>
 				<li><a href="/en/about/">About me</a></li>
-				<li><a href="/en/faq/">Questions &amp; answers</a></li>
+				<li><a href="/en/faq/">FAQ</a></li>
 			</ul>
 		</nav>
 
@@ -212,7 +207,10 @@
 				<p class="st-kicker">December 2026</p>
 				<h2 id="story-title">Christmas party at cinnamon</h2>
 				<p>On 7 December I drew guests in Berlin-Mitte: on their own, as couples and in groups. The evening was extended on the spot, and every portrait went straight home.</p>
-				<div class="st-actions"><a class="btn" href="/en/events.html#anfrage-event">Request your event</a><a class="st-link" href="/en/referenzen/#cinnamon">See the evening</a></div>
+				<div class="st-actions">
+					<div class="btn-row"><a class="btn btn--fox" href="/en/events.html#anfrage-event">Request your event</a><a class="btn btn--ghost" href="/en/referenzen/#cinnamon">See the evening</a></div>
+					<p class="hero-facts">From €287 fixed price · reply the same working day</p>
+				</div>
 			</div>
 		</section>
 
@@ -222,7 +220,7 @@
 				<div class="live-counters">
 					<div class="lc"><a href="/en/portfolio.html" class="lc-link"><b data-count="portraits">1409</b><span class="lt">Portraits, estimated</span></a><button class="lc-i" type="button" aria-label="How I work this out" aria-expanded="false" aria-controls="lc-how" hidden>i</button></div>
 					<div class="lc"><a href="/en/event-calendar/#vergangene" class="lc-link"><b data-count="events">15</b><span class="lt">Events done</span></a></div>
-					<div class="lc-how" id="lc-how" hidden><p><strong>Portraits:</strong> On 24 November 2026 I estimated how many I had drawn up to then: 1,360. Since then I add 10 a week on average, about one every 17 hours. The orange wheels show how far the next one is. It is an estimate, not an exact count.</p><p><strong>Events:</strong> all past dates from my calendar, without the cancelled ones.</p><button type="button">Close</button></div>
+					<div class="lc-how" id="lc-how" hidden><p><strong>Portraits:</strong> On 24 November 2026 I estimated how many I had drawn up to then: 1,360. Since then I add 10 a week on average, about one every 17 hours. It is an estimate, not an exact count.</p><p><strong>Events:</strong> all past dates from my calendar, without the cancelled ones.</p><button type="button">Close</button></div>
 				</div>
 				<!-- one month with arrows, the next dates (an endless list that rolls slowly), the past events with tiny pictures. All three filled from js/termine.js (js/start.js) -->
 				<div class="ev-cols" data-ev-cols>
@@ -240,33 +238,45 @@
 			</div>
 		</section>
 
-		<!-- ================= 5. ART ================= -->
+		<!-- ================= 5. ART: speed portraits + the four styles (names and minutes as on the events page). Goes over into the gift days without a line. ================= -->
 		<section class="st-art" aria-labelledby="art-title">
 			<div class="st-art-text">
-				<h2 id="art-title">No caricatures.</h2>
-				<p>I draw you the way you come across in that moment. With feeling, never to laugh at you.</p>
+				<h2 id="art-title">Your portrait in minutes.</h2>
+				<p>I draw you the way you come across in that moment. With feeling, and gladly in the style you wish for.</p>
 				<a class="st-link" href="/en/portfolio.html">See all portraits</a>
 			</div>
-			<div class="st-art-row">
-				<img src="/img/start/art-1.webp" alt="Man with glasses and a beard in watercolour and fineliner" width="640" height="800" loading="lazy" decoding="async">
-				<img src="/img/start/art-gitarre.webp" alt="Long-haired guitarist in blue watercolour" width="1000" height="1250" loading="lazy" decoding="async">
-				<img src="/img/start/art-pink.webp" alt="Watercolour portrait in pink and orange: woman with a fringe" width="600" height="750" loading="lazy" decoding="async">
-				<img src="/img/start/art-tusche.webp" alt="Ink portrait of a woman with long hair" width="1000" height="1250" loading="lazy" decoding="async">
+			<div class="st-art-row" role="group" aria-label="My four drawing styles">
+				<figure>
+					<img src="/img/start/stil-fineliner.webp" alt="Fineliner portrait of a young woman with curls and blue eyes" width="1000" height="1250" loading="lazy" decoding="async">
+					<figcaption><strong>Fineliner + highlight</strong><span>approx. 3–5 min</span>Quick lines, one colour accent.</figcaption>
+				</figure>
+				<figure>
+					<img src="/img/start/art-tusche.webp" alt="Ink portrait of a woman with long hair" width="1000" height="1250" loading="lazy" decoding="async">
+					<figcaption><strong>Brush ink</strong><span>approx. 5 min</span>Loose and expressive in black.</figcaption>
+				</figure>
+				<figure>
+					<img src="/img/start/art-1.webp" alt="Man with glasses and a beard in watercolour and ink" width="640" height="800" loading="lazy" decoding="async">
+					<figcaption><strong>Watercolour + ink</strong><span>approx. 10–25 min</span>Playful, colourful, ready to frame.</figcaption>
+				</figure>
+				<figure>
+					<img src="/img/start/art-pink.webp" alt="Watercolour portrait in pink and orange: woman with a fringe" width="600" height="750" loading="lazy" decoding="async">
+					<figcaption><strong>Pure watercolour</strong><span>approx. 3–25 min</span>Soft colour, no outlines.</figcaption>
+				</figure>
 			</div>
 			<!-- LOUD: the paper rips open and shows the door of the punk page with the bouncer, a click walks you up to it. Look: css/loud.css, transitions: js/loud.js -->
-			<a class="loud" href="/en/punk/door/" aria-label="Meet the bouncer: the way into the punk page with live concerts, calendar, blog and personal stuff">
+			<a class="loud" href="/en/punk/door/" aria-label="Live concert art: the way into the punk page with live concerts, calendar, blog and personal stuff">
 				<span class="loud-rim" aria-hidden="true"></span>
 				<span class="loud-in" aria-hidden="true"><span class="loud-tuer"></span></span>
-				<span class="loud-word" aria-hidden="true"><span class="rw"><i class="r r0" style="--t:-0.5deg;--d:0.06em;--s:0.89">M</i><i class="r r2" style="--t:8.1deg;--d:0.01em;--s:1.09">e</i><i class="r r0" style="--t:2.9deg;--d:-0.09em;--s:1.03">E</i><i class="r r7" style="--t:0.5deg;--d:-0.07em;--s:1.05">t</i></span> <span class="rw"><i class="r r1" style="--t:-8.6deg;--d:0.10em;--s:0.98">t</i><i class="r r3" style="--t:-5.3deg;--d:-0.03em;--s:1.05">H</i><i class="r r6" style="--t:1.5deg;--d:0.01em;--s:1.18">E</i></span> <span class="rw"><i class="r r2" style="--t:-2.6deg;--d:-0.07em;--s:1.14">b</i><i class="r r6" style="--t:-8.5deg;--d:0.06em;--s:1.15">O</i><i class="r r3" style="--t:-5.3deg;--d:-0.02em;--s:0.97">U</i><i class="r r5" style="--t:2.5deg;--d:-0.07em;--s:0.85">n</i><i class="r r4" style="--t:-3.0deg;--d:-0.02em;--s:1.07">c</i><i class="r r5" style="--t:8.3deg;--d:0.11em;--s:1.20">e</i><i class="r r4" style="--t:7.1deg;--d:0.01em;--s:1.17">r</i></span></span>
+				<span class="loud-word" aria-hidden="true"><span class="rw"><i class="r r0" style="--t:-2.8deg;--d:-0.06em;--s:1">L</i><i class="r r2" style="--t:2.4deg;--d:-0.08em;--s:1">i</i><i class="r r5" style="--t:0.6deg;--d:-0.02em;--s:1">V</i><i class="r r3" style="--t:-7.1deg;--d:0.00em;--s:1">e</i></span> <span class="rw"><i class="r r4" style="--t:-7.4deg;--d:-0.01em;--s:1">C</i><i class="r r7" style="--t:-6.9deg;--d:-0.07em;--s:1">o</i><i class="r r6" style="--t:-1.2deg;--d:0.06em;--s:1">n</i><i class="r r1" style="--t:-6.0deg;--d:-0.05em;--s:1">C</i><i class="r r3" style="--t:2.0deg;--d:0.08em;--s:1">E</i><i class="r r4" style="--t:1.2deg;--d:-0.02em;--s:1">r</i><i class="r r7" style="--t:7.6deg;--d:-0.08em;--s:1">t</i></span> <span class="rw"><i class="r r6" style="--t:5.7deg;--d:-0.04em;--s:1">a</i><i class="r r1" style="--t:-5.7deg;--d:-0.07em;--s:1">R</i><i class="r r0" style="--t:-3.1deg;--d:0.06em;--s:1">t</i></span></span>
 			</a>
 			<!-- /LOUD -->
 		</section>
 
 		<!-- ================= GIFT DAYS (between the art and the clients): leads to the portrait order. Dates and wheel: js/gifts.js, look: css/gifts.css ================= -->
-		<div class="gift-strip" role="region" data-gift-strip data-mode="portrait" aria-label="A portrait as a gift">
+		<div class="gift-strip" role="region" data-gift-strip data-mode="portrait" aria-label="Order a portrait for your day">
 			<div class="wrap gift-strip-head">
-				<h2>A portrait as a gift.</h2>
-				<p>Turn the wheel to the day, I paint the picture. From €35.</p>
+				<h2>Found your style?</h2>
+				<p>Turn the wheel to the day you need your portrait for, also as a gift. From €35.</p>
 				<a class="btn btn--small btn--fox" href="/en/commission.html#bestellen">Order a portrait</a>
 			</div>
 		</div>
@@ -284,7 +294,15 @@
 				</ul>
 			</div></div>
 			<p class="st-quote">“this is the coolest thing ever” <span>the band CEVIL about their live sketch</span></p>
-			<a class="st-link" href="/en/voices/">All customer voices</a>
+			<!-- more real voices, word for word from /en/voices/ -->
+			<details class="st-fold st-voices">
+				<summary><span class="when-shut">Show more</span><span class="when-open">Show less</span></summary>
+				<div>
+					<p class="st-quote">“… how great that you were there yesterday! Thank you so much for all the beautiful artworks you gave our guests.” <span>cinnamon GmbH, Berlin, by e-mail the day after the Christmas party, December 2026, translated from German</span></p>
+					<p class="st-quote">“Adorable ❤️ ❤️ ❤️” <span>Barbara about the portrait of her husband from Revolte Tanzbein, on Instagram, September 2026. In German: „Goldig“</span></p>
+					<a class="st-link" href="/en/voices/">All voices with pictures</a>
+				</div>
+			</details>
 		</section>
 
 		<!-- ================= 7. OUTSIDE: the €1 portrait at Mauerpark + the invitation to film. The Saturday note comes from js/termine.js (data-mauer-next) ================= -->
@@ -293,7 +311,7 @@
 				<div class="st-out-pics">
 					<img src="/img/start/euro-1.webp" alt="A woman in a fur hat holds her €1 ink sketch" width="600" height="1000" loading="lazy" decoding="async">
 					<img src="/img/start/euro-2.webp" alt="€1 portrait in ink: father and daughter" width="526" height="877" loading="lazy" decoding="async">
-					<img src="/img/start/euro-3.webp" alt="€1 portrait: two women kissing" width="541" height="903" loading="lazy" decoding="async">
+					<picture><source media="(max-width: 600px)" srcset="/img/start/euro-kuss.webp" width="930" height="610"><img src="/img/start/euro-3.webp" alt="€1 portrait: two women kissing" width="541" height="903" loading="lazy" decoding="async"></picture>
 				</div>
 				<h2>Saturdays at Mauerpark: the €1 portrait.</h2>
 				<p>A6, drawn live in about 5 minutes. <strong data-mauer-next="after">Every Saturday 2–10 pm</strong> next to the photo booth. <a href="https://maps.app.goo.gl/ZhjvUq1bMy8CyVk18" target="_blank" rel="noopener">Map</a></p>
@@ -352,6 +370,10 @@
 			<div>
 				<p>Call or write to me. I reply to enquiries the same working day.</p>
 				<p class="st-contact-line"><img class="nr-img" src="/img/kontakt-nr.png" alt="Phone number shown as a picture to keep spam calls away. Prefer to write? aydan@smileyfoxyportraits.com" width="570" height="62" loading="lazy" decoding="async"><a href="mailto:aydan@smileyfoxyportraits.com">aydan@<wbr>smileyfoxyportraits.com</a></p>
+			</div>
+			<div class="st-beratung">
+				<a class="btn" href="/en/contact/#beratung">Book a personal consultation</a>
+				<p class="hero-facts">Free and with no obligation</p>
 			</div>
 		</section>
 

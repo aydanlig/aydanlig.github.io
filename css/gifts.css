@@ -3,7 +3,7 @@
 .gift-strip { padding: clamp(28px, 3.6vw, 56px) 0 clamp(26px, 3vw, 48px); border-block: 1px solid var(--line); background: var(--card); overflow: hidden; }
 .gift-strip-head { display: grid; gap: 14px; justify-items: center; text-align: center; }
 .gift-strip-head p, .gift-strip-head h2 { margin: 0; text-align: center; }
-.gift-strip-head p { max-width: 58ch; }
+.gift-strip-head p { max-width: 58ch; text-wrap: balance; }
 .gift-strip-head strong { display: block; font-size: 1.35rem; letter-spacing: -.01em; }
 .gift-strip.has-wheel .gift-strip-head .btn { display: none; }   /* the button under the wheel takes over */
 /* all sizes in the wheel hang on this font size, so everything grows with the screen */
@@ -29,6 +29,9 @@
 .gw-offer p { flex: 1 0 100%; margin: 0; color: var(--ink-soft); }
 .gw-second { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
 .gw-second:hover { color: var(--accent); }
+.gw-second svg { flex: none; width: 30px; height: 30px; margin-right: 10px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }   /* voucher: a card with a euro sign, as big as the present below it */
+.gw-second:has(svg) { text-decoration: none; }
+.gw-second span { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 620px) {
 	.gw-offer { flex-direction: column; flex-wrap: nowrap; gap: 6px; }
 	.gw-offer .btn { width: 100%; }
@@ -73,8 +76,8 @@
 .gw-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 16px; padding: 10px 18px; border: 2px solid var(--fox); border-radius: 14px; background: var(--card); }
 .gw-date button { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .gw-date button:hover { color: var(--accent); background: none; }
-/* start page: same ground and line as the other parts */
-.start > .gift-strip { background: none; border-block: 0; border-bottom: 1px solid var(--ln); }
+/* start page: same ground as the other parts, no line: the four styles, the wheel and the clients flow into each other */
+.start > .gift-strip { background: none; border-block: 0; padding-top: clamp(8px, 1.4vw, 24px); }
 
 /* ---------- the voucher itself ---------- */
 .voucher { container-type: inline-size; border-radius: 6px; overflow: hidden; background: #FFFDF8; color: #1A1615; box-shadow: 0 18px 40px -22px rgba(15, 12, 17, .6); }

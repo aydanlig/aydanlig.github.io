@@ -1,5 +1,5 @@
 /* =========================================================
-   board.css – the scoreboard: one solid dark blue band over the full width: two small mechanical counters, one month, the next events, the past events
+   board.css – the scoreboard: one solid dark blue band over the full width: two plain numbers, one month, the next events, the past events
    Used on: / , /en/ , /mehr/ , /en/more/. Numbers: js/counters.js, dates: js/start.js, fox ears: js/ears.js (class has-ear-line)
    Phones: counters, next events, month, past events below each other. From 720 px the month stands on the left, both lists on the right.
    From 1200 px everything in one line: counters, month, next events, past events.
@@ -15,7 +15,6 @@
 .board .lt { font-size: clamp(.88rem, .82rem + .2vw, 1.1rem); font-weight: 600; line-height: 1.2; }
 .board .lc-link:hover { color: #fff; }
 .board .lc-link:hover .lt { text-decoration: underline; text-underline-offset: 3px; }
-.lc-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* "i" and the explanation */
 .lc-i { position: relative; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: none; box-shadow: none; color: inherit; font: 700 .85rem/1 var(--font-body); cursor: pointer; }
@@ -29,23 +28,8 @@
 .board :is(.lc-link, .lc-i, .ev-more, .ev-roll, .ev-item):focus-visible { outline: 2px solid var(--fox); outline-offset: 2px; }
 .board :is(.ev-roll, .ev-item):focus-visible { outline-offset: -2px; }
 
-/* the counter: a small cream case with depth, number wheels behind a window. All sizes hang on --u (the height of a big wheel). */
-.board .live-counters b { flex: none; display: block; font-weight: 700; }
-.tk { --u: 27px; --rx: 0; --ry: 0; display: block; padding: 5px 12px 8px 4px; perspective: 520px; }
-.tk-body { position: relative; display: block; width: max-content; transform-style: preserve-3d; transform: rotateX(calc(-13deg - var(--rx) * 9deg)) rotateY(calc(-17deg + var(--ry) * 13deg)) rotateZ(-2.4deg); transition: transform .35s ease-out; }
-.tk-l, .tk-face { border-radius: 8px; }
-.tk-l { position: absolute; inset: 0; background: #A8988A; transform: translateZ(calc(var(--z) * -1.9px)); }
-.tk-l:nth-child(n+5) { background: #93847A; }
-.tk-l:first-child { box-shadow: 0 0 0 .5px #6E6058; }
-.tk-face { position: relative; display: block; padding: 6px 7px; background: linear-gradient(160deg, #FFFBF4, #EFE3D5 55%, #DCCDBC); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(90, 70, 55, .35), inset -1px 0 1px rgba(90, 70, 55, .2); }
-.tk-win { position: relative; display: flex; align-items: center; gap: 1px; padding: 0 1px; height: calc(var(--u) * 1.22); overflow: hidden; border-radius: 4px; background: #0C0D16; box-shadow: 0 1px 0 rgba(255, 255, 255, .9); }
-.tk-win::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .75), inset 0 -1px 2px rgba(0, 0, 0, .4); background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .17) 39%, rgba(255, 255, 255, .06) 58%, transparent 59%); }
-.tk-w { position: relative; width: calc(var(--u) * .72); height: 100%; overflow: hidden; background: #23253A; color: #FFF8EF; font: 700 calc(var(--u) * .86)/var(--u) var(--font-body); font-variant-numeric: tabular-nums; text-align: center; }
-.tk-w > span { position: absolute; left: 0; right: 0; top: calc(var(--u) * .11); display: block; }
-.tk-w::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .78), rgba(0, 0, 0, .12) 26%, rgba(255, 255, 255, .1) 44%, rgba(0, 0, 0, .1) 72%, rgba(0, 0, 0, .75)); }   /* round like a wheel */
-.tk-w--s { width: calc(var(--u) * .52); background: var(--fox); color: #1A1012; font-size: calc(var(--u) * .62); }
-.tk-dot { align-self: stretch; position: relative; width: calc(var(--u) * .3); margin: 0 1px; background: #E9DCCD; }   /* the point: everything to the right of it is a part of the next one */
-.tk-dot::after { content: ""; position: absolute; left: 50%; bottom: 14%; width: calc(var(--u) * .16); height: calc(var(--u) * .16); margin-left: calc(var(--u) * -.08); border-radius: 50%; background: #1A1012; }
+/* the numbers: flat text (js/counters.js) */
+.board .live-counters b { flex: none; display: block; font-size: clamp(2rem, 1.75rem + .7vw, 3.1rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
 /* the next events: a list that rolls upwards slowly and one month with arrows (js/start.js). Solid blue, no box around it. */
 .ev-cols { display: grid; gap: 12px clamp(28px, 4vw, 80px); padding: 12px 0 14px; }
@@ -99,11 +83,10 @@
 
 @media (max-width: 719px) {
 	.board .lc-link { min-height: 0; padding: 10px 0; }
-	.tk { --u: 24px; }
 	.ev-list:not(.ev-list--past) { order: -1; }
 	.ev-list--past .ev-roll { height: 164px; }
 }
-@media (max-width: 370px) { .tk { --u: 21px; } .lc-i { width: 20px; height: 20px; } }
+@media (max-width: 370px) { .lc-i { width: 20px; height: 20px; } }
 @media (min-width: 720px) {
 	.ev-cols { grid-template-columns: clamp(290px, 32vw, 340px) minmax(0, 1fr); }
 	.ev-cal { grid-row: span 2; }
@@ -118,8 +101,6 @@
 	.lc { padding-right: clamp(16px, 2vw, 40px); }
 	.lc + .lc { border-left: 0; border-top: 1px solid var(--hair); padding-left: 0; }
 	.board .lc-link { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 0; }
-	.lc:first-child { position: relative; }
-	.lc-i { position: absolute; right: clamp(16px, 2vw, 40px); bottom: calc(50% - 41px); }
 	.lc-how { left: calc(100% + 10px); top: 12px; }
 	.ev-cols { grid-template-columns: 270px repeat(2, minmax(0, 1fr)); gap: 12px clamp(26px, 3vw, 56px); padding-left: clamp(20px, 2.4vw, 44px); }
 	.ev-cal { grid-row: auto; }
@@ -131,12 +112,11 @@
 }
 @media (min-width: 1200px) and (max-width: 1399px) { .board .ev-title { font-size: 1.15rem; white-space: nowrap; } .ev-more { font-size: .95rem; } .ev-cols { grid-template-columns: 250px repeat(2, minmax(0, 1fr)); column-gap: 26px; } .ev-note { font-size: .88rem; } }
 @media (min-width: 1600px) {
-	.tk { --u: 32px; perspective: 600px; }
 	.ev-cols { grid-template-columns: 310px repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1900px) { .ev-cols { font-size: 1.1rem; grid-template-columns: 380px repeat(2, minmax(0, 1fr)); } .ec-grid { --row: 30px; font-size: 1.05rem; } .ev-roll { max-height: 180px; } .ev-list--past .ev-roll { max-height: 206px; } }
-@media (min-width: 2600px) { .ev-cols { font-size: 1.25rem; grid-template-columns: 460px repeat(2, minmax(0, 1fr)); } .ec-grid { --row: 34px; font-size: 1.15rem; } .tk { --u: 38px; perspective: 720px; } .ev-roll { max-height: 210px; } .ev-list--past .ev-roll { max-height: 236px; } }
+@media (min-width: 2600px) { .ev-cols { font-size: 1.25rem; grid-template-columns: 460px repeat(2, minmax(0, 1fr)); } .ec-grid { --row: 34px; font-size: 1.15rem; } .ev-roll { max-height: 210px; } .ev-list--past .ev-roll { max-height: 236px; } }
 @media (min-width: 1900px) { [data-ev-past] > div > div, [data-ev-past] > div:not(:has(> div)) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; } }
 .ev-cols:has(.ev-cal:empty) { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }   /* without JavaScript there is no month */
 .ev-cal:empty { display: none; }
-@media (prefers-reduced-motion: reduce) { .tk-body, .ev-pic img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ev-pic img { transition: none; } }

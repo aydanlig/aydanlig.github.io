@@ -82,6 +82,7 @@
 		summer: icon('<circle cx="16" cy="16" r="5.8"/>' + around('M16 6.4V2.6', 8)),                       // sun
 		autumn: icon('<path d="M8.2 23.8C4.4 14.6 11.6 5.2 27 5c.2 15.4-9.4 22.6-18.8 18.8zM4 28 19.6 12.4M13.4 18.6v-6.2M13.4 18.6h6.2"/>')   // leaf
 	};
+	var CARD = icon('<rect x="2.6" y="6.8" width="26.8" height="18.4" rx="3"/><path d="M19.8 12.3a4.7 4.7 0 1 0 0 7.4M11.2 14.8h6.4M11.2 17.3h6.4"/>');   // gift voucher: a card with a euro sign
 	function season(d) { return ['winter', 'spring', 'summer', 'autumn'][Math.floor((d.getMonth() + 1) % 12 / 3)]; }   // meteorological: December to February is winter
 
 	/* what the button under the wheel offers for the day in the middle (lead times: see the order form in /commission.html) */
@@ -184,7 +185,7 @@
 		foot.innerHTML = list.map(function (h) {
 			var o = offer(mode, h);
 			return '<div class="gw-offer"><a class="btn btn--fox" data-main href="' + o.main.href + '"' + (mode === 'voucher' ? ' data-gift-day="' + h.id + '"' : '') + '>' + o.main.text + '</a>' +   // data-gift-day: js/voucher.js picks the occasion in the form
-				(o.second ? '<a class="gw-second" href="' + o.second.href + '">' + o.second.text + '</a>' : '') + '<p>' + o.note + '</p></div>';
+				(o.second ? '<a class="gw-second" href="' + o.second.href + '">' + CARD + '<span>' + o.second.text + '</span></a>' : '') + '<p>' + o.note + '</p></div>';
 		}).join('');
 		box.appendChild(wheel); box.appendChild(foot); box.classList.add('has-wheel');
 		if (mode === 'portrait') ideas(box, wheel, foot);

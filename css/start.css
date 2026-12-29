@@ -5,6 +5,8 @@
    in the SmileyFoxy colours. Colours come from css/main.css (:root), so dark mode works by itself.
    ========================================================= */
 .start-page { --ln: var(--ink); }
+/* the page itself never moves sideways, whatever sticks out (clip, not hidden: the sticky header keeps working) */
+html:has(.start-page), .start-page { overflow-x: clip; }
 .start { max-width: none; padding: 0; }
 .start h1, .start h2 { font-family: var(--font-body); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
 .start h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
@@ -45,6 +47,8 @@
 .st-slides .jd-dots i { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
 .start .w2, .start .w3, .start .w4, .start .w5 { display: none; }
 @media (hover: hover) and (pointer: fine) { .st-slides .jd-track:not(.is-dragging) { cursor: grab; } }
+/* tablets: the party photo shares its slide, so the face is not that close */
+@media (min-width: 701px) and (max-width: 1199px) { .start .jd-stack--2 .w2 { display: block; } }
 @media (min-width: 1200px) { .start .w2 { display: block; } .st-slides { height: min(64svh, 720px, 42vw); } .st-slides .jd-slide { grid-template-columns: var(--c2, var(--c1, 100%)); } }
 @media (min-width: 1520px) { .start .w3 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c3, var(--c2)); } }
 @media (min-width: 2200px) { .start .w4 { display: block; } .st-slides .jd-slide { grid-template-columns: var(--c4, var(--c3, var(--c2))); } }
@@ -54,7 +58,10 @@
 @media (max-width: 700px) {
 	.st-slides { height: 44svh; }
 	.st-slides .jd-slide picture img { object-position: 50% 30%; }
-	.st-slides .jd-slide picture img[src*="mauerpark"] { object-position: 50% 0; }
+	/* jd-stack: the whole photo over the full width, three pictures next to each other below it. Nothing is blown up. */
+	.st-slides .jd-stack { grid-template: min(var(--top), 62%) minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); gap: 3px; background: #17131a; }
+	.st-slides .jd-stack .top { grid-column: 1 / -1; }
+	.start .jd-stack .m { display: block; }
 	/* the quote as a strip under the two pictures, so nothing covers his portrait; the dots stay on the pictures */
 	.st-slides .jd-slide:has(.st-duo-cap) { grid-template-rows: minmax(0, 1fr) auto; }
 	.st-duo-cap { position: static; background: #1C2242; grid-column: 1 / -1; max-width: none; padding: 8px 18px 10px; font-size: .85rem; }
@@ -63,9 +70,11 @@
 .st-hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(20px, 3.2vw, 36px) clamp(18px, 4vw, 56px); }
 .st-hero-row h1 { font-size: clamp(2rem, 4.6vw, 3.7rem); }
 .st-hero-row p { margin-top: .5em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--ink-soft); }
-.st-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+.st-hero-cta .btn-row, .st-actions .btn-row { margin-top: 0; }
+.start .hero-facts { margin-top: 12px; font-size: .95rem; }
+.start .hero-facts strong { color: var(--ink); }
 
-/* 2. signpost: five offers as pictures, eight links under them. One solid blue, only its upper edge is a dry brush stroke
+/* 2. signpost: five offers as pictures, four links under them. One solid blue, only its upper edge is a dry brush stroke
    over the photos (img/start/pinselkante-a.svg / -b.svg). No texture. */
 .st-nav { background: #1C2242; color: #F7EFE8; }
 .start > .st-nav { border-bottom: 0; }
@@ -86,17 +95,12 @@
 .st-tile em { grid-area: 1 / 2; font-style: normal; font-size: clamp(.86rem, .97vw, 1.2rem); font-weight: 700; line-height: 1.35; color: #FF8A5C; white-space: nowrap; }
 .st-tile:is(:hover, :focus-visible) strong, .st-index a:hover { text-decoration: underline; text-decoration-color: var(--fox); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .st-tile:focus-visible, .st-index a:focus-visible { outline: 3px solid #FFB38A; outline-offset: -3px; }
-/* links: 2 columns, 4 columns, or one line over the full width */
+/* links: 2 x 2, from 760 px one line. */
 .st-nav .st-index { list-style: none; margin: 0; padding: 4px 0 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
 .st-index li { margin: 0; padding: 0 6px 0 clamp(14px, 1.6vw, 28px); }
 .st-nav .st-index a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
 .st-nav .st-index a:hover { text-decoration: underline; }
 @media (min-width: 760px) { .st-nav .st-index { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1200px) {
-	.st-nav .st-index { display: flex; justify-content: space-between; padding-inline: clamp(14px, 1.6vw, 28px); }
-	.st-index li { padding: 0; }
-	.st-index a { white-space: nowrap; }
-}
 /* very wide screens: flatter pictures (files NAME-breit.webp) */
 @media (min-width: 2200px) { .st-tile img { aspect-ratio: 4 / 3; } .st-tiles, .st-nav .st-index { max-width: 4200px; margin-inline: auto; } }
 /* tablets: two pictures on top, three below. Phones: the first one over the full width, then two and two. No gap at any width. */
@@ -154,22 +158,31 @@
 @media (min-width: 4400px) { .st-story { grid-template-columns: 1400px 787px 787px minmax(0, 1fr); } }
 .st-story > div { align-self: center; display: grid; gap: 16px; justify-items: start; padding: clamp(28px, 5vw, 72px); max-width: 640px; }
 .st-story p:not(.st-kicker) { font-size: 1.1rem; }
-.st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.st-actions { width: 100%; margin-top: 4px; }
+.start .st-story .hero-facts { font-size: .95rem; }
 
-/* 6. art: four drawings, all of them at every width (phone 2 x 2, then 4 in a row), never larger than their files (600 px) */
-.st-art { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 3.4fr); gap: 28px clamp(28px, 4vw, 72px); align-items: center; padding: clamp(36px, 6vw, 80px) clamp(18px, 4vw, 56px); }
+/* 6. art: the four styles, each with its name, at every width (phone 2 x 2, then 4 in a row), never larger than their files (600 px).
+   No line at the end: the gift days with the order button belong to it. The torn paper with the door: css/loud.css */
+.start > .st-art { border-bottom: 0; }
+.st-art { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 3.4fr); gap: 28px clamp(28px, 4vw, 72px); align-items: center; padding: clamp(36px, 6vw, 80px) clamp(18px, 4vw, 56px) clamp(28px, 3.4vw, 52px); overflow-x: clip; }
 .st-art-text { display: grid; gap: 14px; justify-items: start; }
 .st-art-text h2 { font-size: clamp(2rem, 3.4vw, 3.3rem); }
-.st-art-text p { font-size: 1.1rem; max-width: 32ch; }
-.st-art-row { display: grid; grid-template-columns: repeat(4, minmax(0, 600px)); justify-content: end; gap: clamp(10px, 1.3vw, 24px); }
-.st-art-row img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.st-art-text p { font-size: 1.1rem; max-width: 34ch; }
+.st-art-row { display: grid; grid-template-columns: repeat(4, minmax(0, 600px)); justify-content: end; gap: 22px clamp(10px, 1.3vw, 24px); }
+.st-art-row figure { margin: 0; min-width: 0; }
+.st-art-row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.st-art-row figcaption { margin-top: 10px; color: var(--ink-soft); font-size: .95rem; line-height: 1.35; }
+.st-art-row figcaption strong { display: block; color: var(--ink); font-size: 1.08rem; line-height: 1.2; letter-spacing: -.01em; }
+.st-art-row figcaption span { display: block; margin: 2px 0 3px; color: var(--accent); font-weight: 600; }
+.st-art-text h2 { hyphens: manual; }
 @media (max-width: 1199px) { .st-art { grid-template-columns: minmax(0, 1fr); } .st-art-text p { max-width: none; } }
+@media (max-width: 480px) { .st-art { column-gap: 18px; } .st-art-text h2 { font-size: clamp(1.6rem, 7.6vw, 2rem); } }
+@media (max-width: 374px) { .start .st-art { grid-template-columns: minmax(0, 1fr) 118px; } .start .loud > .loud-word { font-size: 1.35rem; } }   /* room for the words next to the torn paper */
 @media (max-width: 699px) { .st-art-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* 7. clients: a row of logos (js/start.js). Every logo has the same height and its own width, so nothing is stretched. Without JavaScript they stand in lines. */
 .st-clients { padding: clamp(26px, 3.6vw, 44px) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .st-clients > :not(.lg-box) { margin-inline: clamp(18px, 4vw, 56px); }
-.st-clients > .st-link { justify-self: start; }
 .lg-box { --lg-gap: clamp(36px, 4vw, 96px); scroll-padding-inline: clamp(18px, 4vw, 56px); }
 .lg-track ul { list-style: none; margin: 0; padding: 0 clamp(18px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px var(--lg-gap); }
 .lg-box.is-row ul { flex-wrap: nowrap; padding: 0 var(--lg-gap) 0 0; }
@@ -180,10 +193,22 @@
 :root.theme-dark .lg-track a { background: #F2EAE4; box-shadow: 10px 0 #F2EAE4, -10px 0 #F2EAE4; }   /* no padding: the width must stay the same */
 .st-quote { font-size: 1.15rem; font-weight: 600; }
 .st-quote span { display: block; font-size: .95rem; font-weight: 400; color: var(--ink-soft); }
+/* "show more" opens the other voices right here */
+.st-voices > summary { padding: 0 20px; border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; }
+.st-voices > summary:hover { color: var(--ink); }
+@media (hover: hover) { .st-voices > summary:hover { background: var(--ink); color: var(--paper); } }
+.st-voices > summary:focus-visible { outline: 3px solid var(--fox); outline-offset: 3px; }
+.st-voices > div { max-width: none; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(28px, 4vw, 72px); align-items: start; padding: 20px 0 0; }
+@media (min-width: 720px) { .st-voices > div { grid-template-columns: repeat(2, minmax(0, 56ch)); } }
+.st-voices .st-link { grid-column: 1 / -1; justify-self: start; }
 
 /* 8. mailing list + 9. contact */
 .st-mail, .st-contact, .st-mission { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px clamp(28px, 5vw, 72px); padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 56px); }
 .st-mail > div, .st-contact > div, .st-mission > div { display: grid; gap: 14px; }
+/* contact: words, number, and on the right the consultation, in the same height */
+@media (min-width: 861px) { .st-contact { grid-template-columns: minmax(15rem, .75fr) minmax(0, 2.25fr) auto; column-gap: clamp(28px, 3vw, 72px); align-items: center; } }
+@media (min-width: 861px) and (max-width: 1299px) { .st-contact { padding-block: 2.4vw; } }
+.start .st-beratung { gap: 0; justify-items: start; }
 .st-mail form { display: grid; gap: 6px; margin: 0; }
 .st-mail > div { max-width: 620px; }
 .st-mail input, .st-mail button { width: 100%; max-width: none; min-height: 54px; box-sizing: border-box; border: 1px solid var(--ln); border-radius: 0; font: inherit; text-align: center; margin: 0; }
@@ -198,7 +223,6 @@
 
 @media (max-width: 860px) {
 	.st-hero-row, .st-story, .st-art, .st-mail, .st-contact, .st-mission { grid-template-columns: minmax(0, 1fr); }
-	.st-hero-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
 	.lg-track img { height: 42px; }
 	.st-story > img { border-right: 0; border-bottom: 1px solid var(--ln); aspect-ratio: 4 / 3; height: auto; }
 	.st-story > div { max-width: none; }
@@ -217,11 +241,6 @@
 /* header + footer line up with the wide start page */
 @media (min-width: 861px) { .start-page .site-header .wrap, .start-page .site-footer .wrap { max-width: none; width: auto; margin-inline: 0; padding-inline: clamp(18px, 4vw, 56px); } }
 
-/* proof right at the button: who booked, from which price, how fast I answer */
-.start .st-proof { flex-basis: 100%; margin: 6px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
-.st-proof strong { color: var(--ink); }
-@media (min-width: 861px) { .st-hero-cta { max-width: 390px; } }
-
 /* ---------- outside: the €1 portrait and the invitation to film ---------- */
 .st-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1400px)); justify-content: space-between; gap: 40px clamp(28px, 4vw, 64px); padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 56px); }
 .st-out > div { display: grid; align-content: start; justify-items: start; gap: 12px; }
@@ -236,7 +255,17 @@
 .st-collab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 4px; }
 .st-insta b { font-weight: 600; }
 .st-insta:hover { color: var(--accent); }
-@media (max-width: 860px) { .st-out { grid-template-columns: minmax(0, 1fr); } .st-out-pics { aspect-ratio: 3 / 2; } }
+.st-out-pics picture { display: contents; }
+.st-out-pics source { display: none; }
+@media (max-width: 860px) {
+	.st-out { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+	/* phones: two upright pictures next to each other, the kiss across below them */
+	.st-out-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); aspect-ratio: auto; }
+	.st-out-pics img { height: auto; aspect-ratio: 2 / 3; object-position: 50% 30%; }
+	.st-out-pics picture img { grid-column: 1 / -1; aspect-ratio: 93 / 61; }
+}
 
 /* first pictures: the grid of €1 portraits. Phones: 2 columns, computers: 4 with Aydan at the end */
 .st-slides .jd-slide:has(.st-beweis) { display: block; }
@@ -246,4 +275,4 @@
 @media (max-width: 700px) { .st-beweis-cap { bottom: 36px; font-size: .95rem; } }
 @media (min-width: 701px) { .st-beweis { grid-template: repeat(2, minmax(0, 1fr)) / 1fr 1.15fr 1.15fr; } }
 @media (min-width: 1000px) { .st-beweis { grid-template-columns: .95fr 1.1fr 1.1fr 1fr; } .st-beweis .b6 { display: block; grid-area: 1 / 4 / span 2; --pos: 32% 50%; } }
-@media (min-width: 2200px) { .st-beweis { padding-inline: max(0px, (100% - 2400px) / 2); } }
+@media (min-width: 2200px) { .st-beweis { padding-inline: max(0px, (100% - 1960px) / 2); } }
