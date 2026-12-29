@@ -1,4 +1,4 @@
-/* tinte.js – punk page: India ink, deep black and nearly matte, drawn with WebGL (edges and thickness are worked out per point).
+/* tinte.js – punk page: India ink, flat black with one hard glint, drawn with WebGL (the edges are worked out per point).
    TINTE(canvas, drops) gives { male(amount), masse() }. With drops = ink that runs down from the top edge (over the calendar), without = the puddle that spreads over the table from right to left. null = browser cannot do it. */
 window.TINTE = function (cv, drops) {
 	var gl = cv.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true }); if (!gl) return null;
@@ -9,9 +9,9 @@ window.TINTE = function (cv, drops) {
 		(drops ?
 			'float feld(vec2 p){float d=p.y-(26.+w(p.x)*17.)*uM;for(int i=0;i<' + N + ';i++){vec4 e=uD[i];if(e.z<1.||abs(p.x-e.x)>e.y*3.+40.)continue;float t=clamp(p.y/e.z,0.,1.);float x=e.x+sin(p.y*.012+e.x)*e.y*.16*t;float r=e.y*(.5+.42*exp(-p.y/34.)+.10*sin(p.y*.021+e.x*3.)*(1.-t)+.34*smoothstep(1.-e.y*2.6/max(e.z,1.),1.,t));vec2 q=vec2(p.x-x,p.y-min(p.y,e.z));d=smin(d,length(q)-r,16.);}return d;}' :
 			'float feld(vec2 p){float x=p.x/uR.x*uK,H=uR.y/uK,x0=p.x/(uR.x/uK)-.70,far=(x0<0.?-x0:x0*2.1)+.02*sin(p.y*.045+x0*9.)+.012*sin(p.y*.11+1.);float f=uM*.95;float s=smoothstep(f,f-.15,far)*step(.001,uM);float h=H*(.60+w(p.x*1.1)*.16)*sqrt(s);return ((H-p.y)-h)*.8;}') +
-		'void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uK;float d=feld(p),s=feld(p-vec2(9.,13.));float a=smoothstep(.8,-.8,d),sh=smoothstep(15.,-7.,s)*.42;' +
+		'void main(){vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uK;float d=feld(p),s=feld(p-vec2(9.,13.));float a=smoothstep(.8,-.8,d),sh=smoothstep(1.,-1.,s)*.32;' +
 		'if(a<.003){o=vec4(0.,0.,0.,sh);return;}vec2 g=vec2(feld(p+vec2(1.,0.))-d,feld(p+vec2(0.,1.))-d);float R=' + (drops ? '9.' : '20.') + ',t=clamp(-d/R,0.,1.),q=1.-t;vec3 n=normalize(vec3(g*q*q*1.5+vec2(sin(p.x*.05+p.y*.017),cos(p.y*.043+p.x*.02))*.05*t,.25+t));' +
-		'vec3 c=vec3(.006,.006,.008);float l=dot(n,normalize(vec3(-.62,-.42,.66)));c+=vec3(.30,.30,.36)*smoothstep(.80,1.,l)*.16;c+=vec3(.22,.22,.28)*smoothstep(.45,.95,l)*.05;' +
+		'vec3 c=vec3(.043);float l=dot(n,normalize(vec3(-.62,-.42,.66)));c+=vec3(.19,.155,.23)*smoothstep(.955,.965,l);' +
 		'o=vec4(c*a,a+(1.-a)*sh);}';
 	function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
 	var P = gl.createProgram(); try { gl.attachShader(P, sh(gl.VERTEX_SHADER, V)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, F)); gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(P)); } catch (e) { if (window.console) console.warn('Tinte: ' + e.message); return null; }

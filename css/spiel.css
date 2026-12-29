@@ -26,7 +26,7 @@ html.glitch main { animation: gl .45s steps(1); } @keyframes gl { 0% { translate
 
 /* the lock */
 .schloss { background: var(--o); color: var(--k); }
-.sl { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center; background: var(--o) url(/img/punk/flaeche/rollo.webp) 50% 0 / 1300px; }
+.sl { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center; background: var(--o) url(/img/punk/flach/rollo.webp) 50% 0 / 1300px; }
 .schloss.an { height: 300svh; } .schloss.an .sl { position: sticky; top: 0; height: 100svh; }
 .sl-wand { position: absolute; inset: 0; }
 .sl canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
