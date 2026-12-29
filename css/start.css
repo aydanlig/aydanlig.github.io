@@ -177,7 +177,7 @@ html:has(.start-page), .start-page { overflow-x: clip; }
 .st-art-text h2 { hyphens: manual; }
 @media (max-width: 1199px) { .st-art { grid-template-columns: minmax(0, 1fr); } .st-art-text p { max-width: none; } }
 @media (max-width: 480px) { .st-art { column-gap: 18px; } .st-art-text h2 { font-size: clamp(1.6rem, 7.6vw, 2rem); } }
-@media (max-width: 374px) { .start .st-art { grid-template-columns: minmax(0, 1fr) 118px; } .start .loud > .loud-word { font-size: 1.35rem; } }   /* room for the words next to the torn paper */
+@media (max-width: 374px) { .start .st-art { grid-template-columns: minmax(0, 1fr) 118px; } }   /* room for the words next to the torn paper */
 @media (max-width: 699px) { .st-art-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* 7. clients: a row of logos (js/start.js). Every logo has the same height and its own width, so nothing is stretched. Without JavaScript they stand in lines. */
