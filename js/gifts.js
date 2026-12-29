@@ -2,7 +2,7 @@
    gifts.js – the gift days: the next holidays on a wheel, the nearest one first.
    Turn it like a slider: mouse wheel, trackpad, dragging, a finger, the arrow keys or a click on a day.
    It moves on slowly by itself until somebody turns it (never with "reduce motion").
-   Under every day stands a line icon for the season of its date. The button always belongs to the day in the middle.
+   Under every day stands a line icon for the season of its date, on the bold line of a ruler; fine lines run between the days and move along. The button always belongs to the day in the middle.
 
    Any page: <div data-gift-strip data-mode="portrait">heading + fallback button</div>
      data-mode="portrait"  order a portrait for that day (/commission.html, the date is filled in), voucher as second way
@@ -99,7 +99,7 @@
 
 	/* ---------- the wheel ---------- */
 	var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-	var REST = 4200, SIDE = 4, TURNS = 9;   // ms on one day; most days visible on each side of the middle; days per visit with the mouse wheel before the page scrolls on
+	var REST = 4200, SIDE = 4, TURNS = 9, LINES = 8;   // ms on one day; most days visible on each side of the middle; days per visit with the mouse wheel before the page scrolls on; steps of the ruler from one day to the next
 
 	/* ---------- "more gift ideas": a list that takes the place of the wheel (only data-mode="portrait") ----------
 	   Mostly private occasions, a few for companies. Add one: ['German', 'English', link]. */
@@ -178,7 +178,7 @@
 		var texts = list.map(function (h) { return '<span class="gw-text"><strong>' + h.name + '</strong><span>' + dateText(h.date) + '</span><em>' + when(h.days) + '</em></span>'; });
 		// the orange window lies over the days and holds the same texts in dark, so they stay readable while they slide through it
 		wheel.innerHTML = list.map(function (h, i) { return '<button type="button" class="gw-day">' + texts[i] + ICON[season(h.date)] + '</button>'; }).join('') +
-			'<span class="gw-window" aria-hidden="true">' + texts.join('') + '</span>';
+			'<canvas class="gw-lines" aria-hidden="true"></canvas><span class="gw-window" aria-hidden="true">' + texts.join('') + '</span>';
 		// one set of button + note per day, all in the same place: the tallest one sets the height, so nothing jumps while the wheel turns
 		foot.className = 'gw-foot';
 		foot.innerHTML = list.map(function (h) {
@@ -190,6 +190,7 @@
 		if (mode === 'portrait') ideas(box, wheel, foot);
 		var days = [].slice.call(wheel.querySelectorAll('.gw-day')), inside = [].slice.call(wheel.querySelector('.gw-window').children), offers = [].slice.call(foot.children);
 
+		var ruler = wheel.querySelector('canvas'), pen = ruler.getContext('2d');
 		var pos = 0, goal = 0, shown = -1, frame = 0, last = 0, speed = 0, W = 0, R = 0, STEP = 0, side = 0, grab = null;
 		function mod(a) { return ((a % n) + n) % n; }
 		function off(i) { var d = mod(i - pos); return d > n / 2 ? d - n : d; }   // how many days away from the middle, -n/2 … n/2
@@ -223,8 +224,23 @@
 				el.style.transform = inside[i].style.transform = 'translateX(-50%) translateX(' + (R * at(a)).toFixed(1) + 'px) perspective(1200px) rotateY(' + (a * 57.3).toFixed(1) + 'deg) scale(' + depth(a).toFixed(3) + ')';
 				el.style.opacity = see.toFixed(3);
 			});
+			lines();
 			var m = mod(Math.round(pos));
 			if (m !== shown) { shown = m; tell(); }
+		}
+		function lines() {
+			var px = Math.min(2, window.devicePixelRatio || 1), h = ruler.clientHeight, w = Math.round(W * px); if (!h) return;
+			if (ruler.width !== w || ruler.height !== Math.round(h * px)) { ruler.width = w; ruler.height = Math.round(h * px); }
+			var css = getComputedStyle(wheel), ink = css.color, fox = css.getPropertyValue('--fox').trim() || ink;
+			pen.setTransform(px, 0, 0, px, 0, 0); pen.clearRect(0, 0, W, h); pen.lineCap = 'round';
+			for (var k = Math.ceil((pos - 1.5 / STEP) * LINES), end = (pos + 1.5 / STEP) * LINES; k <= end; k++) {
+				var a = (k / LINES - pos) * STEP, x = W / 2 + R * at(a), day = k % LINES === 0, mid = day && Math.abs(k / LINES - pos) < .5, s = depth(a);
+				if (x < 2 || x > W - 2) continue;
+				pen.globalAlpha = day ? 1 : .5; pen.strokeStyle = mid ? fox : ink;
+				pen.lineWidth = mid ? 7 : day ? 4 * s : 1.6 * s;
+				var top = pen.lineWidth / 2 + 1, len = (h - 6) * (day ? 1 : .5) * s;
+				pen.beginPath(); pen.moveTo(x, top); pen.lineTo(x, top + len - pen.lineWidth); pen.stroke();
+			}
 		}
 		function tell() {
 			var held = foot.contains(document.activeElement);

@@ -7,7 +7,7 @@
 .gift-strip-head strong { display: block; font-size: 1.35rem; letter-spacing: -.01em; }
 .gift-strip.has-wheel .gift-strip-head .btn { display: none; }   /* the button under the wheel takes over */
 /* all sizes in the wheel hang on this font size, so everything grows with the screen */
-.gw { --day: min(11.2em, 43vw); position: relative; height: 11.7em; margin-top: 1.1em; font-size: clamp(1rem, .9rem + .3vw, 1.6rem); overflow: hidden; color: var(--ink); cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.gw { --day: min(11.2em, 43vw); position: relative; height: 13.4em; margin-top: 1.1em; font-size: clamp(1rem, .9rem + .3vw, 1.6rem); overflow: hidden; color: var(--ink); cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
 .gw.is-held { cursor: grabbing; }
 /* the orange window in the middle: lies over the days, with the same texts in dark */
 .gw-window { position: absolute; z-index: 1; left: 50%; top: .45em; width: var(--day); height: 6.8em; transform: translateX(-50%); overflow: hidden; border-radius: 14px; background: var(--fox); color: var(--night); line-height: 1.2; text-align: center; pointer-events: none; }
@@ -20,6 +20,7 @@
 .gw-text span { color: var(--ink-soft); font-size: .95em; }
 .gw-text em { font-style: normal; font-weight: 700; color: var(--accent); font-size: .95em; }
 .gw-day svg { display: block; width: 2.5em; height: 2.5em; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.gw-lines { position: absolute; left: 0; bottom: .1em; width: 100%; height: 2.1em; pointer-events: none; }   /* the ruler: a bold line under every season icon, fine lines between the days */
 .gw-day:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* one offer per day, all in the same cell: the height never changes */
 .gw-foot { display: grid; justify-items: center; padding: 1em 20px 0; text-align: center; }
