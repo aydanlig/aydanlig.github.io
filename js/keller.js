@@ -1,4 +1,4 @@
-/* keller.js – punk page: K19. Scrolling walks you in, left along the bar, down the corner stairs and to the right into the basement (rendered pictures bar-00 …, the doorway at the end is empty, there the live stage shows); down there the band of stickers plays in the light (js/buehne.js) and the brush pen draws by itself:
+/* keller.js – punk page: K19, drawn flat. Scrolling walks you into the bar, to the front left corner and down the wooden stairs, on the landing to the right into the basement (js/gang.js, live comic with a hole at the end, behind it plays the live stage); down there the band plays in the light (js/buehne.js) and the brush pen draws by itself:
    dip into the open ink bottle, draw along a path and drip, colours come in, the sheet goes up on the wall. Scrolling on makes it faster. The bottle stays upright the whole time; only when the last drawing is done it falls over, quickly, and the ink runs onto the calendar (js/tinte.js).
    BLATT = one entry per drawing: size and the way of the brush (0 … 1), made from Aydan's own drawings. The bottle wobbles when you poke it. "Reduce motion" = still picture. */
 (function () {
@@ -8,7 +8,7 @@
 	var sec = document.querySelector('[data-keller]'), root = document.documentElement, shows = document.getElementById('shows'); if (!sec) return;
 	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	var kl = sec.firstElementChild, $ = function (s) { return sec.querySelector(s); }, text = $('.kl-text'), pinsel = $('.kl-pinsel'), gh = $('.kl-glas--h'), gv = $('.kl-glas--v'), gl = $('.kl-glas--l'), brett = $('.kl-brett');
-	var BAR = 48, STAIRS = 2.6, SHOW = 2.15, SPILL = .7, SECONDS = 7.5;   // lengths in screens, seconds per drawing
+	var STAIRS = 3, SHOW = 2.15, SPILL = .7, SECONDS = 7.5;   // lengths in screens, seconds per drawing
 	var things = [].slice.call(sec.querySelectorAll('.kl-tisch, .kl-blaetter, .kl-glas, .kl-pinsel, .kl-brett, .kl-spritzer'));
 	sec.classList.add('an');
 	function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; } function mix(a, b, t) { return a + (b - a) * t; } function soft(t) { return t * t * (3 - 2 * t); }
@@ -21,12 +21,11 @@
 		if (!stage) room.classList.add('steht');
 		wet = window.TINTE && TINTE($('[data-lache]')); if (shows && window.TINTE) { var c = shows.querySelector('[data-tropf]'); run = TINTE(c, JSON.parse(c.getAttribute('data-tropf'))); if (run) run.masse(); }
 		if (W) measure();
-		var i = 0; function next() { if (i >= BAR) return; var p = new Image(), n = i++; p.onload = function () { steps[n] = p; drawn = -1; next(); }; p.onerror = next; p.src = '/img/punk/keller/bar-' + (n < 10 ? '0' : '') + n + '.webp'; } for (var l = 0; l < 5; l++) next();
+		walk = window.GANG && GANG(tc); if (walk && W) measure();
 	}
-	var steps = [], drawn = -1, tc = $('[data-treppe]'), tx = tc.getContext('2d');
-	function stairs(f) {   // f = 0 … BAR - 1: the nearest picture, a tiny zoom in between, so the walk never doubles
-		if (Math.abs(f - drawn) < .02) return; var a = Math.round(f), k = f - a, j = 0; while (!steps[a] && j < BAR) { j++; if (steps[a - j]) a -= j; else if (steps[a + j]) a += j; } var p = steps[a]; if (!p) return; drawn = f;
-		var s = Math.max(tc.width / p.naturalWidth, tc.height / p.naturalHeight) * (1.03 + k * .035), w = p.naturalWidth * s, h = p.naturalHeight * s; tx.clearRect(0, 0, tc.width, tc.height); tx.drawImage(p, (tc.width - w) / 2, (tc.height - h) * .5, w, h);
+	var walk = null, tc = $('[data-treppe]'), was = -1, wasTick = -1, wasIn = false;
+	function stairs(S, t, calm) {   // S = 0 … 1. The lines shake about six times a second, also when nobody scrolls
+		if (!walk) return; var tick = calm ? 0 : Math.floor(t / 170); if (Math.abs(S - was) < .0004 && tick === wasTick && !walk.neu) return; was = S; wasTick = tick; walk.male(S, tick, calm ? 1 : t / 1000);
 	}
 
 	/* ---------- sheets: canvas = ink that appears under the brush ---------- */
@@ -54,15 +53,15 @@
 	}
 	function measure() {
 		W = kl.clientWidth; H = kl.clientHeight; wide = W > H; var gw = gh.offsetWidth; size();
-		DK = Math.min(1.5, window.devicePixelRatio || 1); dc.width = W * DK; dc.height = H * DK; tc.width = Math.min(1500, W * DK); tc.height = tc.width * H / W; drawn = -1; if (wet) wet.masse(); if (run) run.masse();
-		jar = { x: gh.offsetLeft + gw * 0.5149, y: gh.offsetTop + gh.offsetHeight * 0.0885, h: gh.offsetHeight, table: H - $('.kl-tisch').offsetHeight * .8, floor: H }; pinsel.h = pinsel.offsetHeight; pinsel.w = pinsel.offsetWidth;
+		DK = Math.min(1.5, window.devicePixelRatio || 1); dc.width = W * DK; dc.height = H * DK; if (walk) { var g = Math.min(1, 1700 / (W * DK)) * DK; walk.masse(W * g, H * g); was = -1; } if (wet) wet.masse(); if (run) run.masse();
+		jar = { x: gh.offsetLeft + gw * 0.5188, y: gh.offsetTop + gh.offsetHeight * 0.1219, h: gh.offsetHeight, table: H - $('.kl-tisch').offsetHeight * .8, floor: H }; pinsel.h = pinsel.offsetHeight; pinsel.w = pinsel.offsetWidth;
 		var SH = wide ? Math.min(H * .56, W * .272) : Math.min(H * .43, W * .84);
-		G = { cx: wide ? W * .982 - SH * 1.27 * 0.7271 / 2 : W * .46, cy: wide ? H * .585 : H * .665, SH: SH };
+		G = { cx: wide ? W * .982 - SH * 1.27 * 0.7286 / 2 : W * .46, cy: wide ? H * .585 : H * .665, SH: SH };
 		sheets.forEach(function (s, i) {
-			s.el.style.setProperty('--mass', 1); s.H = Math.min(SH, SH * 1.27 * 0.7271 * .86 / s.a); s.W = s.H * s.a; s.el.style.width = s.W + 'px'; s.el.style.height = s.H + 'px';
+			s.el.style.setProperty('--mass', 1); s.H = Math.min(SH, SH * 1.27 * 0.7286 * .86 / s.a); s.W = s.H * s.a; s.el.style.width = s.W + 'px'; s.el.style.height = s.H + 'px';
 			var k = Math.min((wide ? H * .178 : H * .165) / s.H, (wide ? W * .088 : W * .215) / s.W); s.hang = wide ? { x: W * (i % 2 ? .062 : .050), y: H * (.185 + .197 * i), k: k } : { x: W * (.13 + .245 * i), y: H * .165 + (i % 2) * H * .014, k: k }; s.el.style.setProperty('--mass', k);
 		});
-		var bh = SH * 1.27, bw = bh * 0.7271; G.bw = bw; G.bh = bh; brett.style.width = bw + 'px'; brett.style.height = bh + 'px'; brett.style.transform = 'translate(' + (G.cx - bw / 2) + 'px,' + (G.cy - bh * .535) + 'px) rotate(-1.2deg)';
+		var bh = SH * 1.27, bw = bh * 0.7286; G.bw = bw; G.bh = bh; brett.style.width = bw + 'px'; brett.style.height = bh + 'px'; brett.style.transform = 'translate(' + (G.cx - bw / 2) + 'px,' + (G.cy - bh * .535) + 'px) rotate(-1.2deg)';
 	}
 	function put(s, x, y, r, k) { s.el.style.transform = 'translate(' + (x - s.W / 2) + 'px,' + (y - s.H / 2) + 'px) rotate(' + r + 'deg) scale(' + k + ')'; }
 	var tip = [0, 0];
@@ -72,15 +71,15 @@
 	var fallen = [], spots = [], full = 0, wait = .4;
 	function blot(r) { var n = 11, p = []; for (var i = 0; i < n; i++) p.push(r * (.82 + Math.random() * .3)); return { r: r, p: p, run: Math.random() < .45 ? r * (2 + Math.random() * 6) : 0, m: [0, 1, 2, 3].map(function () { var a = Math.random() * 6.28, d = r * (1.4 + Math.random() * 1.8); return [Math.cos(a) * d, Math.sin(a) * d, r * (.08 + Math.random() * .2)]; }) }; }
 	function shape(c, b, sx, sy) { var n = b.p.length; c.beginPath(); for (var i = 0; i <= n; i++) { var a = i / n * 6.283, q = (i - .5) / n * 6.283, r = b.p[i % n], z = (b.p[(i - 1 + n) % n] + r) / 2 * 1.03; if (!i) c.moveTo(Math.cos(a) * r * sx, Math.sin(a) * r * sy); else c.quadraticCurveTo(Math.cos(q) * z * 1.05 * sx, Math.sin(q) * z * 1.05 * sy, Math.cos(a) * r * sx, Math.sin(a) * r * sy); } c.fill(); b.m.forEach(function (m) { c.beginPath(); c.ellipse(m[0] * sx, m[1] * sy, m[2] * sx, m[2] * sy, 0, 0, 7); c.fill(); }); }
-	function shine(c, r, sx, sy) { c.fillStyle = 'rgba(190,190,205,.13)'; c.beginPath(); c.ellipse(-r * .34 * sx, -r * .36 * sy, r * .22 * sx, r * .1 * sy, -.5, 0, 7); c.fill(); c.fillStyle = '#030304'; }
+	function shine(c, r, sx, sy) { c.fillStyle = 'rgba(190,190,205,.13)'; c.beginPath(); c.ellipse(-r * .34 * sx, -r * .36 * sy, r * .22 * sx, r * .1 * sy, -.5, 0, 7); c.fill(); c.fillStyle = '#0B0B0B'; }
 	function drip(dt, drawing) {
-		dx.setTransform(DK, 0, 0, DK, 0, 0); dx.clearRect(0, 0, W, H); dx.fillStyle = '#030304'; var B = Math.min(W, H) / 900, i, d;
+		dx.setTransform(DK, 0, 0, DK, 0, 0); dx.clearRect(0, 0, W, H); dx.fillStyle = '#0B0B0B'; var B = Math.min(W, H) / 900, i, d;
 		if (drawing) { wait -= dt; if (wait < .3) { full = Math.min(1, full + dt * 3.6); } if (wait <= 0) { fallen.push({ x: tip[0], y: tip[1], v: 40, r: (4.5 + Math.random() * 6) * Math.max(.7, B), goal: 0 }); full = 0; wait = .35 + Math.random() * .85; } } else full = 0;
 		spots.forEach(function (s) { s.t = Math.min(1, s.t + dt * 7); s.dry += dt; dx.save(); dx.translate(s.x, s.y); dx.globalAlpha = clamp((26 - s.dry) / 4); var k = soft(s.t); if (s.flat) { shape(dx, s.b, 1.55 * k, .36 * k); shine(dx, s.b.r, 1.3, .3); } dx.restore(); });
 		if (full > 0) { dx.beginPath(); dx.ellipse(tip[0], tip[1] + 3 * full, 5 * full * Math.max(.7, B), 7 * full * Math.max(.7, B), 0, 0, 7); dx.fill(); }
 		for (i = fallen.length - 1; i >= 0; i--) {
 			d = fallen[i]; if (!d.goal) { var under = Math.abs(d.x - G.cx) < G.bw / 2 + 8 ? G.cy + G.bh / 2 : jar.table; d.goal = under + (.12 + Math.random() * .6) * Math.max(16, H - under); } d.v += 2300 * dt; d.y += d.v * dt; var len = Math.min(3.4, 1 + d.v / 520);
-			dx.beginPath(); dx.moveTo(d.x, d.y - d.r * len * 1.5); dx.quadraticCurveTo(d.x + d.r * .95, d.y - d.r * .3, d.x + d.r * .72, d.y + d.r * .3); dx.arc(d.x, d.y + d.r * .22, d.r * .74, 0, Math.PI); dx.quadraticCurveTo(d.x - d.r * .95, d.y - d.r * .3, d.x, d.y - d.r * len * 1.5); dx.fill(); dx.fillStyle = 'rgba(200,200,215,.14)'; dx.beginPath(); dx.ellipse(d.x - d.r * .25, d.y, d.r * .13, d.r * .3, 0, 0, 7); dx.fill(); dx.fillStyle = '#030304';
+			dx.beginPath(); dx.moveTo(d.x, d.y - d.r * len * 1.5); dx.quadraticCurveTo(d.x + d.r * .95, d.y - d.r * .3, d.x + d.r * .72, d.y + d.r * .3); dx.arc(d.x, d.y + d.r * .22, d.r * .74, 0, Math.PI); dx.quadraticCurveTo(d.x - d.r * .95, d.y - d.r * .3, d.x, d.y - d.r * len * 1.5); dx.fill(); dx.fillStyle = 'rgba(200,200,215,.14)'; dx.beginPath(); dx.ellipse(d.x - d.r * .25, d.y, d.r * .13, d.r * .3, 0, 0, 7); dx.fill(); dx.fillStyle = '#0B0B0B';
 			if (d.y >= d.goal) { spots.push({ x: d.x, y: d.goal, t: 0, dry: 0, flat: true, b: blot(d.r * 1.7) }); if (spots.length > 34) spots.shift(); fallen.splice(i, 1); }
 		}
 	}
@@ -128,10 +127,10 @@
 		// not before the last drawing hangs: then after a moment, or as soon as you scroll on
 		if (v >= N && (tilt > 0 || done0 > 1.6 || y > STAIRS + SHOW + .06)) tilt = Math.min(1, tilt + dt / 1.05); if (v < N) { tilt = 0; done0 = 0; }
 		// walk down
-		tc.style.opacity = clamp((1 - S) * 12); tc.style.visibility = S > .995 ? 'hidden' : ''; if (S <= .995) stairs(S * (BAR - 1));
+		tc.style.opacity = clamp((1 - S) * 34); tc.style.visibility = S > .995 ? 'hidden' : ''; if (S <= .995) stairs(S, t, calm);
 		var zoom = mix(.40, 1, clamp((S - .72) / .28));
 		text.style.opacity = clamp(1.5 - S * 9); text.style.transform = 'translateY(' + S * H * 1.2 + 'px)'; text.style.visibility = S > .2 ? 'hidden' : '';
-		var desk = clamp((S - .93) * 16); things.forEach(function (n) { n.style.opacity = desk; if (!n.classList.contains('kl-glas')) n.style.visibility = desk ? '' : 'hidden'; });
+		var desk = clamp((S - .972) * 40); things.forEach(function (n) { n.style.opacity = desk; if (!n.classList.contains('kl-glas')) n.style.visibility = desk ? '' : 'hidden'; });
 		if (stage && S > .60) stage.male(calm ? 4000 : t, zoom, calm, wide ? 0 : soft(clamp((v - N + .08) * 9))); draw(t, dt, calm); if (!desk) gh.style.visibility = gv.style.visibility = 'hidden';
 		flow();
 	}

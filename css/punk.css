@@ -1,6 +1,6 @@
 /* =========================================================
    punk.css – the loud page /punk/ and /en/punk/. Nothing else on the website uses this file.
-   Real walls, paper and light (rendered surfaces in img/punk/flaeche/), Aydan's own concert drawings as sheets and cut-out stickers, letters cut from everywhere, copier, riso and video effects.
+   Flat and loud: plain colours, thick black lines, printed dots, hard shadows (surfaces in img/punk/flach/), Aydan's own concert drawings as sheets and cut-out stickers, letters cut from everywhere, copier, riso and video effects.
    Everything holds still with "reduce motion" or with the button at the bottom (html.calm).
    --mx/--my: dragged by hand, --cx/--cy/--cr: thrown around by "Chaos" (js/punk.js).
    ========================================================= */
@@ -10,10 +10,11 @@
 :root { --o: #FF6B1A; --l: #B8FF1F; --p: #FF2D95; --k: #0B0B0B; --w: #F6F4EE;
 	--loud: Anton, Impact, Haettenschweiler, "Avenir Next Condensed", "Arial Narrow Bold", sans-serif;
 	--type: "Special Elite", "Courier New", Courier, monospace; --mark: "Permanent Marker", "Marker Felt", cursive; --wet: "Rubik Wet Paint", Anton, Impact, sans-serif;
-	--papier: url(/img/punk/flaeche/papier.webp) 0 0 / 620px; --tief: 0 18px 26px rgba(0, 0, 0, .5), 0 2px 4px rgba(0, 0, 0, .4); }
+	--papier: url(/img/punk/flach/papier.webp) 0 0 / 620px; --tief: 12px 14px 0 rgba(11, 11, 11, .6); }
 *, *::before, *::after { box-sizing: border-box; }
-.r, .slip, .bill::before, .tape, .shout a, .go, .pop, .win h2, .win { background-blend-mode: multiply; }   /* paper: the colour lies on a crumpled sheet */
-html { scroll-behavior: smooth; overflow-x: clip; background: var(--k); -webkit-text-size-adjust: 100%; }
+.r, .slip, .bill::before, .tape, .shout a, .go, .pop, .win h2, .win { background-blend-mode: multiply; }   /* paper with a few specks */
+html { scroll-behavior: smooth; overflow-x: clip; overscroll-behavior-x: none; background: var(--k); -webkit-text-size-adjust: 100%; }
+@supports not (overflow: clip) { html { overflow-x: hidden; } }   /* older iPhones: nothing to swipe sideways */
 body { position: relative; margin: 0; overflow-x: clip; background: var(--k); color: var(--w); font: 400 1.12rem/1.45 var(--type); }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -32,7 +33,7 @@ main > section { position: relative; isolation: isolate; }
 .back i { font-style: normal; white-space: pre; } @media (max-width: 620px) { .bar .back i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .bar { align-items: center; } }
 .bar .back:hover, .foot .back:hover { background: var(--w); }
 .tools { position: fixed; z-index: 61; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; } .tools[hidden], .tools [hidden] { display: none; }
-.tools button { font: 400 1.15rem/1 var(--mark); background: var(--w); color: var(--k); box-shadow: 0 6px 16px rgba(0, 0, 0, .5); transform: rotate(-2deg); }
+.tools button { font: 400 1.15rem/1 var(--mark); background: var(--w); color: var(--k); box-shadow: 0 0 0 3px var(--k), 5px 6px 0 2px rgba(11, 11, 11, .55); transform: rotate(-2deg); }
 .tools [data-mess] { background: var(--p); transform: rotate(1.6deg); } .tools [data-tidy] { background: var(--k); color: var(--w); box-shadow: 0 0 0 2px var(--w); }
 .tools button:hover { transform: rotate(0) scale(1.06); } .tools [aria-pressed="true"] { background: var(--l); box-shadow: 0 0 0 3px var(--k), 0 0 0 6px var(--l); }
 
@@ -53,7 +54,7 @@ main > section { position: relative; isolation: isolate; }
 .r9 { color: var(--w); font-family: var(--mark); background: var(--k); font-size: calc(.95em * var(--s, 1)); }
 h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4rem); padding: 0 12px; }
 .r:nth-child(3n) { animation: twitch 7.3s steps(1) -2s infinite; } .r:nth-child(3n+1) { animation: twitch 11.1s steps(1) -6.4s infinite; }
-@keyframes twitch { 0%, 91%, 100% { translate: 0 0; scale: 1 1; filter: none; } 92% { translate: .10em 0; scale: 1.5 1; filter: blur(.03em) contrast(1.6); } 94% { translate: -.12em 0; scale: 1.28 .97; } 96% { translate: .05em .01em; scale: 1.12 1.02; filter: none; } 98% { translate: -.02em 0; } }
+@keyframes twitch { 0%, 91%, 100% { translate: 0 0; scale: 1 1; filter: none; } 92% { translate: .10em 0; scale: 1.5 1; } 94% { translate: -.12em 0; scale: 1.28 .97; } 96% { translate: .05em .01em; scale: 1.12 1.02; filter: none; } 98% { translate: -.02em 0; } }
 
 /* whatever lies around: posters, stickers */
 .pile, .spls { position: absolute; inset: 0; pointer-events: none; } .pile--back, .spls { z-index: 0; } .pile--top { z-index: 8; }
@@ -62,15 +63,15 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 	transform: translate(calc(var(--mx, 0px) + var(--cx, 0px)), calc(var(--my, 0px) + var(--cy, 0px))) rotate(calc(var(--r) + var(--cr, 0deg))); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 .mv > img { width: 100%; height: auto; pointer-events: none; }
 .mv.held, .win.held { cursor: grabbing; transition: none; }
-.mv.held { filter: drop-shadow(0 34px 26px rgba(0, 0, 0, .5)); }
+.mv.held { filter: drop-shadow(16px 22px 0 rgba(11, 11, 11, .45)); }
 .mv:hover:not(.held) > img { animation: jolt .28s steps(2) 2; }
 .mv.foto > img { padding: 9px; background: var(--w); clip-path: var(--torn2); }
-.stk { filter: drop-shadow(0 7px 7px rgba(0, 0, 0, .5)) drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); }
+.stk { filter: drop-shadow(5px 6px 0 rgba(11, 11, 11, .6)); }
 .stk:nth-child(3n+1) > img { transform-origin: 50% 0; animation: hop 6.2s ease-in-out infinite; } .stk:nth-child(3n+2) > img { transform-origin: 0 50%; animation: hop 8.4s ease-in-out -3s infinite; }
 @keyframes hop { 0%, 70%, 100% { transform: perspective(600px) rotateX(0); } 82% { transform: perspective(600px) rotate3d(1, -.4, 0, 16deg); } }   /* a corner comes loose */
 @keyframes jolt { 0% { filter: brightness(1.5) contrast(2.2); translate: -5px 2px; } 50% { translate: 5px -3px; } }
 .glued.weg { opacity: 0; translate: 0 60px; rotate: 40deg; transition: opacity .5s, translate .5s, rotate .5s; }
-.glued { position: absolute; z-index: 27; pointer-events: none; height: auto; transform: translate(-50%, -50%) rotate(var(--r)); filter: drop-shadow(0 7px 7px rgba(0, 0, 0, .5)) drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); animation: slap .22s cubic-bezier(.3, 1.7, .5, 1); }
+.glued { position: absolute; z-index: 27; pointer-events: none; height: auto; transform: translate(-50%, -50%) rotate(var(--r)); filter: drop-shadow(5px 6px 0 rgba(11, 11, 11, .6)); animation: slap .22s cubic-bezier(.3, 1.7, .5, 1); }
 @keyframes slap { from { scale: 2.6; opacity: 0; } }
 
 /* spray can */
@@ -78,25 +79,21 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .sheet { position: absolute; inset: 0; z-index: 50; touch-action: none; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23000' stroke-width='4'/%3E%3Ccircle cx='20' cy='20' r='15' fill='none' stroke='%23B8FF1F' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23FF2D95'/%3E%3C/svg%3E") 20 20, crosshair; }
 
 /* 1. stage: wall, sheets, copier light, lamps */
-.stage { min-height: calc(100svh + 60px); margin-top: -60px; overflow: clip; display: grid; place-items: center; background: linear-gradient(rgba(16, 10, 13, .42), rgba(16, 10, 13, .42)), #1B1514 url(/img/punk/flaeche/start.webp) 50% 50% / cover; }
-.werk { filter: drop-shadow(0 20px 16px rgba(0, 0, 0, .6)) drop-shadow(0 2px 2px rgba(0, 0, 0, .55)); }
+.stage { min-height: calc(100svh + 60px); margin-top: -60px; overflow: clip; display: grid; place-items: center; background: #2E1040 url(/img/punk/flach/start.webp) 50% 50% / cover; }
+.werk { box-shadow: 0 0 0 5px var(--w), 0 0 0 9px var(--k), 13px 15px 0 7px rgba(11, 11, 11, .6); }
 .stage .werk { animation: kleben .7s cubic-bezier(.2, .9, .3, 1) calc(var(--i) * .09s) backwards; } @keyframes kleben { from { opacity: 0; scale: 1.14; translate: 0 -40px; } }
 .kop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .9s; filter: grayscale(1) contrast(2.3) brightness(1.1); } .kop.da { opacity: 1; }   /* .kop = the black and white copy, js/punk.js sprays it away */
-.fixdose { position: absolute; left: 0; top: 0; z-index: 9; width: clamp(54px, 6vw, 104px); height: auto; opacity: 0; transition: opacity .25s; pointer-events: none; filter: drop-shadow(0 16px 12px rgba(0, 0, 0, .55)); transform-origin: 50% 6%; } .fixdose.da { opacity: 1; } .nebel { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
-.kleber { position: absolute; left: 50%; top: -4.5%; width: 46%; aspect-ratio: 6.6; transform: translateX(-50%) rotate(-3deg); background: url(/img/punk/flaeche/klebe-1.webp) 50% 50% / 100% 100%; } .kleber2 { background-image: url(/img/punk/flaeche/klebe-2.webp); transform: translateX(-50%) rotate(4deg); } .kleber3 { background-image: url(/img/punk/flaeche/klebe-3.webp); left: 12%; transform: translateX(-50%) rotate(-38deg); } .kleber4 { background-image: url(/img/punk/flaeche/klebe-4.webp); left: 88%; transform: translateX(-50%) rotate(36deg); }
+.fixdose { position: absolute; left: 0; top: 0; z-index: 9; width: clamp(54px, 6vw, 104px); height: auto; opacity: 0; transition: opacity .25s; pointer-events: none; filter: drop-shadow(6px 8px 0 rgba(11, 11, 11, .6)); transform-origin: 50% 6%; } .fixdose.da { opacity: 1; } .nebel { position: absolute; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; }
+.kleber { position: absolute; left: 50%; top: -4.5%; width: 46%; aspect-ratio: 6.6; transform: translateX(-50%) rotate(-3deg); background: var(--l); border: 4px solid var(--k); } .kleber2 { background: var(--p); transform: translateX(-50%) rotate(4deg); } .kleber3 { background: var(--o); left: 12%; transform: translateX(-50%) rotate(-38deg); } .kleber4 { background: var(--w); left: 88%; transform: translateX(-50%) rotate(36deg); }
 .werk > span { position: absolute; left: 5%; bottom: 3.5%; padding: 5px 11px 6px; background: rgba(11, 11, 11, .92); color: var(--w); font: 400 clamp(.95rem, 1.15vw, 1.3rem)/1.1 var(--mark); transform: rotate(-2deg); }
-/* the lamps: everything is multiplied with a dark blue, the lamps make holes in it */
-.licht { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: #A8A0BC; mix-blend-mode: multiply; pointer-events: none; isolation: isolate; } .licht i { position: absolute; left: 50%; top: 50%; width: 96vmax; height: 96vmax; margin: -48vmax; border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(closest-side, #FFF9EE 40%, rgba(255, 240, 214, .6) 64%, transparent); }
-.licht i:nth-child(1) { width: 62vmax; height: 62vmax; margin: -31vmax; } .licht i:nth-child(2) { background: radial-gradient(closest-side, #FFE6F2 30%, rgba(255, 170, 215, .55) 60%, transparent); } .licht i:nth-child(3) { background: radial-gradient(closest-side, #FFF0DA 30%, rgba(255, 196, 120, .55) 60%, transparent); }
-.strahl { position: absolute; inset: 0; z-index: 11; overflow: hidden; mix-blend-mode: screen; pointer-events: none; } .strahl i { --c: 255, 90, 170; position: absolute; top: -6%; left: 14%; width: 90vmax; height: 120%; margin-left: -45vmax; transform-origin: 50% 0; background: conic-gradient(from 180deg at 50% 0, rgba(var(--c), .42), rgba(var(--c), .20) 5deg, transparent 12deg 348deg, rgba(var(--c), .20) 355deg, rgba(var(--c), .42)); -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, .25) 70%, transparent); mask-image: linear-gradient(#000, rgba(0, 0, 0, .25) 70%, transparent); } .strahl i:nth-child(2) { --c: 255, 226, 180; left: 50%; } .strahl i:nth-child(3) { --c: 255, 150, 60; left: 86%; }
-@media (prefers-reduced-motion: no-preference) {
-	.licht i:nth-child(2) { animation: lampe2 13s ease-in-out infinite alternate; } .licht i:nth-child(3) { animation: lampe3 17s ease-in-out infinite alternate; } @keyframes lampe2 { from { transform: translate(-40vw, 14vh); } 50% { transform: translate(-22vw, -20vh); } to { transform: translate(8vw, 24vh); } } @keyframes lampe3 { from { transform: translate(38vw, -16vh); } 50% { transform: translate(28vw, 26vh); } to { transform: translate(-6vw, -22vh); } }
-	.strahl i { animation: schwenk 9s ease-in-out infinite alternate; } .strahl i:nth-child(2) { animation-duration: 12s; animation-delay: -4s; } .strahl i:nth-child(3) { animation-duration: 10.4s; animation-delay: -7s; } @keyframes schwenk { from { transform: rotate(-17deg); } to { transform: rotate(17deg); } }
-}
+/* the lamps: flat beams that swing */
+.licht { display: none; }
+.strahl { position: absolute; inset: 0; z-index: 11; overflow: hidden; mix-blend-mode: screen; pointer-events: none; } .strahl i { position: absolute; top: -4%; left: 14%; width: 44vmax; height: 116%; margin-left: -22vmax; transform-origin: 50% 0; background: rgba(255, 45, 149, .30); clip-path: polygon(49% 0, 51% 0, 100% 100%, 0 100%); } .strahl i:nth-child(2) { left: 50%; background: rgba(184, 255, 31, .17); } .strahl i:nth-child(3) { left: 86%; background: rgba(255, 107, 26, .30); }
+@media (prefers-reduced-motion: no-preference) { .strahl i { animation: schwenk 9s ease-in-out infinite alternate; } .strahl i:nth-child(2) { animation-duration: 12s; animation-delay: -4s; } .strahl i:nth-child(3) { animation-duration: 10.4s; animation-delay: -7s; } @keyframes schwenk { from { transform: rotate(-17deg); } to { transform: rotate(17deg); } } }
 
 @media (max-aspect-ratio: 3/4) { .stage { min-height: calc(128svh + 60px); align-items: start; } .stage .stage-text { padding-top: calc(60px + 33svh); } }
 /* filters over the whole page */
-.korn { position: fixed; inset: -60px; z-index: 57; pointer-events: none; opacity: .10; mix-blend-mode: overlay; background-size: 140px; } @media (prefers-reduced-motion: no-preference) { .korn { animation: korn .9s steps(1) infinite; } } @keyframes korn { 0% { transform: translate(0, 0); } 20% { transform: translate(-37px, 22px); } 40% { transform: translate(29px, -41px); } 60% { transform: translate(-18px, -26px); } 80% { transform: translate(44px, 35px); } }
+.korn { position: fixed; inset: 0; z-index: 57; pointer-events: none; opacity: .10; mix-blend-mode: overlay; background-size: 140px; } @media (prefers-reduced-motion: no-preference) { .korn { animation: korn .9s steps(1) infinite; } } @keyframes korn { 0% { background-position: 0 0; } 20% { background-position: -37px 22px; } 40% { background-position: 29px -41px; } 60% { background-position: -18px -26px; } 80% { background-position: 44px 35px; } }
 .vhs { position: fixed; left: 0; right: 0; top: 0; z-index: 57; height: 13vh; pointer-events: none; opacity: 0; background: repeating-linear-gradient(rgba(255, 255, 255, .16) 0 1px, transparent 1px 4px); -webkit-backdrop-filter: hue-rotate(70deg) saturate(2.4) contrast(1.5) blur(1.4px); backdrop-filter: hue-rotate(70deg) saturate(2.4) contrast(1.5) blur(1.4px); }
 /* every layer lies on the page on its own, only then it can mix with what is below: i = camera, b + u = colours, s = stripes and edges */
 .fx { display: contents; } .fx[hidden] { display: none; } .fx > * { position: fixed; inset: 0; z-index: 58; pointer-events: none; display: none; }
@@ -107,11 +104,11 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .fx--5 i { display: block; -webkit-backdrop-filter: invert(1) contrast(1.15); backdrop-filter: invert(1) contrast(1.15); }
 @media (prefers-reduced-motion: no-preference) { html:not(.calm) .fx--1 s { animation: fx-lauf 5.2s linear infinite; } html:not(.calm) .fx--3 s { animation: fx-lauf 6.4s linear infinite; } } @keyframes fx-lauf { from { transform: translateY(-20vh); } to { transform: translateY(110vh); } }
 /* a drawing, large */
-.gross { margin: auto; padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96svh; color: var(--w); overflow: visible; } .gross::backdrop { background: rgba(8, 5, 8, .88); } .gross img { max-width: 94vw; max-height: 82svh; width: auto; height: auto; box-shadow: 0 40px 90px #000; background: #1a1517; } .gross p { padding: 12px 4px 0; font: 400 1.5rem/1.2 var(--mark); } .gross button { position: absolute; right: 0; top: 0; z-index: 2; min-height: 48px; padding: 0 18px; border: 0; background: var(--l); color: var(--k); font: 400 1.15rem/1 var(--type); cursor: pointer; } .gross[open] img { animation: entwickeln 1.1s ease-out; } @keyframes entwickeln { from { filter: grayscale(1) contrast(3) brightness(2.6); } 50% { filter: grayscale(1) contrast(2) brightness(1.2); } }
+.gross { margin: auto; padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96svh; color: var(--w); overflow: visible; } .gross::backdrop { background: rgba(8, 5, 8, .88); } .gross img { max-width: 94vw; max-height: 82svh; width: auto; height: auto; box-shadow: 0 0 0 8px var(--w), 0 0 0 14px var(--k); background: #1a1517; } .gross p { padding: 12px 4px 0; font: 400 1.5rem/1.2 var(--mark); } .gross button { position: absolute; right: 0; top: 0; z-index: 2; min-height: 48px; padding: 0 18px; border: 0; background: var(--l); color: var(--k); font: 400 1.15rem/1 var(--type); cursor: pointer; } .gross[open] img { animation: entwickeln 1.1s ease-out; } @keyframes entwickeln { from { filter: grayscale(1) contrast(3) brightness(2.6); } 50% { filter: grayscale(1) contrast(2) brightness(1.2); } }
 .stage-text { position: relative; z-index: 6; display: grid; justify-items: center; gap: 12px; max-width: 97vw; padding: 72px 0 150px; pointer-events: none; }
 .bill { position: relative; width: max-content; max-width: 97vw; padding: min(7vw, 12.6vh) clamp(14px, 2.4vw, 46px) clamp(16px, 2.6vh, 34px); }
 .bill::before { content: ""; position: absolute; inset: 0; background: var(--w) var(--papier); clip-path: var(--torn2); transform: rotate(-1.2deg); }
-.bill { filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .6)); }
+.bill { filter: drop-shadow(13px 15px 0 rgba(11, 11, 11, .75)); }
 .big { position: relative; font-size: clamp(3.4rem, min(7.5vw, 14.4vh), 12rem); } .big .rw:nth-child(n) { transform: none; } .ransom.big > span { display: block; text-align: center; white-space: nowrap; } .big .rw + .rw { margin-left: .02em; } .big br + .rw { font-size: .86em; margin: .04em 0 0; }
 .big .r { margin: 0 -.012em; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 /* the ^^ from Aydan's signature, sprayed over the title: colour is multiplied, so every letter stays readable */
@@ -142,7 +139,7 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .shout a:hover, .go:hover { background-color: var(--l); animation: shake .25s steps(2) 2; }
 
 /* 3. poster wall and pop-up (js/plakate.js) */
-.orte { padding: clamp(80px, 9vw, 130px) clamp(14px, 4vw, 80px); overflow: clip; background: #151314 url(/img/punk/flaeche/ziegel.webp) 50% 0 / 1300px; }
+.orte { padding: clamp(80px, 9vw, 130px) clamp(14px, 4vw, 80px); overflow: clip; background: #0E0810 url(/img/punk/flach/ziegel.webp) 50% 0 / 1300px; }
 .wandp { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 6px 0; margin-top: clamp(36px, 5vw, 70px); }
 .pk { position: relative; display: flex; flex-direction: column; align-items: flex-start; grid-column: span 6; min-height: clamp(300px, 25vw, 520px); padding: 20px 18px 16px; overflow: hidden; background: var(--w); color: var(--k); text-decoration: none; clip-path: var(--torn2); transform: translate(var(--cx, 0px), var(--cy, 0px)) rotate(calc(var(--r, 0deg) + var(--cr, 0deg))); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .pk--s, .pk--k, .pk--c { grid-column: span 10; min-height: clamp(400px, 36vw, 720px); padding: 28px 26px 24px; }
@@ -158,7 +155,7 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .g0 { --r: 2.2deg; } .g1 { --r: -1.8deg; clip-path: var(--torn3); } .g2 { --r: 1.4deg; } .g3 { --r: -2.6deg; clip-path: var(--torn); } .g4 { --r: 2.4deg; }
 .g0 strong { font-family: var(--wet); background: var(--l); color: var(--k); } .g1 strong { background: var(--o); color: var(--k); } .g2 strong { font-family: var(--mark); background: var(--k); color: var(--p); } .g3 strong { font-family: Georgia, serif; font-weight: 700; font-style: italic; background: var(--p); color: var(--k); font-size: clamp(1.6rem, 2.4vw, 2.7rem); } .g4 strong { font-family: var(--wet); color: var(--l); font-size: clamp(1.5rem, 2.25vw, 2.7rem); }
 .pk:hover, .pk:focus-visible { --r: 0deg; z-index: 5; } .pk:hover .pk-pic img { animation: jolt .28s steps(2) 2; }
-.pop { width: min(1180px, 96vw); max-width: none; height: min(92svh, 980px); max-height: none; padding: 0; border: 6px solid var(--k); background: var(--w) var(--papier); color: var(--k); box-shadow: 0 40px 90px rgba(0, 0, 0, .75); overflow: hidden; }
+.pop { width: min(1180px, 96vw); max-width: none; height: min(92svh, 980px); max-height: none; padding: 0; border: 6px solid var(--k); background: var(--w) var(--papier); color: var(--k); box-shadow: 18px 20px 0 rgba(11, 11, 11, .7); overflow: hidden; }
 .pop[open] { display: flex; flex-direction: column; animation: pop .32s cubic-bezier(.3, 1.5, .5, 1); } @keyframes pop { from { transform: scale(.7) rotate(-6deg); opacity: 0; } }
 .pop::backdrop { background: rgba(8, 6, 7, .8); }
 .pop-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 6px 6px 6px 18px; background: var(--k); color: var(--l); } .pop-bar h3 { font: 400 clamp(1.5rem, 3vw, 2.4rem)/1.1 var(--loud); }
@@ -170,8 +167,8 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .pop-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; padding: 0 20px 24px; } .pop-pics a { display: block; } .pop-pics img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border: 4px solid var(--k); } .pop-pics a:nth-child(3n+1) { transform: rotate(-1.4deg); } .pop-pics a:nth-child(3n+2) { transform: rotate(1.2deg); } .pop-pics a:hover { transform: rotate(0) scale(1.03); }
 
 /* 4. profile page like in 2005, after the party */
-.prof { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px min(30px, 2vw); padding: clamp(80px, 9vw, 130px) clamp(14px, 5vw, 90px) clamp(90px, 10vw, 150px); overflow: clip; background: var(--l); color: var(--k); clip-path: var(--torn-tb); margin-block: -14px; background: #7DB50A url(/img/punk/flaeche/lime.webp) 50% 0 / 1500px; }
-.win { position: relative; z-index: 3; min-width: 0; background: var(--w); border: 0; box-shadow: var(--tief), 0 40px 60px rgba(0, 0, 0, .3); transform: translate(calc(var(--mx, 0px) + var(--cx, 0px)), calc(var(--my, 0px) + var(--cy, 0px))) rotate(calc(var(--r, 0deg) + var(--cr, 0deg))); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.prof { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px min(30px, 2vw); padding: clamp(80px, 9vw, 130px) clamp(14px, 5vw, 90px) clamp(90px, 10vw, 150px); overflow: clip; background: var(--l); color: var(--k); clip-path: var(--torn-tb); margin-block: -14px; background: var(--l) url(/img/punk/flach/lime.webp) 50% 0 / 1500px; }
+.win { position: relative; z-index: 3; min-width: 0; background: var(--w); border: 5px solid var(--k); box-shadow: var(--tief); transform: translate(calc(var(--mx, 0px) + var(--cx, 0px)), calc(var(--my, 0px) + var(--cy, 0px))) rotate(calc(var(--r, 0deg) + var(--cr, 0deg))); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 .win h2 { padding: 9px 14px; background: var(--k); color: var(--l); font: 400 1.7rem/1.1 var(--loud); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .win--me { --r: -2.4deg; grid-column: 1 / span 7; } .win--song { --r: 3.2deg; grid-column: span 5; align-self: start; margin-top: 60px; margin-left: -26px; z-index: 4; display: grid; grid-template-rows: auto 1fr; } .win--song h2 { background: var(--p) var(--papier); color: var(--k); font-family: var(--wet); } .win--top { --r: -1.1deg; grid-column: 1 / span 11; margin-top: -12px; } .win--top h2 { background: var(--o) var(--papier); color: var(--k); font-family: var(--mark); }
 .me { display: grid; grid-template-columns: minmax(150px, clamp(200px, 19vw, 320px)) minmax(0, 1fr); gap: 26px; padding: 20px; }
@@ -196,7 +193,7 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 @keyframes peek { 0%, 30%, 100% { translate: 55% 0; } 42%, 88% { translate: 0 0; } }
 
 /* 5. wall of drawings, two rows */
-.wall { padding: 80px 0 90px; background: var(--p) url(/img/punk/flaeche/pink.webp) 50% 0 / 1500px; overflow: clip; }
+.wall { padding: 80px 0 90px; background: var(--p) url(/img/punk/flach/pink.webp) 50% 0 / 1500px; overflow: clip; }
 .wall-run { overflow-x: auto; scrollbar-width: none; transform: rotate(-2.2deg) scale(1.04); } .wall-run--2 { transform: rotate(1.6deg) scale(1.04); margin-top: -46px; } .wall-run::-webkit-scrollbar { display: none; }
 .wall-run.runs { display: flex; } .wall-run.runs > div { flex: none; }
 .wall-run > div { display: flex; align-items: center; gap: 0; width: max-content; padding: 26px 12px; }
@@ -207,7 +204,7 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .wall .shout { margin-top: 26px; }
 
 /* 6. blog = zines from the copy shop */
-.blog { padding: clamp(80px, 9vw, 130px) clamp(14px, 5vw, 90px); overflow: clip; background: #151314 url(/img/punk/flaeche/ziegel.webp) 50% 0 / 1300px; clip-path: var(--torn-tb2); margin-block: -18px; }
+.blog { padding: clamp(80px, 9vw, 130px) clamp(14px, 5vw, 90px); overflow: clip; background: #0E0810 url(/img/punk/flach/ziegel.webp) 50% 0 / 1300px; clip-path: var(--torn-tb2); margin-block: -18px; }
 .zines { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: clamp(36px, 5vw, 70px); }
 .zine { --zr: 0deg; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 480px; padding: 24px 20px; overflow: hidden; background: var(--w); color: var(--k); text-decoration: none; clip-path: var(--torn3); transform: translate(var(--cx, 0px), calc(var(--zy, 0px) + var(--cy, 0px))) rotate(calc(var(--zr) + var(--cr, 0deg))); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .zine-pic { position: absolute; inset: 0; } .zine-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }

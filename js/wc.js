@@ -15,7 +15,7 @@
 			var auf = part(p, .05, .40), durch = part(p, .20, .58), hin = part(p, .68, .97);
 			tuer.style.transform = 'rotateY(' + (3 + auf * 104) + 'deg)'; tuer.style.setProperty('--dunkel', (auf * .62).toFixed(3));   // opens towards the room
 			nah.style.transform = 'scale(' + (1 + Math.pow(durch, 1.5) * 4.6).toFixed(4) + ')'; nah.style.opacity = 1 - part(p, .50, .60); nah.style.visibility = p > .605 ? 'hidden' : '';
-			raum.style.transform = 'scale(' + ((.60 + .42 * durch) * (1 + hin * hin * 3.1)).toFixed(4) + ')'; raum.style.opacity = 1 - part(p, .86, .97); bild.style.backgroundColor = p > .7 ? '#8E918A' : '';
+			raum.style.transform = 'scale(' + ((.60 + .42 * durch) * (1 + hin * hin * 3.1)).toFixed(4) + ')'; raum.style.opacity = 1 - part(p, .86, .97); bild.style.backgroundColor = p > .7 ? '#F9F4EC' : '';
 			ruf.style.opacity = 1 - part(p, .10, .2); bild.classList.toggle('kacheln', p > .8);
 		};
 		var loop = function () { if (!near) return; requestAnimationFrame(loop); var r = gang.getBoundingClientRect(), z = clamp(-r.top / (r.height - innerHeight)); if (Math.abs(z - P) < .0004) return; P += (z - P) * (root.classList.contains('calm') ? 1 : .22); if (Math.abs(z - P) < .0006) P = z; set(P); };
