@@ -255,6 +255,7 @@
 			img.onerror = function () { if (img.dataset.big) { var b = img.dataset.big; img.removeAttribute('data-big'); img.src = b; } };
 		}, 850);
 	}
+	var PUNK = '<em class="punk-tag">Punk live</em>';   // concerts, look: css/main.css
 	var MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 	function pad(n) { return ('0' + n).slice(-2); }
 	function when(iso) { var d = new Date(iso + 'T12:00:00'); return DAYS[d.getDay()] + ' ' + d.getDate() + (EN ? ' ' + MONTHS[d.getMonth()] : '.' + (d.getMonth() + 1) + '.'); }
@@ -273,7 +274,7 @@
 		if (list.length) {
 			box.innerHTML = '<div>' + list.map(function (t) {
 				var more = where(t);
-				return '<a class="ev-item" data-date="' + t.date + '" href="' + esc(href) + '"><b>' + when(t.date) + '</b><span class="ev-txt"><span>' + esc(name(t)) + '</span>' + (more ? ' <i>' + esc(more) + '</i>' : '') + '</span></a>';
+				return '<a class="ev-item" data-date="' + t.date + '" href="' + esc(href) + '"><b>' + when(t.date) + '</b><span class="ev-txt"><span>' + esc(name(t)) + '</span>' + (more ? ' <i>' + esc(more) + '</i>' : '') + (t.punk ? ' ' + PUNK : '') + '</span></a>';
 			}).join('') + '</div>';
 			go = roll(box, 16);
 		}
@@ -285,7 +286,7 @@
 			gonebox.innerHTML = '<div>' + gone.map(function (t) {
 				var pics = t.img || [], w = where(t);
 				return '<a class="ev-item ev-item--past" data-date="' + t.date + '" href="' + esc(pastHref) + '"><span class="ev-pic"' + (pics.length ? ' data-pics="' + esc(pics.join('|')) + '"><img src="' + esc(mini(pics[0])) + '" data-big="' + esc(small(pics[0])) + '" alt="" width="44" height="44" loading="lazy" decoding="async">' : '><i>^^</i>') + '</span>' +
-					'<span class="ev-txt"><span>' + esc(name(t)) + '</span> <i>' + when(t.date) + (w ? ', ' + esc(w) : '') + '</i></span></a>';
+					'<span class="ev-txt"><span>' + esc(name(t)) + '</span> <i>' + when(t.date) + (w ? ', ' + esc(w) : '') + '</i></span>' + (t.punk ? PUNK : '') + '</a>';
 			}).join('') + '</div>';
 			pictures(gonebox); back = roll(gonebox, 0);
 		}
@@ -293,7 +294,7 @@
 		/* the month: arrows go back to the first date there ever was and on to the last one */
 		var by = {}; all.forEach(function (t) { (by[t.date] = by[t.date] || []).push(t); });
 		var first = all[0].date.slice(0, 7), end = all[all.length - 1].date.slice(0, 7), next = all.filter(function (t) { return t.date >= today; })[0];
-		var m = (next ? next.date : today).slice(0, 7), LEGEND = '<span class="ev-key"></span>' + 'Event' + ' <span class="ev-key ev-key--sat"></span>' + (EN ? 'Mauerpark, Saturdays 2–10 pm' : 'Mauerpark, samstags 14–22 Uhr');
+		var m = (next ? next.date : today).slice(0, 7), LEGEND = '<span class="ev-k"><span class="ev-key ev-key--punk"></span><a href="' + (EN ? '/en' : '') + '/punk/#termine">Punk live</a></span><span class="ev-k"><span class="ev-key"></span>Event</span><span class="ev-k"><span class="ev-key ev-key--sat"></span>' + (EN ? 'Mauerpark, Saturdays' : 'Mauerpark, samstags') + '</span>';
 		var arrow = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
 		cal.innerHTML = '<div class="ec-head"><button type="button" aria-label="' + (EN ? 'Previous month' : 'Vorheriger Monat') + '">' + arrow('M15 5l-7 7 7 7') + '</button><strong aria-live="polite"></strong><button type="button" aria-label="' + (EN ? 'Next month' : 'Nächster Monat') + '">' + arrow('M9 5l7 7-7 7') + '</button></div><div class="ec-grid"></div>';
 		var btn = cal.querySelectorAll('button'), grid = cal.lastChild;
@@ -302,12 +303,12 @@
 			for (var i = 1; i < 8; i++) h += '<i>' + DAYS[i % 7].slice(0, 2) + '</i>';
 			for (i = 1; i <= n; i++) {
 				var k = m + '-' + pad(i), at = i === 1 ? ' style="grid-column-start:' + (lead + 1) + '"' : '', past = k < today, cls = (past ? 'is-past' : '') + (k === today ? ' is-today' : '');
-				h += by[k] ? '<button type="button" class="' + (by[k].every(function (t) { return t.mauer; }) ? 'is-sat ' : 'is-on ') + cls + '" data-day="' + k + '" aria-label="' + esc(say(k)) + '"' + at + '>' + i + '</button>' : '<span class="' + cls + '"' + at + '>' + i + '</span>';
+				h += by[k] ? '<button type="button" class="' + (by[k].every(function (t) { return t.mauer; }) ? 'is-sat ' : by[k].some(function (t) { return t.punk; }) ? 'is-punk ' : 'is-on ') + cls + '" data-day="' + k + '" aria-label="' + esc(say(k)) + '"' + at + '>' + i + '</button>' : '<span class="' + cls + '"' + at + '>' + i + '</span>';
 			}
 			grid.innerHTML = h; cal.querySelector('strong').textContent = MON[mo] + ' ' + y; note.innerHTML = LEGEND;
 			btn[0].disabled = m <= first; btn[1].disabled = m >= end;
 		}
-		function say(k) { return when(k) + ' ' + by[k].map(function (t) { var w = where(t); return name(t) + (w ? ', ' + w : ''); }).join(' / '); }
+		function say(k) { return when(k) + ' ' + by[k].map(function (t) { var w = where(t); return (t.punk ? 'Punk live: ' : '') + name(t) + (w ? ', ' + w : ''); }).join(' / '); }
 		function step(d) { var x = new Date(+m.slice(0, 4), +m.slice(5) - 1 + d, 1); m = x.getFullYear() + '-' + pad(x.getMonth() + 1); draw(); }
 		btn[0].addEventListener('click', function () { step(-1); }); btn[1].addEventListener('click', function () { step(1); });
 		grid.addEventListener('mouseover', function (e) { var b = e.target.closest('[data-day]'); if (b) note.textContent = say(b.getAttribute('data-day')); });

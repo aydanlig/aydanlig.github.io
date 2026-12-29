@@ -13,7 +13,7 @@
 /* =========================================================
    nav.js – header extras on every page
    1. "Mehr ▾" dropdown: opens on hover (computer) and on tap of the arrow (phone)
-      "Anfragen ▾" dropdown: opens and closes only by click or tap
+      "Anfragen ▾" dropdown (<details class="ask-menu">): opens and closes only by click or tap
    2. Thin bar above the header: fills in the next appearance from js/termine.js
    3. Lists with data-termine: renders the upcoming appearances (about + eventkalender)
    ========================================================= */
@@ -21,32 +21,16 @@
 	var EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
 
 
-	/* ---------- 1b. "Anfragen" header button = dropdown: a click only opens the list of enquiry pages ---------- */
-	(function () {
-		var a = document.querySelector(".site-header .wrap > a.btn--small");
-		if (!a) return;
-		/* order pages ("Bestellen" / "Order"): no list, the button goes straight to the order form */
-		if (/#bestellen$/.test(a.getAttribute("href") || "")) return;
-		var P = EN ? "/en" : "";
-		var items = EN
-			? [["Live portraits for your event", P + "/events.html#anfrage-event"], ["Your wedding", P + "/wedding/#anfrage-hochzeit"], ["Kleckerkasten team workshop", P + "/kleckerkasten/#anfrage-kleckerkasten"], ["Portrait commission", P + "/commission.html"], ["Concert or festival? Invite me", P + "/more/#venues"], ["Personal consultation & contact", P + "/contact/#beratung"]]
-			: [["Live-Porträts fürs Event", "/events.html#anfrage-event"], ["Eure Hochzeit", "/hochzeit/#anfrage-hochzeit"], ["Kleckerkasten-Workshop fürs Team", "/kleckerkasten/#anfrage-kleckerkasten"], ["Porträt-Auftrag", "/commission.html"], ["Konzert oder Festival? Lad mich ein", "/portfolio.html#venues"], ["Persönliche Beratung & Kontakt", "/contact/#beratung"]];
-		/* phones show only the 3 main offers + consultation (.enq-extra is hidden there; those two are in the "…" menu) */
-		/* bookings first; the one contact entry (consultation + other questions) last, under a line (css/main.css) */
-		var wrap = document.createElement("div");
-		wrap.className = "nav-more enq-more";
-		var btn = document.createElement("button");
-		btn.type = "button";
-		btn.className = a.className + " nav-more-toggle enq-toggle";
-		btn.setAttribute("aria-expanded", "false");
-		btn.setAttribute("aria-haspopup", "true");
-		btn.innerHTML = a.innerHTML + ' <span aria-hidden="true">▾</span>';
-		var menu = document.createElement("div");
-		menu.className = "nav-more-menu enq-menu";
-		items.forEach(function (it) { var l = document.createElement("a"); l.href = it[1]; l.textContent = it[0]; if (/#venues|websites/.test(it[1])) l.className = "enq-extra"; menu.appendChild(l); });
-		wrap.appendChild(btn); wrap.appendChild(menu);
-		a.parentNode.replaceChild(wrap, a);
-	})();
+	/* ---------- 1b. "Anfragen ▾" in the header: <details class="ask-menu">, the same list on every page (HTML in each header) ----------
+	   Works without JavaScript. Here only the closing: press anywhere else, scroll on, pick an entry, Escape, tab out. */
+	var askMenus = [].slice.call(document.querySelectorAll("details.ask-menu"));
+	function closeAsk(except) { askMenus.forEach(function (m) { if (m.open && m !== except) m.open = false; }); }
+	askMenus.forEach(function (menu) {
+		/* phone: "Anfragen" and the burger menu never lie on top of each other */
+		menu.addEventListener("toggle", function () { if (menu.open) { openedAt = window.scrollY; closeAll(); closeBurger(); } });
+		menu.addEventListener("click", function (e) { if (e.target.closest("a")) closeAsk(); });
+		menu.addEventListener("focusout", function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget)) closeAsk(); });
+	});
 
 	/* ---------- 1c. Phone menu: round "…" button opens the main menu as a list (Apple style) ---------- */
 	(function () {
@@ -58,7 +42,7 @@
 		b.setAttribute("aria-label", EN ? "Menu" : "Menü");
 		b.innerHTML = "<span></span><span></span><span></span>";
 		nav.parentNode.insertBefore(b, nav);
-		/* phone: the 3 offers (also under "Anfragen") fold into one "Angebote" row */
+		/* phone: the offers fold into one "Angebote" row */
 		var offers = [].slice.call(nav.querySelectorAll(":scope > a")).filter(function (l) { return !l.classList.contains("nav-when") && !l.classList.contains("nav-when-sub") && !l.classList.contains("nav-ref"); });
 		if (offers.length) {
 			var g = document.createElement("button");
@@ -69,16 +53,15 @@
 			offers.forEach(function (l) { l.classList.add("nav-offer"); });
 			/* phone: say what each offer is, in one short line under its name */
 			var descs = EN
-				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "staff": ["Staff portraits", "Live in your office or from photos"], "wedding": ["Weddings", "A portrait for every guest"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Portrait commission", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
-				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "staff": ["Mitarbeiter-Porträts", "Live im Büro oder nach Foto"], "wedding": ["Hochzeiten", "Ein Porträt für jeden Gast"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Porträt-Auftrag", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
+				? { "live-events": ["Live portraits for events", "Company parties, trade fairs, festivals"], "staff": ["Staff portraits", "Live in your office or from photos"], "kleckerkasten": ["Kleckerkasten workshop", "Team building with paint"], "commission": ["Commissions", "Drawn from your photo or idea"], "venues": ["Concerts & clubs", "Invite me to your venue"], "websites": ["A website for you", "Simple, fast, handmade"] }
+				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "staff": ["Mitarbeiter-Porträts", "Live im Büro oder nach Foto"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Auftragsporträts", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
 			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /hochzeit|wedding/.test(h) ? "wedding" : /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});
-			/* two more offers that the phone's short "Anfragen" list leaves out:
-			   staff portraits second (right after the events), concerts & clubs last */
+			/* two more offers: staff portraits second (right after the events), concerts & clubs last */
 			[["staff", EN ? "/en/staff-portraits/" : "/mitarbeiter-portraets/", offers[0]], ["venues", EN ? "/en/more/#venues" : "/portfolio.html#venues", offers[offers.length - 1]]].forEach(function (it) {
 				var x = document.createElement("a");
 				x.href = it[1]; x.className = "nav-offer nav-phone-only"; x.innerHTML = nameAndDesc(it[0]);
@@ -91,6 +74,7 @@
 		}
 		b.addEventListener("click", function () {
 			var on = head.classList.toggle("nav-open");
+			if (on) closeAsk();
 			b.setAttribute("aria-expanded", on ? "true" : "false");
 		});
 		nav.addEventListener("click", function (e) {
@@ -110,7 +94,7 @@
 		});
 	}
 	document.querySelectorAll(".nav-more").forEach(function (wrap) {
-		var btn = wrap.querySelector(".nav-more-toggle"), ask = wrap.classList.contains("enq-more");
+		var btn = wrap.querySelector(".nav-more-toggle");
 		if (!btn) return;
 		btn.addEventListener("click", function () {
 			var open = !wrap.classList.contains("open");
@@ -118,27 +102,24 @@
 			wrap.classList.toggle("open", open);
 			btn.setAttribute("aria-expanded", open ? "true" : "false");
 			openedAt = window.scrollY;
-			/* phone: "Anfragen" and the burger menu never lie on top of each other */
-			if (open && ask) closeBurger();
 		});
 		wrap.addEventListener("click", function (e) { if (e.target.closest(".nav-more-menu a")) closeAll(); });
 		wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) closeAll(); });
 		/* "Mehr" opens on hover: the other list makes room, and nothing stays open after the mouse has left */
-		if (!ask) {
-			wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") closeAll(wrap); });
-			wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") closeAll(); });
-		}
+		wrap.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { closeAll(wrap); closeAsk(); } });
+		wrap.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") closeAll(); });
 	});
 	document.addEventListener("pointerdown", function (e) {
 		closeAll(e.target.closest && e.target.closest(".nav-more"));
+		closeAsk(e.target.closest && e.target.closest("details.ask-menu"));
 	}, true);
-	window.addEventListener("scroll", function () { if (Math.abs(window.scrollY - openedAt) > 40) closeAll(); }, { passive: true });
-	window.addEventListener("pageshow", function (e) { if (e.persisted) closeAll(); }); // back button
+	window.addEventListener("scroll", function () { if (Math.abs(window.scrollY - openedAt) > 40) { closeAll(); closeAsk(); } }, { passive: true });
+	window.addEventListener("pageshow", function (e) { if (e.persisted) { closeAll(); closeAsk(); } }); // back button
 	document.addEventListener("keydown", function (e) {
 		if (e.key !== "Escape") return;
-		var on = document.activeElement && document.activeElement.closest(".nav-more.open");
-		closeAll(); closeBurger();
-		if (on) on.querySelector(".nav-more-toggle").focus();
+		var on = document.activeElement && document.activeElement.closest(".nav-more.open, details.ask-menu[open]");
+		closeAll(); closeAsk(); closeBurger();
+		if (on) on.querySelector(".nav-more-toggle, summary").focus();
 	});
 	function closeBurger() {
 		var head = document.querySelector(".site-header.nav-open");
@@ -213,14 +194,14 @@
 		var info = pick(t, "info");
 		var place = esc(pick(t, "place"));
 		if (t.map) place = '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + place + " ↗</a>";
-		return '<li class="termin termin--' + esc(t.kind || "event") + (t.cancelled ? " is-cancelled" : t.pending ? " is-pending" : "") + '" id="' + t._id + '">' +
+		return '<li class="termin termin--' + esc(t.kind || "event") + (t.punk && !t.cancelled ? " is-punk" : "") + (t.cancelled ? " is-cancelled" : t.pending ? " is-pending" : "") + '" id="' + t._id + '">' +
 			'<span class="termin-date"><span class="termin-day">' + esc(p.day) + "</span> " + esc(p.short) +
 			(p.year !== now.getFullYear() ? " " + p.year : "") + "</span>" +
 			'<span class="termin-what"><strong>' + esc(pick(t, "title")) + "</strong>" +
 			'<span class="termin-where">' + (time ? esc(time) + " · " : "") + place + (info ? " · " + esc(info) : "") + (t.links || []).map(function (l) { return ' · <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + " ↗</a>"; }).join("") + "</span>" +
 			(t.date < today && t.img ? '<span class="termin-pics">' + t.img.map(function (n) { return '<a href="' + pic(n) + '" target="_blank" rel="noopener"><img src="' + (n.charAt(0) === "/" ? n : "/img/musik/" + n + "-klein.jpg") + '" alt="' + esc(EN ? "Drawing from this night" : "Zeichnung von diesem Abend") + '" width="64" height="64" loading="lazy" decoding="async"></a>'; }).join("") + "</span>" : "") +
 			"</span>" +
-			'<span class="termin-kind">' + esc(t.cancelled ? (EN ? "Cancelled" : "Abgesagt") : t.pending ? (EN ? "Pending" : "Angefragt") : (KIND[t.kind] || KIND.event)) + "</span></li>";
+			'<span class="termin-kind' + (t.punk && !t.cancelled ? " punk-tag" : "") + '">' + esc(t.cancelled ? (EN ? "Cancelled" : "Abgesagt") : t.pending ? (EN ? "Pending" : "Angefragt") : t.punk ? "Punk live" : (KIND[t.kind] || KIND.event)) + "</span></li>";
 	}
 
 	// sort buttons above the list (date / event / type); a second click flips the order
@@ -322,7 +303,7 @@
 			'<div class="news-body"><time class="news-date" datetime="' + t.date + '">' + esc(long) + '</time>' +
 			"<h3>" + esc(pick(t, "title")) + "</h3>" +
 			'<p class="news-where">' + place + (info ? " · " + esc(info) : "") + "</p>" +
-			'<p class="news-foot"><span class="termin-kind">' + esc(kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" + credit +
+			'<p class="news-foot"><span class="termin-kind' + (t.punk ? " punk-tag" : "") + '">' + esc(t.punk ? "Punk live" : kind) + "</span>" + (links ? '<span class="news-links">' + links + "</span>" : "") + "</p>" + credit +
 			"</div></article>";
 	}
 	function newsSection() {
@@ -412,6 +393,15 @@
 		var target = document.getElementById(location.hash.slice(1));
 		if (target) { target.classList.add("termin--target"); target.scrollIntoView({ block: "center" }); }
 	}
+})();
+
+/* A link to a folded part of a page (e.g. /events.html#saal, /portfolio.html#bands) opens it */
+(function () {
+	function open() {
+		var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))), d = t && t.closest("details");
+		if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+	}
+	open(); window.addEventListener("hashchange", open);
 })();
 
 /* Info bubbles ("?"): on phones a tap opens them, a second tap or a tap anywhere else closes them */

@@ -11,8 +11,8 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
-	<script src="/js/termine.js?v=20261227q" defer></script>
-	<script src="/js/nav.js?v=20261227q" defer></script>
+	<script src="/js/termine.js?v=20261229b" defer></script>
+	<script src="/js/nav.js?v=20261229b" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<!-- date picker (self-hosted flatpickr, MIT license) – English is built in, no language file needed -->
 	<link rel="stylesheet" href="/css/vendor/flatpickr.min.css">
@@ -45,10 +45,9 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
-	<link rel="stylesheet" href="/css/events.css?v=20261227q">
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
+	<link rel="stylesheet" href="/css/events.css?v=20261229b">
 	<link rel="stylesheet" href="/css/navigator.css?v=20261226b">
-	<script src="/js/ask-menu.js?v=20261227q" defer></script>
 </head>
 
 <body>
@@ -65,8 +64,7 @@
 			<a class="logo" href="/en/">SmileyFoxy<span>Portraits</span><small class="logo-since">Portraits since 2020</small></a>
 			<nav class="main-nav" aria-label="Main menu">
 				<a href="/en/events.html#live-events">Events</a>
-				<a href="/en/wedding/">Weddings</a>
-				<a href="/en/commission.html">Portraits</a>
+				<a href="/en/commission.html">Commissions</a>
 				<a href="/en/kleckerkasten/">Kleckerkasten</a>
 				<a href="/en/portfolio.html" class="nav-ref">Portfolio</a>
 				<div class="nav-more">
@@ -77,17 +75,18 @@
 						<a href="/en/referenzen/">References</a>
 						<a href="/en/voices/">Customer voices</a>
 						<a href="/en/voucher/">Gift vouchers</a>
-						<a href="/en/faq/">Frequently asked questions</a>
+						<a href="/en/faq/">FAQ</a>
 						<a href="/en/contact/">Contact</a>
 						<a href="/en/more/">Everything at a glance</a>
 					</div>
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="de" title="Deutsche Version dieser Seite" href="/hochzeit/">DE</a>
-			<!-- ENQUIRE DROPDOWN – styles in /css/events.css, closing logic in /js/ask-menu.js -->
+			<!-- ASK MENU: the same on every page. Look: css/main.css, closing: js/nav.js -->
 			<details class="ask-menu">
 				<summary class="btn btn--small">Enquire <span aria-hidden="true">▾</span></summary>
 				<div class="ask-menu-list">
+					<a href="#anfrage-hochzeit"><strong>Your wedding</strong><small>A portrait for every guest</small></a>
 					<a href="/en/events.html#anfrage-event"><strong>Live portraits for your event</strong><small>Festival, company party, trade fair, birthday</small></a>
 					<a href="/en/contact/#beratung"><strong>Personal consultation</strong><small>Questions first, no obligation</small></a>
 					<a href="/en/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
@@ -112,6 +111,7 @@
 						<a class="btn btn--fox" href="#anfrage-hochzeit">Ask about your date</a>
 						<a class="btn btn--ghost" href="#preise">See prices</a>
 					</div>
+					<p class="ask-sub">From €420 · no obligation · reply the same working day</p>
 				</div>
 				<img src="/img/start/holzmarkt-paar.webp" srcset="/img/start/holzmarkt-paar-800.webp 800w, /img/start/holzmarkt-paar.webp 1400w" sizes="(max-width: 900px) 92vw, 560px" alt="A couple smiling with their live-drawn portrait" class="ph-img ph--natural photo-framed" width="1600" height="900" fetchpriority="high" decoding="async">
 			</div>
@@ -293,11 +293,11 @@
 		<section class="section section--alt" id="fragen">
 			<div class="wrap" style="max-width:820px">
 				<div class="faq faq-group" style="padding-top:0">
-					<h2>Frequently asked questions</h2>
+					<h2>FAQ</h2>
 					<details><summary>How many guests can you draw?</summary><p>With quick fineliner portraits up to 12 an hour, with detailed watercolour 2–6. With lots of guests I recommend the quick style – then almost everyone gets a picture.</p></details>
 					<details><summary>Do you draw outdoors too?</summary><p>Yes, my stand is made for it – from Mauerpark to festivals. If it rains, I need a roof over the table, or I bring my own umbrella.</p></details>
 					<details><summary>Will the pictures be caricatures?</summary><p>No. I draw everyone the way they come across in that moment – with a smile, never to be laughed at. <a href="/en/portfolio.html">See examples</a></p></details>
-					<details><summary>Can we choose the style?</summary><p>Yes: fineliner with a colour accent, brush ink, ink on a colour ground, watercolour with ink or pure watercolour. You can fix a style in advance or let your guests choose.</p></details>
+					<details><summary>Can we choose the style?</summary><p>Yes: fineliner with a colour accent, brush ink, watercolour with ink or pure watercolour. As an extra I paint the paper in colour beforehand and draw on it with ink. You can fix a style in advance or let your guests choose.</p></details>
 					<details><summary>When should we ask?</summary><p>As soon as your date is set. I keep the date free for you as soon as you confirm. You can see whether it's still free in the <a href="/en/event-calendar/#kalender">calendar</a>.</p></details>
 				</div>
 			</div>
@@ -450,13 +450,6 @@
 
 	<script src="/js/gallery.js?v=20261226b" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
-	<!-- a link to a folded part (e.g. #saal) opens it -->
-	<script>
-		(function () {
-			function open() { var d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); d = d && d.closest('details'); if (d && !d.open) { d.open = true; d.scrollIntoView(); } }
-			open(); addEventListener('hashchange', open);
-		})();
-	</script>
 </body>
 
 </html>

@@ -43,6 +43,8 @@ body {
 	line-height: 1.6;
 	overflow-x: hidden;
 }
+/* nothing may push the page sideways: "clip" cuts it off without making a scroll box, so the sticky header always stays whole */
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 
 img { max-width: 100%; height: auto; display: block; }
 
@@ -353,6 +355,7 @@ p { margin: 0 0 1em; }
 /* "Für Neugierige" strip on the homepage – deliberately low-key */
 .curious { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 1.5em; }
 @media (min-width: 721px) { .curious--2 { grid-template-columns: repeat(2, 1fr); } }
+.curious--1 { grid-template-columns: minmax(0, 1fr); }
 .curious a {
 	display: block;
 	padding: 18px 20px;
@@ -1700,8 +1703,8 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .nav-more.open .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .nav-more.open .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
 @media (hover: hover) {
-	.nav-more:not(.enq-more):hover .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-	.nav-more:not(.enq-more):hover .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
+	.nav-more:hover .nav-more-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+	.nav-more:hover .nav-more-toggle { transform: rotate(180deg); color: var(--accent); }
 }
 @media (max-width: 720px) {
 	.nav-more-menu { right: 0; }
@@ -2025,27 +2028,31 @@ button.mc-day { cursor: pointer; }
 /* Homepage hero credit: light drop shadow so it stays readable on the drawing */
 .art-credit { text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 8px rgba(0, 0, 0, .45); }
 
-/* Header "Anfragen" dropdown (js/nav.js; on the events, wedding and Kleckerkasten pages: details.ask-menu, js/ask-menu.js).
-   Opens and closes by click only. Closed: plain pill, arrow down. Open: orange edge, arrow up. Closing has no fade. */
-.enq-more { position: relative; }
-.enq-toggle { cursor: pointer; border: 0; font: inherit; }
+/* Header "Anfragen ▾": <details class="ask-menu">, the same list on every page (HTML in each header, closing: js/nav.js).
+   Every entry has its name and a small line under it. Opens and closes by click only, works without JavaScript.
+   Closed: plain pill, arrow down. Open: orange edge, arrow up. Closing has no fade. */
 .site-header .btn.btn--small { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: auto; height: auto; padding: 0.5em 1.05em; border: 0; border-radius: 999px;
 	background: var(--plum); color: #F2EAE4; font-weight: 700; font-size: 0.88rem; white-space: nowrap; box-shadow: none; transform: none; transition: color .15s, background .15s; }
 @media (hover: hover) { .site-header .btn.btn--small:hover { background: var(--night); color: var(--fox); } }
-.site-header .enq-more.open > .enq-toggle.btn, .site-header .ask-menu[open] > summary.btn { transform: none; background: var(--night); color: var(--fox); box-shadow: 2px 3px 0 var(--fox); }
+.ask-menu { position: relative; flex: none; margin-left: 4px; }
+.ask-menu > summary { list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.ask-menu > summary::-webkit-details-marker { display: none; }
+.site-header .ask-menu[open] > summary.btn { transform: none; background: var(--night); color: var(--fox); box-shadow: 2px 3px 0 var(--fox); }
 /* the arrow is drawn, not typed: it turns exactly around its middle */
-.enq-toggle span, .ask-menu > summary span { flex: none; display: block; width: 8px; height: 6px; margin: 0; overflow: hidden; font-size: 0; background: currentColor; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .18s ease; }
-.enq-more.open .enq-toggle span, .ask-menu[open] > summary span { transform: rotate(180deg); }
-.enq-menu { animation: none; transition: none; }
-.enq-more.open .enq-menu { animation: menu-in .16s cubic-bezier(.22, 1, .36, 1); }
-@media (prefers-reduced-motion: reduce) { .enq-toggle span, .ask-menu > summary span { transition: none; } .enq-more.open .enq-menu { animation: none; } }
-.enq-menu { min-width: 260px; width: max-content; max-width: calc(100vw - 24px); }
-.enq-menu a { display: block; padding: 9px 12px; border-radius: 8px; font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none; }
-.enq-menu a:hover, .enq-menu a:focus-visible { background: var(--tint, #FFF1EA); color: var(--accent); }
-/* no line after the 2nd entry here (that rule is for the "Über mich" menu); instead the last entry
-   (personal consultation & contact) sits under a thin line, apart from the bookings */
-.enq-menu a:nth-child(2) { margin-bottom: 0; padding-bottom: 9px; border-bottom: 0; border-radius: 8px; }
-.enq-menu a:last-child { margin-top: 5px; padding-top: 11px; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+.ask-menu > summary span { flex: none; display: block; width: 8px; height: 6px; margin: 0; overflow: hidden; font-size: 0; background: currentColor; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .18s ease; }
+.ask-menu[open] > summary span { transform: rotate(180deg); }
+.ask-menu-list { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: min(290px, calc(100vw - 32px)); max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; box-sizing: border-box; padding: 6px;
+	background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(31, 27, 36, .16); }
+.site-header .ask-menu-list a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.site-header .ask-menu-list a::before { content: none; }
+.site-header .ask-menu-list a:hover, .site-header .ask-menu-list a:focus-visible { background: rgba(255, 107, 53, .16); color: var(--ink); }
+.ask-menu-list strong { display: block; font-size: .95rem; }
+.ask-menu-list small { display: block; font-size: .82rem; color: var(--ink-soft); }
+.ask-menu-list a:hover small, .ask-menu-list a:focus-visible small { color: inherit; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) { .ask-menu[open] > .ask-menu-list { animation: menu-in .16s cubic-bezier(.22, 1, .36, 1); } }
+
+/* enquiry buttons inside the pages: orange, with one small line under them (price, no obligation, when I answer) */
+.ask-sub { margin: 10px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
 
 /* ---------- Apple-style polish (WWDC "Designing Fluid Interfaces" + UI typography) ---------- */
 /* instant press feedback: buttons react on press, not on release */
@@ -2083,7 +2090,7 @@ p, li { text-wrap: pretty; }
 .field input:user-invalid, .field textarea:user-invalid { border-color: #C2410C; box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12); }
 /* dropdown menu grows out of its button (origin anchored to the trigger) */
 .nav-more-menu { transform-origin: top right; }
-.nav-more-menu:not(.enq-menu) { animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-more-menu { animation: menu-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes menu-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
 /* FAQ / collapsibles: open with a gentle fade instead of a jump */
 details[open] > :not(summary) { animation: fade-down 0.25s ease-out; }
@@ -2143,10 +2150,9 @@ main img.img-wait { opacity: 0; }
 .info::before, .info-tip::before { content: ""; position: absolute; inset: -12px; }
 
 /* ---------- Apple polish round 6 ---------- */
-.site-header .enq-more { margin-left: 4px; }
 @media (max-width: 720px) { .site-header .btn.btn--small { padding: 0.42em 0.8em; font-size: 0.75rem; } }
 :root.theme-dark .site-header .btn.btn--small { background: var(--fox); color: var(--night); }
-:root.theme-dark .site-header .enq-more.open > .enq-toggle.btn, :root.theme-dark .site-header .ask-menu[open] > summary.btn { background: #FF8555; color: #1A1615; box-shadow: 2px 3px 0 #F7EFE8; }
+:root.theme-dark .site-header .ask-menu[open] > summary.btn { background: #FF8555; color: #1A1615; box-shadow: 2px 3px 0 #F7EFE8; }
 /* round 7: optional form fields folded (js/nav.js) */
 /* round 7: 4-step "how it works" rows sit 2 × 2 on phones instead of 4 tall cards */
 @media (max-width: 720px) { .story-steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; } .story-steps--4 > div { padding: 14px; } }
@@ -2359,7 +2365,6 @@ h3 { letter-spacing: -0.012em; }
 :root.theme-dark .lab-ribbon { background: var(--surface); border-bottom: 1px solid var(--line); }
 .lab-ribbon a { color: #FF6B35; white-space: nowrap; }
 @media (max-width: 600px) { .lab-ribbon-long { display: none; } }
-:root.theme-dark .enq-menu a:hover, :root.theme-dark .enq-menu a:focus-visible,
 :root.theme-dark .main-nav .nav-more-menu a:hover, :root.theme-dark .main-nav .nav-more-menu a:focus-visible { background: rgba(255,107,53,.14); color: #FF8A5C; }
 /* "Nächste Termine": own card under the Saturday/map line (homepage hero) */
 .jd-side .next-dates { display: block; margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); max-width: 30em; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -3163,16 +3168,16 @@ html body .footer-grid .footer-sub { font-size: 12px !important; }
 }
 /* Touch screens: 44pt tap areas (Apple guideline) without changing how things look */
 @media (pointer: coarse) {
-	.site-header .logo, .site-header .lang-switch, .site-header .enq-toggle { position: relative; }
+	.site-header .logo, .site-header .lang-switch, .site-header .ask-menu > summary { position: relative; }
 	.site-header .logo::after { content: ""; position: absolute; inset: -14px -6px; }
-	.site-header .lang-switch::after, .site-header .enq-toggle::after { content: ""; position: absolute; inset: -10px -4px; }
+	.site-header .lang-switch::after, .site-header .ask-menu > summary::after { content: ""; position: absolute; inset: -10px -4px; }
 	input[type="checkbox"], input[type="radio"] { width: 1.25em; height: 1.25em; }
 	.st-map { display: inline-block; padding-block: .55em; }
 	.footer-legal a, .footer-bottom a { display: inline-block; padding-block: .6em; }
 }
 @media (pointer: coarse) and (min-width: 721px) {
-	.main-nav > a, .nav-more > a, .nav-more > .nav-more-toggle:not(.enq-toggle) { position: relative; }
-	.main-nav > a::after, .nav-more > a::after, .nav-more > .nav-more-toggle:not(.enq-toggle)::after { content: ""; position: absolute; inset: -10px -4px; }
+	.main-nav > a, .nav-more > a, .nav-more > .nav-more-toggle { position: relative; }
+	.main-nav > a::after, .nav-more > a::after, .nav-more > .nav-more-toggle::after { content: ""; position: absolute; inset: -10px -4px; }
 }
 /* Light mode: more bright-orange text on cream, now the readable darker orange */
 :root:not(.theme-dark) .story-steps .num,
@@ -3347,19 +3352,28 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 .termin.is-pending > :not(.termin-kind) { opacity: .9; } /* the dashed "angefragt" badge still marks them */
 :root:not(.theme-dark) .venue-box a:not(.btn) { color: var(--accent-dark); }
 
+/* ===== Header on phones and small tablets: a solid bar that never shrinks or moves. Logo and buttons stay whole and readable over every picture ===== */
+@media (max-width: 900px) {
+	html body .site-header, :root.theme-dark body .site-header { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 0 var(--line); }
+	html body .site-header:not(.nav-open) { position: -webkit-sticky; position: sticky; top: 0; }
+	.site-header .logo { flex: none; overflow: visible; }
+}
+
 /* ===== Phone header (12/2026): EN · Anfragen · "…" as one matching set, all 36px high =====
-   "Anfragen" = the 3 main offers + consultation. "…" = all other pages (js/nav.js). Computer: unchanged. */
+   "Anfragen" = the enquiry list, the same on every page. "…" = all pages (js/nav.js). */
 @media (max-width: 720px) {
-	.enq-menu .enq-extra { display: none; }
+	.site-header .to-top { display: none; }   /* nothing between the logo and the buttons */
 	/* bigger logo: two lines, as tall as the buttons next to it */
 	.site-header .logo { font-size: 1.25rem !important; line-height: 1; letter-spacing: -.02em; }
 	.site-header .logo > span { display: block; }
 	.site-header .wrap { gap: 8px; flex-wrap: nowrap; }
 	.site-header.nav-open .wrap { flex-wrap: wrap; }
-	.site-header .enq-more { margin-left: 0; }
-	.site-header .lang-switch, .site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn, .site-header .nav-burger { height: 36px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+	/* the list hangs on the whole bar, so it never sticks out on the left of a small phone */
+	.site-header .ask-menu { position: static; margin-left: 0; }
+	.site-header .ask-menu-list { right: 16px; top: calc(100% + 4px); }
+	.site-header .lang-switch, .site-header .btn.btn--small, .site-header .nav-burger { height: 36px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
 	.site-header .lang-switch { width: 36px; padding: 0; }
-	.site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn { padding: 0 13px; font-size: .82rem; }
+	.site-header .btn.btn--small { padding: 0 13px; font-size: .82rem; }
 	.site-header .nav-burger { flex: none; flex-direction: column; gap: 3px; width: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
 	.site-header .nav-burger span { flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--ink) !important; transition: transform .2s ease, width .2s ease; }
 	/* open: the dots turn into an X, which stays reachable while the menu scrolls */
@@ -3384,12 +3398,11 @@ html body .mini-cal.is-short .mc-month:nth-child(n+4) { display: none; }
 	html body .site-header.nav-open .main-nav .nav-more-toggle { padding: 12px 8px 0 0 !important; }
 }
 @media (max-width: 400px) {
-	.site-header .to-top { display: none; } /* no room next to the three buttons */
 	.site-header .wrap { gap: 6px; }
 }
 @media (max-width: 350px) {
 	.site-header .logo { font-size: 1.1rem !important; }
-	.site-header .enq-toggle.btn, .site-header .ask-menu > summary.btn { padding: 0 9px; font-size: .76rem; }
+	.site-header .btn.btn--small { padding: 0 9px; font-size: .76rem; }
 	.site-header .wrap { gap: 5px; }
 }
 
@@ -3528,7 +3541,7 @@ html body .kk-split .pilot-banner, html body .kk-split .pilot-banner:hover { bac
 html body .spag-carousel .sc-slide img.is-whole { object-fit: scale-down !important; object-position: 50% 50% !important; width: 100% !important; height: 100% !important; transform: none !important; }
 html body .spag-carousel + .ref-note { aspect-ratio: auto; height: auto; min-height: 0; max-width: 640px; margin-bottom: 1.5em; padding: 16px 18px; }
 /* phone menu: no collapse triangle next to "Über mich", its links are always shown */
-html body .site-header.nav-open .main-nav .nav-more:not(.enq-more) > .nav-more-toggle { display: none !important; }
+html body .site-header.nav-open .main-nav .nav-more > .nav-more-toggle { display: none !important; }
 
 /* wedding page: example photo with credit, real couple portraits, real numbers */
 .hz-hero { margin: 0; }
@@ -3586,3 +3599,26 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 .party-photo figcaption { text-align: left; }
 .form-proof { margin: 0 0 1em; padding: 12px 14px; border-left: 4px solid var(--fox); border-radius: 0 10px 10px 0; background: var(--tint, #FFF1EA); font-size: .95rem; line-height: 1.5; }
 :root.theme-dark .form-proof { background: rgba(255, 107, 53, .12); }
+
+/* ---------- Punk live: concerts in pink with a zigzag edge (js/termine.js: t.punk). Label, ring round the day, link to the calendar of the punk page ---------- */
+:root { --punk: #FF3D9A; --punk-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20.0 1.6L23.4 6.2L28.6 3.7L29.4 9.4L35.1 9.5L33.3 15.0L38.3 17.8L34.1 21.7L37.2 26.5L31.7 28.1L32.2 33.8L26.6 32.6L24.4 37.9L20.0 34.2L15.6 37.9L13.4 32.6L7.8 33.8L8.3 28.1L2.8 26.5L5.9 21.7L1.7 17.8L6.7 15.0L4.9 9.5L10.6 9.4L11.4 3.7L16.6 6.2Z' fill='rgba(255,61,154,.16)' stroke='%23E6007E' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+:root.theme-dark, .st-board { --punk-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20.0 1.6L23.4 6.2L28.6 3.7L29.4 9.4L35.1 9.5L33.3 15.0L38.3 17.8L34.1 21.7L37.2 26.5L31.7 28.1L32.2 33.8L26.6 32.6L24.4 37.9L20.0 34.2L15.6 37.9L13.4 32.6L7.8 33.8L8.3 28.1L2.8 26.5L5.9 21.7L1.7 17.8L6.7 15.0L4.9 9.5L10.6 9.4L11.4 3.7L16.6 6.2Z' fill='rgba(255,61,154,.3)' stroke='%23FF57AD' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+.punk-tag, :root .termin .termin-kind.punk-tag, :root .news-card .termin-kind.punk-tag { display: inline-block; padding: 0 3px; border: 6px solid transparent; border-radius: 0; background: none;
+	border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M8 4.6L12 1.2L16 4.6L22 2L19.4 8L22.8 12L19.4 16L22 22L16 19.4L12 22.8L8 19.4L2 22L4.6 16L1.2 12L4.6 8L2 2Z' fill='%23FF3D9A'/%3E%3C/svg%3E") 8 fill / 7px / 0 round; color: #1A0611; font: 800 .8rem/1.15 var(--font-body); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.termin.is-punk { background: rgba(255, 61, 154, .07); }
+.punk-link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; max-width: 100%; box-sizing: border-box; margin: 18px 0 14px; padding: 6px 8px; border: 11px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M8 4.6L12 1.2L16 4.6L22 2L19.4 8L22.8 12L19.4 16L22 22L16 19.4L12 22.8L8 19.4L2 22L4.6 16L1.2 12L4.6 8L2 2Z' fill='none' stroke='%23FF3D9A' stroke-width='1.7'/%3E%3C/svg%3E") 8 / 11px / 0 round; color: var(--ink); text-decoration: none; }
+.punk-link strong { font-size: 1.1rem; text-decoration: underline; text-decoration-color: var(--punk); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.punk-link:hover { color: var(--ink); background: rgba(255, 61, 154, .12); }
+.punk-link small { flex-basis: 100%; font-size: .95rem; color: var(--ink-soft); }
+/* small calendar on the event page */
+:root .mc-day.is-punk, :root .mc-day.is-punk.is-done { position: relative; z-index: 0; background: none; box-shadow: none; color: var(--ink); font-weight: 700; }
+.mc-day.is-punk::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(38px, calc(100% + 8px)); aspect-ratio: 1; transform: translate(-50%, -50%); background: var(--punk-ring) center / contain no-repeat; }
+:root .mc-day.is-punk.is-done::before { opacity: .6; }
+:root .mc-day.is-punk.is-active, :root button.mc-day.is-punk:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
+.mc-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin: 12px 0 0; font-size: .92rem; }
+.mc-key a { color: inherit; font-weight: 700; margin-right: -7px; }
+.mc-k { flex: none; width: 16px; height: 16px; border-radius: 4px; margin-left: 10px; }
+.mc-k:first-child { margin-left: 0; }
+.mc-k--punk { width: 26px; height: 26px; background: var(--punk-ring) center / contain no-repeat; }
+.mc-k--on { background: #FF6B35; }
+.mc-k--sat { background: rgba(255, 107, 53, .28); }

@@ -12,14 +12,14 @@
 	<script src="/js/fade.js" defer></script>
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
-	<script src="/js/termine.js?v=20261227q" defer></script>
+	<script src="/js/termine.js?v=20261229b" defer></script>
 	<script src="/js/termine-list.js?v=20261215b" defer></script>
-	<script src="/js/nav.js?v=20261227q" defer></script>
+	<script src="/js/nav.js?v=20261229b" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/concert-sections.js?v=1" defer></script><script src="/js/gallery.js?v=20261226b" defer></script>
 	<script src="/js/confirm-link.js" defer></script>
 	<script src="/js/smiley.js?v=20261227u" defer></script>
-	<script src="/js/mini-cal.js?v=20261211a" defer></script>
+	<script src="/js/mini-cal.js?v=20261229b" defer></script>
 	<script src="/js/home.js?v=20261226b" defer></script>
 
 	<title>Everything at a glance | SmileyFoxyPortraits</title>
@@ -49,7 +49,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
 	<link rel="stylesheet" href="/css/log.css?v=20261228a">
 	<script src="/js/log.js?v=20261228a" defer></script>
 	<link rel="stylesheet" href="/css/start.css?v=20261229b">
@@ -72,8 +72,7 @@
 			<button class="to-top" type="button" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 			<nav class="main-nav" aria-label="Main menu">
 				<a href="/en/events.html#live-events">Events</a>
-				<a href="/en/wedding/">Weddings</a>
-				<a href="/en/commission.html">Portraits</a>
+				<a href="/en/commission.html">Commissions</a>
 				<a href="/en/kleckerkasten/">Kleckerkasten</a>
 				<a href="/en/portfolio.html" class="nav-ref">Portfolio</a>
 				<div class="nav-more">
@@ -84,14 +83,25 @@
 						<a href="/en/referenzen/">References</a>
 						<a href="/en/voices/">Customer voices</a>
 						<a href="/en/voucher/">Gift vouchers</a>
-						<a href="/en/faq/">Frequently asked questions</a>
+						<a href="/en/faq/">FAQ</a>
 						<a href="/en/contact/">Contact</a>
 						<a href="/en/more/">Everything at a glance</a>
 					</div>
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="de" title="Deutsche Version dieser Seite" href="/mehr/">DE</a>
-			<a class="btn btn--small" href="/en/kleckerkasten/#anfrage-kleckerkasten">Enquire</a>
+			<!-- ASK MENU: the same on every page. Look: css/main.css, closing: js/nav.js -->
+			<details class="ask-menu">
+				<summary class="btn btn--small">Enquire <span aria-hidden="true">▾</span></summary>
+				<div class="ask-menu-list">
+					<a href="/en/events.html#anfrage-event"><strong>Live portraits for your event</strong><small>Festival, company party, trade fair, birthday</small></a>
+					<a href="/en/contact/#beratung"><strong>Personal consultation</strong><small>Questions first, no obligation</small></a>
+					<a href="/en/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
+					<a href="/en/event-calendar/"><strong>Live portrait stand</strong><small>Event calendar</small></a>
+					<a href="/en/commission.html"><strong>Commissioned portrait</strong><small>from your photo</small></a>
+					<a href="/en/auction/"><strong>Auction</strong><small>Bid on an original sketch</small></a>
+				</div>
+			</details>
 		</div>
 	</header>
 
@@ -120,7 +130,7 @@
 					<h2>Art</h2>
 					<ul>
 						<li><a href="/en/portfolio.html">Portfolio</a></li>
-						<li><a href="/en/about/#bands">Bands drawn live</a></li>
+						<li><a href="/en/portfolio.html#bands">Bands drawn live</a></li>
 						<li><a href="/labor/prints.html">Prints &amp; originals (German)</a></li>
 						<li><a href="/en/auction/">Art auction</a></li>
 						<li><a href="/en/referenzen/">References</a></li>
@@ -134,7 +144,7 @@
 						<li><a href="#mauerpark">€1 sketch at Mauerpark</a></li>
 						<li><a href="#venues">Concert venue? Invite me</a></li>
 						<li><a href="/en/contact/">Contact &amp; consultation</a></li>
-						<li><a href="/en/faq/">Questions &amp; answers</a></li>
+						<li><a href="/en/faq/">FAQ</a></li>
 					</ul>
 				</div>
 				<div>
@@ -546,7 +556,7 @@
 		addEventListener('scroll', function () { document.body.classList.toggle('scrolled', scrollY > 80); }, { passive: true });
 	</script>
 	<script src="/js/counters.js?v=20261229b" defer></script>
-	<script src="/js/start.js?v=20261228h" defer></script>
+	<script src="/js/start.js?v=20261229b" defer></script>
 </body>
 
 </html>

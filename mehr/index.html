@@ -11,14 +11,14 @@
 	<script src="/js/fade.js" defer></script>
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
-	<script src="/js/termine.js?v=20261227q" defer></script>
+	<script src="/js/termine.js?v=20261229b" defer></script>
 	<script src="/js/termine-list.js?v=20261215b" defer></script>
-	<script src="/js/nav.js?v=20261227q" defer></script>
+	<script src="/js/nav.js?v=20261229b" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/concert-sections.js?v=1" defer></script><script src="/js/gallery.js?v=20261226b" defer></script>
 	<script src="/js/confirm-link.js" defer></script>
 	<script src="/js/smiley.js?v=20261227u" defer></script>
-	<script src="/js/mini-cal.js?v=20261211a" defer></script>
+	<script src="/js/mini-cal.js?v=20261229b" defer></script>
 	<script src="/js/home.js?v=20261226b" defer></script>
 
 	<!-- SEO: title + description are what Google shows in search results.
@@ -53,7 +53,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 
-	<link rel="stylesheet" href="/css/main.css?v=20261227s">
+	<link rel="stylesheet" href="/css/main.css?v=20261229b">
 	<link rel="stylesheet" href="/css/log.css?v=20261228a">
 	<script src="/js/log.js?v=20261228a" defer></script>
 	<link rel="stylesheet" href="/css/start.css?v=20261229b">
@@ -76,8 +76,7 @@
 			<button class="to-top" type="button" aria-label="Nach oben" title="Nach oben" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 			<nav class="main-nav" aria-label="Hauptmenü">
 				<a href="/events.html#live-events">Events</a>
-				<a href="/hochzeit/">Hochzeiten</a>
-				<a href="/commission.html">Porträts</a>
+				<a href="/commission.html">Auftragsporträts</a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/portfolio.html" class="nav-ref">Portfolio</a>
 				<div class="nav-more">
@@ -88,14 +87,25 @@
 						<a href="/referenzen/">Referenzen</a>
 						<a href="/stimmen/">Kundenstimmen</a>
 						<a href="/gutschein/">Gutscheine</a>
-						<a href="/faq/">Häufig gestellte Fragen</a>
+						<a href="/faq/">FAQ</a>
 						<a href="/contact/">Kontakt</a>
 						<a href="/mehr/">Alles auf einen Blick</a>
 					</div>
 				</div>
 			</nav>
 			<a class="lang-switch" data-translate lang="en" title="English version of this page" href="/en/more/">EN</a>
-			<a class="btn btn--small" href="/kleckerkasten/#anfrage-kleckerkasten">Anfragen</a>
+			<!-- ASK MENU: the same on every page. Look: css/main.css, closing: js/nav.js -->
+			<details class="ask-menu">
+				<summary class="btn btn--small">Anfragen <span aria-hidden="true">▾</span></summary>
+				<div class="ask-menu-list">
+					<a href="/events.html#anfrage-event"><strong>Live-Porträts fürs Event</strong><small>Festival, Firmenfeier, Messe, Party</small></a>
+					<a href="/contact/#beratung"><strong>Persönliche Beratung</strong><small>Fragen vorab, unverbindlich</small></a>
+					<a href="/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding mit Farbe</small></a>
+					<a href="/eventkalender/"><strong>Live-Porträt-Stand</strong><small>Eventkalender</small></a>
+					<a href="/commission.html"><strong>Auftragsporträt</strong><small>nach deinem Foto</small></a>
+					<a href="/labor/auktion.html"><strong>Auktion</strong><small>Original-Skizze ersteigern</small></a>
+				</div>
+			</details>
 		</div>
 	</header>
 
@@ -125,7 +135,7 @@
 					<h2>Kunst</h2>
 					<ul>
 						<li><a href="/portfolio.html">Portfolio</a></li>
-						<li><a href="/about/#bands">Bands, live gezeichnet</a></li>
+						<li><a href="/portfolio.html#bands">Bands, live gezeichnet</a></li>
 						<li><a href="/labor/prints.html">Prints &amp; Originale</a></li>
 						<li><a href="/labor/auktion.html">Kunst-Auktion</a></li>
 						<li><a href="/referenzen/">Referenzen</a></li>
@@ -139,7 +149,7 @@
 						<li><a href="#mauerpark">1-€-Skizze im Mauerpark</a></li>
 						<li><a href="/portfolio.html#venues">Konzert-Location? Lad mich ein</a></li>
 						<li><a href="/contact/">Kontakt &amp; Beratung</a></li>
-						<li><a href="/faq/">Fragen &amp; Antworten</a></li>
+						<li><a href="/faq/">FAQ</a></li>
 					</ul>
 				</div>
 				<div>
@@ -394,7 +404,7 @@
 		addEventListener('scroll', function () { document.body.classList.toggle('scrolled', scrollY > 80); }, { passive: true });
 	</script>
 	<script src="/js/counters.js?v=20261229b" defer></script>
-	<script src="/js/start.js?v=20261228h" defer></script>
+	<script src="/js/start.js?v=20261229b" defer></script>
 </body>
 
 </html>
