@@ -19,7 +19,7 @@
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261227a" defer></script>
 	<script src="/js/commission.js?v=20261216b" defer></script>
-	<script src="/js/order.js?v=20261226k" defer></script>
+	<script src="/js/order.js?v=20261231b" defer></script>
 	<script src="/js/stand-carousel.js?v=20261216" defer></script>
 
 	<title>Porträt nach Foto malen lassen – Berlin | SmileyFoxyPortraits</title>
@@ -46,8 +46,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261229c">
-	<link rel="stylesheet" href="/css/commission.css?v=20261219">
+	<link rel="stylesheet" href="/css/main.css?v=20261231b">
+	<link rel="stylesheet" href="/css/commission.css?v=20261231b">
 	<link rel="stylesheet" href="/css/order.css">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261229c">
 	<script src="/js/gifts.js?v=20261229c" defer></script>
@@ -183,7 +183,6 @@
 						</tbody>
 					</table>
 					<div class="ps-foot">
-						<p class="ps-note ps-perk"><strong>Ab 150 € versandkostenfrei</strong> innerhalb Deutschlands – das Formular rechnet es automatisch ab.</p>
 						<a class="btn" href="#bestellen">Bestellen</a>
 					</div>
 					<div class="ps-big" id="grossformat">
@@ -196,7 +195,7 @@
 				     The short line stays visible (incl. the no-withdrawal note, which must be clearly shown before ordering);
 				     the details are in a box that opens on click. -->
 				<p class="price-note">
-					Endpreise ohne Umsatzsteuer (§ 19 UStG) · Versand in Deutschland 9,79 €, ab 150 € kostenlos · Einzelanfertigung: kein Widerrufsrecht.
+					Endpreise ohne Umsatzsteuer (§ 19 UStG) · Versand in Deutschland 9,79 € · Einzelanfertigung: kein Widerrufsrecht.
 				</p>
 
 				<!-- EXTRAS (add-ons), grouped so they are quick to scan.
@@ -271,7 +270,7 @@
 					<summary>Rabattkarte, Versand &amp; Bedingungen</summary>
 					<p><strong>Rabattkarte:</strong> 5 € Rabatt pro Porträt, 25 € auf ein Event oder den Kleckerkasten. Eine Karte pro Auftrag, keine Barauszahlung.</p>
 					<!-- SHIPPING COSTS – change the amounts here AND in the "Lieferung" field of the form below -->
-					<p><strong>Versand</strong> (ohne / mit Rahmen), mit Sendungsnummer:<br>Deutschland: A5/A4 9,79 € · A3 9,79 € / 11,90 € · A2 12,90 € / 17,90 €, ab 150 € kostenlos<br>EU: A5/A4 12,90 € / 16,90 € · A3 16,90 € / 22,90 € · A2 22,90 € / 29,90 €<br>Weltweit: A5/A4 33,90 € / 43,90 € · A3 38,90 € / 53,90 € · A2 48,90 € / 68,90 €<br>Abholung in Berlin kostenlos</p>
+					<p><strong>Versand</strong> (ohne / mit Rahmen), mit Sendungsnummer:<br>Deutschland: A5/A4 9,79 € · A3 9,79 € / 11,90 € · A2 12,90 € / 17,90 €<br>EU: A5/A4 12,90 € / 16,90 € · A3 16,90 € / 22,90 € · A2 22,90 € / 29,90 €<br>Weltweit: A5/A4 33,90 € / 43,90 € · A3 38,90 € / 53,90 € · A2 48,90 € / 68,90 €<br>Abholung in Berlin kostenlos</p>
 					<p><strong>Überarbeitungen:</strong> nur mit dem Extra „+1 Überarbeitung“ (A5 25 € · A4 35 € · A3 60 € · A2 120 €). Nicht gebraucht? Dann bekommst du den Betrag zurück.</p>
 					<p><strong>Kein Widerrufsrecht</strong>, weil jedes Auftrags-Porträt eine Einzelanfertigung ist (§ 312g Abs. 2 Nr. 1 BGB). Deine Gewährleistungsrechte bleiben.</p>
 				</details>
@@ -501,7 +500,7 @@
 										<label for="o-delivery">Lieferung <span class="info" tabindex="0" data-tip="Inklusive: stabiler Karton bzw. Versandrohr, Schutzfolie und Eckenschutz, Markierung „Nicht knicken“, Porto mit Sendungsnummer – und als Bonus eine handgeschriebene Karte von mir. Weltweit zusätzlich: Zollformulare und der Weg zur Post.">?</span></label>
 										<select id="o-delivery" name="Lieferung" required>
 											<option value="" selected disabled>Bitte wählen</option>
-											<option value="Versand in Deutschland" data-price="9.79" data-price-framed="9.79" data-price-a3="9.79" data-price-a3-framed="11.90" data-price-a2="12.90" data-price-a2-framed="17.90" data-label="Versand in Deutschland" data-free-from="150" data-address>Versand in Deutschland – ab 9,79 €, ab 150 € kostenlos</option>
+											<option value="Versand in Deutschland" data-price="9.79" data-price-framed="9.79" data-price-a3="9.79" data-price-a3-framed="11.90" data-price-a2="12.90" data-price-a2-framed="17.90" data-label="Versand in Deutschland" data-address>Versand in Deutschland – ab 9,79 €</option>
 											<option value="Versand ins Ausland (EU)" data-price="12.90" data-price-framed="16.90" data-price-a3="16.90" data-price-a3-framed="22.90" data-price-a2="22.90" data-price-a2-framed="29.90" data-label="Versand ins Ausland (EU)" data-address>Versand ins Ausland (EU) – ab 12,90 € (je nach Größe &amp; Rahmen)</option>
 											<option value="Versand weltweit" data-price="33.90" data-price-framed="43.90" data-price-a3="38.90" data-price-a3-framed="53.90" data-price-a2="48.90" data-price-a2-framed="68.90" data-label="Versand weltweit (außerhalb der EU)" data-address>Versand weltweit (außerhalb der EU) – ab 33,90 € (je nach Größe &amp; Rahmen)</option>
 											<option value="Abholung in Berlin" data-price="0" data-label="Abholung in Berlin">Abholung in Berlin oder samstags im Mauerpark – kostenlos</option>

@@ -52,8 +52,6 @@
 				'Questions? Just reply to this e-mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); },
-		freeShip: function (m) { return ' – free from ' + m; },
-		freeLeft: function (m) { return m + ' more and shipping within Germany is free'; }
 	} : {
 		next: 'Weiter', back: 'Zurück', step: 'Schritt', of: 'von',
 		finishQ: 'Deine Bestellung wartet', finishText: 'deine Angaben bleiben gespeichert.', finishYes: 'Weiter bestellen', finishLater: 'Schließen',
@@ -79,8 +77,6 @@
 		},
 		thanks: '/bestellt.html',
 		money: function (n) { return group(n, '.', ',') + ' €'; },
-		freeShip: function (m) { return ' – kostenlos ab ' + m; },
-		freeLeft: function (m) { return 'Noch ' + m + ', dann ist der Versand in Deutschland kostenlos'; }
 	};
 
 	var $ = function (sel, root) { return (root || form).querySelector(sel); };
@@ -147,18 +143,10 @@
 		// delivery only counts once it is chosen (pick-up is free)
 		var del = $('[name="Lieferung"]');
 		var opt = del.selectedIndex > -1 ? del.options[del.selectedIndex] : null;
-		var freeLeft = 0;
 		if (opt && opt.value) {
 			var ship = num(opt.getAttribute('data-price-' + size + (framed ? '-framed' : '')) || (framed && opt.getAttribute('data-price-framed') ? opt.getAttribute('data-price-framed') : opt.getAttribute('data-price')));
-			// free shipping from data-free-from (portrait + frame + extras, before shipping)
-			var freeFrom = num(opt.getAttribute('data-free-from'));
-			if (freeFrom && total >= freeFrom) {
-				lines.push([opt.getAttribute('data-label') + T.freeShip(T.money(freeFrom)), 0]);
-			} else {
-				if (freeFrom) freeLeft = freeFrom - total;
-				lines.push([opt.getAttribute('data-label'), ship]);
-				total += ship;
-			}
+			lines.push([opt.getAttribute('data-label'), ship]);
+			total += ship;
 		}
 
 		var card = $('[name="Rabattkarte"]');
@@ -166,10 +154,10 @@
 			lines.push([T.discount, num(card.getAttribute('data-price'))]);
 			total += num(card.getAttribute('data-price'));
 		}
-		// gift voucher for someone else: added after the free-shipping check, always paid with the first payment
+		// gift voucher for someone else: always paid with the first payment
 		var gift = giftSum();
 		if (gift) { lines.push([T.gift, gift]); total = Math.max(0, total) + gift; }
-		return { size: size, ready: true, lines: lines, total: Math.max(0, total), gift: gift, framed: framed, frame: frame, freeLeft: freeLeft,
+		return { size: size, ready: true, lines: lines, total: Math.max(0, total), gift: gift, framed: framed, frame: frame,
 			shipping: !!(opt && opt.hasAttribute('data-address')), scanOnly: !!(opt && /Scan/.test(opt.value)) };
 	}
 
@@ -245,7 +233,7 @@
 
 		var html = s.ready ? s.lines.map(function (l) {
 			return '<li><span>' + esc(l[0]) + '</span><strong>' + (l[1] < 0 ? '− ' + T.money(-l[1]) : T.money(l[1])) + '</strong></li>';
-		}).join('') + (s.freeLeft > 0 ? '<li class="hint free-left">' + esc(T.freeLeft(T.money(s.freeLeft))) + '</li>' : '') : '<li class="hint">' + T.pickSize + '</li>';
+		}).join('') : '<li class="hint">' + T.pickSize + '</li>';
 		summaries.forEach(function (el) { el.innerHTML = html; });
 		totals.forEach(function (el) { el.textContent = s.ready ? T.money(s.total) : T.none; });
 

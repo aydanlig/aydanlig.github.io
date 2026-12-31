@@ -206,10 +206,6 @@ html body [data-order-summary] li.hint{display:block}
 @media (prefers-reduced-motion: reduce) { .ps-table td a { transition: none; } }
 
 /* price sheet perk + "x more for free shipping" line in the price box */
-.ps-perk { color: var(--ink-soft); }
-.ps-perk::before { content: "✓"; margin-right: 6px; font-weight: 800; color: var(--accent); }
-.ps-perk strong { color: var(--ink); }
-[data-order-summary] .free-left { display: block; margin-top: 4px; font-size: 0.85rem; color: var(--accent); }
 
 /* step 4: the review box sits below the floated step title (otherwise the price labels get squeezed to 0 px next to it) */
 .order-review { clear: both; }

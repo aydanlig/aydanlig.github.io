@@ -2444,14 +2444,6 @@ body .btn:active { transform: translateY(0); box-shadow: 1px 2px 0 var(--fox, #F
 @media (max-width: 760px) { .live-intro > img { height: auto; aspect-ratio: 4 / 3; } }
 .site-footer { background: var(--night); }
 
-/* commission: brush stroke under the prices heading (from the preview) */
-#prices-title::after {
-	content: ""; display: block; width: min(240px, 62%); height: 16px; margin: 0.22em auto 0;
-	background: var(--fox, #FF6B35);
-	-webkit-mask: url("/img/ink/smear.svg") no-repeat center / 100% 100%;
-	mask: url("/img/ink/smear.svg") no-repeat center / 100% 100%;
-	opacity: 0.88;
-}
 /* extras: size switch A5–A2 + easier-to-read prices */
 .size-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 18px 0 8px; }
 .size-bar span { font-weight: 600; margin-right: 4px; }
