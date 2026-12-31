@@ -28,6 +28,8 @@
 .order-progress .is-done span::after { content: "✓"; }
 .order-progress .is-done span { font-size: 0; }
 .order-progress .is-done span::after { font-size: 0.85rem; }
+.order-progress .is-open span { font-size: 0; }
+.order-progress .is-open span::after { content: "?"; font-size: 0.9rem; font-weight: 700; }
 
 /* ---------- layout: steps + live price ---------- */
 .order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
