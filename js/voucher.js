@@ -28,15 +28,15 @@
 		[179, 'Enough for A4 watercolour + ink in a premium frame, gift-wrapped. The bonus also covers shipping within Germany.'],
 		[125, 'Enough for an A4 watercolour, gift-wrapped, shipping within Germany included.'],
 		[75, 'Enough for an A4 portrait in fineliner + highlight. The bonus also covers gift wrapping and shipping within Germany.'],
-		[50, 'Enough for an A5 portrait in any style, gift-wrapped, shipping within Germany included.'],
-		[35, 'Enough for an A5 portrait in any style.']
+		[50, 'Enough for an A5 portrait in any style, gift-wrapped.'],
+		[35, 'Enough for an A5 portrait in fineliner, brush ink or watercolour.']
 	] : [
 		[300, 'Reicht für ein A3-Porträt in Fineliner + Highlight. Mit dem Bonus ist auch der Versand in Deutschland drin.'],
 		[179, 'Reicht für A4 Aquarell + Tusche im hochwertigen Rahmen, als Geschenk verpackt. Mit dem Bonus ist auch der Versand in Deutschland drin.'],
 		[125, 'Reicht für ein A4-Aquarell, als Geschenk verpackt, Versand in Deutschland inklusive.'],
 		[75, 'Reicht für ein A4-Porträt in Fineliner + Highlight. Mit dem Bonus sind auch Geschenkverpackung und Versand in Deutschland drin.'],
-		[50, 'Reicht für ein A5-Porträt in jedem Stil, als Geschenk verpackt, Versand in Deutschland inklusive.'],
-		[35, 'Reicht für ein A5-Porträt in jedem Stil.']
+		[50, 'Reicht für ein A5-Porträt in jedem Stil, als Geschenk verpackt.'],
+		[35, 'Reicht für ein A5-Porträt in Fineliner, Pinseltinte oder Aquarell.']
 	];
 	// what the voucher is worth right now (0 = not filled in yet)
 	function state() {
