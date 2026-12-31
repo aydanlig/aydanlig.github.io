@@ -2,7 +2,6 @@
    SmileyFoxyPortraits – portfolio.css  (only used by portfolio.html)
    Loaded AFTER main.css. Watercolour & ink look for the portfolio:
    - alcohol-ink blooms behind the hero artwork (img/ink/bloom-*.svg)
-   - smeared ink stroke under every series title (img/ink/smear.svg)
    - art shown BIG and uncropped in a masonry wall (whole picture, no cut-off heads)
    ========================================================= */
 
@@ -25,13 +24,7 @@
 .pf-page h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.02; margin-bottom: 0.15em; }
 .pf-page .section--dark h2 { text-shadow: 0 0 8px rgba(255, 107, 53, 0.25); }
 
-/* smeared ink stroke under the series titles */
 .pf-title { position: relative; display: inline-block; padding-bottom: 0.18em; }
-.pf-title::after {
-	content: ""; position: absolute; left: -0.1em; right: -0.25em; bottom: -0.05em; height: 0.28em;
-	background: url("/img/ink/smear.svg") no-repeat center / 100% 100%; opacity: 0.85; pointer-events: none;
-}
-.section--dark .pf-title::after { filter: invert(1) sepia(1) saturate(4) hue-rotate(-20deg) brightness(1.05); opacity: 0.7; }
 
 .pf-page .eyebrow {  transform-origin: left center; display: inline-block; }
 
@@ -170,8 +163,8 @@
 	.pf-wall a { box-shadow: none; transform: none !important; }
 }
 
-/* ---------- Nov 2026: no paint splashes on the portfolio (blooms, smear under titles, wash under bold words) ---------- */
-.pf-hero-art::before, .pf-hero-art::after, .pf-bloom::before, .pf-title::after { content: none; display: none; }
+/* ---------- Nov 2026: no paint splashes on the portfolio (blooms, wash under bold words) ---------- */
+.pf-hero-art::before, .pf-hero-art::after, .pf-bloom::before { content: none; display: none; }
 .pf-lead strong { background: none; }
 
 /* ---------- Hero: intro | artwork | story box (the Basti / Saunasplash story) ---------- */
