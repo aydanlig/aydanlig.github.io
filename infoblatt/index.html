@@ -29,6 +29,7 @@
 		header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
 		.logo { font-family: inherit; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
 		.logo span { color: var(--accent-dark); }
+		.logo-since { margin-left: .5em; font-size: .8rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
 		.lang { font-size: .9rem; }
 		h1 { font-family: inherit; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 40px 0 10px; }
 		.lead { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 0 28px; }
@@ -64,6 +65,9 @@
 		.card li { margin: 4px 0; }
 		.price { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: .95rem; margin: 0 0 16px; }
 		.actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+		.pdfs { display: grid; gap: 8px; max-width: 420px; margin: 0 0 24px; padding: 0; list-style: none; }
+		.pdfs a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: #1A1615; font-weight: 600; text-decoration: none; }
+		.pdfs a:hover { border-color: var(--accent); } .pdfs small { color: var(--accent-dark); font-weight: 700; }
 		.btn { display: inline-block; text-align: center; background: var(--accent); color: #1A1615; text-decoration: none; font-weight: 600; padding: 11px 16px; border-radius: 999px; }
 		.btn:hover { background: var(--accent); filter: brightness(1.08); }
 		.btn--ghost { background: transparent; color: var(--accent-dark); border: 1.5px solid var(--line); font-weight: 600; padding: 9px 16px; font-size: .95rem; }
@@ -91,6 +95,7 @@
 
 	<main class="wrap">
 		<h1>Meine Angebote auf einen Blick</h1>
+		<ul class="pdfs"><li><a href="/downloads/infoblatt-portraets-privat-und-teams.pdf">Auftrags-Porträts <small>PDF</small></a></li><li><a href="/downloads/infoblatt-live-portraits-events.pdf">Live-Porträts für Events <small>PDF</small></a></li><li><a href="/downloads/infoblatt-kleckerkasten-teamworkshop.pdf">Kleckerkasten <small>PDF</small></a></li></ul>
 		<p class="lead">Ich bin Aydan Lig'on, Porträtkünstler in Berlin. Ich zeichne Menschen mit Fineliner und Aquarell: live auf Events, nach Foto als Geschenk oder für ganze Teams. Hier finden Sie alle Angebote kurz zusammengefasst, jeweils mit ausführlichem Infoblatt als PDF.</p>
 
 		<!-- Collapsed by default; images only load when opened -->
@@ -203,6 +208,6 @@
 			});
 		});
 	</script>
-	<script src="/js/gallery.js?v=20261231g" defer></script>
+	<script src="/js/gallery.js?v=20261231m" defer></script>
 </body>
 </html>

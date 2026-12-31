@@ -14,7 +14,7 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/termine.js?v=20261229c" defer></script>
-	<script src="/js/nav.js?v=20261231g" defer></script>
+	<script src="/js/nav.js?v=20261231m" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<!-- date picker (self-hosted flatpickr, MIT license) – English is built in, no language file needed -->
@@ -48,8 +48,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261231b">
-	<link rel="stylesheet" href="/css/events.css?v=20261229c">
+	<link rel="stylesheet" href="/css/main.css?v=20261231m">
+	<link rel="stylesheet" href="/css/events.css?v=20261231m">
 	<script type="application/ld+json">
 	{"@context": "https://schema.org", "@type": "Service", "serviceType": "Live portraits for events", "name": "Live portraits for events", "description": "Portraits drawn live in ink & watercolour for company parties, trade fairs, festivals and private parties in Berlin. Every guest takes home an original.", "inLanguage": "en", "url": "https://smileyfoxyportraits.com/en/events.html", "areaServed": {"@type": "City", "name": "Berlin"}, "provider": {"@type": "ProfessionalService", "name": "SmileyFoxyPortraits", "url": "https://smileyfoxyportraits.com/", "founder": {"@type": "Person", "name": "Aydan Lig'on"}}, "offers": [{"@type": "Offer", "name": "Compact · 2 h", "description": "2 hours of live drawing, approx. 5–16 portraits", "price": "287", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/en/events.html#pakete"}, {"@type": "Offer", "name": "Compact · 4 h", "description": "4 hours of live drawing, approx. 20–32 portraits", "price": "456", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/en/events.html#pakete"}, {"@type": "Offer", "name": "Event", "description": "6 hours of live drawing, approx. 30–48 portraits", "price": "648", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/en/events.html#pakete"}, {"@type": "Offer", "name": "Trade fair & festival", "description": "per day (8 hours), approx. 40–64 portraits", "price": "816", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/en/events.html#pakete"}]}
 	</script>
@@ -68,7 +68,7 @@
 		<div class="wrap">
 			<a class="logo" href="/en/">SmileyFoxy<span>Portraits</span><small class="logo-since">Portraits since 2020</small></a>
 			<nav class="main-nav" aria-label="Main menu">
-				<a href="/en/events.html#live-events">Events</a>
+				<a href="/en/events.html">Events</a>
 				<a href="/en/commission.html">Commissions</a>
 				<a href="/en/kleckerkasten/">Kleckerkasten</a>
 				<a href="/en/portfolio.html" class="nav-ref">Portfolio</a>
@@ -92,8 +92,8 @@
 				<summary class="btn btn--small">Enquire <span aria-hidden="true">▾</span></summary>
 				<div class="ask-menu-list">
 					<a href="/en/events.html#anfrage-event"><strong>Live portraits for your event</strong><small>Festival, company party, trade fair, birthday</small></a>
-					<a href="/en/contact/#beratung"><strong>Personal consultation</strong><small>Questions first, no obligation</small></a>
-					<a href="/en/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
+					<a href="/en/contact/"><strong>Personal consultation</strong><small>Questions first, no obligation</small></a>
+					<a href="/en/kleckerkasten/"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
 					<a href="/en/event-calendar/"><strong>Live portrait stand</strong><small>Event calendar</small></a>
 					<a href="/en/commission.html"><strong>Commissioned portrait</strong><small>from your photo</small></a>
 					<a href="/en/auction/"><strong>Auction</strong><small>Bid on an original sketch</small></a>
@@ -113,9 +113,13 @@
 					<p class="lead">Live portraits for your guests or a painting workshop for your team. In Berlin, across Germany and abroad.</p>
 					<div class="btn-row">
 						<a class="btn btn--fox" href="#anfrage-event">Request your event</a>
-						<a class="btn btn--ghost" href="#pakete">Packages &amp; prices</a>
+						<a class="btn btn--ghost" href="#pakete-preise">Packages &amp; prices</a>
 					</div>
 					<p class="hero-facts">From €287, fixed price · Reply the same working day<br><a href="/en/kleckerkasten/">Team workshop: the Kleckerkasten</a></p>
+					<nav class="hero-below" aria-label="On this page">
+						<p>Further down you'll find</p>
+						<ul><li><a href="#saunasplash">Festival</a></li><li><a href="#firmenfeier">Company party</a></li><li><a href="#saal">Stage &amp; hall</a></li><li><a href="#ablauf">How it works</a></li><li><a href="#stile">Styles</a></li></ul>
+					</nav>
 				</div>
 				<img src="/img/start/cinnamon-selfie.webp" srcset="/img/start/cinnamon-selfie-800.webp 800w, /img/start/cinnamon-selfie.webp 1400w" sizes="(max-width: 900px) 92vw, 560px" alt="Me with two laughing guests and their double portrait at cinnamon's company Christmas party" class="ph-img ph--natural photo-framed" width="1400" height="1050" fetchpriority="high" decoding="async">
 			</div>
@@ -133,13 +137,7 @@
 						<h2 id="a-title" style="hyphens:manual">The highlight for company parties, celebrations&nbsp;&amp;&nbsp;birthdays</h2>
 						<p class="lead">Every guest takes a hand-drawn original home. No caricatures.</p>
 					<p class="villain-line">Everyone is at the party, and everyone is on their phone. At my stand your guests get talking. <strong>Off the screen, back to each other.</strong></p>
-						<div class="btn-row">
-							<a class="btn btn--fox" href="#anfrage-event">Request your event</a>
-							<a class="btn btn--ghost" href="#pakete">Packages &amp; prices</a>
-						</div>
-						<p class="ask-sub">No obligation · reply the same working day</p>
 						<ul class="live-stats" aria-label="Experience in numbers">
-							<li><strong>50+</strong><span>portraits at Saunasplash</span></li>
 							<li><strong>6</strong><span>concert nights drawn live</span></li>
 							<li><strong>2</strong><span>company parties in December 2026</span></li>
 							<li><strong>12</strong><span>portraits per hour max. (refined 2–6)</span></li>
@@ -148,13 +146,43 @@
 					</div>
 					<img src="/img/start/gelb-team.webp" srcset="/img/start/gelb-team-800.webp 800w, /img/start/gelb-team.webp 1400w" sizes="(max-width: 900px) 92vw, 560px" alt="The team of GELB Architekten in Potsdam with their live-drawn portraits" class="ph-img ph--natural photo-framed ph-whole" width="1600" height="900" loading="lazy" decoding="async">
 				</div>
+			</div>
+		</section>
 
+		<!-- FESTIVAL: Saunasplash 2026, the biggest event so far. Numbers as on the references page -->
+		<section class="section" id="saunasplash" aria-labelledby="sauna-title">
+			<div class="wrap">
+				<div class="split live-example ev-big">
+					<div>
+						<span class="eyebrow">My biggest event so far</span>
+						<h2 id="sauna-title">Festival: three days at Saunasplash</h2>
+						<ul class="live-stats ev-numbers"><li><strong>3</strong><span>days in a row</span></li><li><strong>50+</strong><span>portraits</span></li><li><strong>1,500+</strong><span>guests</span></li></ul>
+						<p>From Friday to Sunday I drew at the Saunasplash festival in 2026, in the evenings and at night at my lit stand.</p>
+						<p>Quick fineliner lines when it was busy, watercolour when it was calm. The guests liked the watercolour portraits most.</p>
+						<div class="btn-row"><a class="btn btn--fox" href="#anfrage-event" data-paket="Trade fair &amp; festival · 8 h">Request a festival</a><a class="btn btn--ghost" href="/en/referenzen/#saunasplash">The whole story</a></div>
+						<p class="ask-sub">€816 per day · no obligation</p>
+					</div>
+					<div class="stand-carousel" aria-roledescription="carousel" aria-label="Saunasplash festival in 4 photos">
+						<figure class="sc-slide is-on"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Two watercolour portraits from the festival" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Two watercolour portraits from the festival</figcaption></figure>
+						<figure class="sc-slide"><img src="/img/fotos/stand-zelt-3x2.jpg" alt="My stand on the meadow" width="1200" height="800" loading="lazy" decoding="async"><figcaption>My stand on the meadow</figcaption></figure>
+						<figure class="sc-slide"><img src="/img/fotos/aydan-am-stand.jpg" alt="Me at the drawing table" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Me at the drawing table</figcaption></figure>
+						<figure class="sc-slide"><img src="/img/fotos/stand-saunasplash-nacht-4x5.jpg" alt="The whole stand fits on my bike" width="920" height="1150" loading="lazy" decoding="async"><figcaption>The whole stand fits on my bike</figcaption></figure>
+						<button class="sc-btn sc-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+						<button class="sc-btn sc-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+						<span class="sc-count" aria-live="polite">1 / 4</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--alt" id="firmenfeier" aria-labelledby="ff-title">
+			<div class="wrap">
 				<!-- EXAMPLE EVENT: cinnamon Christmas party 7 Dec 2026 – slides img/fotos/cinnamon-slide-N.jpg,
 				     tap = big view of img/musik/cinnamon-N.jpg (data-full). Whole case: /en/referenzen/#cinnamon -->
-				<div class="split live-example" style="margin-top:2.8em">
+				<div class="split live-example">
 					<div>
-						<span class="eyebrow">Example event · Dec 2026</span>
-						<h3 class="live-subtitle" style="margin-top:.2em">Christmas party at cinnamon</h3>
+						<span class="eyebrow">Dec 2026 · Berlin-Mitte</span>
+						<h2 id="ff-title">Company party: Christmas at cinnamon</h2>
 						<p>7 December in Berlin-Mitte: guests on their own, as couples and in groups. Every portrait went straight home.</p>
 						<p>That's how it can look at your Christmas party, New Year's reception or kick-off too.</p>
 						<p class="hint">Tap a photo to see it large.</p>
@@ -176,7 +204,13 @@
 					</div>
 				</div>
 
-				<h3 class="center live-subtitle">How it works</h3>
+			</div>
+		</section>
+
+		<!-- HOW IT WORKS -->
+		<section class="section" id="ablauf" aria-labelledby="ab-title">
+			<div class="wrap">
+				<h2 id="ab-title">How it works</h2>
 				<div class="story-steps story-steps--4 flow">
 					<div>
 						<h3>Enquire</h3>
@@ -196,8 +230,14 @@
 					</div>
 				</div>
 
+			</div>
+		</section>
+
+		<section class="section section--alt" id="pakete-preise" aria-labelledby="pp-title">
+			<div class="wrap">
 				<!-- PACKAGES – no crossed-out prices (§ 5 UWG). Change here AND on /events.html. -->
-				<p class="hint center" style="margin:0 0 12px">All prices in euros.</p>
+				<h2 id="pp-title">Packages &amp; prices</h2>
+				<p class="hint" style="margin:0 0 12px">All prices in euros.</p>
 				<div class="cards cards--3" id="pakete">
 					<!-- COMPACT 2 H: most companies ask for 2 hours – €287 minimum -->
 					<article class="card">
@@ -241,8 +281,12 @@
 				</div>
 				<dl class="price-facts"><div><dt>Example</dt><dd>Compact: about 20 originals for €456 – roughly €23 per guest, for a picture that ends up framed on a wall.</dd></div><div><dt>Payment</dt><dd>A flat fee from you, guests pay for themselves (€15 per quick portrait) or donation-based. If guests pay, having me there costs you next to nothing.</dd></div><div><dt>Duration</dt><dd>Minimum 2 hours (€287), each extra hour +€114. 6 hours cost €648. Can be extended spontaneously on the day.</dd></div><div><dt>Nobody goes home without one</dt><dd>Not everyone got a turn? I draw the remaining guests from photos and send you all of them together: +€15 per person, shipping within Germany €9.79.</dd></div><div><dt>Outside Berlin</dt><dd>+25% on the total, min. €60 travel costs.</dd></div><div><dt>International</dt><dd>Also bookable abroad: package price plus travel and accommodation, paid by the organiser.</dd></div><div><dt>Filming</dt><dd>Tell me in the form whether I may film for social media. Guests without <a href="/en/consent.html">image-rights consent</a> get blurred.</dd></div></dl>
 				<div class="price-facts-cta"><a class="btn btn--fox" href="#anfrage-event">Enquire about a package</a><p class="hint">Fixed final prices. No VAT charged (§ 19 UStG).</p></div>
+			</div>
+		</section>
 
-
+		<section class="section" aria-labelledby="gw-title">
+			<div class="wrap">
+				<h2 id="gw-title">Good to know</h2>
 				<!-- DETAILS for those who want them, folded so the page stays short -->
 				<div class="folds">
 					<details class="fold" id="stile">
@@ -281,8 +325,85 @@
 				</div>
 						</div>
 					</details>
+					<details class="fold" id="saal">
+						<summary>Stage, light &amp; the whole hall</summary>
+						<div class="fold-body">
+				<div class="split">
+					<div>
+						<p class="lead">Not every event fits at a table in the corner. I draw where it happens: at the reception, between the tables, in front of the stage. And I bring my own light.</p>
+						<p>As on my concert nights, the sketches go up the same evening and your guests watch the wall grow.</p>
+						<div class="btn-row"><a class="btn btn--fox" href="#anfrage-event">Request a hall format</a><a class="btn btn--ghost" href="/en/portfolio.html#bands">See concert sketches</a></div>
+						<p class="ask-sub">No obligation · reply the same working day</p>
+					</div>
+					<img src="/img/musik/heissa-2012-rahmen.jpg" alt="Three framed portraits at my stand at Heissa Holzmarkt" class="ph-img ph--natural photo-framed" width="1600" height="901" loading="lazy" decoding="async">
 				</div>
 
+				<!-- 7 Dec 2026, Die Wühlmäuse, before his show with Oliver Welke. Picture 1 is cropped so that nobody of the film crew can be recognised -->
+				<div class="split ev-stage" id="stadelmann">
+					<div>
+						<span class="eyebrow">Die Wühlmäuse · 7 Dec 2026</span>
+						<h3>On stage with Ingmar Stadelmann</h3>
+						<p>Before his show with Oliver Welke, the Berlin comedian sat for me on the stage of the Wühlmäuse theatre, between spotlights and a film crew. Drawn in black and orange-red ink.</p>
+						<p>In Germany you may know him from the rbb “Abendshow”, which he hosted from 2019 to 2021, from “Nuhr im Ersten” on ARD or from the radio stations 1Live and Fritz. In 2014 he won the German Comedy Award as best newcomer.</p>
+					</div>
+					<div class="ev-pair" data-lightbox>
+						<a href="/img/fotos/stadelmann-portraet.jpg" data-caption="Ingmar Stadelmann with his portrait"><img src="/img/kacheln/stadelmann-portraet.jpg" alt="Ingmar Stadelmann holding his portrait in black and orange-red ink" width="840" height="1120" loading="lazy" decoding="async"></a>
+						<a href="/img/fotos/stadelmann-buehne.jpg" data-caption="Me drawing Ingmar Stadelmann on the stage of the Wühlmäuse"><img src="/img/fotos/stadelmann-buehne.jpg" alt="Me on the theatre stage, drawing Ingmar Stadelmann, who sits in an armchair in front of me" width="1659" height="1378" loading="lazy" decoding="async"></a>
+					</div>
+				</div>
+
+				<h3 class="center live-subtitle">Four formats, single or combined</h3>
+				<div class="cards cards--4">
+					<article class="card">
+						<h3>Lit drawing station</h3>
+						<ul>
+							<li>My own light at the stand, no power needed</li>
+							<li>Works in a dark hall or outside at night</li>
+							<li>Those who wait can watch: the station becomes a little stage</li>
+						</ul>
+					</article>
+					<article class="card">
+						<h3>Round through the hall</h3>
+						<ul>
+							<li>With a sketchbook from table to table</li>
+							<li>Guests eating, toasting, laughing: nobody has to queue or sit still</li>
+							<li>Ideal for dinners, galas and receptions</li>
+						</ul>
+					</article>
+					<article class="card">
+						<h3>Live from the stage</h3>
+						<ul>
+							<li>Band, speaker, award ceremony or the first dance</li>
+							<li>Drawn while it happens, as on my concert nights</li>
+							<li>Afterwards the sketches belong to the people drawn or to you</li>
+						</ul>
+					</article>
+					<article class="card">
+						<h3>Hall panorama</h3>
+						<ul>
+							<li>One big sketch of the whole room: stage, audience, mood</li>
+							<li>A keepsake for organisers, the team or a couple</li>
+							<li>Framed on request, price by size on enquiry</li>
+						</ul>
+					</article>
+				</div>
+
+				<h3 class="center live-subtitle">The live gallery</h3>
+				<p>Finished sketches hang on the wall, and at the end your guests take them home. This is how it looked at Schokoladen and other Berlin clubs:</p>
+				<div class="band-grid ref-grid photo-grid" data-lightbox>
+					<a href="/img/musik/band-60.jpg" data-caption="Pat and the Pissers &amp; The Haare: all sketches of the night side by side at the stage"><img src="/img/musik/band-60-klein.jpg" alt="All sketches of the concert night side by side at the stage" width="600" height="600" loading="lazy" decoding="async"></a>
+					<a href="/img/musik/band-35.jpg" data-caption="Soul Clear: the sketches of the night in the stage light"><img src="/img/musik/band-35-klein.jpg" alt="Concert sketches side by side in the stage light" width="600" height="600" loading="lazy" decoding="async"></a>
+					<a href="/img/musik/band-54.jpg" data-caption="The Haare: the sketch hangs at the stage"><img src="/img/musik/band-54-klein.jpg" alt="An ink sketch of the band, hung up at the stage" width="600" height="600" loading="lazy" decoding="async"></a>
+					<a href="/img/musik/band-52.jpg" data-caption="Bureau de Change &amp; Mad Kitten: all sketches of the night at the merch table"><img src="/img/musik/band-52-klein.jpg" alt="All sketches of the night laid out on the merch table" width="600" height="600" loading="lazy" decoding="async"></a>
+				</div>
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--alt">
+			<div class="wrap">
 				<!-- EVENT INQUIRY FORM (formsubmit.co) – thank-you page: /en/danke.html -->
 				<div class="form-card" id="anfrage-event">
 					<h3>Event enquiry</h3>
@@ -481,7 +602,7 @@
 			<div class="footer-grid">
 				<div>
 					<h3>What I offer</h3>
-					<p><a href="/en/events.html#live-events">Live portraits for events</a></p>
+					<p><a href="/en/events.html">Live portraits for events</a></p>
 					<p><a href="/en/staff-portraits/">Staff portraits</a></p>
 					<p><a href="/en/wedding/">Weddings</a></p>
 					<p><a href="/en/commission.html">Portrait from a photo</a></p>
@@ -525,7 +646,7 @@
 		</div>
 	</footer>
 
-	<script src="/js/gallery.js?v=20261231g" defer></script>
+	<script src="/js/gallery.js?v=20261231m" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
 </body>
 

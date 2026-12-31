@@ -34,3 +34,4 @@
 	.vo--turn .vo-pics { order: 0; }
 	.vo-text { border-top: 0; padding: 26px 20px 34px; }
 }
+.vo-top .vo-more { margin-top: .5em; font-size: 1rem; } .vo-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }

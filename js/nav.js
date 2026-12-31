@@ -57,7 +57,7 @@
 				: { "live-events": ["Live-Porträts fürs Event", "Firmenfeiern, Messen, Festivals"], "staff": ["Mitarbeiter-Porträts", "Live im Büro oder nach Foto"], "kleckerkasten": ["Kleckerkasten-Workshop", "Teambuilding mit Farbe"], "commission": ["Auftragsporträts", "Nach deinem Foto oder deiner Idee"], "venues": ["Konzerte & Clubs", "Lad mich in deine Location ein"], "websites": ["Website für dich", "Schlicht, schnell, handgemacht"] };
 			function nameAndDesc(k) { return '<span class="nav-phone-name">' + descs[k][0] + '</span><small class="nav-desc">' + descs[k][1] + "</small>"; }
 			offers.forEach(function (l) {
-				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events/.test(h) ? "live-events" : null;
+				var h = l.getAttribute("href"), k = /kleckerkasten/.test(h) ? "kleckerkasten" : /commission/.test(h) ? "commission" : /live-events|events\.html/.test(h) ? "live-events" : null;
 				if (!k) return;
 				l.insertAdjacentHTML("beforeend", nameAndDesc(k));
 			});

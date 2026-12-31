@@ -248,21 +248,3 @@ html body [data-order-summary] li.hint{display:block}
 /* bubble with a picture and a short text */
 .info--text .info-pop { width: min(250px, 78vw); }
 .info--text .info-pop > span { display: block; padding: 6px 6px 4px; color: var(--ink); font: 400 0.82rem/1.4 var(--font-body); text-align: left; white-space: normal; }
-/* first screen: button first, then what lies below it, the "why" folded (open on computers) */
-.hero-below { margin-top: 18px; }
-.hero-below p { margin: 0 0 8px; font-size: .95rem; font-weight: 600; color: var(--ink); }
-.hero-below p::after { content: ""; display: inline-block; width: .5em; height: .5em; margin: 0 0 .18em .5em; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.hero-below ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.hero-below a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface, #fff); color: var(--ink); font-size: .95rem; font-weight: 600; text-decoration: none; }
-.hero-below a:hover { border-color: var(--accent); color: var(--accent); }
-.hero-why { margin: 18px 0 0; }
-.hero-why summary { display: flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
-.hero-why .villain-line { margin-top: 4px; }
-@media (max-width: 760px) {
-	.hero:has(.hero-below) { padding-top: 22px; }
-	.hero:has(.hero-below) .lead { margin-top: .5em; }
-	.hero:has(.hero-below) .btn-row { margin-top: 14px; }
-}
-#stile, #beispiel-auftrag, #extras { scroll-margin-top: 80px; }
-.hero-why summary { list-style: none; } .hero-why summary::-webkit-details-marker { display: none; }
-.hero-why summary::after { content: "▾"; margin-left: .45em; color: var(--accent); } .hero-why[open] summary::after { content: "▴"; }
