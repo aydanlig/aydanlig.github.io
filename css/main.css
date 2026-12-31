@@ -945,7 +945,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 600px) {
 	.photo-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
 	.photo-grid .phone-wide { grid-column: 1 / -1; }
-	.photo-grid .phone-wide img { aspect-ratio: auto; height: auto; }
+	.photo-grid .phone-wide img { aspect-ratio: var(--ar, auto); height: auto; }
 }
 .pdf-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 1.4em; }
 .pdf-links .hint { margin: 0 4px 0 0; }
@@ -2254,8 +2254,8 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 @media (max-width: 860px) {
 	/* room between the frame choices and the wishes box / colours */
 	.order-frames + [data-frame-wish], [data-frame-wish] + [data-frame-colours] { margin-top: 14px; }
-	.order-choices--sizes { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; }
-	.order-choices--sizes > .order-card { flex: 0 0 44%; scroll-snap-align: start; }
+	/* the four sizes two by two, all in sight */
+	.order-choices--sizes { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
 }
 
 /* phone menu: burger + Apple-style list */
@@ -2850,7 +2850,7 @@ html body .faq-wrap{max-width:820px}
 html body .faq-jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
 html body .faq-group{padding-top:28px;scroll-margin-top:90px}
 html body .faq-group h2{margin:0 0 10px}
-html body .faq-group details{border-bottom:1px solid rgba(255,255,255,.12);padding:4px 0}
+html body .faq-group details{padding:4px 18px}
 html body .faq-group summary{padding:12px 0;font-weight:700;cursor:pointer}
 html body .faq-group details p{margin:0 0 14px;color:var(--ink-soft,#cdbfc6);line-height:1.6}
 html body .faq-link{text-align:center;margin:32px 0 0}
@@ -3305,7 +3305,7 @@ html body .pilot-banner:hover { background: #ff8452; }
 .st-prices p { margin: .5em 0 0; max-width: 48rem; color: var(--ink-soft); }
 /* photo grids: a wide group photo spans the whole row and is shown uncropped (GELB group photo, 20.12.2026) */
 .band-grid a.tile-wide { grid-column: 1 / -1; }
-.band-grid a.tile-wide img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.band-grid a.tile-wide img { aspect-ratio: var(--ar, auto); height: auto; object-fit: contain; }
 /* prints page: the size ladder inside the "Große Formate" card */
 .tier-list { list-style: none; padding: 0; margin: .2em 0 .8em; display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
 .tier-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
@@ -3653,3 +3653,14 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 .ev-pair img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
 .community-form { grid-template-columns: minmax(0, 1fr); }   /* the file field is wider than a 320 px screen otherwise */
+
+/* fixes from the review of 31 Dec */
+.kk-for { margin-bottom: 1.2em; }
+.date-note { color: var(--accent); font-weight: 600; }
+[data-price-for] { white-space: nowrap; }
+/* pictures in their own shape keep their place before they have loaded, so links to a section further down land right */
+.ref-frame[style*="--nw"], .ph-img.ph--natural[style*="--nw"] { width: min(100%, var(--nw), calc(min(85vh, 620px) * (var(--ar)))); aspect-ratio: var(--ar); }
+.ref-frame[style*="--nw"] { aspect-ratio: auto; }
+@media (max-width: 400px) { .kk-split .kk-title { font-size: 1.62rem; } }
+/* phones: the calendar starts with this month, the last one is in the list below */
+@media (max-width: 760px) { .mini-cal .mc-month:first-child { display: none; } }

@@ -164,3 +164,7 @@ body .gift-own:has(input:focus-visible) { outline: none; }
 /* ---------- voucher as an extra in the portrait order ---------- */
 .order-extras.gift-addon { grid-template-columns: 1fr; margin-bottom: 0; }
 .gift-addon + .form-grid { margin-bottom: 1.4em; }
+
+.gift-delivery + .form-grid + h3, .gift-form .order-step h3 { margin-top: 1.6em; }
+.gift-form .order-step > h3:first-child { margin-top: 0; }
+.gift-form .order-card-body strong em { display: inline-block; }

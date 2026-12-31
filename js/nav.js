@@ -415,7 +415,9 @@
 	/* phones: a tap beside the "?" or on its picture only closes the bubble. It never reaches what lies underneath (a price link would jump to the order form) */
 	document.addEventListener('click', function (e) {
 		var s = shut; shut = null;
-		if (!s || (e.target.closest && e.target.closest('.info, .info-tip') === s)) return;
+		var to = e.target.closest && e.target.closest('.info, .info-tip');
+		if (!s || to === s) return;
+		if (to) { s.blur(); return; }   // from one "?" straight to another
 		e.preventDefault(); e.stopPropagation(); s.blur();
 		if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
 	}, true);

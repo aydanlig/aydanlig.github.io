@@ -236,3 +236,8 @@ html body .pf-grid.pf-grid--one { grid-template-columns: minmax(0, 1fr); max-wid
 html body main section.pf-cat > .wrap > .btn-row { justify-content: center !important; text-align: center !important; }
 html body main section.pf-cat > .wrap > :is(.pf-cat-head, .pf-grid) { margin-inline: auto !important; }
 html body main section.pf-series.pf-cat > .wrap > :is(.pf-more, .pf-link) { text-align: center !important; margin-inline: auto !important; }
+
+/* phones: two columns, so the last picture would stand alone next to a hole */
+@media (max-width: 640px) { .pf-grid .pf-breit { display: none; } }
+html body main section.pf-cat:not([class*="hero"]) > .wrap > p.ask-sub { text-align: center !important; }
+@media (max-width: 640px) { #filme .btn-row { margin-inline: 20px; } }

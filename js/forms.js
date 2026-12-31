@@ -145,12 +145,16 @@
 			var expressMinDays = expressDays !== null ? parseInt(expressDays, 10) : normalDays;
 			function isEarly(d) { return !!(rushFee && express && d && d < daysFromToday(normalDays)); }
 			function isRush(d) { return !!(rushFee && d && d < daysFromToday(expressMinDays)); }
+			var byDate = false;   // Express was ticked because of the date, not by the customer
 			function updateRush() {
 				if (!rushFee) return;
 				var d = picker.selectedDates[0], rush = isRush(d), early = isEarly(d);
 				if (early && !express.checked) {
-					express.checked = true;
+					byDate = true; express.checked = true;
 					express.dispatchEvent(new Event('change', { bubbles: true }));
+				} else if (!early && byDate) {   // back to a normal date: take the Express off again that this script ticked
+					byDate = false;
+					if (express.checked) { express.checked = false; express.dispatchEvent(new Event('change', { bubbles: true })); }
 				}
 				if (rushNote) {
 					rushNote.hidden = !early && !rush;
@@ -188,7 +192,18 @@
 					: 'An dem Tag habe ich schon einen Termin – aber vielleicht schaffe ich beides! Erzähl mir, was dein Event besonders macht, und überzeug mich.';
 			}
 
+			// "31.02.2027" does not exist: say so instead of turning it into 3 March
+			function real(text) {   // TT.MM.JJJJ, from the gift wheel also JJJJ-MM-TT
+				var p = text.indexOf('-') === 4 ? text.split('-').reverse() : text.split('.'), d = new Date(+p[2], p[1] - 1, +p[0]);
+				return p.length === 3 && p[2].length === 4 && d.getFullYear() === +p[2] && d.getMonth() === p[1] - 1 && d.getDate() === +p[0] ? d : undefined;
+			}
+			var dateNote = document.createElement('p');
+			dateNote.className = 'hint date-note'; dateNote.hidden = true; dateNote.setAttribute('role', 'status');
+			function tellDate(text) { dateNote.hidden = !text; dateNote.textContent = text || ''; }
+
 			var picker = window.flatpickr(input, {
+				parseDate: real,
+				errorHandler: function () {},
 				locale: EN ? 'default' : 'de',   // 'default' = flatpickr's built-in English
 				dateFormat: 'd.m.Y',      // what the visitor sees AND what arrives in your email
 				minDate: daysFromToday(rushFee ? parseInt(rushAttr, 10) || 0 : normalDays),
@@ -211,8 +226,9 @@
 						}
 					}
 				},
-				onChange: function (sel) { if (booked) showBookedNote(sel[0]); updateRush(); }
+				onChange: function (sel) { if (sel[0]) tellDate(''); if (booked) showBookedNote(sel[0]); updateRush(); }
 			});
+			input.insertAdjacentElement('afterend', dateNote);
 
 			// Typing a date: phone number pads often have no "." key, so only digits are needed –
 			// the dots are added automatically (12122026 -> 12.12.2026) and a full date is handed to the calendar.
@@ -229,7 +245,13 @@
 					var out = d.slice(0, 2) + (d.length > 2 ? '.' + d.slice(2, 4) : '') + (d.length > 4 ? '.' + d.slice(4) : '');
 					if (d.length === 2 || d.length === 4) out += '.';
 					input.value = out;
-					if (d.length === 8) { setting = true; picker.setDate(out, true, 'd.m.Y'); setting = false; }
+					if (e.isTrusted) tellDate('');   // the calendar empties a wrong date itself: then the sentence stays
+					if (d.length === 8) {
+						var day = real(out), min = picker.config.minDate;
+						if (!day) return tellDate(EN ? out + ' does not exist. Please pick another date.' : 'Den ' + out + ' gibt es nicht. Bitte nimm ein anderes Datum.'.replace('nimm', SIE ? 'nehmen Sie' : 'nimm'));
+						if (min && day < min) return tellDate((EN ? 'That is too soon. The earliest date is ' : 'Das ist zu früh. Es geht frühestens am ') + picker.formatDate(min, 'd.m.Y') + '.');
+						setting = true; picker.setDate(out, true, 'd.m.Y'); setting = false;
+					}
 				});
 			}
 
@@ -248,7 +270,7 @@
 					picker.clear();
 				}
 			}
-			if (express) express.addEventListener('change', updateMinDate);
+			if (express) express.addEventListener('change', function (e) { if (e.isTrusted) byDate = false; updateMinDate(); });
 
 			// "required" check (the browser can't check read-only picker fields itself)
 			if (input.hasAttribute('required') && form) {

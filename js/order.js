@@ -120,7 +120,7 @@
 		// data-price-a4 = other price for A4; data-pct + data-min = percent of the portrait price (usage rights)
 		var art = total;
 		var priceOf = function (el) {
-			if (el.hasAttribute('data-pct')) return Math.max(num(el.getAttribute('data-min')), Math.round(art * num(el.getAttribute('data-pct')) / 100));
+			if (el.hasAttribute('data-pct')) return Math.max(num(el.getAttribute('data-min')), Math.round(art * num(el.getAttribute('data-pct'))) / 100);
 			return num(el.getAttribute('data-price-' + size) || el.getAttribute('data-price'));
 		};
 
@@ -205,6 +205,11 @@
 			var src = $('[name="' + el.getAttribute('data-price-for') + '"]');
 			if (src) el.textContent = T.money(num(src.getAttribute('data-price-' + (s.size || 'a4')) || src.getAttribute('data-price'))).replace(/[.,]00(?!\d)/, '');
 		});
+		// frame cards show the price for the picked size
+		$$('[data-frame-price]').forEach(function (el) {
+			var r = el.closest('label').querySelector('input');
+			el.textContent = '+' + T.money(num(r.getAttribute('data-price-' + (s.size || 'a4')) || r.getAttribute('data-price'))).replace(/[.,]00(?!\d)/, '');
+		});
 		// museum glass only with a simple or premium frame
 		$$('[data-needs-frame]').forEach(function (box) {
 			var ok = s.framed && !s.frame.hasAttribute('data-frame-custom');
@@ -249,6 +254,15 @@
 		if (addr) {
 			addr.hidden = !s.shipping;
 			$$('input[data-needed]', addr).forEach(function (i) { i.required = !!s.shipping; });
+			// five digits only for Germany; everywhere else a country and any postcode
+			var sel = $('[name="Lieferung"]'), abroad = !!s.shipping && sel.value !== 'Versand in Deutschland';
+			var land = $('[data-country]'), li = land && $('input', land), zip = $('[name="PLZ"]');
+			if (li) { land.hidden = !abroad; li.disabled = !abroad; li.required = abroad; }
+			if (zip) {
+				if (!zip._de) zip._de = [zip.getAttribute('pattern'), zip.title];
+				if (abroad) { zip.removeAttribute('pattern'); zip.title = ''; zip.inputMode = 'text'; }
+				else { zip.setAttribute('pattern', zip._de[0]); zip.title = zip._de[1]; zip.inputMode = 'numeric'; }
+			}
 		}
 
 		var html = s.ready ? s.lines.map(function (l) {

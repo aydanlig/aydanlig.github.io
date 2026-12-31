@@ -248,3 +248,7 @@ html body [data-order-summary] li.hint{display:block}
 /* bubble with a picture and a short text */
 .info--text .info-pop { width: min(250px, 78vw); }
 .info--text .info-pop > span { display: block; padding: 6px 6px 4px; color: var(--ink); font: 400 0.82rem/1.4 var(--font-body); text-align: left; white-space: normal; }
+
+/* fold titles: easy to hit with a thumb */
+.terms > summary, .order-more-extras > summary, .order-rights > summary, .order-voucher > summary, .schedule > summary { min-height: 44px; padding-block: 10px; }
+[data-frame-wish] { margin-top: 18px; }

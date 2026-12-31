@@ -42,6 +42,7 @@
 		.examples summary::after { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--soft); display: inline-flex; align-items: center; justify-content: center; }
 		.examples .open-hint { margin-left: auto; margin-right: 12px; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: .85rem; color: var(--accent-dark); white-space: nowrap; }
 		.examples[open] .open-hint { display: none; }
+		@media (max-width: 600px) { .examples .open-hint { display: none; } .examples summary span small { display: block; margin: 2px 0 0; } }
 		@media (max-width: 380px) { .examples summary { padding: 14px 12px; font-size: 1.05rem; } .examples .open-hint { margin-right: 8px; white-space: normal; text-align: right; } }
 		.examples:not([open]) { animation: examples-glow 2.4s ease-in-out infinite; }
 		.examples:not([open]) summary::after { animation: examples-nudge 2.4s ease-in-out infinite; }
@@ -97,11 +98,11 @@
 	<main class="wrap">
 		<h1>All my offers at a glance</h1>
 		<ul class="pdfs"><li><a href="/downloads/info-sheet-portraits-private-and-teams.pdf">Commissioned portraits <small>PDF</small></a></li><li><a href="/downloads/info-sheet-live-portraits-events.pdf">Live portraits for events <small>PDF</small></a></li><li><a href="/downloads/info-sheet-kleckerkasten-team-workshop.pdf">Kleckerkasten <small>PDF</small></a></li></ul>
-		<p class="lead">I'm Aydan Lig'on, a portrait artist in Berlin. I draw people with fineliner and watercolour: live at events, from a photo as a gift, or for whole teams. Here's a short summary of every offer, each with a detailed info sheet as a PDF (in German).</p>
+		<p class="lead">I'm Aydan Lig'on, a portrait artist in Berlin. I draw people with fineliner and watercolour: live at events, from a photo as a gift, or for whole teams. Here's a short summary of every offer, each with a detailed info sheet as a PDF.</p>
 
 		<!-- Collapsed by default; images only load when opened -->
 		<details class="examples">
-			<summary>Examples of my work <small>ink &amp; watercolour</small><span class="open-hint">Tap to open</span></summary>
+			<summary><span>Examples of my work <small>ink &amp; watercolour</small></span><span class="open-hint">Tap to open</span></summary>
 			<div class="gallery">
 				<a href="/img/fotos/aquarell-fineliner-detail-4x5.jpg"><img src="/img/fotos/aquarell-fineliner-detail-4x5.jpg" alt="Watercolour and fineliner portrait: man with glasses and a beard" loading="lazy" decoding="async"><span>Watercolour & fineliner</span></a>
 				<a href="/img/fotos/tusche-portraet-4x5.jpg"><img src="/img/fotos/tusche-portraet-4x5.jpg" alt="Expressive portrait in black ink" loading="lazy" decoding="async"><span>Ink</span></a>
@@ -142,7 +143,7 @@
 					<li>Event: 6 hours, about 30–48 portraits</li>
 					<li>Trade fair &amp; full day: about 40–64 portraits a day</li>
 				</ul>
-				<p class="price">Compact €287 (2 h) or €456 (4 h) · Event €648 (6 h) · Full day €816 (8 h) · each extra hour €114 · hand-lettered packaging for every portrait free · I bring my own table and chairs, no power needed. Use of the pictures with name credit included, advertising +25% (min. €150), total buyout +50% (min. €400).</p>
+				<p class="price">Compact €287 (2 h) or €456 (4 h) · Event €648 (6 h) · Full day €816 (8 h) · from 3 hours €114 per hour · hand-lettered packaging for every portrait free · I bring my own table and chairs, no power needed. Use of the pictures with name credit included, advertising +€150, total buyout +€400.</p>
 				<div class="actions">
 					<a class="btn" href="/downloads/info-sheet-live-portraits-events.pdf">Info sheet (PDF)</a>
 					<a class="btn btn--ghost" href="/en/events.html#anfrage-event">Book this offer</a>
@@ -209,6 +210,6 @@
 			});
 		});
 	</script>
-	<script src="/js/gallery.js?v=20261231n" defer></script>
+	<script src="/js/gallery.js?v=20261231p" defer></script>
 </body>
 </html>

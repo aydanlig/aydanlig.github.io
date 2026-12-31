@@ -24,9 +24,9 @@
 		var box = document.querySelector('[data-mini-cal]');
 		if (!box) return;
 		var today = new Date(); today.setHours(0, 0, 0, 0);
-		var byDay = {}, last = today;
+		var byDay = {}, sat = {}, last = today;
 		(window.TERMINE || []).forEach(function (t) {
-			if (t.mauer) return; // weekly Saturdays: light tint below, not a full mark
+			if (t.mauer) { sat[t.date] = 1; return; } // weekly Saturdays (js/termine.js knows the winter break): light tint below, not a full mark
 			var d = new Date(t.date + 'T00:00:00');
 			(byDay[t.date] = byDay[t.date] || []).push(t);
 			if (d > last) last = d;
@@ -50,9 +50,9 @@
 				if (past) cls += ' is-past';
 				if (+d === +today) cls += ' is-today';
 				if (byDay[k]) cls += past ? ' is-done' + (byDay[k].some(function (t) { return t.img && t.img.length; }) ? ' has-img' : '') : ' has-event';
-				else if (!past && d.getDay() === 6) cls += ' is-sat';
+				else if (!past && sat[k]) cls += ' is-sat';
 				if (byDay[k] && byDay[k].some(function (t) { return t.punk && !t.cancelled; })) cls += ' is-punk';
-				var hit = byDay[k] || (!past && d.getDay() === 6);
+				var hit = byDay[k] || (!past && sat[k]);
 				html += hit ? '<button type="button" class="' + cls + '" data-day="' + k + '">' + d.getDate() + '</button>'
 					: '<span class="' + cls + '">' + d.getDate() + '</span>';
 				d.setDate(d.getDate() + 1);
@@ -75,7 +75,7 @@
 				return '<li>' + (t.punk ? '<em class="punk-tag">Punk live</em> ' : '') + (pics ? '<span class="mc-pics">' + pics + '</span>' : '') + '<strong>' + esc(title) + '</strong>' + (t.pending ? ' <em class="t-pending">' + (EN ? 'pending' : 'angefragt') + '</em>' : '') + '<br>' + esc(place) + (time ? ' · ' + esc(time) : '') +
 					(t.map ? ' · <a href="' + esc(t.map) + '" target="_blank" rel="noopener">Map ↗</a>' : '') + '</li>';
 			});
-			if (!items.length || (d.getDay() === 6 && d >= today)) items.push('<li>' + esc(T.sat) + '</li>');
+			if (!items.length || (sat[k] && d >= today)) items.push('<li>' + esc(T.sat) + '</li>');
 			snip.innerHTML = '<span class="mc-snip-date">' + head + '</span><ul>' + items.join('') + '</ul>';
 			box.querySelectorAll('.mc-day.is-active').forEach(function (b) { b.classList.remove('is-active'); });
 			var b = box.querySelector('[data-day="' + k + '"]'); if (b) b.classList.add('is-active');
