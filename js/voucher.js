@@ -24,19 +24,19 @@
 	var own = $('[name="Wunschbetrag"]'), BONUS = 15, BONUS_DAYS = 90, BONUS_FROM = 55;
 	// what a portrait voucher pays for (prices of /commission.html incl. gift wrapping 5 € and shipping 9,79 €)
 	var COVERS = EN ? [
-		[300, 'Enough for an A3 portrait in fineliner + highlight. The bonus also covers shipping within Germany.'],
+		[300, 'Enough for an A3 portrait in any style, gift-wrapped, shipping within Germany included.'],
 		[179, 'Enough for A4 watercolour + ink in a premium frame, gift-wrapped. The bonus also covers shipping within Germany.'],
 		[125, 'Enough for an A4 watercolour, gift-wrapped, shipping within Germany included.'],
 		[75, 'Enough for an A4 portrait in fineliner + highlight. The bonus also covers gift wrapping and shipping within Germany.'],
-		[50, 'Enough for an A5 portrait in any style, gift-wrapped.'],
-		[35, 'Enough for an A5 portrait in fineliner, brush ink or watercolour.']
+		[50, 'Enough for an A5 portrait in fineliner + highlight, gift-wrapped, shipping within Germany included.'],
+		[35, 'Enough for an A5 portrait in fineliner + highlight.']
 	] : [
-		[300, 'Reicht für ein A3-Porträt in Fineliner + Highlight. Mit dem Bonus ist auch der Versand in Deutschland drin.'],
+		[300, 'Reicht für ein A3-Porträt in jedem Stil, als Geschenk verpackt, Versand in Deutschland inklusive.'],
 		[179, 'Reicht für A4 Aquarell + Tusche im hochwertigen Rahmen, als Geschenk verpackt. Mit dem Bonus ist auch der Versand in Deutschland drin.'],
 		[125, 'Reicht für ein A4-Aquarell, als Geschenk verpackt, Versand in Deutschland inklusive.'],
 		[75, 'Reicht für ein A4-Porträt in Fineliner + Highlight. Mit dem Bonus sind auch Geschenkverpackung und Versand in Deutschland drin.'],
-		[50, 'Reicht für ein A5-Porträt in jedem Stil, als Geschenk verpackt.'],
-		[35, 'Reicht für ein A5-Porträt in Fineliner, Pinseltinte oder Aquarell.']
+		[50, 'Reicht für ein A5-Porträt in Fineliner + Highlight, als Geschenk verpackt, Versand in Deutschland inklusive.'],
+		[35, 'Reicht für ein A5-Porträt in Fineliner + Highlight.']
 	];
 	// what the voucher is worth right now (0 = not filled in yet)
 	function state() {
