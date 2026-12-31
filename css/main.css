@@ -2239,8 +2239,9 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 .style-moods > a strong::after { content: " →"; color: var(--accent); }
 /* lightbox: neighbour pictures for the slide-in swipe */
 .lightbox { overflow: hidden; }
-.lb-peek { position: absolute; left: 50%; top: 50%; max-width: min(92vw, 1600px); max-height: calc(100vh - 140px); object-fit: contain; border-radius: 6px;
-	transform: translate(-50%, -50%) translateX(200vw); pointer-events: none; }
+/* same box and same layout as the big picture (padding of .lightbox), so the text comes along and nothing jumps at the end */
+.lightbox .lb-peek { position: absolute; inset: 56px 12px; justify-content: safe center; max-width: none; max-height: none; pointer-events: none; transform: translateX(200vw); }
+@media (max-width: 760px) { .lightbox .lb-peek { bottom: 84px; } }
 .lightbox.lb-single .lb-peek { display: none; }
 /* Kleckerkasten story */
 .kk-story { border-left: 3px solid var(--fox); padding-left: 12px; }
@@ -3615,3 +3616,36 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 .mc-k--on { background: #FF6B35; }
 .mc-k--sat { background: rgba(255, 107, 53, .28); }
 @media (max-width: 600px) { html body .site-footer .footer-newsletter.nl-sub::after { background-image: url(/img/newsletter-banner-drawing-m.webp); } }
+
+/* first screen: button first, then what lies below it, the "why" folded (open on computers) */
+.hero-below { margin-top: 18px; }
+.hero-below p { margin: 0 0 8px; font-size: .95rem; font-weight: 600; color: var(--ink); }
+.hero-below p::after { content: ""; display: inline-block; width: .5em; height: .5em; margin: 0 0 .18em .5em; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.hero-below ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero-below a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface, #fff); color: var(--ink); font-size: .95rem; font-weight: 600; text-decoration: none; }
+.hero-below a:hover { border-color: var(--accent); color: var(--accent); }
+.hero-why { margin: 18px 0 0; }
+.hero-why summary { display: flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+.hero-why .villain-line { margin-top: 4px; }
+@media (max-width: 760px) {
+	.hero:has(.hero-below) { padding-top: 22px; }
+	.hero:has(.hero-below) .lead { margin-top: .5em; }
+	.hero:has(.hero-below) .btn-row { margin-top: 14px; }
+}
+.hero-why summary { list-style: none; } .hero-why summary::-webkit-details-marker { display: none; }
+.hero-why summary::after { content: "▾"; margin-left: .45em; color: var(--accent); } .hero-why[open] summary::after { content: "▴"; }
+@media (max-width: 760px) { .section.top-tight { padding-top: 22px !important; } .top-tight .btn-row, .pf-hero .btn-row { margin: 14px 0 0; } .kk-split .btn-row { margin: 14px 0 0; } }
+.pf-hero .btn-row { margin: 18px 0 20px; }
+.hero-below + .gift-steps, .hero-below + .kk-for { margin-top: 1.4em; }
+/* targets of these buttons stop below the fixed header */
+#stile, #warum, #beispiel-auftrag, #extras, #betrag, #vorschau, #einloesen, #ablauf, #preise, #partner, #beispiel, #stadelmann, #saal, #paare, #ideen, #fragen, #bewertung, #gebote, #event, #portraet, #beratung, #termine, #vergangene, #haltung, #warum, #musik, .job { scroll-margin-top: 90px; }
+/* phone: two buttons side by side, so the hints below them still fit on the first screen */
+@media (max-width: 760px) {
+	.hero:has(.hero-below) .btn-row:has(.btn + .btn) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.hero:has(.hero-below) .btn-row:has(.btn + .btn) .btn { display: flex; align-items: center; justify-content: center; padding-inline: 10px; font-size: .95rem; line-height: 1.2; }
+}
+/* events page: festival block, comedian on stage */
+.ev-numbers { margin: .4em 0 1.2em; }
+.ev-stage { margin: 2.6em 0; align-items: center; }
+.ev-pair { display: grid; grid-template-columns: 1fr 1.605fr; gap: 12px; align-items: start; }
+.ev-pair img { display: block; width: 100%; height: auto; border-radius: 10px; }

@@ -67,13 +67,18 @@
 		img.draggable = false;
 		var links = [], index = 0, lastFocus = null;
 
+		// picture and text of slide i, written into an <img> and its <figcaption>
+		function fill(im, text, i) {
+			var a = links[i], on = a.querySelector('.fade-stack img.on'), thumb = on || a._thumb || a.querySelector('img');
+			var alt = (on ? on.alt : a.getAttribute('data-alt')) || (thumb ? thumb.alt : '');
+			var src = on ? on.getAttribute('src') : a.getAttribute('href');   // fading tile: open the picture that is showing
+			if (im.getAttribute('src') !== src) im.src = src;
+			im.alt = alt;
+			text.textContent = (a.getAttribute('data-caption') || alt) + (links.length > 1 ? '  (' + (i + 1) + ' / ' + links.length + ')' : '');
+		}
 		function show(i) {
 			index = (i + links.length) % links.length;
-			var a = links[index], on = a.querySelector('.fade-stack img.on'), thumb = on || a._thumb || a.querySelector('img');
-			var alt = (on ? on.alt : a.getAttribute('data-alt')) || (thumb ? thumb.alt : '');
-			img.src = on ? on.getAttribute('src') : a.getAttribute('href');   // fading tile: open the picture that is showing
-			img.alt = alt;
-			cap.textContent = (a.getAttribute('data-caption') || alt) + (links.length > 1 ? '  (' + (index + 1) + ' / ' + links.length + ')' : '');
+			fill(img, cap, index);
 			box.classList.toggle('lb-single', links.length < 2);
 			resetZoom();
 		}
@@ -111,6 +116,7 @@
 		function resetZoom() { Z.s = 1; Z.base = null; applyZoom(false); }
 
 		// the big picture grows out of the thumbnail you tapped and shrinks back into it on close
+		var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 		var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 		var ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
 		function fromThumb() {
@@ -123,6 +129,7 @@
 			links = list; lastFocus = document.activeElement;
 			show(i);
 			box.hidden = false;
+			setPeeks(); place(0, false);   // the neighbours load now, not when the finger is already moving
 			document.documentElement.classList.add('lb-open');   // js/fade.js holds its pictures still meanwhile
 			document.body.style.overflow = 'hidden';
 			box.querySelector('.lb-close').focus();
@@ -134,6 +141,7 @@
 		}
 
 		function close(fromHistory) {
+			if (landing) landing();
 			if (fromHistory !== true && history.state && history.state.lb) { history.back(); return; }
 			resetZoom();
 			function done() {
@@ -212,8 +220,8 @@
 		box.querySelector('.lb-close').addEventListener('click', close);
 		box.querySelector('.lb-back').addEventListener('click', close);
 		window.addEventListener('popstate', function () { if (!box.hidden) close(true); });
-		box.querySelector('.lb-prev').addEventListener('click', function () { show(index - 1); });
-		box.querySelector('.lb-next').addEventListener('click', function () { show(index + 1); });
+		box.querySelector('.lb-prev').addEventListener('click', function () { step(-1); });
+		box.querySelector('.lb-next').addEventListener('click', function () { step(1); });
 		box.addEventListener('click', function (e) {
 			if (e.target !== box || dragged) return;
 			if (Z.s > 1) { Z.s = 1; applyZoom(true); } else close();   // zoomed: first tap outside zooms back out
@@ -223,8 +231,8 @@
 		document.addEventListener('keydown', function (e) {
 			if (box.hidden) return;
 			if (e.key === 'Escape') close();
-			if (e.key === 'ArrowLeft' && Z.s === 1) show(index - 1);
-			if (e.key === 'ArrowRight' && Z.s === 1) show(index + 1);
+			if (e.key === 'ArrowLeft' && Z.s === 1) step(-1);
+			if (e.key === 'ArrowRight' && Z.s === 1) step(1);
 			if (e.key === '+' || e.key === '=') zoomAt(Z.s * 1.5, null, null, true);
 			if (e.key === '-') zoomAt(Z.s / 1.5, null, null, true);
 			if (e.key === '0') { Z.s = 1; applyZoom(true); }
@@ -234,21 +242,43 @@
 		// pulling down = close; anything shorter springs back. Direction is locked after ~10 px.
 		var startX = null, startY = 0, startT = 0, dir = null, fig = box.querySelector('figure');
 		// Samsung-gallery style: neighbours wait just off-screen, follow the finger and slide into place
-		var peekP = document.createElement('img'), peekN = document.createElement('img');
-		peekP.className = peekN.className = 'lb-peek'; peekP.alt = peekN.alt = '';
-		box.appendChild(peekP); box.appendChild(peekN);
+		// (each is a <figure> with its own text in the same layout, so nothing jumps when it becomes the big picture)
+		function peek() {
+			var f = document.createElement('figure');
+			f.className = 'lb-peek'; f.setAttribute('aria-hidden', 'true');
+			f.innerHTML = '<img alt=""><figcaption></figcaption>'; f.firstChild.draggable = false;
+			box.appendChild(f); return f;
+		}
+		var peekP = peek(), peekN = peek();
 		var GAP = 16;
 		function setPeeks() {
-			if (links.length < 2) { peekP.removeAttribute('src'); peekN.removeAttribute('src'); return; }
-			peekP.src = links[(index - 1 + links.length) % links.length].getAttribute('href');
-			peekN.src = links[(index + 1) % links.length].getAttribute('href');
+			if (links.length < 2) return;
+			fill(peekP.firstChild, peekP.lastChild, (index - 1 + links.length) % links.length);
+			fill(peekN.firstChild, peekN.lastChild, (index + 1) % links.length);
+		}
+		// The neighbour slides in and stays on screen until the big picture behind it is ready; only then they swap places.
+		var landing = null;
+		function step(d) {
+			if (landing) landing();
+			if (links.length < 2) return;
+			resetZoom();
+			if (still) { show(index + d); setPeeks(); return; }
+			setPeeks();
+			if (!fig.style.transform) { place(0, false); fig.getBoundingClientRect(); }
+			place(-d * (innerWidth + GAP), true);
+			var over = false, t = setTimeout(function () {
+				if (over) return;
+				show(index + d); turned = true;
+				(img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () { if (!over) landing(); });
+			}, 300), turned = false;
+			landing = function () { over = true; clearTimeout(t); landing = null; if (!turned) show(index + d); place(0, false); setPeeks(); };
 		}
 		function place(dx, anim) {
 			var w = innerWidth + GAP, t = anim ? 'transform .3s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
 			fig.style.transition = peekP.style.transition = peekN.style.transition = t;
 			fig.style.transform = dx ? 'translateX(' + dx + 'px)' : '';
-			peekP.style.transform = 'translate(-50%, -50%) translateX(' + (dx - w) + 'px)';
-			peekN.style.transform = 'translate(-50%, -50%) translateX(' + (dx + w) + 'px)';
+			peekP.style.transform = 'translateX(' + (dx - w) + 'px)';
+			peekN.style.transform = 'translateX(' + (dx + w) + 'px)';
 		}
 		// ----- computer: click the picture = zoom in/out there, wheel = zoom, drag = look around -----
 		var dragged = false, lastTouch = 0, mDown = null;
@@ -347,6 +377,7 @@
 
 		box.addEventListener('touchstart', function (e) {
 			if (e.touches.length > 1 || Z.s > 1 || e.target.closest('button')) { startX = null; return; }
+			if (landing) landing();   // next swipe before the last one has settled
 			startX = e.touches[0].clientX; startY = e.touches[0].clientY; startT = Date.now(); dir = null;
 			setPeeks(); place(0, false);
 		}, { passive: true });
@@ -364,9 +395,7 @@
 			startX = null;
 			box.style.transition = 'opacity .32s ease'; box.style.opacity = '';
 			if (dir === 'x' && links.length > 1 && (Math.abs(dx) > 60 || v > 0.5)) {
-				var step = dx < 0 ? 1 : -1;
-				place(-step * (innerWidth + GAP), true);   // slide the neighbour fully in
-				setTimeout(function () { show(index + step); place(0, false); setPeeks(); }, 300);
+				step(dx < 0 ? 1 : -1);   // slide the neighbour fully in
 				return;
 			}
 			if (dir === 'y' && (dy > 120 || v > 0.6)) { close(); return; }   // it shrinks from where the finger left it, no jump back up

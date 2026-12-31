@@ -13,7 +13,7 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/termine.js?v=20261229c" defer></script>
-	<script src="/js/nav.js?v=20261231g" defer></script>
+	<script src="/js/nav.js?v=20261231m" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<!-- German date picker (self-hosted flatpickr, MIT license) -->
@@ -47,8 +47,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261231b">
-	<link rel="stylesheet" href="/css/events.css?v=20261229c">
+	<link rel="stylesheet" href="/css/main.css?v=20261231m">
+	<link rel="stylesheet" href="/css/events.css?v=20261231m">
 	<script type="application/ld+json">
 	{"@context": "https://schema.org", "@type": "Service", "serviceType": "Live-Porträts für Events", "name": "Live-Porträts für Events", "description": "Live gezeichnete Porträts in Tusche & Aquarell für Firmenfeiern, Messen, Festivals und private Feiern in Berlin. Jeder Gast nimmt ein Original mit.", "inLanguage": "de", "url": "https://smileyfoxyportraits.com/events.html", "areaServed": {"@type": "City", "name": "Berlin"}, "provider": {"@type": "ProfessionalService", "name": "SmileyFoxyPortraits", "url": "https://smileyfoxyportraits.com/", "founder": {"@type": "Person", "name": "Aydan Lig'on"}}, "offers": [{"@type": "Offer", "name": "Kompakt · 2 Std.", "description": "2 Stunden Live-Zeichnen, ca. 5–16 Porträts", "price": "287", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}, {"@type": "Offer", "name": "Kompakt · 4 Std.", "description": "4 Stunden Live-Zeichnen, ca. 20–32 Porträts", "price": "456", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}, {"@type": "Offer", "name": "Event", "description": "6 Stunden Live-Zeichnen, ca. 30–48 Porträts", "price": "648", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}, {"@type": "Offer", "name": "Messe & Festival", "description": "pro Tag (8 Stunden), ca. 40–64 Porträts", "price": "816", "priceCurrency": "EUR", "url": "https://smileyfoxyportraits.com/events.html#pakete"}]}
 	</script>
@@ -67,7 +67,7 @@
 		<div class="wrap">
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
-				<a href="/events.html#live-events">Events</a>
+				<a href="/events.html">Events</a>
 				<a href="/commission.html">Auftragsporträts</a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/portfolio.html" class="nav-ref">Portfolio</a>
@@ -91,8 +91,8 @@
 				<summary class="btn btn--small">Anfragen <span aria-hidden="true">▾</span></summary>
 				<div class="ask-menu-list">
 					<a href="/events.html#anfrage-event"><strong>Live-Porträts fürs Event</strong><small>Festival, Firmenfeier, Messe, Party</small></a>
-					<a href="/contact/#beratung"><strong>Persönliche Beratung</strong><small>Fragen vorab, unverbindlich</small></a>
-					<a href="/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding mit Farbe</small></a>
+					<a href="/contact/"><strong>Persönliche Beratung</strong><small>Fragen vorab, unverbindlich</small></a>
+					<a href="/kleckerkasten/"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding mit Farbe</small></a>
 					<a href="/eventkalender/"><strong>Live-Porträt-Stand</strong><small>Eventkalender</small></a>
 					<a href="/commission.html"><strong>Auftragsporträt</strong><small>nach deinem Foto</small></a>
 					<a href="/labor/auktion.html"><strong>Auktion</strong><small>Original-Skizze ersteigern</small></a>
@@ -115,9 +115,13 @@
 					<p class="lead">Ich zeichne Ihre Gäste live: am Stand, im Saal oder von der Bühne. In Berlin, deutschlandweit und international.</p>
 					<div class="btn-row">
 						<a class="btn btn--fox" href="#anfrage-event">Event anfragen</a>
-						<a class="btn btn--ghost" href="#pakete">Pakete &amp; Preise</a>
+						<a class="btn btn--ghost" href="#pakete-preise">Pakete &amp; Preise</a>
 					</div>
-					<p class="hero-facts">Ab 287 € Festpreis · Antwort am selben Werktag<br><a href="#saal">Auch für Bühne &amp; Saal</a></p>
+					<p class="hero-facts">Ab 287 € Festpreis · Antwort am selben Werktag</p>
+					<nav class="hero-below" aria-label="Auf dieser Seite">
+						<p>Weiter unten finden Sie</p>
+						<ul><li><a href="#saunasplash">Festival</a></li><li><a href="#firmenfeier">Firmenfeier</a></li><li><a href="#saal">Bühne &amp; Saal</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#stile">Stile</a></li></ul>
+					</nav>
 				</div>
 				<img src="/img/start/cinnamon-selfie.webp" srcset="/img/start/cinnamon-selfie-800.webp 800w, /img/start/cinnamon-selfie.webp 1400w" sizes="(max-width: 900px) 92vw, 560px" alt="Ich mit zwei lachenden Gästen und ihrem Doppelporträt, Firmen-Weihnachtsfeier von cinnamon" class="ph-img ph--natural photo-framed" width="1400" height="1050" fetchpriority="high" decoding="async">
 			</div>
@@ -136,13 +140,7 @@
 						<h2 id="a-title" style="hyphens:manual">Das Highlight für Firmenfeier, Party&nbsp;&amp;&nbsp;Geburtstag</h2>
 						<p class="lead">Jeder Gast nimmt ein handgezeichnetes Original mit nach Hause. Keine Karikaturen.</p>
 					<p class="villain-line">Alle feiern zusammen, und jede:r schaut aufs Handy. An meinem Stand kommen Ihre Gäste ins Gespräch. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
-						<div class="btn-row">
-							<a class="btn btn--fox" href="#anfrage-event">Event anfragen</a>
-							<a class="btn btn--ghost" href="#pakete">Pakete &amp; Preise</a>
-						</div>
-						<p class="ask-sub">Unverbindlich · Antwort am selben Werktag</p>
 						<ul class="live-stats" aria-label="Erfahrung in Zahlen">
-							<li><strong>50+</strong><span>Porträts am Saunasplash</span></li>
 							<li><strong>6</strong><span>Konzertabende live gezeichnet</span></li>
 							<li><strong>2</strong><span>Firmenfeiern im Dezember 2026</span></li>
 							<li><strong>12</strong><span>Porträts pro Stunde max. (ausge&shy;arbeitet 2–6)</span></li>
@@ -151,13 +149,43 @@
 					</div>
 					<img src="/img/start/gelb-team.webp" srcset="/img/start/gelb-team-800.webp 800w, /img/start/gelb-team.webp 1400w" sizes="(max-width: 900px) 92vw, 560px" alt="Das Team von GELB Architekten in Potsdam mit seinen live gezeichneten Porträts" class="ph-img ph--natural photo-framed ph-whole" width="1600" height="900" loading="lazy" decoding="async">
 				</div>
+			</div>
+		</section>
 
+		<!-- FESTIVAL: Saunasplash 2026, the biggest event so far. Numbers as on the references page -->
+		<section class="section" id="saunasplash" aria-labelledby="sauna-title">
+			<div class="wrap">
+				<div class="split live-example ev-big">
+					<div>
+						<span class="eyebrow">Mein größtes Event bisher</span>
+						<h2 id="sauna-title">Festival: drei Tage Saunasplash</h2>
+						<ul class="live-stats ev-numbers"><li><strong>3</strong><span>Tage am Stück</span></li><li><strong>50+</strong><span>Porträts</span></li><li><strong>1.500+</strong><span>Gäste</span></li></ul>
+						<p>Von Freitag bis Sonntag habe ich 2026 auf dem Saunasplash-Festival gezeichnet, abends und nachts an meinem beleuchteten Stand.</p>
+						<p>Im Trubel mit schnellen Fineliner-Strichen, in ruhigen Momenten mit Aquarell. Die Aquarell-Porträts mochten die Gäste am meisten.</p>
+						<div class="btn-row"><a class="btn btn--fox" href="#anfrage-event" data-paket="Messe &amp; Festival · 8 Std.">Festival anfragen</a><a class="btn btn--ghost" href="/referenzen/#saunasplash">Die ganze Geschichte</a></div>
+						<p class="ask-sub">816 € pro Tag · unverbindlich</p>
+					</div>
+					<div class="stand-carousel" aria-roledescription="carousel" aria-label="Saunasplash-Festival in 4 Fotos">
+						<figure class="sc-slide is-on"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Zwei Aquarell-Porträts vom Festival" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Zwei Aquarell-Porträts vom Festival</figcaption></figure>
+						<figure class="sc-slide"><img src="/img/fotos/stand-zelt-3x2.jpg" alt="Mein Stand auf der Wiese" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Mein Stand auf der Wiese</figcaption></figure>
+						<figure class="sc-slide"><img src="/img/fotos/aydan-am-stand.jpg" alt="Ich am Zeichentisch" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>Ich am Zeichentisch</figcaption></figure>
+						<figure class="sc-slide"><img src="/img/fotos/stand-saunasplash-nacht-4x5.jpg" alt="Der ganze Stand passt auf mein Fahrrad" width="920" height="1150" loading="lazy" decoding="async"><figcaption>Der ganze Stand passt auf mein Fahrrad</figcaption></figure>
+						<button class="sc-btn sc-prev" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+						<button class="sc-btn sc-next" type="button" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+						<span class="sc-count" aria-live="polite">1 / 4</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--alt" id="firmenfeier" aria-labelledby="ff-title">
+			<div class="wrap">
 				<!-- EXAMPLE EVENT: cinnamon Weihnachtsfeier 07.12.2026 – slides img/fotos/cinnamon-slide-N.jpg (4:3),
 				     tap = big view of img/musik/cinnamon-N.jpg (data-full, js/stand-carousel.js). Whole case: /referenzen/#cinnamon -->
-				<div class="split live-example" style="margin-top:2.8em">
+				<div class="split live-example">
 					<div>
-						<span class="eyebrow">Beispiel-Event · Dez. 2026</span>
-						<h3 class="live-subtitle" style="margin-top:.2em">Weihnachtsfeier bei cinnamon</h3>
+						<span class="eyebrow">Dez. 2026 · Berlin-Mitte</span>
+						<h2 id="ff-title">Firmenfeier: Weihnachten bei cinnamon</h2>
 						<p>Am 7. Dezember in Berlin-Mitte: Gäste einzeln, als Paar und in Gruppen. Jedes Porträt ging direkt mit nach Hause.</p>
 						<p>So kann es auch auf Ihrer Weihnachtsfeier, Ihrem Neujahrsempfang oder Kick-off aussehen.</p>
 						<p class="hint">Tippen Sie auf ein Foto, um es groß zu sehen.</p>
@@ -179,8 +207,13 @@
 					</div>
 				</div>
 
-				<!-- How it works -->
-				<h3 class="center live-subtitle">So läuft's ab</h3>
+			</div>
+		</section>
+
+		<!-- HOW IT WORKS -->
+		<section class="section" id="ablauf" aria-labelledby="ab-title">
+			<div class="wrap">
+				<h2 id="ab-title">So läuft's ab</h2>
 				<div class="story-steps story-steps--4 flow">
 					<div>
 						<h3>Anfragen</h3>
@@ -200,9 +233,15 @@
 					</div>
 				</div>
 
+			</div>
+		</section>
+
+		<section class="section section--alt" id="pakete-preise" aria-labelledby="pp-title">
+			<div class="wrap">
 				<!-- PACKAGES – change here AND on /en/events.html.
 				     No crossed-out prices: a "regular price" that was never charged counts as misleading (§ 5 UWG). -->
-				<p class="hint center" style="margin:0 0 12px">Alle Preise in Euro.</p>
+				<h2 id="pp-title">Pakete &amp; Preise</h2>
+				<p class="hint" style="margin:0 0 12px">Alle Preise in Euro.</p>
 				<div class="cards cards--3" id="pakete">
 					<!-- KOMPAKT 2 STD.: most companies ask for 2 hours – 287 € minimum -->
 					<article class="card">
@@ -246,9 +285,12 @@
 				</div>
 				<dl class="price-facts"><div><dt>Rechenbeispiel</dt><dd>Kompakt: ca. 20 Originale für 456 € – rund 23 € pro Gast, für ein Bild, das gerahmt an der Wand landet.</dd></div><div><dt>Bezahlung</dt><dd>Pauschale von Ihnen, Gäste zahlen selbst (15 € pro Schnell-Porträt) oder auf Spendenbasis. Zahlen die Gäste, kostet Sie mein Besuch fast nichts.</dd></div><div><dt>Dauer</dt><dd>Mindestens 2 Stunden (287 €), jede weitere Stunde +114 €. 6 Stunden kosten 648 €. Vor Ort spontan verlängerbar.</dd></div><div><dt>Niemand geht leer aus</dt><dd>Nicht alle drangekommen? Ich zeichne die restlichen Gäste nach Foto und schicke Ihnen alles gesammelt zu: +15 € pro Person, Versand in Deutschland 9,79 €.</dd></div><div><dt>Außerhalb Berlins</dt><dd>+25 % auf den Gesamtpreis, mind. 60 € Reisekosten.</dd></div><div><dt>International</dt><dd>Auch im Ausland buchbar: Paketpreis plus Reise- und Übernachtungskosten, die der Veranstalter trägt.</dd></div><div><dt>Filmen</dt><dd>Sagen Sie im Formular, ob ich für Social Media filmen darf. Gäste ohne <a href="/einwilligung.html">Einwilligung</a> mache ich unkenntlich.</dd></div></dl>
 				<div class="price-facts-cta"><a class="btn btn--fox" href="#anfrage-event">Paket anfragen</a><p class="hint">Feste Endpreise. Gemäß § 19 UStG keine Umsatzsteuer.</p></div>
+			</div>
+		</section>
 
-				<!-- FAQ – the questions event planners ask most -->
-
+		<section class="section" aria-labelledby="gw-title">
+			<div class="wrap">
+				<h2 id="gw-title">Gut zu wissen</h2>
 				<!-- DETAILS for those who want them, folded so the page stays short -->
 				<div class="folds">
 					<details class="fold" id="stile">
@@ -304,6 +346,20 @@
 						<p class="ask-sub">Unverbindlich · Antwort am selben Werktag</p>
 					</div>
 					<img src="/img/musik/heissa-2012-rahmen.jpg" alt="Drei gerahmte Porträts auf meinem Stand beim Heissa Holzmarkt" class="ph-img ph--natural photo-framed" width="1600" height="901" loading="lazy" decoding="async">
+				</div>
+
+				<!-- 7 Dec 2026, Die Wühlmäuse, before his show with Oliver Welke. Picture 1 is cropped so that nobody of the film crew can be recognised -->
+				<div class="split ev-stage" id="stadelmann">
+					<div>
+						<span class="eyebrow">Die Wühlmäuse · 7. Dez. 2026</span>
+						<h3>Auf der Bühne mit Ingmar Stadelmann</h3>
+						<p>Vor seiner Show mit Oliver Welke saß mir der Berliner Comedian auf der Bühne der Wühlmäuse Modell, zwischen Scheinwerfern und Kamerateam. Gezeichnet in schwarzer und orangeroter Tusche.</p>
+						<p>Sie kennen ihn vielleicht aus der rbb-„Abendshow“, die er von 2019 bis 2021 moderiert hat, aus „Nuhr im Ersten“ in der ARD oder aus dem Radio bei 1Live und Fritz. 2014 bekam er den Deutschen Comedypreis als bester Newcomer.</p>
+					</div>
+					<div class="ev-pair" data-lightbox>
+						<a href="/img/fotos/stadelmann-portraet.jpg" data-caption="Ingmar Stadelmann mit seinem Porträt"><img src="/img/kacheln/stadelmann-portraet.jpg" alt="Ingmar Stadelmann hält sein Porträt in schwarzer und orangeroter Tusche" width="840" height="1120" loading="lazy" decoding="async"></a>
+						<a href="/img/fotos/stadelmann-buehne.jpg" data-caption="Ich zeichne Ingmar Stadelmann auf der Bühne der Wühlmäuse"><img src="/img/fotos/stadelmann-buehne.jpg" alt="Ich sitze auf der Theaterbühne und zeichne Ingmar Stadelmann, der im Sessel vor mir sitzt" width="1659" height="1378" loading="lazy" decoding="async"></a>
+					</div>
 				</div>
 
 				<h3 class="center live-subtitle">Vier Formate – einzeln oder kombiniert</h3>
@@ -374,13 +430,17 @@
 					<div><dt>Licht</dt><dd>Bringe ich mit. Strom brauche ich nicht – auch nicht im dunklen Saal.</dd></div>
 					<div><dt>Platz</dt><dd>Zeichenstation: ca. 2–4 m². Rundgang: nur ein Ablageplatz für fertige Bilder, z.&nbsp;B. an der Garderobe.</dd></div>
 					<div><dt>Live-Galerie</dt><dd>Eine freie Wand, Stellwand oder Pinnwand. Klebeband, das keine Spuren hinterlässt, bringe ich mit.</dd></div>
-					<div><dt>Preis</dt><dd>Dieselben <a href="#pakete">Paketpreise</a> wie oben – alle Formate lassen sich mischen. Saal-Panorama auf Anfrage.</dd></div>
+					<div><dt>Preis</dt><dd>Dieselben <a href="#pakete-preise">Paketpreise</a> wie oben – alle Formate lassen sich mischen. Saal-Panorama auf Anfrage.</dd></div>
 				</dl>
 				<div class="price-facts-cta"><a class="btn btn--fox" href="#anfrage-event">Saal-Format anfragen</a><p class="hint">Schreiben Sie ins Formular, welches Format Sie interessiert.</p></div>
 						</div>
 					</details>
 				</div>
+			</div>
+		</section>
 
+		<section class="section section--alt">
+			<div class="wrap">
 				<!-- EVENT INQUIRY FORM
 				     Sends to your email via formsubmit.co (same service as the old store page).
 				     "name" on each field = the label you'll see in the email. -->
@@ -586,7 +646,7 @@
 			<div class="footer-grid">
 				<div>
 					<h3>Angebote</h3>
-					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
+					<p><a href="/events.html">Live-Porträts für Events</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/hochzeit/">Hochzeiten</a></p>
 					<p><a href="/commission.html">Porträt nach Foto</a></p>
@@ -630,7 +690,7 @@
 		</div>
 	</footer>
 
-	<script src="/js/gallery.js?v=20261231g" defer></script>
+	<script src="/js/gallery.js?v=20261231m" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
 </body>
 
