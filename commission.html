@@ -18,7 +18,7 @@
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261227a" defer></script>
-	<script src="/js/commission.js?v=20261216b" defer></script>
+	<script src="/js/commission.js?v=20261231i" defer></script>
 	<script src="/js/order.js?v=20261231g" defer></script>
 	<script src="/js/stand-carousel.js?v=20261216" defer></script>
 
@@ -47,7 +47,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261231b">
-	<link rel="stylesheet" href="/css/commission.css?v=20261231b">
+	<link rel="stylesheet" href="/css/commission.css?v=20261231i">
 	<link rel="stylesheet" href="/css/order.css?v=20261231g">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261229c">
 	<script src="/js/gifts.js?v=20261229c" defer></script>
@@ -371,7 +371,7 @@
 								<p class="order-label">Stil <span class="info" tabindex="0" data-tip="Ich zeichne nach Gefühl – der Stil bestimmt die Stimmung deines Porträts.">?</span> <span class="hint"><a href="#preise" data-open-style-guide>Wirkung &amp; Beispiele</a></span></p>
 								<div class="order-choices order-choices--4">
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Fineliner + Highlight" data-label="Fineliner + Highlight" data-a5="20" data-a4="75" data-a3="300" data-a2="675" required>
+										<input type="radio" name="Stil" value="Fineliner + Highlight" data-feel="z. B. ruhig, klar, zart" data-label="Fineliner + Highlight" data-a5="20" data-a4="75" data-a3="300" data-a2="675" required>
 										<img data-full="/img/galerie/galerie-01.jpg" src="/img/klein/galerie-01.jpg" alt="" width="1082" height="1600" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Fineliner + Highlight <em data-style-price></em></strong>
@@ -379,7 +379,7 @@
 										</span>
 									</label>
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Pinseltinte" data-label="Pinseltinte" data-a5="30" data-a4="95" data-a3="380" data-a2="855">
+										<input type="radio" name="Stil" value="Pinseltinte" data-feel="z. B. stark, ernst, intensiv" data-label="Pinseltinte" data-a5="30" data-a4="95" data-a3="380" data-a2="855">
 										<img src="/img/fotos/stil-pinseltinte.webp" alt="" width="991" height="1330" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Pinseltinte <em data-style-price></em></strong>
@@ -387,7 +387,7 @@
 										</span>
 									</label>
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Aquarell" data-label="Aquarell" data-a5="35" data-a4="110" data-a3="440" data-a2="990">
+										<input type="radio" name="Stil" value="Aquarell" data-feel="z. B. verspielt, fröhlich, lebendig" data-label="Aquarell" data-a5="35" data-a4="110" data-a3="440" data-a2="990">
 										<img src="/img/fotos/stil-aquarell.webp" alt="" width="962" height="1387" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Aquarell <em data-style-price></em></strong>
@@ -395,7 +395,7 @@
 										</span>
 									</label>
 									<label class="order-card order-card--art">
-										<input type="radio" name="Stil" value="Aquarell + Tusche" data-label="Aquarell + Tusche" data-a5="45" data-a4="135" data-a3="540" data-a2="1215">
+										<input type="radio" name="Stil" value="Aquarell + Tusche" data-feel="z. B. streng und offen zugleich" data-label="Aquarell + Tusche" data-a5="45" data-a4="135" data-a3="540" data-a2="1215">
 										<img src="/img/art/tusche-portraet-brille-blau-900.webp" alt="" width="900" height="1238" loading="lazy" decoding="async">
 										<span class="order-card-body">
 											<strong>Aquarell + Tusche <em data-style-price></em></strong>
@@ -406,7 +406,7 @@
 
 								<!-- Feeling: free text + quick-pick words (a click adds the word, see /js/commission.js) -->
 								<div class="field order-feel">
-									<label for="o-feel">Welches Gefühl soll dein Bild ausstrahlen? <span class="info" tabindex="0" data-tip="Unsicher beim Stil? Nimm einen und schreib das Gefühl hier rein – passt ein anderer Stil besser, melde ich mich.">?</span></label>
+									<label for="o-feel">Welches Gefühl soll dein Bild ausstrahlen? <span class="info info--img info--text" tabindex="0">?<span class="info-pop"><img src="/img/fotos/stil-tusche-froehlich.webp" alt="Fröhlich in Pinseltinte: 1-€-Porträt von zwei Frauen, die sich küssen" width="480" height="332" loading="lazy" decoding="async"><span>Jeder Stil wirkt oft auf seine Art, aber ich zeichne jeden auch mit einer anderen Wirkung. Pinseltinte ist eher ernst und kann trotzdem fröhlich sein, wie hier bei meinem 1‑€‑Porträt.</span></span></span></label>
 									<input id="o-feel" name="Gefuehl" placeholder="Dein eigenes Gefühl – oder tippe unten eins an">
 									<div class="feel-chips" data-feel-chips="o-feel">
 										<button type="button">fröhlich</button>
@@ -421,7 +421,7 @@
 								<div class="field order-people">
 									<label for="o-people">Wie viele Personen / Tiere sind auf dem Bild?</label>
 									<input id="o-people" type="number" name="Personen pro Bild" min="1" max="8" value="1" inputmode="numeric" data-a5="10" data-a4="25" data-a3="55" data-a2="120" required>
-									<p class="hint">Je weitere Person / Tier +<span data-people-price>25 €</span> · Familie oder Freundeskreis? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Mengenrabatt">Mengenrabatt</a></p>
+									<p class="hint">Je weitere Person / Tier +<span data-people-price>25 €</span></p>
 								</div>
 							</fieldset>
 

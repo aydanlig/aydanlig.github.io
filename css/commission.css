@@ -245,3 +245,6 @@ html body [data-order-summary] li.hint{display:block}
 .order-card--art [data-style-price] { order: 3; margin-top: auto; padding-top: 6px; font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
 .order-card--art [data-style-price]:empty { display: none; }
 @media (max-width: 640px) { .order-choices--4 .order-card--art { flex-direction: row; } }
+/* bubble with a picture and a short text */
+.info--text .info-pop { width: min(250px, 78vw); }
+.info--text .info-pop > span { display: block; padding: 6px 6px 4px; color: var(--ink); font: 400 0.82rem/1.4 var(--font-body); text-align: left; white-space: normal; }
