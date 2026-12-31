@@ -137,7 +137,7 @@
 			if (fromHistory !== true && history.state && history.state.lb) { history.back(); return; }
 			resetZoom();
 			function done() {
-				box.hidden = true;
+				box.hidden = true; fig.style.transform = '';
 				document.documentElement.classList.remove('lb-open');
 				img.removeAttribute('src');
 				document.body.style.overflow = '';
@@ -369,7 +369,7 @@
 				setTimeout(function () { show(index + step); place(0, false); setPeeks(); }, 300);
 				return;
 			}
-			if (dir === 'y' && (dy > 120 || v > 0.6)) { fig.style.transform = ''; close(); return; }
+			if (dir === 'y' && (dy > 120 || v > 0.6)) { close(); return; }   // it shrinks from where the finger left it, no jump back up
 			place(0, true);   // spring back
 		});
 	});
