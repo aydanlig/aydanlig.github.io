@@ -406,11 +406,19 @@
 
 /* Info bubbles ("?"): on phones a tap opens them, a second tap or a tap anywhere else closes them */
 (function () {
-	var open = null;
+	var open = null, shut = null;
 	document.addEventListener('pointerdown', function (e) {
-		var t = e.target.closest && e.target.closest('.info, .info-tip');
+		var t = e.target.closest && e.target.closest('.info, .info-tip'), act = document.activeElement;
+		shut = e.pointerType !== 'mouse' && act && act.matches && act.matches('.info, .info-tip') && t !== act ? act : null;
 		open = t && t === document.activeElement ? t : null;
 	});
+	/* phones: a tap beside the "?" or on its picture only closes the bubble. It never reaches what lies underneath (a price link would jump to the order form) */
+	document.addEventListener('click', function (e) {
+		var s = shut; shut = null;
+		if (!s || (e.target.closest && e.target.closest('.info, .info-tip') === s)) return;
+		e.preventDefault(); e.stopPropagation(); s.blur();
+		if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+	}, true);
 	document.addEventListener('click', function (e) {
 		var t = e.target.closest && e.target.closest('.info, .info-tip');
 		var act = document.activeElement;

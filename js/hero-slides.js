@@ -22,11 +22,22 @@
 		if (dots) dots.innerHTML = new Array(n + 1).join('<i></i>');
 		function slideTo(i, smooth) { track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !calm ? 'smooth' : 'instant' }); }
 		function jump(i) { slideTo(i, false); }
+		// the dots follow the picture while it moves: position 1.4 = 60 % dot 1, 40 % dot 2 (the copy at the end counts as the first picture)
+		function paint() {
+			if (!dots || !track.clientWidth) return;
+			var p = track.scrollLeft / track.clientWidth;
+			for (var k = 0; k < n; k++) {
+				var a = Math.max(0, 1 - Math.min(Math.abs(p - k), Math.abs(p - k - n)));
+				dots.children[k].style.opacity = .5 + a * .5;
+				dots.children[k].style.transform = 'scale(' + (1 + a * .4) + ')';
+			}
+		}
 		function mark(i) {
 			at = i % n;
 			var text = slides[at].getAttribute('data-credit');
 			if (credit && text) credit.textContent = text;
 			if (dots) for (var k = 0; k < n; k++) dots.children[k].className = k === at ? 'is-on' : '';
+			paint();
 		}
 		function go(d) {
 			var i = at + d;
@@ -107,7 +118,7 @@
 				mark(i);
 			}, 140);
 		}
-		track.addEventListener('scroll', settleSoon, { passive: true });
+		track.addEventListener('scroll', function () { paint(); settleSoon(); }, { passive: true });
 		window.addEventListener('resize', function () { jump(at); });
 		if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { threshold: .15 }).observe(box);
 		mark(0);

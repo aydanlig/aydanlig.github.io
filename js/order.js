@@ -51,7 +51,7 @@
 				(gift ? '\n\nYour gift voucher (' + gift + ') comes as a PDF by e-mail, usually within 48 hours of the first payment.\n\n' : '') +
 				'Questions? Just reply to this e-mail.\n\nAydan · SmileyFoxyPortraits';
 		},
-		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); },
+		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); }, amount: function (n) { return n < 0 ? T.money(-n) + ' off' : T.money(n); },
 	} : {
 		next: 'Weiter', back: 'Zurück', step: 'Schritt', of: 'von',
 		finishQ: 'Deine Bestellung wartet', finishText: 'deine Angaben bleiben gespeichert.', finishYes: 'Weiter bestellen', finishLater: 'Schließen',
@@ -76,7 +76,7 @@
 				'Fragen? Antworte einfach auf diese E-Mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/bestellt.html',
-		money: function (n) { return group(n, '.', ',') + ' €'; },
+		money: function (n) { return group(n, '.', ',') + ' €'; }, amount: function (n) { return n < 0 ? T.money(-n) + ' Rabatt' : T.money(n); },
 	};
 
 	var $ = function (sel, root) { return (root || form).querySelector(sel); };
@@ -242,7 +242,7 @@
 		}
 
 		var html = s.ready ? s.lines.map(function (l) {
-			return '<li><span>' + esc(l[0]) + '</span><strong>' + (l[1] < 0 ? '− ' + T.money(-l[1]) : T.money(l[1])) + '</strong></li>';
+			return '<li><span>' + esc(l[0]) + '</span><strong>' + T.amount(l[1]) + '</strong></li>';
 		}).join('') : '<li class="hint">' + T.pickSize + '</li>';
 		summaries.forEach(function (el) { el.innerHTML = html; });
 		totals.forEach(function (el) { el.textContent = s.ready ? T.money(s.total) : T.none; });
@@ -370,7 +370,9 @@
 		steps.forEach(function (s, k) { s.hidden = k !== current; s.classList.toggle('is-preview', k === current && open >= 0); });
 		dots.forEach(function (d, k) {
 			d.classList.toggle('is-on', k === current);
-			d.classList.toggle('is-done', k < current);
+			var ok = k < current && valid(steps[k], true);
+			d.classList.toggle('is-done', ok);
+			d.classList.toggle('is-open', k < current && !ok);   // skipped in the preview: a question mark, not a tick
 			d.setAttribute('aria-current', k === current ? 'step' : 'false');
 		});
 		if (scroll) {
@@ -533,7 +535,7 @@
 		set('Gesamtpreis', sum);
 		set('Jetzt zu zahlen', T.money(s.parts[0][0]));
 		set('Zahlungsplan', plan.replace(/\n/g, ' | '));
-		set('Preisaufstellung', s.lines.map(function (l) { return l[0] + ': ' + T.money(l[1]); }).join(' | '));
+		set('Preisaufstellung', s.lines.map(function (l) { return l[0] + ': ' + T.amount(l[1]); }).join(' | '));
 		set('_subject', T.subject + (s.gift ? ' + GUTSCHEIN' : '') + ' ' + nr + ' – ' + sum + (s.parts.length > 1 ? ' (' + planShare() + ' % vorab)' : ''));
 		set('_next', links[0]);
 		set('_autoresponse', T.auto(nr, sum, plan, s.gift ? T.money(s.gift) : ''));
