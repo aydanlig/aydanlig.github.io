@@ -2240,7 +2240,9 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 /* lightbox: neighbour pictures for the slide-in swipe */
 .lightbox { overflow: hidden; }
 /* same box and same layout as the big picture (padding of .lightbox), so the text comes along and nothing jumps at the end */
-.lightbox .lb-peek { position: absolute; inset: 56px 12px; justify-content: safe center; max-width: none; max-height: none; pointer-events: none; transform: translateX(200vw); }
+.lightbox .lb-peek { position: absolute; inset: 56px 12px 78px; justify-content: safe center; max-width: none; max-height: none; pointer-events: none; transform: translateX(200vw); }
+/* computer: room for the text between the picture and the "back" button */
+@media (min-width: 761px) { .lightbox { padding-bottom: 78px; } .lightbox img { max-height: calc(100vh - 178px); } }
 @media (max-width: 760px) { .lightbox .lb-peek { bottom: 84px; } }
 .lightbox.lb-single .lb-peek { display: none; }
 /* Kleckerkasten story */
@@ -3649,3 +3651,5 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 .ev-stage { margin: 2.6em 0; align-items: center; }
 .ev-pair { display: grid; grid-template-columns: 1fr 1.605fr; gap: 12px; align-items: start; }
 .ev-pair img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+.community-form { grid-template-columns: minmax(0, 1fr); }   /* the file field is wider than a 320 px screen otherwise */

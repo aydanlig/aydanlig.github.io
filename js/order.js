@@ -147,7 +147,7 @@
 			lines = lines.map(function (l) { return [qty + ' × ' + l[0], l[1] * qty]; });
 			total *= qty;
 			var off = qty >= num(qf.getAttribute('data-off-from')) ? Math.round(art * qty * num(qf.getAttribute('data-off'))) / 100 : 0;
-			if (off) { lines.push([T.volume + ' ' + num(qf.getAttribute('data-off')) + ' %', -off]); total -= off; }
+			if (off) { lines.push([T.volume + ' ' + num(qf.getAttribute('data-off')) + (EN ? '%' : ' %'), -off]); total -= off; }
 		}
 
 		// delivery only counts once it is chosen (pick-up is free)

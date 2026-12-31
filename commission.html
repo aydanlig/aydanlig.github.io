@@ -19,7 +19,7 @@
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261227a" defer></script>
 	<script src="/js/commission.js?v=20261231i" defer></script>
-	<script src="/js/order.js?v=20261231h" defer></script>
+	<script src="/js/order.js?v=20261231n" defer></script>
 	<script src="/js/stand-carousel.js?v=20261216" defer></script>
 
 	<title>Porträt nach Foto malen lassen – Berlin | SmileyFoxyPortraits</title>
@@ -46,7 +46,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261231m">
+	<link rel="stylesheet" href="/css/main.css?v=20261231n">
 	<link rel="stylesheet" href="/css/commission.css?v=20261231m">
 	<link rel="stylesheet" href="/css/order.css?v=20261231g">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261229c">
@@ -438,7 +438,7 @@
 									<label for="o-qty">Wie viele Bilder in dieser Größe und diesem Stil?</label>
 									<!-- volume discount: data-off = percent, data-off-from = from how many pictures. The same numbers stand in the hint and in the price list above -->
 									<input id="o-qty" type="number" name="Anzahl Bilder" min="1" max="20" value="1" inputmode="numeric" data-off="10" data-off-from="4" required>
-									<p class="hint">Ab 4 Bildern gehen 10 % Mengenrabatt auf die Porträts automatisch ab. Mehr als 3 Fotos schickst du mir danach per E-Mail.</p>
+									<p class="hint">Ab 4 Bildern gehen 10 % Mengenrabatt auf die Porträts automatisch ab. Rahmen und Extras zählen pro Bild. Mehr als 3 Fotos schickst du mir danach per E-Mail.</p>
 								</div>
 							</fieldset>
 
@@ -719,8 +719,8 @@
 								<label><input type="checkbox" data-mirror="Gold"> Goldtinte +30 €</label>
 								<label><input type="checkbox" data-mirror="Geschenkverpackung"> Geschenkverpackung +5 €</label>
 								<label><input type="checkbox" data-mirror="Express"> Express +20 €</label>
-								<label><input type="checkbox" data-mirror="Ueberarbeitung"> +1 Überarbeitung +<span data-price-for="Ueberarbeitung">35 €</span></label>
-								<label><input type="checkbox" data-mirror="Gutschein dazu"> Gutschein dazu +<span data-gift-price>75 €</span></label>
+								<label><input type="checkbox" data-mirror="Ueberarbeitung"> <span>+1 Überarbeitung +<span data-price-for="Ueberarbeitung">35 €</span></span></label>
+								<label><input type="checkbox" data-mirror="Gutschein dazu"> <span>Gutschein dazu +<span data-gift-price>75 €</span></span></label>
 							</div>
 						</aside>
 					</div>
@@ -949,7 +949,7 @@ document.querySelectorAll('.size-bar button').forEach(function(b){b.addEventList
 	document.querySelectorAll('[data-sz]').forEach(function(el){var v=el.dataset.sz.split(',')[n];el.textContent='+'+v;});
 });});
 </script>
-	<script src="/js/gallery.js?v=20261231m" defer></script>
+	<script src="/js/gallery.js?v=20261231n" defer></script>
 	<script src="/js/share-popup.js?v=20261209b" defer></script>
 </body>
 
