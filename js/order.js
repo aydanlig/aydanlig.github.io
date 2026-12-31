@@ -134,7 +134,7 @@
 		var included = ((tierPick && tierPick.getAttribute('data-includes')) || '').split(',');
 		$$('[data-extra]').forEach(function (box) {
 			if (!box.checked || box.disabled) return;
-			if (box.hasAttribute('data-needs-frame') && !framed) return;   // museum glass needs a frame
+			if (box.hasAttribute('data-needs-frame') && (!framed || frame.hasAttribute('data-frame-custom'))) return;   // museum glass needs a frame
 			if (included.indexOf(box.name) > -1) return;
 			lines.push([box.getAttribute('data-label'), priceOf(box)]);
 			total += priceOf(box);
@@ -166,6 +166,15 @@
 	function render() {
 		var s = state();
 
+		// data-not="a5": not offered for this size (the budget frame would cost more than the simple one)
+		var back = false;
+		$$('[data-not]').forEach(function (r) {
+			r.disabled = r.getAttribute('data-not') === s.size;
+			r.closest('label').classList.toggle('is-off', r.disabled);
+			if (r.disabled && r.checked) { $$('[name="' + r.name + '"]')[0].checked = true; back = true; }
+		});
+		if (back) s = state();
+
 		// A5-only extras (marker highlights) switch off for A4
 		$$('[data-only]').forEach(function (box) {
 			var ok = !s.size || box.getAttribute('data-only') === s.size;
@@ -186,15 +195,16 @@
 			var src = $('[name="' + el.getAttribute('data-price-for') + '"]');
 			if (src) el.textContent = T.money(num(src.getAttribute('data-price-' + (s.size || 'a4')) || src.getAttribute('data-price'))).replace(/[.,]00(?!\d)/, '');
 		});
-		// museum glass only with a frame
+		// museum glass only with a simple or premium frame
 		$$('[data-needs-frame]').forEach(function (box) {
-			box.disabled = !s.framed;
-			if (!s.framed) box.checked = false;
-			box.closest('label').classList.toggle('is-off', !s.framed);
+			var ok = s.framed && !s.frame.hasAttribute('data-frame-custom');
+			box.disabled = !ok;
+			if (!ok) box.checked = false;
+			box.closest('label').classList.toggle('is-off', !ok);
 		});
 		// frame colour only with a frame
 		var colours = $('[data-frame-colours]');
-		var custom = !!(s.frame && s.frame.hasAttribute('data-frame-custom'));   // grandpa's frame: wishes instead of a colour
+		var custom = !!(s.frame && s.frame.hasAttribute('data-frame-custom'));   // budget frame: a wish instead of a colour
 		if (colours) {
 			var showC = s.framed && !custom;
 			colours.hidden = !showC;
