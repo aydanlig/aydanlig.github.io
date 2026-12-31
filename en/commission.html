@@ -18,7 +18,7 @@
 	<script src="/js/vendor/flatpickr.min.js" defer></script>
 	<script src="/js/forms.js?v=20261227a" defer></script>
 	<script src="/js/commission.js?v=20261216b" defer></script>
-	<script src="/js/order.js?v=20261231b" defer></script>
+	<script src="/js/order.js?v=20261231d" defer></script>
 	<script src="/js/stand-carousel.js?v=20261216" defer></script>
 
 	<title>Commission a Portrait from Your Photo – Berlin | SmileyFoxyPortraits</title>
@@ -198,7 +198,7 @@
 						<div>
 							<h4>More in the picture</h4>
 							<ul class="price-list">
-								<li><span>Each extra person or pet<small>Several portraits (family, friends): volume discount</small></span><strong data-sz="10,25,55,120">+10</strong></li>
+								<li><span>Each extra person or pet<small>Several portraits (family, friends): 10 % off from 4 of the same kind</small></span><strong data-sz="10,25,55,120">+10</strong></li>
 							</ul>
 						</div>
 						<div>
@@ -403,7 +403,13 @@
 								<div class="field order-people">
 									<label for="o-people">How many people / pets are in the picture?</label>
 									<input id="o-people" type="number" name="Personen pro Bild" min="1" max="8" value="1" inputmode="numeric" data-a5="10" data-a4="25" data-a3="55" data-a2="120" required>
-									<p class="hint">Each extra person / pet +<span data-people-price>€25</span> · Family or friends? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Volume%20discount">Volume discount</a></p>
+									<p class="hint">Each extra person / pet +<span data-people-price>€25</span></p>
+								</div>
+								<div class="field order-people">
+									<label for="o-qty">How many pictures in this size and style?</label>
+									<!-- volume discount: data-off = percent, data-off-from = from how many pictures. The same numbers stand in the hint and in the price list above -->
+									<input id="o-qty" type="number" name="Anzahl Bilder" min="1" max="20" value="1" inputmode="numeric" data-off="10" data-off-from="4" required>
+									<p class="hint">From 4 pictures, a 10 % volume discount on the portraits comes off automatically. More than 3 photos can follow by email.</p>
 								</div>
 							</fieldset>
 

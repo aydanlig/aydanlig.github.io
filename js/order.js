@@ -40,7 +40,7 @@
 		photoBusy: 'Preparing photo …',
 		base: 'Portrait', people: 'extra person/pet', peopleN: 'extra people/pets',
 		ship: 'Shipping', pickup: 'Pick-up in Berlin', digital: 'Digital only (scan)',
-		discount: 'Discount card', gift: 'Gift voucher', total: 'Total', none: '–',
+		discount: 'Discount card', volume: 'Volume discount', gift: 'Gift voucher', total: 'Total', none: '–',
 		subject: 'New ORDER',
 		now: 'now', afterSketch: 'after the sketch', afterLines: 'after the linework', payNow: 'Due now',
 		auto: function (nr, sum, plan, gift) {
@@ -64,7 +64,7 @@
 		photoBusy: 'Foto wird vorbereitet …',
 		base: 'Porträt', people: 'weitere Person/Tier', peopleN: 'weitere Personen/Tiere',
 		ship: 'Versand', pickup: 'Abholung in Berlin', digital: 'Nur digital (Scan)',
-		discount: 'Rabattkarte', gift: 'Gutschein zum Verschenken', total: 'Gesamt', none: '–',
+		discount: 'Rabattkarte', volume: 'Mengenrabatt', gift: 'Gutschein zum Verschenken', total: 'Gesamt', none: '–',
 		subject: 'Neue BESTELLUNG',
 		now: 'jetzt', afterSketch: 'nach der Skizze', afterLines: 'nach der Linework', payNow: 'Jetzt zu zahlen',
 		auto: function (nr, sum, plan, gift) {
@@ -114,6 +114,9 @@
 			total += pp;
 		}
 
+		// several pictures of the same size and style: everything counts per picture, the volume discount comes off the portraits
+		var qf = $('[name="Anzahl Bilder"]'), qty = qf ? Math.min(num(qf.max) || 20, Math.max(1, parseInt(qf.value, 10) || 1)) : 1;
+
 		// data-price-a4 = other price for A4; data-pct + data-min = percent of the portrait price (usage rights)
 		var art = total;
 		var priceOf = function (el) {
@@ -139,6 +142,13 @@
 			lines.push([box.getAttribute('data-label'), priceOf(box)]);
 			total += priceOf(box);
 		});
+
+		if (qty > 1) {
+			lines = lines.map(function (l) { return [qty + ' × ' + l[0], l[1] * qty]; });
+			total *= qty;
+			var off = qty >= num(qf.getAttribute('data-off-from')) ? Math.round(art * qty * num(qf.getAttribute('data-off'))) / 100 : 0;
+			if (off) { lines.push([T.volume + ' ' + num(qf.getAttribute('data-off')) + ' %', -off]); total -= off; }
+		}
 
 		// delivery only counts once it is chosen (pick-up is free)
 		var del = $('[name="Lieferung"]');

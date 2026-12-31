@@ -19,7 +19,7 @@
 	<script src="/js/vendor/flatpickr-de.min.js" defer></script>
 	<script src="/js/forms.js?v=20261227a" defer></script>
 	<script src="/js/commission.js?v=20261216b" defer></script>
-	<script src="/js/order.js?v=20261231b" defer></script>
+	<script src="/js/order.js?v=20261231d" defer></script>
 	<script src="/js/stand-carousel.js?v=20261216" defer></script>
 
 	<title>Porträt nach Foto malen lassen – Berlin | SmileyFoxyPortraits</title>
@@ -207,7 +207,7 @@
 						<div>
 							<h4>Mehr auf dem Bild</h4>
 							<ul class="price-list">
-								<li><span>Jede weitere Person oder jedes Haustier<small>Mehrere Porträts (Familie, Freundeskreis): Mengenrabatt</small></span><strong data-sz="10,25,55,120">+10</strong></li>
+								<li><span>Jede weitere Person oder jedes Haustier<small>Mehrere Porträts (Familie, Freundeskreis): ab 4 gleichen 10 % Mengenrabatt</small></span><strong data-sz="10,25,55,120">+10</strong></li>
 							</ul>
 						</div>
 						<div>
@@ -416,7 +416,13 @@
 								<div class="field order-people">
 									<label for="o-people">Wie viele Personen / Tiere sind auf dem Bild?</label>
 									<input id="o-people" type="number" name="Personen pro Bild" min="1" max="8" value="1" inputmode="numeric" data-a5="10" data-a4="25" data-a3="55" data-a2="120" required>
-									<p class="hint">Je weitere Person / Tier +<span data-people-price>25 €</span> · Familie oder Freundeskreis? <a href="mailto:aydan@smileyfoxyportraits.com?subject=Mengenrabatt">Mengenrabatt</a></p>
+									<p class="hint">Je weitere Person / Tier +<span data-people-price>25 €</span></p>
+								</div>
+								<div class="field order-people">
+									<label for="o-qty">Wie viele Bilder in dieser Größe und diesem Stil?</label>
+									<!-- volume discount: data-off = percent, data-off-from = from how many pictures. The same numbers stand in the hint and in the price list above -->
+									<input id="o-qty" type="number" name="Anzahl Bilder" min="1" max="20" value="1" inputmode="numeric" data-off="10" data-off-from="4" required>
+									<p class="hint">Ab 4 Bildern gehen 10 % Mengenrabatt auf die Porträts automatisch ab. Mehr als 3 Fotos schickst du mir danach per E-Mail.</p>
 								</div>
 							</fieldset>
 
