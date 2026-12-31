@@ -28,6 +28,16 @@ document.addEventListener('DOMContentLoaded', function () {
 		sync();
 	});
 
+	// the feeling field shows how the picked style often feels (data-feel on the style inputs), as an example only
+	var feel = document.getElementById('o-feel'), blank = feel && feel.placeholder;
+	function hintFeel() {
+		var s = document.querySelector('[name="Stil"]:checked');
+		if (feel) feel.placeholder = s && s.getAttribute('data-feel') || blank;
+	}
+	document.addEventListener('change', function (e) { if (e.target.name === 'Stil') hintFeel(); });
+	document.querySelectorAll('[data-order-style]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(hintFeel, 0); }); });
+	hintFeel(); setTimeout(hintFeel, 400);   // an order that was saved earlier fills in a little later
+
 	document.querySelectorAll('a[data-open-style-guide]').forEach(function (a) {
 		a.addEventListener('click', function (e) {
 			var guide = document.querySelector('.style-guide');
