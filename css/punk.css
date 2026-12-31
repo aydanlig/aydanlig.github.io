@@ -10,7 +10,7 @@
 :root { --o: #FF6B1A; --l: #B8FF1F; --p: #FF2D95; --k: #0B0B0B; --w: #F6F4EE;
 	--loud: Anton, Impact, Haettenschweiler, "Avenir Next Condensed", "Arial Narrow Bold", sans-serif;
 	--type: "Special Elite", "Courier New", Courier, monospace; --mark: "Permanent Marker", "Marker Felt", cursive; --wet: "Rubik Wet Paint", Anton, Impact, sans-serif;
-	--dirt: url(/img/punk/dreck-k.webp) 0 0 / 700px; --dirt-w: url(/img/punk/dreck-w.webp) 0 0 / 1150px; --fine: url(/img/punk/fein-k.webp) 0 0 / 640px; --fine-w: url(/img/punk/fein-w.webp) 0 0 / 640px; }
+	--dirt: linear-gradient(transparent, transparent); --dirt-w: linear-gradient(transparent, transparent); --fine: url(/img/punk/fein-k.webp) 0 0 / 640px; --fine-w: url(/img/punk/fein-w.webp) 0 0 / 640px; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; background: var(--k); -webkit-text-size-adjust: 100%; }
 body { position: relative; margin: 0; overflow-x: clip; background: var(--k); color: var(--w); font: 400 1.12rem/1.45 var(--type); }
@@ -50,7 +50,7 @@ main > section { position: relative; isolation: isolate; }
 .r8 { color: var(--p); font-family: var(--wet); background: none; -webkit-text-stroke: .05em var(--k); paint-order: stroke fill; font-size: calc(1.18em * var(--s, 1)); }
 .r9 { color: var(--w); font-family: var(--mark); background: var(--k); font-size: calc(.95em * var(--s, 1)); }
 h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4rem); padding: 0 12px; }
-.r:nth-child(3n) { animation: twitch .9s steps(1) infinite; } .r:nth-child(3n+1) { animation: twitch 1.3s steps(1) -.4s infinite; }
+html.chaos .r:nth-child(3n) { animation: twitch .9s steps(1) infinite; } html.chaos .r:nth-child(3n+1) { animation: twitch 1.3s steps(1) -.4s infinite; }
 @keyframes twitch { 0%, 100% { translate: 0 0; rotate: 0deg; } 33% { translate: .02em -.035em; rotate: 3deg; } 66% { translate: -.02em .025em; rotate: -2.5deg; } }
 
 /* whatever lies around: posters, stickers */
@@ -64,7 +64,7 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 .mv:hover:not(.held) > img { animation: jolt .28s steps(2) 2; }
 .mv.foto > img { padding: 9px; background: var(--w); clip-path: var(--torn2); }
 .stk { filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, .5)); }
-.stk:nth-child(3n+1) > img { animation: hop 1.2s steps(1) infinite; } .stk:nth-child(3n+2) > img { animation: hop 1.7s steps(1) -.6s infinite; }
+html.chaos .stk:nth-child(3n+1) > img { animation: hop 1.2s steps(1) infinite; } html.chaos .stk:nth-child(3n+2) > img { animation: hop 1.7s steps(1) -.6s infinite; }
 @keyframes hop { 0%, 100% { translate: 0 0; rotate: 0deg; } 33% { translate: 2px -5px; rotate: 4deg; } 66% { translate: -3px 1px; rotate: -5deg; } }
 @keyframes jolt { 0% { filter: brightness(1.5) contrast(2.2); translate: -5px 2px; } 50% { translate: 5px -3px; } }
 .glued.weg { opacity: 0; translate: 0 60px; rotate: 40deg; transition: opacity .5s, translate .5s, rotate .5s; }
@@ -77,9 +77,7 @@ h2.ransom { position: relative; z-index: 2; font-size: clamp(3.1rem, 10.5vw, 9.4
 
 /* 1. stage */
 .stage { min-height: 100svh; margin-top: -60px; overflow: clip; display: grid; place-items: center; background: var(--o); }
-.rays { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax; background: repeating-conic-gradient(var(--p) 0 7deg, var(--k) 7deg 8deg, var(--o) 8deg 16deg, var(--k) 16deg 17deg, var(--l) 17deg 22deg); animation: spin 46s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
-.stage::after { content: ""; position: absolute; inset: 0; z-index: 9; background: var(--dirt); opacity: .55; pointer-events: none; }
 .stage > .pile:not(.pile--top) .mv { animation: drop .4s cubic-bezier(.2, 1.5, .4, 1) backwards; }
 .stage .mv:nth-child(2) { animation-delay: .05s; } .stage .mv:nth-child(3) { animation-delay: .1s; } .stage .mv:nth-child(4) { animation-delay: .15s; } .stage .mv:nth-child(5) { animation-delay: .2s; } .stage .mv:nth-child(6) { animation-delay: .25s; } .stage .mv:nth-child(7) { animation-delay: .3s; } .stage .mv:nth-child(8) { animation-delay: .35s; } .stage .mv:nth-child(9) { animation-delay: .4s; } .stage .mv:nth-child(n+10) { animation-delay: .46s; }
 @keyframes drop { from { opacity: 0; scale: 1.5; rotate: 24deg; } }
@@ -239,7 +237,7 @@ html.boom main { animation: boom .4s steps(4); } @keyframes boom { 0% { translat
 	.shows-grid { grid-template-columns: minmax(0, 1fr); } .cal-wall { position: static; } .gig { --dx: 0% !important; }
 	.pk { grid-column: span 15; min-height: 300px; } .pk--s, .pk--k, .pk--c { grid-column: 1 / -1; min-height: 430px; } .g4 { grid-column: 1 / -1; } .pop { width: 98vw; height: 94svh; border-width: 4px; }
 	.winkt { bottom: auto; top: 41%; right: -20px; width: 120px; z-index: 6; }
-	.tools { left: 6px; bottom: 6px; gap: 4px; } .tools button { font-size: .98rem; padding: 0 10px; }
+	.tools { left: 6px; right: 6px; bottom: 6px; gap: 4px; flex-wrap: nowrap; } .tools button { font-size: min(.98rem, 3.7vw); padding: 0 min(10px, 2.1vw); white-space: nowrap; }
 }
 @media (max-width: 560px) {
 	.bar { padding: 6px 8px; gap: 6px; } .bar a { padding: 0 8px; font-size: .9rem; } .bar .back { max-width: 9.5em; }
