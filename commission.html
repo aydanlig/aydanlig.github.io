@@ -47,7 +47,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261231b">
-	<link rel="stylesheet" href="/css/commission.css?v=20261231i">
+	<link rel="stylesheet" href="/css/commission.css?v=20261231k">
 	<link rel="stylesheet" href="/css/order.css?v=20261231g">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261229c">
 	<script src="/js/gifts.js?v=20261229c" defer></script>
@@ -93,10 +93,12 @@
 	<main>
 
 		<!-- PAY STRIP: for people who were just drawn in person (replaces the old header "Bezahlen" button) -->
+		<!-- switched off on 31 Dec 2026, so the order button fits on the first phone screen. Paying on site is still linked further down
 		<a class="pay-strip" href="/bezahlen.html">
 			<span>Du wurdest gerade live von mir gezeichnet und möchtest bezahlen?</span>
 			<strong>Hier klicken →</strong>
 		</a>
+		-->
 
 		<section class="hero">
 			<div class="wrap">
@@ -104,11 +106,20 @@
 					<span class="eyebrow">Auftrags-Porträts</span>
 					<h1>Dein Porträt – handgemalt, mit Gefühl</h1>
 					<p class="lead">Schick mir ein Foto und wähle deinen Stil. Ich zeichne nach Gefühl, keine Karikatur. Lieber live? Gegen Aufpreis komme ich zu dir.</p>
-					<p class="villain-line">Tausende Fotos im Handy, und keins hängt an der Wand. Ein gemaltes Porträt schaust du jeden Tag an – und verschenkt sagt es mehr als jede Nachricht. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
-					<p class="hint" data-hide-after="2026-12-24"><strong>Noch vor Weihnachten?</strong> Jetzt nur noch mit Express (+20 €, fertig in 3 Tagen – sonst gibt es die 20 € zurück).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>Porträt zum Valentinstag (14.02.)?</strong> Normale Lieferzeit ab 2 Wochen, mit Express (+20 €) ab 3 Tagen.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<div class="btn-row">
 						<a class="btn" href="#bestellen">Jetzt bestellen</a>
 					</div>
+					<!-- what the button jumps over: shown right under it, so people know what else is on the page -->
+					<nav class="hero-below" aria-label="Auf dieser Seite">
+						<p>Weiter unten findest du</p>
+						<ul><li><a href="#stile">Stile &amp; Wirkung</a></li><li><a href="#preise">Preise</a></li><li><a href="#beispiel-auftrag">So kommt es an</a></li><li><a href="#extras">Extras</a></li></ul>
+					</nav>
+					<details class="hero-why">
+						<summary>Warum ein gemaltes Porträt?</summary>
+						<p class="villain-line">Tausende Fotos im Handy, und keins hängt an der Wand. Ein gemaltes Porträt schaust du jeden Tag an – und verschenkt sagt es mehr als jede Nachricht. <strong>Weg vom Bildschirm, hin zueinander.</strong></p>
+					</details>
+					<script>if (matchMedia('(min-width: 761px)').matches) document.querySelector('.hero-why').open = true;</script>
+					<p class="hint" data-hide-after="2026-12-24"><strong>Noch vor Weihnachten?</strong> Jetzt nur noch mit Express (+20 €, fertig in 3 Tagen – sonst gibt es die 20 € zurück).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>Porträt zum Valentinstag (14.02.)?</strong> Normale Lieferzeit ab 2 Wochen, mit Express (+20 €) ab 3 Tagen.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<p class="form-proof" style="margin:1em 0 0">„Goldig ❤️ ❤️ ❤️“<br>Barbara über das Live-Porträt ihres Mannes. <a href="/stimmen/">Mehr Stimmen</a></p>
 				</div>
 				<!-- Image with a small caption underneath (what it is + price) -->
@@ -139,7 +150,7 @@
 
 				<!-- STYLE GUIDE: opens on click. Each style: example work + what it does to the mood.
 				     To swap an example: change the img src (pictures live in img/kunst, img/galerie, img/fotos). -->
-				<details class="style-guide" open>
+				<details class="style-guide" id="stile" open>
 					<summary>Welcher Stil passt zu dir? <span>Wirkung &amp; Beispiele</span></summary>
 					<div class="style-guide-grid">
 						<figure>
