@@ -86,15 +86,17 @@
 	function season(d) { return ['winter', 'spring', 'summer', 'autumn'][Math.floor((d.getMonth() + 1) % 12 / 3)]; }   // meteorological: December to February is winter
 
 	/* what the button under the wheel offers for the day in the middle (lead times: see the order form in /commission.html) */
+	// from the start page every button opens the page at its top, elsewhere it goes straight to the form
+	var FORM = document.body.classList.contains('start-page') ? '' : '#bestellen';
 	var HOME = EN ? '/en' : '', VOUCHER = EN ? '/en/voucher/' : '/gutschein/';
 	function offer(mode, h) {
-		var voucher = { text: (EN ? 'Gift voucher ' : 'Gutschein ') + h.to, href: VOUCHER + '?anlass=' + h.id + '#bestellen' };
+		var voucher = { text: (EN ? 'Gift voucher ' : 'Gutschein ') + h.to, href: VOUCHER + '?anlass=' + h.id + FORM };
 		var small = { text: EN ? 'Or give a voucher' : 'Oder einen Gutschein verschenken', href: voucher.href };
 		if (mode === 'voucher') return { main: voucher, note: EN ? 'As a PDF by email or as a printed card' : 'Als PDF per E-Mail oder als gedruckte Karte' };
 		if (mode === 'print') return { main: { text: EN ? 'Order a print ' + h.to : 'Print ' + h.to + ' bestellen', href: '#reservieren' }, second: small,
 			note: h.days < 14 ? (EN ? 'You get the shipping date within 48 hours' : 'Das Versanddatum bekommst du innerhalb von 48 Stunden') : (EN ? 'Signed prints from €95' : 'Signierte Drucke ab 95 €') };
 		if (h.days < 3) return { main: voucher, note: EN ? 'Too close for a painted portrait, a voucher still works' : 'Für ein gemaltes Porträt zu knapp, ein Gutschein geht noch' };
-		return { main: { text: EN ? 'Order a portrait ' + h.to : 'Porträt ' + h.to + ' bestellen', href: HOME + '/commission.html?bis=' + ymd(h.date) + '#bestellen' }, second: small,
+		return { main: { text: EN ? 'Order a portrait ' + h.to : 'Porträt ' + h.to + ' bestellen', href: HOME + '/commission.html?bis=' + ymd(h.date) + FORM }, second: small,
 			note: h.days < 14 ? (EN ? 'Only with Express now: +€20, finished in 3 days plus shipping' : 'Nur noch mit Express: +20 €, fertig in 3 Tagen plus Versand') : (EN ? 'Enough time: normally finished from 2 weeks' : 'Genug Zeit: normal ab 2 Wochen fertig') };
 	}
 
@@ -104,11 +106,11 @@
 
 	/* ---------- "more gift ideas": a list that takes the place of the wheel (only data-mode="portrait") ----------
 	   Mostly private occasions, a few for companies. Add one: ['German', 'English', link]. */
-	var ORDER = HOME + '/commission.html#bestellen', EVENT = HOME + '/events.html#anfrage-event', TEAM = EN ? '/en/staff-portraits/' : '/mitarbeiter-portraets/', OWN = HOME + '/contact/';
+	var ORDER = HOME + '/commission.html' + FORM, EVENT = HOME + '/events.html' + (FORM && '#anfrage-event'), TEAM = EN ? '/en/staff-portraits/' : '/mitarbeiter-portraets/', OWN = HOME + '/contact/';
 	var PRIVATE = [
 		['Geburtstag', 'Birthday', ORDER], ['Geburtstagsfeier live', 'Live at a birthday party', EVENT], ['Hochzeit', 'Wedding', EN ? '/en/wedding/' : '/hochzeit/'], ['Jahrestag', 'Anniversary', ORDER],
 		['Zur Geburt', 'New baby', ORDER], ['Oma und Opa', 'Grandma and grandpa', ORDER], ['Das Haustier', 'The family pet', ORDER], ['Neue Wohnung', 'New home', ORDER],
-		['Schul- oder Uniabschluss', 'Graduation', ORDER], ['Ruhestand', 'Retirement', ORDER], ['Abschied', 'Farewell', ORDER], ['Einfach Danke sagen', 'Just to say thank you', VOUCHER + '?anlass=danke#bestellen']
+		['Schul- oder Uniabschluss', 'Graduation', ORDER], ['Ruhestand', 'Retirement', ORDER], ['Abschied', 'Farewell', ORDER], ['Einfach Danke sagen', 'Just to say thank you', VOUCHER + '?anlass=danke' + FORM]
 	];
 	var WORK = [
 		['Mitarbeiter-Porträts', 'Staff portraits', TEAM], ['Neujahrsfeier im Team', 'New Year’s party with the team', EVENT], ['Firmenjubiläum', 'Company anniversary', EVENT], ['Deine eigene Idee', 'Your own idea', OWN]
@@ -149,7 +151,7 @@
 		list.className = 'gi'; list.id = 'gift-ideas'; list.hidden = true;
 		list.innerHTML = '<div class="gi-lists"><div><h3>' + (EN ? 'For your people' : 'Für deine Leute') + '</h3>' + links(PRIVATE) + '</div><div class="gi-work"><h3>' + (EN ? 'For your business' : 'Fürs Geschäft') + '</h3>' + links(WORK) + '</div></div>' +
 			'<p class="gi-live">' + (EN ? 'I also come to you: at your party, in your restaurant or at the office I draw your guests live.' : 'Ich komme auch zu dir: Auf deiner Feier, in deinem Restaurant oder im Büro zeichne ich deine Gäste live.') +
-			' <a href="' + HOME + '/events.html#live-events">' + (EN ? 'Live portraits for your event' : 'Live-Porträts für dein Event') + '</a></p>';
+			' <a href="' + HOME + '/events.html">' + (EN ? 'Live portraits for your event' : 'Live-Porträts für dein Event') + '</a></p>';
 		more.type = 'button'; more.className = 'gi-more'; more.setAttribute('aria-controls', 'gift-ideas');
 		var stop = null, open = false;
 		function swap(on) { stop = on ? stop : null; list.hidden = !on; wheel.hidden = foot.hidden = on; box.classList.toggle('is-ideas', on); box.classList.remove('is-opening'); }

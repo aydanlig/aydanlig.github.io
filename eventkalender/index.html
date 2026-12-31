@@ -12,7 +12,7 @@
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/mini-cal.js?v=20261229c" defer></script>
 	<script src="/js/termine.js?v=20261229c" defer></script>
-	<script src="/js/nav.js?v=20261231g" defer></script>
+	<script src="/js/nav.js?v=20261231m" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 
@@ -40,7 +40,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – Porträts in Tusche & Aquarell aus Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261231b">
+	<link rel="stylesheet" href="/css/main.css?v=20261231m">
 	<link rel="stylesheet" href="/css/navigator.css?v=20261229p">
 </head>
 
@@ -57,7 +57,7 @@
 		<div class="wrap">
 			<a class="logo" href="/">SmileyFoxy<span>Portraits</span><small class="logo-since">Porträts seit 2020</small></a>
 			<nav class="main-nav" aria-label="Hauptmenü">
-				<a href="/events.html#live-events">Events</a>
+				<a href="/events.html">Events</a>
 				<a href="/commission.html">Auftragsporträts</a>
 				<a href="/kleckerkasten/">Kleckerkasten</a>
 				<a href="/portfolio.html" class="nav-ref">Portfolio</a>
@@ -80,9 +80,9 @@
 			<details class="ask-menu">
 				<summary class="btn btn--small">Anfragen <span aria-hidden="true">▾</span></summary>
 				<div class="ask-menu-list">
-					<a href="/events.html#anfrage-event"><strong>Live-Porträts fürs Event</strong><small>Festival, Firmenfeier, Messe, Party</small></a>
-					<a href="/contact/#beratung"><strong>Persönliche Beratung</strong><small>Fragen vorab, unverbindlich</small></a>
-					<a href="/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding mit Farbe</small></a>
+					<a href="/events.html"><strong>Live-Porträts fürs Event</strong><small>Festival, Firmenfeier, Messe, Party</small></a>
+					<a href="/contact/"><strong>Persönliche Beratung</strong><small>Fragen vorab, unverbindlich</small></a>
+					<a href="/kleckerkasten/"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding mit Farbe</small></a>
 					<a href="/eventkalender/"><strong>Live-Porträt-Stand</strong><small>Eventkalender</small></a>
 					<a href="/commission.html"><strong>Auftragsporträt</strong><small>nach deinem Foto</small></a>
 					<a href="/labor/auktion.html"><strong>Auktion</strong><small>Original-Skizze ersteigern</small></a>
@@ -100,8 +100,12 @@
 				<span class="eyebrow">Live in Berlin</span>
 				<h1>Eventkalender</h1>
 				<p class="lead fd-lead">Wähl einen Wochentag, einen Ort oder den Kalender – und sieh sofort, wann und wo ich zeichne.</p>
+				<nav class="hero-below" aria-label="Auf dieser Seite">
+					<p>Weiter unten findest du</p>
+					<ul><li><a href="#termine">Nächste Events</a></li><li><a href="#vergangene">Vergangene Events</a></li></ul>
+				</nav>
 				<!-- the concerts have their own calendar on the punk page -->
-				<p style="margin:0"><a class="punk-link" href="/punk/#termine"><span class="punk-tag">Punk live</span><strong>Zum Punk-Kalender</strong><small>Alle Konzerte, auf denen ich die Bands live zeichne.</small></a></p>
+				<p style="margin:18px 0 0"><a class="punk-link" href="/punk/#termine"><span class="punk-tag">Punk live</span><strong>Zum Punk-Kalender</strong><small>Alle Konzerte, auf denen ich die Bands live zeichne.</small></a></p>
 				<!-- FINDER: weekday / place / calendar. Buttons and results come from js/termine.js (js/nav.js initFinder); without JavaScript all three parts are simply shown. -->
 				<div class="finder" data-finder>
 					<div class="fd-tabs" role="tablist" aria-label="Termine finden nach" hidden>
@@ -171,7 +175,7 @@
 					</div>
 					<div class="fd-panel" id="kalender" role="tabpanel" aria-labelledby="fd-t-kal">
 						<div data-mini-cal></div>
-				<p class="hint booked-note"><strong>Euer Wunschtermin ist schon belegt?</strong> Fragt mich trotzdem gern an! Pläne ändern sich oft, und manchmal passen auch zwei Events an einen Tag. <a href="/events.html#live-events">Jetzt anfragen →</a></p>
+				<p class="hint booked-note"><strong>Euer Wunschtermin ist schon belegt?</strong> Fragt mich trotzdem gern an! Pläne ändern sich oft, und manchmal passen auch zwei Events an einen Tag. <a href="/events.html">Jetzt anfragen →</a></p>
 					</div>
 				</div>
 				<!-- BOOKING BOX ("Terminanfrage") – styles in /css/navigator.css. No phone number on purpose: email + forms only. -->
@@ -238,7 +242,7 @@
 				<h2>Was ich mache – vom Stand bis zu deinem Event</h2>
 				<p class="offer-lead">Vom 1-€-Porträt im Mauerpark bis zum gerahmten Team-Porträt: such dir aus, was zu dir passt.</p>
 				<ul class="offer-grid">
-					<li><a class="offer-card" href="/events.html#live-events"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Live gemalte Aquarell-Porträts vom Saunasplash-Festival" loading="lazy" decoding="async"><span class="oc-body"><strong>Live-Porträts für Events</strong><span>Festivals, Partys, Hochzeiten, Firmenfeiern. Ich bringe den Stand mit.</span></span></a></li>
+					<li><a class="offer-card" href="/events.html"><img src="/img/fotos/event-saunasplash-3x2.jpg" alt="Live gemalte Aquarell-Porträts vom Saunasplash-Festival" loading="lazy" decoding="async"><span class="oc-body"><strong>Live-Porträts für Events</strong><span>Festivals, Partys, Hochzeiten, Firmenfeiern. Ich bringe den Stand mit.</span></span></a></li>
 					<li><a class="offer-card" href="/portfolio.html#konzerte"><img src="/img/fotos/gaeste-mit-portraets-4x5.jpg" alt="Musiker mit ihren live gezeichneten Konzert-Porträts" loading="lazy" decoding="async"><span class="oc-body"><strong>Live-Konzerte</strong><span>Die Band in Action, gezeichnet während der Show.</span></span></a></li>
 					<li><a class="offer-card" href="/kleckerkasten/"><img src="/img/platzhalter/kleckerkasten-nachstellung.svg" alt="Kleckerkasten-Bild wird nachgestellt – Fotos vom ersten Workshop folgen" loading="lazy" decoding="async"><span class="oc-body"><strong>Kleckerkasten-Workshop</strong><span>Teambuilding mit Aquarell. Pilot-Team: 59 € pro Person.</span></span></a></li>
 					<li><a class="offer-card" href="/referenzen/#mitarbeiter-portraets"><img src="/img/fotos/spaghettaria-3.jpg" alt="Gerahmtes Mitarbeiter-Porträt an der Wand der Spaghetteria" loading="lazy" decoding="async"><span class="oc-body"><strong>Mitarbeiter-Porträts</strong><span>Euer Team gerahmt an der Wand, wie bei der Spaghetteria.</span></span></a></li>
@@ -334,7 +338,7 @@
 			<div class="wrap">
 				<h2 class="center" style="margin-top:0">Mehr als Schnellskizzen</h2>
 				<div class="more-offers">
-					<a href="/events.html#live-events"><strong>Live-Porträts für Events</strong><small>Firmenfeier, Party, Geburtstag</small></a>
+					<a href="/events.html"><strong>Live-Porträts für Events</strong><small>Firmenfeier, Party, Geburtstag</small></a>
 					<a href="/kleckerkasten/"><strong>Kleckerkasten-Workshop</strong><small>Teambuilding – Pilot-Team 59 € p. P.</small></a>
 					<a href="/commission.html"><strong>Porträt-Auftrag</strong><small>nach Foto oder live bei dir</small></a>
 				</div>
@@ -363,7 +367,7 @@
 			<div class="footer-grid">
 				<div>
 					<h3>Angebote</h3>
-					<p><a href="/events.html#live-events">Live-Porträts für Events</a></p>
+					<p><a href="/events.html">Live-Porträts für Events</a></p>
 					<p><a href="/mitarbeiter-portraets/">Mitarbeiter-Porträts</a></p>
 					<p><a href="/hochzeit/">Hochzeiten</a></p>
 					<p><a href="/commission.html">Porträt nach Foto</a></p>
@@ -407,7 +411,7 @@
 		</div>
 	</footer>
 
-	<script src="/js/gallery.js?v=20261231g" defer></script>
+	<script src="/js/gallery.js?v=20261231m" defer></script>
 </body>
 
 </html>

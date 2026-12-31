@@ -11,7 +11,7 @@
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
 	<script src="/js/termine.js?v=20261229c" defer></script>
-	<script src="/js/nav.js?v=20261231g" defer></script>
+	<script src="/js/nav.js?v=20261231m" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 
 	<!-- DONATE PAGE (English twin of /spenden/): linked as "Donate" in every English footer. The old link /donate/ redirects here. -->
@@ -38,7 +38,7 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261231b">
+	<link rel="stylesheet" href="/css/main.css?v=20261231m">
 	<script src="/js/forms.js?v=20261215a" defer></script>
 	<script src="/js/auction.js?v=20261227q" defer></script>
 	<style>
@@ -104,7 +104,7 @@
 		<div class="wrap">
 			<a class="logo" href="/en/">SmileyFoxy<span>Portraits</span><small class="logo-since">Portraits since 2020</small></a>
 			<nav class="main-nav" aria-label="Main menu">
-				<a href="/en/events.html#live-events">Events</a>
+				<a href="/en/events.html">Events</a>
 				<a href="/en/commission.html">Commissions</a>
 				<a href="/en/kleckerkasten/">Kleckerkasten</a>
 				<a href="/en/portfolio.html" class="nav-ref">Portfolio</a>
@@ -127,9 +127,9 @@
 			<details class="ask-menu">
 				<summary class="btn btn--small">Enquire <span aria-hidden="true">▾</span></summary>
 				<div class="ask-menu-list">
-					<a href="/en/events.html#anfrage-event"><strong>Live portraits for your event</strong><small>Festival, company party, trade fair, birthday</small></a>
-					<a href="/en/contact/#beratung"><strong>Personal consultation</strong><small>Questions first, no obligation</small></a>
-					<a href="/en/kleckerkasten/#anfrage-kleckerkasten"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
+					<a href="/en/events.html"><strong>Live portraits for your event</strong><small>Festival, company party, trade fair, birthday</small></a>
+					<a href="/en/contact/"><strong>Personal consultation</strong><small>Questions first, no obligation</small></a>
+					<a href="/en/kleckerkasten/"><strong>Kleckerkasten workshop</strong><small>Team building with paint</small></a>
 					<a href="/en/event-calendar/"><strong>Live portrait stand</strong><small>Event calendar</small></a>
 					<a href="/en/commission.html"><strong>Commissioned portrait</strong><small>from your photo</small></a>
 					<a href="/en/auction/"><strong>Auction</strong><small>Bid on an original sketch</small></a>
@@ -141,11 +141,12 @@
 
 	<main>
 
-		<section class="section" style="padding-bottom:24px">
+		<section class="section top-tight" style="padding-bottom:24px">
 			<div class="wrap prose">
 				<span class="eyebrow">Auction · Concert sketches</span>
 				<h1>Drawn live, still available</h1>
 				<p class="lead">At gigs I draw the band live. Sketches that are left over, I auction here.</p>
+				<div class="btn-row"><a class="btn btn--fox" href="#gebote">See the bids</a></div>
 				<div class="leftover-strip"><img src="/img/musik/band-29-klein.jpg" alt="Ink sketch at Robber Robber, Schokoladen" width="600" height="600" loading="lazy" decoding="async"><img src="/img/musik/band-24-klein.jpg" alt="Concert sketch of Studio 20 in orange Sharpie" width="600" height="600" loading="lazy" decoding="async"><img src="/img/musik/band-36-klein.jpg" alt="Soul Clear bassist in smudged ink" width="600" height="600" loading="lazy" decoding="async"><img src="/img/musik/band-39-klein.jpg" alt="Moving as a Giant musician in ink" width="600" height="600" loading="lazy" decoding="async"></div>
 				<ul class="price-anchor">
 					<li>On the night: band €10 · audience €20</li>
@@ -156,7 +157,7 @@
 		</section>
 
 		<!-- AUCTION LOTS: loaded from Supabase (same data as the German page /labor/auktion.html) -->
-		<section class="section" style="padding-top:0" data-auction
+		<section class="section" id="gebote" style="padding-top:0" data-auction
 			data-lots-url="/data/auction.json"
 			data-notify-email="aydan@smileyfoxyportraits.com">
 			<div class="wrap">
@@ -203,7 +204,7 @@
 			<div class="footer-grid">
 				<div>
 					<h3>What I offer</h3>
-					<p><a href="/en/events.html#live-events">Live portraits for events</a></p>
+					<p><a href="/en/events.html">Live portraits for events</a></p>
 					<p><a href="/en/staff-portraits/">Staff portraits</a></p>
 					<p><a href="/en/wedding/">Weddings</a></p>
 					<p><a href="/en/commission.html">Portrait from a photo</a></p>
@@ -258,7 +259,7 @@
 		});
 	</script>
 
-	<script src="/js/gallery.js?v=20261231g" defer></script>
+	<script src="/js/gallery.js?v=20261231m" defer></script>
 </body>
 
 </html>

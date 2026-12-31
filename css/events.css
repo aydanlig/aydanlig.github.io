@@ -207,3 +207,8 @@ html body .live-stats li{min-width:0;overflow-wrap:anywhere}
 :root:not(.theme-dark) .kk-bam { color: var(--accent); }
 html body .pw-credit { opacity: 1; }
 .form-more > summary .hint { opacity: 1; color: var(--ink-soft); }
+
+/* the festival numbers have their own block now: four numbers here (two by two), three there */
+html body .live-stats.live-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body .ev-numbers.live-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:1em 0 1.4em;max-width:460px}
+html body .live-stats.live-stats li:nth-child(n){grid-column:auto!important}
