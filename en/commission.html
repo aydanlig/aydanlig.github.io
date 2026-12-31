@@ -47,7 +47,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 
 	<link rel="stylesheet" href="/css/main.css?v=20261231b">
-	<link rel="stylesheet" href="/css/commission.css?v=20261231i">
+	<link rel="stylesheet" href="/css/commission.css?v=20261231k">
 	<link rel="stylesheet" href="/css/order.css?v=20261231g">
 	<link rel="stylesheet" href="/css/gifts.css?v=20261229c">
 	<script src="/js/gifts.js?v=20261229c" defer></script>
@@ -91,10 +91,12 @@
 
 	<main>
 
+		<!-- switched off on 31 Dec 2026, so the order button fits on the first phone screen. Paying on site is still linked further down
 		<a class="pay-strip" href="/en/bezahlen.html">
 			<span>I just drew you live and you'd like to pay?</span>
 			<strong>Click here →</strong>
 		</a>
+		-->
 
 		<section class="hero">
 			<div class="wrap">
@@ -102,11 +104,20 @@
 					<span class="eyebrow">Commissioned portraits</span>
 					<h1>Your portrait – hand-painted, with feeling</h1>
 					<p class="lead">Send me a photo and choose your style. I draw by feel, no caricatures. Rather live? For a surcharge I come to you.</p>
-					<p class="villain-line">Thousands of photos on your phone, and not one on the wall. A painted portrait is something you look at every day – and as a gift it says more than any message. <strong>Off the screen, back to each other.</strong></p>
-					<p class="hint" data-hide-after="2026-12-24"><strong>Before Christmas?</strong> Now only with express (+€20, ready in 3 days – or you get the €20 back).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>A portrait for Valentine's Day (14 Feb)?</strong> Normal delivery from 2 weeks, with express (+€20) from 3 days.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<div class="btn-row">
 						<a class="btn" href="#bestellen">Order now</a>
 					</div>
+					<!-- what the button jumps over: shown right under it, so people know what else is on the page -->
+					<nav class="hero-below" aria-label="On this page">
+						<p>Further down you'll find</p>
+						<ul><li><a href="#stile">Styles &amp; moods</a></li><li><a href="#preise">Prices</a></li><li><a href="#beispiel-auftrag">How it arrives</a></li><li><a href="#extras">Extras</a></li></ul>
+					</nav>
+					<details class="hero-why">
+						<summary>Why a painted portrait?</summary>
+						<p class="villain-line">Thousands of photos on your phone, and not one on the wall. A painted portrait is something you look at every day – and as a gift it says more than any message. <strong>Off the screen, back to each other.</strong></p>
+					</details>
+					<script>if (matchMedia('(min-width: 761px)').matches) document.querySelector('.hero-why').open = true;</script>
+					<p class="hint" data-hide-after="2026-12-24"><strong>Before Christmas?</strong> Now only with express (+€20, ready in 3 days – or you get the €20 back).</p><p class="hint" data-show-from="2026-12-25" data-hide-after="2027-02-14"><strong>A portrait for Valentine's Day (14 Feb)?</strong> Normal delivery from 2 weeks, with express (+€20) from 3 days.</p><script>document.querySelectorAll('[data-hide-after],[data-show-from]').forEach(function(e){var n=Date.now(),h=e.getAttribute('data-hide-after'),f=e.getAttribute('data-show-from');if((h&&n>new Date(h+'T23:59:59').getTime())||(f&&n<new Date(f+'T00:00:00').getTime()))e.remove()})</script>
 					<p class="form-proof" style="margin:1em 0 0">“Adorable ❤️ ❤️ ❤️”<br>Barbara about the live portrait of her husband (translated). <a href="/en/voices/">More voices</a></p>
 				</div>
 				<figure class="photo-caption">
@@ -134,7 +145,7 @@
 				</div>
 
 				<!-- STYLE GUIDE (same pictures as on /commission.html) -->
-				<details class="style-guide" open>
+				<details class="style-guide" id="stile" open>
 					<summary>Which style suits you? <span>Effect &amp; examples</span></summary>
 					<div class="style-guide-grid">
 						<figure>
