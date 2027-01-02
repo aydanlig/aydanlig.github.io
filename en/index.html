@@ -109,26 +109,19 @@
 		     VIDEO: once the drawing video exists, replace the <img> in the first slide with
 		     <video src="/img/zeichnen.mp4" poster="/img/fotos/stand-mauerpark-zeichnen-3.jpg" autoplay muted loop playsinline></video> -->
 		<section class="st-hero" aria-labelledby="start-title">
-			<!-- moves on by itself (js/hero-slides.js?v=20261231g). Most visitors only see the FIRST slide, so it shows the strongest drawing and the reaction to it.
+			<!-- moves on by itself (js/hero-slides.js?v=20261231g). Most visitors only see the FIRST slide, so it shows the live events. Order = the offers below (events, staff portraits, commissions), then concerts and €1 portraits.
 			     Wide screens show more pictures next to each other instead of blowing one up: class w2 = from 1200 px wide, w3 = 1520, w4 = 2200, w5 = 2900;
 			     --c1 … --c5 = how the width is shared at these sizes. A picture must never be wider than its file. --pos = which part stays visible. NAME-m.webp = phone, square. -->
 			<div class="jd-slides st-slides" role="group" aria-label="Pictures: Aydan drawing live">
 				<div class="jd-track">
-					<!-- picture + reaction side by side: the drawing on the left, his face on the right -->
-					<div class="jd-slide" style="--c1:46fr 54fr;--c3:32fr 40fr 28fr;--c4:24fr 22fr 30fr 24fr;--c5:20fr 20fr 17fr 23fr 20fr">
-						<img class="w5" src="/img/art/aquarell-gitarrist-980.webp" alt="Long-haired guitarist in blue watercolour" width="980" height="1405" style="--pos:50% 30%" loading="lazy" decoding="async">
-						<img class="w4" src="/img/start/hero-w-musiker.webp" alt="Musicians holding their live-drawn concert portraits" width="1000" height="1250" style="--pos:50% 60%" loading="lazy" decoding="async">
-						<img src="/img/start/revolte-bild.webp" alt="Watercolour in orange and dark blue: the guitarist of Revolte Tanzbein" width="714" height="950" style="--pos:44% 38%" fetchpriority="high" decoding="async">
-						<img src="/img/start/revolte-reaktion.webp" alt="Aydan and the guitarist of Revolte Tanzbein laughing, he is holding his freshly painted portrait" width="1000" height="1333" style="--pos:25% 26%" fetchpriority="high" decoding="async">
-						<img class="w3" src="/img/start/hero-w-revolte-tusche.webp" alt="Ink drawing: Aydan with the guitarist of Revolte Tanzbein" width="1000" height="1000" style="--pos:50% 50%" loading="lazy" decoding="async">
-						<div class="st-bar"><p><strong>Bands &amp; concerts</strong> <span>“Adorable ❤️ ❤️ ❤️” Barbara on her husband’s portrait, Revolte Tanzbein</span></p><a class="st-order" href="/en/portfolio.html#venues">Invite me</a></div>
-					</div>
-					<!-- guests at cinnamon + their drawing -->
-					<div class="jd-slide" style="--c2:1fr 1fr;--c5:39fr 39fr 22fr">
-						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-gaeste-m.webp"><img src="/img/start/hero-gaeste.webp" alt="Two guests at the cinnamon Christmas party laughing with their live-drawn double portrait" width="1600" height="900" style="--pos:50% 24%" loading="lazy" decoding="async"></picture>
-						<img class="w2" src="/img/start/hero-w-cinnamon-tusche.webp" alt="The whole double portrait in ink: two guests side by side" width="1600" height="900" style="--pos:40% 50%" loading="lazy" decoding="async">
-						<img class="w5" src="/img/start/hero-w-paar.webp" alt="A couple smiling and holding their live-drawn ink portrait" width="900" height="1547" style="--pos:50% 14%" loading="lazy" decoding="async">
-						<div class="st-bar"><p><strong>Portrait commissions</strong> <span>Just you, two of you or a group. From your photo, from €35</span></p><a class="st-order" href="/en/commission.html">Order a portrait</a></div>
+					<!-- Aydan at events -->
+					<div class="jd-slide jd-stack jd-stack--2" style="--top:60vw;--c1:66fr 34fr;--c2:70fr 30fr;--c3:60fr 20fr 20fr;--c4:46fr 18fr 18fr 18fr;--c5:36fr 16fr 16fr 16fr 16fr">
+						<img class="top" src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1600" height="1200" style="--pos:50% 26%" fetchpriority="high" decoding="async">
+						<img class="w2 m" src="/img/start/hero-w-cinnamon-gruppe.webp" alt="Three guests at the cinnamon company party, in front of them their group portrait in ink" width="900" height="1600" style="--pos:50% 64%" loading="lazy" decoding="async">
+						<img class="w3 m" src="/img/start/hero-w-cinnamon-gruppe-tusche.webp" alt="Ink drawing: three guests at the cinnamon company party" width="900" height="1600" style="--pos:50% 46%" loading="lazy" decoding="async">
+						<img class="w4 m" src="/img/start/hero-w-cinnamon-foto.webp" alt="A freshly drawn portrait being photographed" width="900" height="1600" style="--pos:50% 40%" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-cevil.webp" alt="Selfie: Aydan and CEVIL after the concert, with her signed album" width="900" height="1200" style="--pos:50% 30%" loading="lazy" decoding="async">
+						<div class="st-bar"><p><strong>Live events</strong> <span>Christmas party at cinnamon. Events from €287</span></p><a class="st-order" href="/en/events.html">Request an event</a></div>
 					</div>
 					<!-- the GELB team + their portraits. jd-stack: on phones the whole photo on top (--top = its height), three pictures (class m) below it -->
 					<div class="jd-slide jd-stack" style="--top:45.1vw;--c2:72fr 28fr;--c3:70fr 30fr;--c4:55fr 22.5fr 22.5fr;--c5:40fr 15fr 15fr 15fr 15fr">
@@ -138,6 +131,22 @@
 						<img class="w5 m" src="/img/start/hero-w-gelb-1.webp" alt="Ink portrait: man in a shirt with a slight smile" width="900" height="1185" loading="lazy" decoding="async">
 						<img class="w5 m" src="/img/start/hero-w-gelb-3.webp" alt="Ink portrait with splashes: woman with long dark hair" width="900" height="1101" loading="lazy" decoding="async">
 						<div class="st-bar"><p><strong>Staff portraits</strong> <span>5 live portraits for the GELB Architekten team</span></p><a class="st-order" href="/en/staff-portraits/">Ask for my team</a></div>
+					</div>
+					<!-- guests at cinnamon + their drawing -->
+					<div class="jd-slide" style="--c2:1fr 1fr;--c5:39fr 39fr 22fr">
+						<picture><source media="(max-width: 700px)" srcset="/img/start/hero-gaeste-m.webp"><img src="/img/start/hero-gaeste.webp" alt="Two guests at the cinnamon Christmas party laughing with their live-drawn double portrait" width="1600" height="900" style="--pos:50% 24%" loading="lazy" decoding="async"></picture>
+						<img class="w2" src="/img/start/hero-w-cinnamon-tusche.webp" alt="The whole double portrait in ink: two guests side by side" width="1600" height="900" style="--pos:40% 50%" loading="lazy" decoding="async">
+						<img class="w5" src="/img/start/hero-w-paar.webp" alt="A couple smiling and holding their live-drawn ink portrait" width="900" height="1547" style="--pos:50% 14%" loading="lazy" decoding="async">
+						<div class="st-bar"><p><strong>Portrait commissions</strong> <span>Just you, two of you or a group. From your photo, from €35</span></p><a class="st-order" href="/en/commission.html">Order a portrait</a></div>
+					</div>
+					<!-- picture + reaction side by side: the drawing on the left, his face on the right -->
+					<div class="jd-slide" style="--c1:46fr 54fr;--c3:32fr 40fr 28fr;--c4:24fr 22fr 30fr 24fr;--c5:20fr 20fr 17fr 23fr 20fr">
+						<img class="w5" src="/img/art/aquarell-gitarrist-980.webp" alt="Long-haired guitarist in blue watercolour" width="980" height="1405" style="--pos:50% 30%" loading="lazy" decoding="async">
+						<img class="w4" src="/img/start/hero-w-musiker.webp" alt="Musicians holding their live-drawn concert portraits" width="1000" height="1250" style="--pos:50% 60%" loading="lazy" decoding="async">
+						<img src="/img/start/revolte-bild.webp" alt="Watercolour in orange and dark blue: the guitarist of Revolte Tanzbein" width="714" height="950" style="--pos:44% 38%" loading="lazy" decoding="async">
+						<img src="/img/start/revolte-reaktion.webp" alt="Aydan and the guitarist of Revolte Tanzbein laughing, he is holding his freshly painted portrait" width="1000" height="1333" style="--pos:25% 26%" loading="lazy" decoding="async">
+						<img class="w3" src="/img/start/hero-w-revolte-tusche.webp" alt="Ink drawing: Aydan with the guitarist of Revolte Tanzbein" width="1000" height="1000" style="--pos:50% 50%" loading="lazy" decoding="async">
+						<div class="st-bar"><p><strong>Bands &amp; concerts</strong> <span>“Adorable ❤️ ❤️ ❤️” Barbara on her husband’s portrait, Revolte Tanzbein</span></p><a class="st-order" href="/en/portfolio.html#venues">Invite me</a></div>
 					</div>
 					<!-- proof: €1 portraits in a grid, with the woman who holds hers -->
 					<div class="jd-slide">
@@ -150,15 +159,6 @@
 							<img class="b6" src="/img/start/hero-w-lachen.webp" alt="Aydan laughing next to his folding chair and portrait sign" width="900" height="820" loading="lazy" decoding="async">
 						</div>
 						<div class="st-bar"><p><strong>€1 portraits</strong> <span>Drawn live in about 5 minutes, outside in Berlin</span></p><a class="st-order" href="/en/event-calendar/">See the dates</a></div>
-					</div>
-					<!-- Aydan at events -->
-					<div class="jd-slide jd-stack jd-stack--2" style="--top:60vw;--c1:66fr 34fr;--c2:70fr 30fr;--c3:60fr 20fr 20fr;--c4:46fr 18fr 18fr 18fr;--c5:36fr 16fr 16fr 16fr 16fr">
-						<img class="top" src="/img/start/hero-aydan.webp" alt="Aydan Lig’on smiling at the cinnamon Christmas party, the party in the background" width="1600" height="1200" style="--pos:50% 26%" loading="lazy" decoding="async">
-						<img class="w2 m" src="/img/start/hero-w-cinnamon-gruppe.webp" alt="Three guests at the cinnamon company party, in front of them their group portrait in ink" width="900" height="1600" style="--pos:50% 64%" loading="lazy" decoding="async">
-						<img class="w3 m" src="/img/start/hero-w-cinnamon-gruppe-tusche.webp" alt="Ink drawing: three guests at the cinnamon company party" width="900" height="1600" style="--pos:50% 46%" loading="lazy" decoding="async">
-						<img class="w4 m" src="/img/start/hero-w-cinnamon-foto.webp" alt="A freshly drawn portrait being photographed" width="900" height="1600" style="--pos:50% 40%" loading="lazy" decoding="async">
-						<img class="w5" src="/img/start/hero-w-cevil.webp" alt="Selfie: Aydan and CEVIL after the concert, with her signed album" width="900" height="1200" style="--pos:50% 30%" loading="lazy" decoding="async">
-						<div class="st-bar"><p><strong>Live events</strong> <span>Christmas party at cinnamon. Events from €287</span></p><a class="st-order" href="/en/events.html">Request an event</a></div>
 					</div>
 				</div>
 				<span class="jd-dots" aria-hidden="true"></span>
