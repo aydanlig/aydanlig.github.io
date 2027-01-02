@@ -3664,3 +3664,8 @@ html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0,
 @media (max-width: 400px) { .kk-split .kk-title { font-size: 1.62rem; } }
 /* phones: the calendar starts with this month, the last one is in the list below */
 @media (max-width: 760px) { .mini-cal .mc-month:first-child { display: none; } }
+
+/* "1-€" never breaks before the € sign */
+.nb.nb.nb { all: unset !important; white-space: nowrap !important; }
+/* very tall screens (ultrawide): the footer ends after its last line instead of filling the screen with a gap */
+@media (min-height: 1100px) { .site-footer { min-height: 0; } .footer-bottom { margin-top: 18px; } }

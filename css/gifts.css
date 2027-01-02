@@ -115,7 +115,9 @@
 .gift-delivery + .form-grid, .gift-delivery ~ .form-grid { margin-top: 1.2em; }
 .gift-now { max-width: 520px; margin: 2.5em auto 0; }
 .gift-now .gift-aside { position: static; margin: 1.2em 0; text-align: left; }
-.faq summary { min-height: 44px; }
+.faq details { padding: 2px 18px; }
+.faq summary { padding: 11px 0; }
+.faq details p { margin: 0 0 14px; }
 
 /* ---------- printing the card: A5 landscape, nothing else on the page ---------- */
 .voucher { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -144,6 +146,7 @@ body .gift-own:has(input:focus-visible) { outline: none; }
 .gift-form .gift-own .gift-own-field input { position: static; opacity: 1; pointer-events: auto; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: 1rem; }
 .gift-covers { margin: 14px 0 0; font-weight: 600; }
 .gift-sum { margin: 1.4em 0 0; scroll-margin-top: 40vh; }
+.price-list.gift-sum li { flex-wrap: nowrap; } .price-list.gift-sum li > strong { white-space: nowrap; }
 .gift-checks { margin-top: 18px; }
 .gift-bar { display: none; }
 .gift-terms { max-width: 72ch; }

@@ -239,6 +239,7 @@ html body main section.pf-series.pf-cat > .wrap > :is(.pf-more, .pf-link) { text
 
 /* phones: two columns, so the last picture would stand alone next to a hole */
 @media (max-width: 640px) { .pf-grid .pf-breit { display: none; } }
-html body main section.pf-cat:not([class*="hero"]) > .wrap > p.ask-sub { text-align: center !important; }
+html body main section.pf-cat:not([class*="hero"]) > .wrap > p.ask-sub { text-align: center !important; margin-inline: auto !important; }
 @media (max-width: 640px) { #filme .btn-row { margin-inline: 20px; } }
-.film { max-width: 361px; }   /* the Instagram covers are 361 px wide: never blow them up */
+@media (min-width: 761px) { .films { grid-template-columns: repeat(3, minmax(0, 361px)); justify-content: space-between; } }   /* the Instagram covers are 361 px wide: never blow them up */
+@media (min-width: 761px) and (max-width: 900px) { .films { grid-template-columns: repeat(2, minmax(0, 361px)); justify-content: space-evenly; } }

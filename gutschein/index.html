@@ -103,7 +103,7 @@
 		<!-- GIFT DAYS: a wheel with the next holidays, the nearest first; dates come from /js/gifts.js (nothing to update by hand), look: /css/gifts.css -->
 		<div class="gift-strip" data-gift-strip data-mode="voucher">
 			<div class="wrap gift-strip-head">
-				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. Ab 55 € gibt es 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
+				<p><strong>Ein gutes Geschenk für die nächsten Feiertage</strong> Ein Gutschein für ein handgemaltes Porträt oder einen Workshop, ab 35 €. Ab 55 € gibt es 15 € Bonus beim Einlösen innerhalb von 90 Tagen.</p>
 				<a class="btn btn--small btn--fox" href="/gutschein/#bestellen">Gutschein verschenken</a>
 			</div>
 		</div>
@@ -134,9 +134,9 @@
 								<div data-if="portrait">
 									<p class="order-label" id="betrag">Betrag</p>
 									<div class="order-choices order-choices--2">
-									<label class="order-card"><input type="radio" name="Betrag" value="75" data-amount="75"><span class="order-card-body"><strong>75 €</strong><span class="hint">A4-Porträt in Fineliner + Highlight</span></span></label>
-									<label class="order-card"><input type="radio" name="Betrag" value="125" data-amount="125" checked><span class="order-card-body"><strong>125 € <em>meine Empfehlung</em></strong><span class="hint">A4-Aquarell, als Geschenk verpackt, Versand in Deutschland drin</span></span></label>
-									<label class="order-card"><input type="radio" name="Betrag" value="180" data-amount="180"><span class="order-card-body"><strong>180 €</strong><span class="hint">A4 Aquarell + Tusche im hochwertigen Rahmen, als Geschenk verpackt</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="75" data-amount="75"><span class="order-card-body"><strong>75 €</strong><span class="hint">A4-Porträt in Fineliner + Highlight</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="125" data-amount="125" checked><span class="order-card-body"><strong>125 € <em>meine Empfehlung</em></strong><span class="hint">A4-Aquarell, als Geschenk verpackt, Versand in Deutschland drin</span></span></label>
+									<label class="order-card"><input type="radio" name="Betrag" value="180" data-amount="180"><span class="order-card-body"><strong>180 €</strong><span class="hint">A4 Aquarell + Tusche im hochwertigen Rahmen, als Geschenk verpackt</span></span></label>
 									<div class="order-card gift-own">
 										<label class="gift-own-pick"><input type="radio" name="Betrag" value="Wunschbetrag"><strong>Eigener Betrag</strong></label>
 										<span class="gift-own-field"><input id="g-own" name="Wunschbetrag" type="number" min="35" step="1" inputmode="numeric" placeholder="ab 35" aria-label="Eigener Betrag in Euro, ab 35"> €</span>
@@ -149,7 +149,7 @@
 										<label for="g-people">Wie viele Personen?</label>
 										<input id="g-people" name="Personen" type="number" min="1" step="1" value="5" inputmode="numeric" data-first="79" data-more="49" required disabled>
 									</div>
-									<p class="hint" style="margin-top:12px">79 € pro Person, ab der 6. Person 49 €. Material inklusive. Den Termin machen wir nach dem Einlösen aus. <a href="/kleckerkasten/">So läuft der Workshop ab</a></p>
+									<p class="hint" style="margin-top:12px">79 € pro Person, ab der 6. Person 49 €. Material inklusive. Den Termin machen wir nach dem Einlösen aus. <a href="/kleckerkasten/">So läuft der Workshop ab</a></p>
 								</div>
 							</div>
 							<div class="order-step">
@@ -181,7 +181,7 @@
 							<div class="order-choices gift-delivery">
 								<label class="order-card"><input type="radio" name="Lieferung" value="PDF an mich" checked><span class="order-card-body"><strong>PDF an mich</strong><span class="hint">kostenlos, zum Weiterleiten oder Ausdrucken</span></span></label>
 								<label class="order-card"><input type="radio" name="Lieferung" value="PDF direkt an beschenkte Person" ><span class="order-card-body"><strong>PDF direkt an die beschenkte Person</strong><span class="hint">kostenlos, an deinem Wunschtag</span></span></label>
-								<label class="order-card"><input type="radio" name="Lieferung" value="Karte per Post" data-fee="8.9"><span class="order-card-body"><strong>Gedruckte Karte per Post <em>+8,90 €</em></strong><span class="hint">Druck, Umschlag und Porto in Deutschland inklusive, das PDF bekommst du dazu</span></span></label>
+								<label class="order-card"><input type="radio" name="Lieferung" value="Karte per Post" data-fee="8.9"><span class="order-card-body"><strong>Gedruckte Karte per Post <em>+8,90 €</em></strong><span class="hint">Druck, Umschlag und Porto in Deutschland inklusive, das PDF bekommst du dazu</span></span></label>
 							</div>
 							<div class="form-grid" data-delivery="PDF direkt an beschenkte Person" hidden>
 								<div class="field full">
@@ -227,11 +227,11 @@
 							</div>
 							<ul class="price-list gift-sum" id="abschluss">
 								<li><span>Gutscheinwert</span><strong data-v="sum"></strong></li>
-								<li data-bonus><span>Bonus bis <span data-v="bonus-date"></span></span><strong>+ 15 €</strong></li>
+								<li data-bonus><span>Bonus bis <span data-v="bonus-date"></span></span><strong>+ 15 €</strong></li>
 								<li data-bonus><span>Damit ist er wert</span><strong data-v="worth"></strong></li>
-								<li data-fee-row hidden><span>Gedruckte Karte per Post</span><strong>8,90 €</strong></li>
+								<li data-fee-row hidden><span>Gedruckte Karte per Post</span><strong>8,90 €</strong></li>
 							</ul>
-							<p class="order-total" aria-live="polite">Du zahlst: <strong data-v="pay">125 €</strong></p>
+							<p class="order-total" aria-live="polite">Du zahlst: <strong data-v="pay">125 €</strong></p>
 							<p class="hint">Endpreis, keine Umsatzsteuer (§ 19 UStG). Im nächsten Schritt zahlst du mit PayPal oder Karte. Der Gutschein ist meist innerhalb von 48 Stunden nach deiner Zahlung fertig.</p>
 							<p class="hint">Es gelten die <a href="#bedingungen">Gutschein-Bedingungen</a>. <a href="/ImpressumUndDatenschutz/Datenschutz.html">Datenschutz</a></p>
 							<div class="order-submit"><button class="btn btn--fox" type="submit">Zahlungspflichtig bestellen</button></div>
@@ -245,7 +245,7 @@
 								<p class="v-to" data-v="to"></p>
 								<p class="v-from" data-v="from"></p>
 								<p class="v-text" data-v="text"></p>
-								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus" data-bonus>+ 15 € Bonus bis <span data-v="bonus-date"></span></span><span class="v-foot">Einlösen auf smileyfoxyportraits.com<br>Gültig bis <span data-v="until"></span></span></div>
+								<div class="v-value"><span class="v-sum" data-v="sum">75 €</span><span class="v-what" data-v="what"></span><span class="v-bonus" data-bonus>+ 15 € Bonus bis <span data-v="bonus-date"></span></span><span class="v-foot">Einlösen auf smileyfoxyportraits.com<br>Gültig bis <span data-v="until"></span></span></div>
 							</div>
 						</div></div>
 						<p class="hint">So sieht dein Gutschein aus. Den Code trage ich nach der Zahlung ein.</p>
@@ -258,7 +258,7 @@
 				</div>
 			</div>
 		</section>
-		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Gutschein <strong data-v="sum"></strong> <small data-bonus>+ 15 € Bonus</small></span><b>Weiter</b></a>
+		<a class="gift-bar" href="#abschluss" data-gift-bar hidden><span>Gutschein <strong data-v="sum"></strong> <small data-bonus>+ 15 € Bonus</small></span><b>Weiter</b></a>
 
 		<!-- PROOF: a real commission and a real reaction (same quote as on the homepage) -->
 		<section class="section" aria-labelledby="proof-title">
@@ -283,14 +283,14 @@
 					<li>Der Betrag gilt für Porträts und für den Kleckerkasten, egal was auf dem Gutschein steht.</li>
 					<li>Bleibt etwas übrig, behältst du den Rest als Guthaben. Reicht er nicht, zahlst du die Differenz.</li>
 					<li>Du kannst ihn weitergeben. Beim Einlösen wird kein Bargeld ausgezahlt.</li>
-					<li><strong>Bonus für Gutscheine ab 55 €:</strong> Wird er innerhalb von 90 Tagen eingelöst, lege ich einmalig 15 € drauf. Es zählt der Tag der Porträt-Bestellung oder Workshop-Anfrage. Das genaue Datum steht auf dem Gutschein. Danach gilt der volle bezahlte Betrag weiter, nur ohne Bonus.</li>
+					<li><strong>Bonus für Gutscheine ab 55 €:</strong> Wird er innerhalb von 90 Tagen eingelöst, lege ich einmalig 15 € drauf. Es zählt der Tag der Porträt-Bestellung oder Workshop-Anfrage. Das genaue Datum steht auf dem Gutschein. Danach gilt der volle bezahlte Betrag weiter, nur ohne Bonus.</li>
 					<li>Er gilt erst, wenn die Zahlung bei mir angekommen ist.</li>
 				</ul>
 				<h2 style="margin-top:2em">FAQ</h2>
 				<div class="faq">
 					<details><summary>Ich brauche das Geschenk schon heute. Geht das?</summary><p>Ja. Direkt nach der Bestellung kannst du deine Karte schon ohne Code ausdrucken. Den fertigen Gutschein mit Code schicke ich nach.</p></details>
 					<details><summary>Was, wenn das Porträt mehr kostet als der Gutschein?</summary><p>Dann zahlt die beschenkte Person nur die Differenz, zum Beispiel für ein größeres Format oder einen Rahmen.</p></details>
-					<details><summary>Dürfen mehrere Personen oder Haustiere aufs Bild?</summary><p>Ja. Jede weitere Person und jedes Haustier kostet einen Aufpreis, bei A4 sind das 25 €. Wähl dafür einfach einen höheren Betrag.</p></details>
+					<details><summary>Dürfen mehrere Personen oder Haustiere aufs Bild?</summary><p>Ja. Jede weitere Person und jedes Haustier kostet einen Aufpreis, bei A4 sind das 25 €. Wähl dafür einfach einen höheren Betrag.</p></details>
 					<details><summary>Welche Fotos eignen sich?</summary><p>Ein scharfes Foto, auf dem das Gesicht gut zu sehen ist. Beim Einlösen kann man bis zu drei Fotos hochladen.</p></details>
 				</div>
 				<p class="hint" style="margin-top:2em"><a href="/gutschein/widerruf.html">Vertrag widerrufen</a></p>
