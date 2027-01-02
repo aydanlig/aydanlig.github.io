@@ -10,9 +10,9 @@
 	<link rel="stylesheet" href="/css/hig.css?v=4">
 	<script src="/js/mail-reveal.js" defer></script>
 	<script src="/js/translate.js?v=20261227q" defer></script>
-	<script src="/js/mini-cal.js?v=20261231p" defer></script>
-	<script src="/js/termine.js?v=20261229c" defer></script>
-	<script src="/js/nav.js?v=20261231p" defer></script>
+	<script src="/js/kalender.js?v=20270102d" defer></script>
+	<script src="/js/termine.js?v=20270102d" defer></script>
+	<script src="/js/nav.js?v=20270102d" defer></script>
 	<script src="/js/stand-carousel.js?v=20261217" defer></script>
 	<script src="/js/ears.js?v=20261227q" defer></script>
 
@@ -41,7 +41,8 @@
 	<meta property="og:image:alt" content="SmileyFoxyPortraits – ink & watercolour portraits from Berlin">
 	<meta name="twitter:card" content="summary_large_image">
 
-	<link rel="stylesheet" href="/css/main.css?v=20261231p">
+	<link rel="stylesheet" href="/css/main.css?v=20270102d">
+	<link rel="stylesheet" href="/css/navigator.css?v=20270102d">
 </head>
 
 <body>
@@ -93,23 +94,30 @@
 
 	<main>
 
-		<section class="section" id="jeden-samstag" style="padding-block:32px 8px">
+		<!-- FIRST SCREEN: the calendar itself and the next dates, built by js/kalender.js from js/termine.js. Look: css/navigator.css (.ek) -->
+		<section class="section ek-top" id="kalender">
 			<div class="wrap">
-				<span class="eyebrow">Live in Berlin</span>
 				<h1>Event calendar</h1>
-				<p class="lead fd-lead">Pick a weekday, a place or the calendar and see when and where I'm drawing.</p>
-				<nav class="hero-below" aria-label="On this page">
-					<p>Further down you'll find</p>
-					<ul><li><a href="#termine">Next events</a></li><li><a href="#vergangene">Past events</a></li></ul>
-				</nav>
-				<!-- the concerts have their own calendar on the punk page -->
-				<p style="margin:18px 0 0"><a class="punk-link" href="/en/punk/#termine"><span class="punk-tag">Punk live</span><strong>To the punk calendar</strong><small>All the concerts where I draw the bands live.</small></a></p>
-				<!-- FINDER: weekday / place / calendar. Buttons and results come from js/termine.js (js/nav.js initFinder); without JavaScript all three parts are simply shown. -->
+				<div class="ek">
+					<div class="ek-cal" data-ek-cal></div>
+					<div class="ek-next" data-ek-next><p>Current dates are in my <a href="https://www.instagram.com/smileyfoxyportraits">Instagram story</a>.</p></div>
+				</div>
+				<div class="ek-foot">
+					<a class="btn btn--fox" href="/en/events.html">Request your event</a>
+					<a class="btn btn--ghost" href="#termine">All events with pictures</a>
+					<a class="punk-link" href="/en/punk/#termine"><span class="punk-tag">Punk live</span><strong>To the punk calendar</strong></a>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="jeden-samstag" style="padding-block:20px 8px">
+			<div class="wrap">
+				<h2 style="margin:0 0 .5em">When and where to find me</h2>
+				<!-- FINDER: weekday / place. Buttons and results come from js/termine.js (js/nav.js initFinder); without JavaScript both parts are simply shown. -->
 				<div class="finder" data-finder>
 					<div class="fd-tabs" role="tablist" aria-label="Find dates by" hidden>
 						<button type="button" role="tab" id="fd-t-tag" aria-controls="fd-tag">Weekday</button>
 						<button type="button" role="tab" id="fd-t-ort" aria-controls="fd-ort">Place</button>
-						<button type="button" role="tab" id="fd-t-kal" aria-controls="kalender">Calendar</button>
 					</div>
 					<div class="fd-panel" id="fd-tag" role="tabpanel" aria-labelledby="fd-t-tag">
 						<div class="fd-pick" data-pick="day" data-q="Which day suits you?"></div>
@@ -156,11 +164,8 @@
 						<div class="fd-pick" data-pick="place" data-q="Where would you like to meet me?"></div>
 				
 					</div>
-					<div class="fd-panel" id="kalender" role="tabpanel" aria-labelledby="fd-t-kal">
-						<div data-mini-cal></div>
-				<p class="hint booked-note"><strong>Your date is already booked?</strong> Please get in touch anyway! Plans often change, and sometimes I can fit two events into one day. <a href="/en/events.html">Ask me →</a></p>
-					</div>
 				</div>
+				<p class="hint booked-note"><strong>Your date is already booked?</strong> Please get in touch anyway! Plans often change, and sometimes I can fit two events into one day. <a href="/en/events.html">Ask me →</a></p>
 				
 			</div>
 		</section>
@@ -370,7 +375,7 @@
 		</div>
 	</footer>
 
-	<script src="/js/gallery.js?v=20261231p" defer></script>
+	<script src="/js/gallery.js?v=20270102d" defer></script>
 </body>
 
 </html>

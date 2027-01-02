@@ -24,7 +24,7 @@
 		var R = [-2.2, 1.6, -.9, 2.4, -1.7, 1.1, -2.6], X = [0, 3.5, -1.5, 5, 1, -2, 4];   // crooked, but the same every time
 		$('[data-gigs]').innerHTML = gigs.map(function (t, i) {
 			var d = new Date(t.date + 'T12:00:00'), place = (EN && t.place_en) || t.place || '', time = (EN && t.time_en) || t.time || '';
-			return '<li class="gig f' + i % 6 + '" style="--r:' + R[i % 7] + 'deg;--dx:' + X[i % 7] + '%" id="show-' + t.date + '" tabindex="-1"><time datetime="' + t.date + '">' + DAYS[d.getDay()] + '<b>' + d.getDate() + '</b>' + MONTHS[d.getMonth()].slice(0, 3) + '</time><div><strong>' + esc(name(t)) + '</strong><small>' +
+			return '<li class="gig f' + i % 6 + (i > 4 ? ' late' : '') + '" style="--r:' + R[i % 7] + 'deg;--dx:' + X[i % 7] + '%" id="show-' + t.date + '" tabindex="-1"><time datetime="' + t.date + '">' + DAYS[d.getDay()] + '<b>' + d.getDate() + '</b>' + MONTHS[d.getMonth()].slice(0, 3) + '</time><div><strong>' + esc(name(t)) + '</strong><small>' +
 				(t.map ? '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + esc(place) + '</a>' : esc(place)) + (time ? ', ' + esc(time) : '') + '</small></div></li>';
 		}).join('');
 		/* the next three months that have a show, the show days circled by hand */
@@ -36,9 +36,11 @@
 			for (var d = 1; d <= n; d++) h += by[m][d] ? '<button type="button" data-day="' + by[m][d].date + '" aria-label="' + d + '. ' + MONTHS[mo] + ': ' + esc(name(by[m][d])) + '">' + d + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M70 12C36 2 6 22 8 52c2 34 48 44 74 28 24-16 18-58-14-68-20-6-40 0-52 10M60 6c30 2 40 26 34 50"/></svg></button>' : '<span>' + d + '</span>';
 			return '<div class="mon"><h3>' + MONTHS[mo] + ' ' + y + '</h3><div>' + h + '</div></div>';
 		}).join('');
+		var more = $('[data-alle]'); function whole() { $('[data-gigs]').classList.add('is-all'); more.hidden = true; }   // phones start with five shows (css/punk.css .late)
+		more.hidden = gigs.length < 6; more.addEventListener('click', function () { whole(); $('.gig.late').focus({ preventScroll: true }); });
 		document.addEventListener('click', function (e) {
 			var b = e.target.closest('[data-day]'); if (!b) return;
-			var g = document.getElementById('show-' + b.getAttribute('data-day'));
+			var g = document.getElementById('show-' + b.getAttribute('data-day')); if (g.classList.contains('late')) whole();
 			HIN(g, true); g.focus({ preventScroll: true }); g.classList.remove('hit'); void g.offsetWidth; g.classList.add('hit');
 		});
 		var line = gigs.map(function (t) { var d = new Date(t.date + 'T12:00:00'); return '<span><b>' + DAYS[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.</b> ' + esc(name(t)) + '</span>'; }).join('');
