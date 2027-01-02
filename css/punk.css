@@ -111,7 +111,7 @@ html.chaos .stk:nth-child(3n+1) > img { animation: hop 1.2s steps(1) infinite; }
 /* 2. shows = a wall of coloured paper, small on purpose: three little months in a row, under them the shows as narrow flyers */
 .shows { padding: clamp(104px, 11vw, 200px) clamp(14px, 6vw, 110px) clamp(46px, 5vw, 80px); overflow: clip; background: #19C3FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2319C3FF' d='M0 0H1000V1000H0z'/%3E%3Cpath fill='%23FFE100' d='M0 0H640L618 60 632 118 596 170 610 236 560 262 540 330 470 322 420 372 340 352 280 410 190 398 130 452 60 440 0 486z'/%3E%3Cpath fill='%237A2BFF' d='M1000 250L940 262 900 330 838 340 816 420 770 452 782 530 730 590 744 660 700 720 722 800 690 1000H1000z'/%3E%3Cpath fill='%232440FF' d='M0 700L70 684 120 730 200 716 250 770 330 760 360 830 440 838 470 900 540 912 560 1000H0z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
 .shows > h2.ransom { font-size: clamp(2.5rem, 6.2vw, 6.4rem); max-width: none; }
-.shows-grid { position: relative; z-index: 6; display: grid; gap: clamp(14px, 1.6vw, 26px); max-width: 1500px; margin: clamp(14px, 1.8vw, 30px) auto 0; }
+.shows-grid { scroll-margin-top: 78px; position: relative; z-index: 6; display: grid; gap: clamp(14px, 1.6vw, 26px); max-width: 1500px; margin: clamp(14px, 1.8vw, 30px) auto 0; }
 .gigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
 .alle { display: none; }
 .r { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
