@@ -232,7 +232,7 @@
 			input.addEventListener('keydown', function (e) { if (e.key === 'Escape') picker.close(); });   // flatpickr ignores Escape while the field itself is active
 			input.addEventListener('blur', function () {   // half a date ("20.02"): the calendar empties it, so say what is missing
 				if (!input.value.trim()) return;
-				setTimeout(function () { if (!input.value && dateNote.hidden) tellDate(EN ? 'Please type the whole date, e.g. 14.02.2027.' : 'Bitte das ganze Datum eintippen, z. B. 14.02.2027.'); }, 60);
+				setTimeout(function () { if (!input.value && dateNote.hidden) tellDate(EN ? 'Please type the whole date, e.g. 14.02.2027.' : 'Bitte das ganze Datum eintippen, z.\u00a0B.\u00a014.02.2027.'); }, 60);
 			}, true);
 
 			// Typing a date: phone number pads often have no "." key, so only digits are needed –
