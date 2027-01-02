@@ -1,6 +1,6 @@
 /* punk.js – the loud page.
    1. next shows as flyers, calendar and tapes, all from js/termine.js   2. everything with class "mv" and the windows can be dragged
-   3. a click on an empty spot slaps a sticker on it, "Sprühdose" sprays   4. chaos runs by itself: throws things around, slaps stickers on the wall, sprays small ^^; "Aufräumen" stops it, "Chaos" starts it again. "Kopfstand" is js/kopf.js
+   3. a click on an empty spot slaps a sticker on it, "Sprühdose" sprays   4. the page is calm until somebody presses "Chaos": then it throws things around, slaps drawings on the wall, sprays small ^^; "Aufräumen" stops it. "Kopfstand" is js/kopf.js
    5. letters cut themselves new, two rows of drawings run by themselves, stars behind the mouse   6. "Bewegung anhalten"
    Basement: js/keller.js, posters: js/plakate.js, bug + lock: js/schloss.js, 3D: js/spiel.js */
 (function () {
@@ -61,12 +61,12 @@
 	all('.win').forEach(function (w) { loose(w, w.querySelector('h2')); });
 
 	/* ---------- 3. mess ---------- */
-	var tools = $('[data-tools]'), can = $('[data-spray]'), mess = $('[data-mess]'), glued = [], tiles = {}, level = 0, auto = true, WORT = EN ? ['Chaos', 'Tidy up'] : ['Chaos', 'Aufräumen'];
-	var STUCK = ['fuchs', EN ? 'loud' : 'laut', 'tinte', 'auge', 'faust', 'smiley', 'herz', 'blitz', 'euro', EN ? 'stamp' : 'stempel', 'gitarre', 'kassette', 'dose'], NEON = ['#FF2D95', '#B8FF1F', '#FF6B1A', '#0B0B0B'];
+	var tools = $('[data-tools]'), can = $('[data-spray]'), mess = $('[data-mess]'), glued = [], tiles = {}, level = 0, auto = false, WORT = EN ? ['Chaos', 'Tidy up'] : ['Chaos', 'Aufräumen'];
+	var STUCK = ['41', '43', '44', '47'], NEON = ['#FF2D95', '#B8FF1F', '#FF6B1A', '#0B0B0B'];
 	tools.hidden = false;
 	function slap(x, y, w, by) {   // slap a sticker on it
 		var i = document.createElement('img');
-		i.className = 'glued' + (by ? ' auto' : ''); i.alt = ''; i.src = '/img/punk/st-' + STUCK[Math.floor(Math.random() * STUCK.length)] + '.webp';
+		i.className = 'glued' + (by ? ' auto' : ''); i.alt = ''; i.src = '/img/punk/keller/band-' + STUCK[Math.floor(Math.random() * STUCK.length)] + '.webp';
 		i.style.cssText = 'width:' + w + 'px;left:' + x + 'px;top:' + y + 'px;--r:' + rnd(-35, 35) + 'deg'; WELT.appendChild(i); glued.push(i);
 		var mine = glued.filter(function (g) { return g.classList.contains('auto'); }); if (mine.length > 9) peel(mine[0]); else if (glued.length > 45) peel(glued[0]);
 	}
@@ -91,9 +91,10 @@
 		all('.mv, .win').forEach(function (e) { if (e.tidy) e.tidy(); });
 		glued.slice().forEach(peel); Object.keys(tiles).forEach(function (k) { tiles[k].canvas.remove(); }); tiles = {};
 	}
-	function word() { mess.textContent = WORT[+(auto || level > 0 || glued.length > 0 || Object.keys(tiles).length > 0)]; }
+	function word() { root.classList.toggle('chaos', auto); mess.textContent = WORT[+(auto || level > 0 || glued.length > 0 || Object.keys(tiles).length > 0)]; }
 	mess.addEventListener('click', function () { if (mess.textContent === WORT[1]) { auto = false; clean(); } else { auto = true; throwAll(level = 2); boom(); } word(); });
-	/* the clock of the automatic chaos */
+	word();
+	/* the clock of the chaos */
 	var beat = 0;
 	function quiet() { return !auto || still() || document.hidden || spraying || $('dialog[open]') || $('.held') || String(getSelection()); }
 	function place() {   // a spot on the wall: near the edges, never on words, not in the parts with their own show
@@ -147,7 +148,7 @@
 	/* ---------- 5. alive ---------- */
 	var letters = all('h2.ransom .r');   // the title stays as it is: readable
 	if (!calm) setInterval(function () {
-		if (still() || document.hidden) return;
+		if (!auto || still() || document.hidden) return;
 		for (var i = 0; i < 3; i++) { var r = letters[Math.floor(Math.random() * letters.length)]; r.className = 'r r' + Math.floor(Math.random() * 10); r.style.setProperty('--t', rnd(-14, 14) + 'deg'); }
 	}, 420);
 	all('.wall-run').forEach(function (run) { new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); roll(run); } }, { rootMargin: '100% 0px' }).observe(run); });
@@ -165,7 +166,7 @@
 	}
 	var when = 0, k = 0;
 	if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', function (e) {
-		if (e.timeStamp - when < 45 || still() || spraying) return; when = e.timeStamp;
+		if (e.timeStamp - when < 45 || !auto || still() || spraying) return; when = e.timeStamp;
 		var s = document.createElement('i'); s.className = 'star'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.background = NEON[k++ % 3]; document.body.appendChild(s); s.addEventListener('animationend', function () { s.remove(); });
 	}, { passive: true });
 
