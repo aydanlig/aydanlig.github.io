@@ -2268,6 +2268,9 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 .order-extras label:has(.o-count:not([hidden])) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
 .order-extras .o-count { grid-column: 2; margin-top: 0; }
 .o-count-row .o-count { margin-bottom: 4px; font-size: 1rem; }
+@media (max-width: 480px) { .o-count-row .o-count { flex-wrap: wrap; } .o-count-row .o-count > :first-child { flex-basis: 100%; } }
+@media (max-width: 384px) { .order .size-card.order-card:not(.order-card--art) .order-card-body { column-gap: 7px; padding-inline: 8px 10px; } .size-card .hint { font-size: .82rem; } .size-price { font-size: .95rem; } }
+@media (max-width: 334px) { .size-card .hint { white-space: normal; line-height: 1.2; } }
 
 /* phone menu: burger + Apple-style list */
 .nav-burger { display: none; }

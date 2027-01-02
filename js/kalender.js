@@ -36,7 +36,7 @@
 			var d = day(t.date), place = pick(t, 'place'), time = pick(t, 'time'), done = t.date < today, more = !t.mauer && (t.links || []).filter(function (l) { return l[1].charAt(0) === '/'; })[0];
 			return '<li><button type="button" class="ek-date" data-day="' + t.date + '"><b>' + T.days[d.getDay()] + '</b> ' + (EN ? d.getDate() + ' ' + d.toLocaleDateString('en-GB', { month: 'short' }) : d.getDate() + '.' + (d.getMonth() + 1) + '.') + '</button><div><strong>' + esc(name(t)) + '</strong>' +
 				(t.punk ? ' <em class="punk-tag">' + T.punk + '</em>' : '') +
-				'<small>' + [done ? T.past : esc(time), esc(place), t.map && !done ? '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + T.map + '</a>' : '', more ? '<a href="' + esc(more[1]) + '">' + (done && t.img ? T.pics : esc(more[0])) + '</a>' : ''].filter(Boolean).join(' · ') + '</small></div></li>';
+				'<small>' + [done ? T.past : esc(time), esc(place), t.map && !done ? '<a href="' + esc(t.map) + '" target="_blank" rel="noopener">' + T.map + '</a>' : '', more ? '<a href="' + esc(more[1]) + '">' + (done && t.img ? T.pics : esc(more[0])) + '</a>' : ''].filter(Boolean).join('\u00a0· ') + '</small></div></li>';
 		}
 		function showList() {
 			chosen = null;
@@ -61,7 +61,7 @@
 			}
 			var arrow = function (dir, label, off) { return '<button type="button" data-go="' + dir + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>'; };
 			cal.innerHTML = '<div class="ek-head">' + arrow(-1, T.prev, y === first.getFullYear() && mo === first.getMonth()) + '<strong aria-live="polite">' + m.toLocaleDateString(EN ? 'en-GB' : 'de-DE', { month: 'long', year: 'numeric' }) + '</strong>' + arrow(1, T.next, y === last.getFullYear() && mo === last.getMonth()) + '</div><div class="ek-grid">' + h + '</div>' +
-				'<p class="ek-key"><span class="ek-k ek-k--punk"></span>' + T.punk + '<span class="ek-k ek-k--on"></span>' + T.event + '<span class="ek-k ek-k--sat"></span>' + T.sat + '</p>';
+				'<p class="ek-key">' + [['punk', T.punk], ['on', T.event], ['sat', T.sat]].map(function (x) { return '<span><i class="ek-k ek-k--' + x[0] + '"></i>' + x[1] + '</span>'; }).join('') + '</p>';
 		}
 		cal.addEventListener('click', function (e) {
 			var go = e.target.closest('[data-go]'), b = e.target.closest('[data-day]');

@@ -84,9 +84,9 @@
 .ek-grid .is-past.is-on { background: #7A4A45; color: #F7EFE8; }
 .ek-grid .is-past.is-punk::before { opacity: .6; }
 .ek-grid :is(button:hover, .is-picked) { outline: 2px solid #F7EFE8; outline-offset: 2px; }
-.ek-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 8px 0 0; font-size: .88rem; color: #DAD6E8; }
-.ek-k { width: 14px; height: 14px; margin-left: 10px; border-radius: 50%; box-sizing: border-box; }
-.ek-k:first-child { margin-left: 0; }
+.ek-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 0; font-size: .88rem; color: #DAD6E8; }
+.ek-key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ek-k { flex: none; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; }
 .ek-k--punk { width: 20px; height: 20px; border-radius: 0; background: var(--punk-ring) center / contain no-repeat; }
 .ek-k--on { background: var(--fox); } .ek-k--sat { border: 2px solid var(--fox); }
 .ek-next h2 { margin: 0; min-height: 44px; display: flex; align-items: center; font-size: 1.3rem; }
@@ -108,8 +108,7 @@
 	.ek-grid :is(span, button) { width: 34px; height: 34px; }
 	.ek-key { margin-left: 8px; font-size: .82rem; }
 }
-@media (max-width: 380px) { .ek-key { gap: 2px 5px; font-size: .78rem; } .ek-k { margin-left: 5px; }
-}
+@media (max-width: 380px) { .ek-key { gap: 2px 9px; font-size: .78rem; } .ek-key span { gap: 4px; } }
 @media (max-width: 800px) {
 	.ek-list li { grid-template-columns: 66px minmax(0, 1fr); }
 }
