@@ -902,9 +902,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cards--aligned .card-foot { align-self: end; }
 .cards--aligned .card-foot .btn { margin-top: 0; }
 
-/* Phone number box that appears when "Express" is ticked (commission form) */
-.express-phone { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--tint, #FFF1EA); border: 1px solid var(--fox); font-size: 0.9rem; }
-.express-phone[hidden] { display: none; }
+/* note that appears when "Express" is ticked (commission form) */
+.express-note { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--tint, #FFF1EA); border: 1px solid var(--fox); font-size: 0.9rem; }
+.express-note[hidden] { display: none; }
 
 /* Dropdown with several checkboxes (commission form "Extras"), looks like the other dropdowns */
 .field .label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
@@ -2254,9 +2254,28 @@ a.style-moods > a, .style-moods > a { display: block; color: inherit; text-decor
 @media (max-width: 860px) {
 	/* room between the frame choices and the wishes box / colours */
 	.order-frames + [data-frame-wish], [data-frame-wish] + [data-frame-colours] { margin-top: 14px; }
-	/* the four sizes two by two, all in sight */
-	.order-choices--sizes { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.order-choices--sizes { display: grid !important; }
 }
+/* the four sizes as slim rows: little sheet (to scale), name, measurements, price on the right */
+.order .order-choices--sizes { gap: 8px; }
+@media (max-width: 640px) { .order .order-choices--sizes { grid-template-columns: 1fr; } }
+.order .size-card strong { white-space: nowrap; }
+.order .size-card.order-card:not(.order-card--art) .order-card-body { display: grid; grid-template-columns: 30px auto minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 50px; padding: 5px 14px 5px 10px; }
+.size-card .hint { font-size: .92rem; white-space: nowrap; }
+.size-price { font-weight: 700; white-space: nowrap; }
+.order .size-card:has(input:checked)::after { content: none; }
+.sheet { display: inline-block; justify-self: center; height: var(--h); width: calc(var(--h) * .707); box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 2px; }
+.size-card:has(input:checked) .sheet { background: var(--fox); }
+/* how many of an extra: − 4 + of 4 pictures */
+.o-count { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .92rem; }
+.o-count[hidden] { display: none; }
+.order .o-count button { width: 40px; height: 40px; flex: none; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: var(--surface, #fff); color: var(--ink); font: 700 1.15rem/1 var(--font-body); cursor: pointer; }
+.order .o-count button:hover { border-color: var(--fox); }
+.order .o-count input[type="number"] { width: 52px; height: 40px; min-height: 0; margin: 0; padding: 0; text-align: center; font-size: 1rem; appearance: textfield; -moz-appearance: textfield; }
+.o-count input::-webkit-inner-spin-button { display: none; }
+.order-extras label:has(.o-count:not([hidden])) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.order-extras .o-count { grid-column: 2; margin-top: 0; }
+.o-count-row .o-count { margin-bottom: 4px; font-size: 1rem; }
 
 /* phone menu: burger + Apple-style list */
 .nav-burger { display: none; }
@@ -3559,12 +3578,6 @@ html body .site-header.nav-open .main-nav .nav-more > .nav-more-toggle { display
 .live-intro > img.ph-whole { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; align-self: center; }
 html body .live-strip > img { aspect-ratio: 4 / 5 !important; height: auto !important; min-height: 0 !important; max-height: none !important; align-self: start; }
 
-/* ---------- Phone number as a picture (img/kontakt-nr.png), so simple bots can't read it ---------- */
-.nr-img { height: 1.35rem; width: auto; display: inline-block; vertical-align: middle; }
-:root.theme-dark .nr-img, .site-footer .nr-img { filter: invert(1) brightness(1.05); }
-.site-footer .nr-foot { display: flex; align-items: center; min-height: 44px; }
-.site-footer .nr-img { height: 1rem; }
-.nr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 1.2em; font-weight: 600; }
 html body .site-footer .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 600px) { html body .site-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 

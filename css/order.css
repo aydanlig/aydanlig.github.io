@@ -25,6 +25,9 @@
 .order-progress .is-on { border-color: var(--ink); color: var(--ink); background: var(--surface, #fff); }
 .order-progress .is-on span { background: var(--fox); color: var(--night); }
 .order-progress .is-done span { background: var(--ink); color: #fff; }
+.order-progress span { position: relative; }
+/* tick and question mark lie over the whole circle, so the hidden number cannot push them off the middle */
+.order-progress :is(.is-done, .is-open) span::after { position: absolute; inset: 0; display: grid; place-items: center; line-height: 1; }
 .order-progress .is-done span::after { content: "✓"; }
 .order-progress .is-done span { font-size: 0; }
 .order-progress .is-done span::after { font-size: 0.85rem; }

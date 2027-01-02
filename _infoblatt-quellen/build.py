@@ -57,8 +57,12 @@ ul.checks li { position: relative; padding-left: 14pt; margin-bottom: 2pt; line-
 ul.checks li::before { content: '\\2713'; position: absolute; left: 0; color: #c2410c; font-weight: 700; }
 .exp { border-left: 2.5pt solid #ff6b35; padding-left: 11pt; color: #6b5560; font-size: 9pt; line-height: 1.45; }
 .exp b { color: #1a1615; }
-.pics { flex: 1; min-height: 60pt; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11pt; margin: 10pt 0 13pt; }
-.pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 9pt; display: block; }
+/* the four styles: small upright portraits, never cropped (400 x 500 files, 4:5), name and effect or time next to each */
+.pics { margin: auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 11pt; }
+.pics div { display: flex; align-items: center; gap: 8pt; }
+.pics img { width: 56pt; height: 70pt; flex: none; border-radius: 5pt; display: block; }
+.pics p { font-size: 7.8pt; line-height: 1.3; color: #6b5560; }
+.pics b { display: block; font-size: 8.6pt; color: #1a1615; }
 footer { flex: none; background: #0f0c0e; color: #f2eae4; padding: 13pt 40pt 10pt; }
 footer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 26pt; }
 footer h3 { font-size: 12.5pt; line-height: 1.2; }
@@ -115,7 +119,7 @@ def page(s):
         for r in s['rows'])
     cards = ''.join('<div class="card"><h3>%s</h3>%s</div>' % c for c in s['cards'])
     steps = ''.join('<li>%s</li>' % x for x in s['steps'])
-    pics = ''.join('<img src="img/%s" alt="">' % p for p in s['pics'])
+    pics = ''.join('<div><img src="img/stil-%s.jpg" alt=""><p><b>%s</b>%s</p></div>' % p for p in s['pics'])
     return f"""<!DOCTYPE html>
 <html lang="{s['lang']}"><head><meta charset="utf-8"><title>{s['title']}</title><style>{CSS}</style></head>
 <body>
@@ -160,8 +164,14 @@ def page_kk(s):
 </body></html>"""
 
 
-EVENTS_PICS = ['events-1.jpg', 'events-2.jpg', 'events-3.jpg']
-PORTRAIT_PICS = ['portraits-1.jpg', 'portraits-2.jpg', 'portraits-3.jpg']
+# the four styles at the bottom of a sheet: file (img/stil-NAME.jpg), name, effect or drawing time. Names and times as on events.html
+STYLES = {
+    'de': ['Fineliner + Highlight', 'Pinseltinte', 'Aquarell', 'Aquarell + Tusche'],
+    'en': ['Fineliner + highlight', 'Brush ink', 'Watercolour', 'Watercolour + ink']}
+
+
+def styles(lang, texts):
+    return list(zip(['fineliner', 'tusche', 'aquarell', 'aquarell-tusche'], STYLES[lang], texts))
 
 SHEETS = {
     'infoblatt-live-portraits-events': dict(
@@ -179,16 +189,16 @@ SHEETS = {
               dict(cells=['Kompakt · 4 Std.', '4 Stunden Live-Zeichnen · ca. 20–32 Porträts · Gutscheinkarten inklusive', 'Geburtstage, Partys &amp; Empfänge', '456 €']),
               dict(hl=True, cells=['Event', '6 Stunden · ca. 30–48 Porträts · alles aus Kompakt, plus Sticker für Ihre Gäste', 'Sommerfeste, Weihnachtsfeiern, Firmenfeiern', '648 €']),
               dict(cells=['Messe &amp; Festival', 'ganz- oder mehrtägig · ca. 40–64 Porträts pro Tag · Papier mit Ihrem Logo (Material zum Selbstkostenpreis +20 %)', 'Messestände als Besuchermagnet, Festivals, Konferenzen', '816 € <small>/Tag</small>'])],
-        note='<b>Preise</b> – feste Endpreise in Berlin, ab 3 Stunden 114 € pro Stunde, außerhalb Berlins +25 % (mind. 60 € Reisekosten). Gratis: handbeschriftete Verpackung für jedes Porträt; Tisch und Stühle bringe ich mit. <b>Bildrechte:</b> Nutzung mit Namensnennung inklusive, Werbung +150 €, Total Buyout +400 €. Kombinierbar mit dem Teamworkshop <i>Der Kleckerkasten</i>.',
+        note='<b>Preise</b> – feste Endpreise in Berlin, jede weitere Stunde 114 € (3 Stunden = 401 €), außerhalb Berlins +25 % (mind. 60 € Reisekosten). Gratis: handbeschriftete Verpackung für jedes Porträt; Tisch und Stühle bringe ich mit. <b>Bildrechte:</b> Nutzung mit Namensnennung inklusive, Werbung +150 €, Total Buyout +400 €. Kombinierbar mit dem Teamworkshop <i>Der Kleckerkasten</i>.',
         steps_title="So einfach geht's",
         steps=['<b>Anfrage:</b> Datum, Ort, Gästezahl – per E-Mail oder über die Website.',
                '<b>Angebot:</b> Antwort am selben Werktag, transparent und unverbindlich.',
                '<b>Event:</b> Ich bringe alles mit, auch Tisch und Stühle, kein Strom nötig.'],
         exp_title='Erfahrung',
         exp='<b>Großveranstaltungen mit über 1.500 Gästen</b>, Firmenfeiern bei <b>cinnamon</b> und <b>GELB Architekten</b>, Live-Porträt-Aktionen für das Berliner Restaurant Spaghetteria und regelmäßig live im Mauerpark – hunderte gezeichnete Gesichter.',
-        pics=EVENTS_PICS,
+        pics=styles('de', ['ca. 3–5 Min.', 'ca. 5–20 Min.', 'ca. 3–25 Min.', 'ca. 10–25 Min.']),
         cta='Schreiben Sie mir – unverbindlich.', cta_sub='Unverbindlich klären wir, ob Live-Porträts zu Ihrem Event passen – und was es kostet.',
-        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
+        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Januar 2027 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
 
     'info-sheet-live-portraits-events': dict(
         qr='https://smileyfoxyportraits.com/en/events.html#anfrage-event', qr_label='Scan to enquire',
@@ -205,16 +215,16 @@ SHEETS = {
               dict(cells=['Compact · 4 h', '4 hours of live drawing · approx. 20–32 portraits · voucher cards included', 'Birthdays, parties &amp; receptions', '€456']),
               dict(hl=True, cells=['Event', '6 hours · approx. 30–48 portraits · everything in Compact, plus stickers for your guests', 'Summer parties, Christmas parties, company celebrations', '€648']),
               dict(cells=['Trade fair &amp; festival', 'full day or several days · approx. 40–64 portraits per day · paper with your logo (material at cost +20%)', 'Trade fair stands as visitor magnets, festivals, conferences', '€816 <small>/day</small>'])],
-        note='<b>Prices</b> – fixed final prices in Berlin, from 3 hours €114 per hour, outside Berlin +25% (min. €60 travel costs). Free: hand-lettered packaging for every portrait; I bring my own table and chairs. <b>Image rights:</b> use with name credit included, advertising +€150, total buyout +€400. Can be combined with the <i>Der Kleckerkasten</i> team workshop.',
+        note='<b>Prices</b> – fixed final prices in Berlin, each extra hour €114 (3 hours = €401), outside Berlin +25% (min. €60 travel costs). Free: hand-lettered packaging for every portrait; I bring my own table and chairs. <b>Image rights:</b> use with name credit included, advertising +€150, total buyout +€400. Can be combined with the <i>Der Kleckerkasten</i> team workshop.',
         steps_title='How it works',
         steps=['<b>Enquiry:</b> date, place, number of guests – by email or via the website.',
                '<b>Offer:</b> a reply the same working day, transparent and without obligation.',
                '<b>Event:</b> I bring everything, even table and chairs, no power needed.'],
         exp_title='Experience',
         exp='<b>Large events with over 1,500 guests</b>, company parties at <b>cinnamon</b> and <b>GELB Architekten</b>, live portrait events for the Berlin restaurant Spaghetteria and regularly live in Mauerpark – hundreds of faces drawn.',
-        pics=EVENTS_PICS,
+        pics=styles('en', ['approx. 3–5 min', 'approx. 5–20 min', 'approx. 3–25 min', 'approx. 10–25 min']),
         cta='Write to me – no obligation.', cta_sub='No obligation: we clarify whether live portraits suit your event – and what it costs.',
-        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of December 2026 · No VAT is charged under § 19 UStG (small business).'),
+        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of January 2027 · No VAT is charged under § 19 UStG (small business).'),
 
     'infoblatt-portraets-privat-und-teams': dict(
         qr='https://smileyfoxyportraits.com/commission.html', qr_label='Scannen &amp; Porträt bestellen',
@@ -232,16 +242,16 @@ SHEETS = {
               dict(cells=['A3', 'Fineliner + Highlight 150 € · Pinseltinte 190 € · Aquarell 220 € · Aquarell + Tusche 270 €', '150–270 €']),
               dict(cells=['A2', 'Fineliner + Highlight 300 € · Pinseltinte 380 € · Aquarell 440 € · Aquarell + Tusche 540 €', '300–540 €']),
               dict(cells=['Mitarbeiter-Porträts', 'mehrere Personen im gleichen Stil, nach Foto oder live im Büro', 'auf Anfrage'])],
-        note='<b>Extras:</b> jede weitere Person oder jedes Haustier A5 +10 € · A4 +25 € · A3 +55 € · A2 +120 € · bunter Aquarell-Hintergrund +10 € · Goldtinte oder Blattgold +30 € · Rahmen ab +14 €, hochwertig ab +25 €, günstig +15 € (ab A4) · Museumsglas ab +29 € · Grußkarte +10 € · Leinwand oder gerahmter Druck ab +39 € · Express in 3 Tagen +20 € · live bei Ihnen vor Ort: Aufpreis nach Absprache. Ab 4 gleichen Porträts 10 % Mengenrabatt. <b>Bildrechte:</b> Nutzung mit Namensnennung (Website, Social Media, intern) inklusive, Werbung +150 €, Total Buyout +400 € – das Urheberrecht bleibt bei mir.',
+        note='<b>Extras:</b> jede weitere Person oder jedes Haustier A5 +10 € · A4 +25 € · A3 +55 € · A2 +120 € · bunter Aquarell-Hintergrund +10 € · Goldtinte oder Blattgold +30 € · Rahmen ab +14 €, hochwertig ab +25 €, günstig +15 € (ab A4) · Museumsglas ab +29 € · Grußkarte +10 € · Leinwand oder gerahmter Druck ab +39 € · Express in 3 Tagen +20 € · live bei Ihnen vor Ort: Aufpreis nach Absprache. Ab 4 gleichen Porträts 5 % Mengenrabatt. <b>Bildrechte:</b> Nutzung mit Namensnennung (Website, Social Media, intern) inklusive, Werbung +150 €, Total Buyout +400 € – das Urheberrecht bleibt bei mir.',
         steps_title="So einfach geht's",
         steps=['<b>Foto schicken:</b> über das Formular auf der Website oder per E-Mail.',
                '<b>Angebot &amp; Rechnung:</b> Preis und Zeitplan, bevor etwas bezahlt wird.',
                '<b>Fertig:</b> per Post (ab 9,79 €), Abholung in Berlin oder live übergeben.'],
         exp_title='Erfahrung',
         exp='<b>Porträt-Ausstellung im Berliner Restaurant Spaghetteria</b>, Team-Porträts für GELB Architekten, Mitarbeiter-Porträts als Projekt im Kunst-Leistungskurs und <b>hunderte live gezeichnete Gesichter</b> im Mauerpark, am Brandenburger Tor und auf Events mit über 1.500 Gästen.',
-        pics=PORTRAIT_PICS,
+        pics=styles('de', ['ruhig, klar, zart', 'stark, ernst, intensiv', 'verspielt, lebendig', 'vielschichtig']),
         cta='Ihr Porträt in 3 Schritten – schreiben Sie mir.', cta_sub='Unverbindlich: Ich melde mich am selben Werktag mit Preis und Zeitplan.',
-        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Endpreise, gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
+        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Januar 2027 · Endpreise, gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
 
     'info-sheet-portraits-private-and-teams': dict(
         qr='https://smileyfoxyportraits.com/en/commission.html', qr_label='Scan to order a portrait',
@@ -259,16 +269,16 @@ SHEETS = {
               dict(cells=['A3', 'Fineliner + highlight €150 · Brush ink €190 · Watercolour €220 · Watercolour + ink €270', '€150–270']),
               dict(cells=['A2', 'Fineliner + highlight €300 · Brush ink €380 · Watercolour €440 · Watercolour + ink €540', '€300–540']),
               dict(cells=['Staff portraits', 'several people in the same style, from photos or live in the office', 'on request'])],
-        note='<b>Extras:</b> each extra person or pet A5 +€10 · A4 +€25 · A3 +€55 · A2 +€120 · colourful watercolour background +€10 · gold ink or gold leaf +€30 · frame from +€14, premium from +€25, budget +€15 (from A4) · museum glass from +€29 · greeting card +€10 · canvas or framed print from +€39 · express in 3 days +€20 · live at your place: surcharge by arrangement. 10% volume discount from 4 portraits of the same kind. <b>Image rights:</b> use with name credit (website, social media, internal) included, advertising +€150, total buyout +€400 – copyright stays with me.',
+        note='<b>Extras:</b> each extra person or pet A5 +€10 · A4 +€25 · A3 +€55 · A2 +€120 · colourful watercolour background +€10 · gold ink or gold leaf +€30 · frame from +€14, premium from +€25, budget +€15 (from A4) · museum glass from +€29 · greeting card +€10 · canvas or framed print from +€39 · express in 3 days +€20 · live at your place: surcharge by arrangement. 5% volume discount from 4 portraits of the same kind. <b>Image rights:</b> use with name credit (website, social media, internal) included, advertising +€150, total buyout +€400 – copyright stays with me.',
         steps_title='How it works',
         steps=['<b>Send a photo:</b> via the form on the website or by email.',
                '<b>Offer &amp; invoice:</b> price and timeline before anything is paid.',
                '<b>Done:</b> by post (from €9.79), pickup in Berlin or handed over live.'],
         exp_title='Experience',
         exp='<b>Portrait exhibition at the Berlin restaurant Spaghetteria</b>, team portraits for GELB Architekten, staff portraits as a project in an advanced art course and <b>hundreds of faces drawn live</b> in Mauerpark, at the Brandenburg Gate and at events with over 1,500 guests.',
-        pics=PORTRAIT_PICS,
+        pics=styles('en', ['calm, clear, tender', 'strong, serious', 'playful, lively', 'layered']),
         cta='Your portrait in 3 steps – write to me.', cta_sub='No obligation: I get back to you the same working day with price and timeline.',
-        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of December 2026 · Final prices, no VAT charged under § 19 UStG.'),
+        legal='SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of January 2027 · Final prices, no VAT charged under § 19 UStG.'),
     'infoblatt-kleckerkasten-teamworkshop': dict(
         kind='kk', qr='https://smileyfoxyportraits.com/kleckerkasten/#anfrage-kleckerkasten', qr_label='Scannen &amp; Workshop anfragen',
         lang='de', title='Infoblatt: Der Kleckerkasten – Teambuilding-Workshop', what='Der Kleckerkasten · Teamworkshop · Berlin',
@@ -299,7 +309,7 @@ SHEETS = {
         exp_title='Erfahrung',
         exp='<b>Erfahrung:</b> gebucht für Januar 2027 von <b>Sportsfreund Berlin</b>, Firmenfeiern bei <b>cinnamon</b> und <b>GELB Architekten</b>, Live-Kunst bei Großveranstaltungen mit über 1.500 Gästen.',
         cta='Passt das zu Ihrem Team? Schreiben Sie mir.', cta_sub='Start: ein kurzes, unverbindliches Telefonat (ca. 10 Minuten) – gern rufe ich Sie zurück.',
-        legal='Der Kleckerkasten ist ein kreatives Teamangebot, inspiriert von Methoden der Kunsttherapie, und ersetzt keine Therapie. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Dezember 2026 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
+        legal='Der Kleckerkasten ist ein kreatives Teamangebot, inspiriert von Methoden der Kunsttherapie, und ersetzt keine Therapie. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · Stand Januar 2027 · Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'),
 
     'info-sheet-kleckerkasten-team-workshop': dict(
         kind='kk', qr='https://smileyfoxyportraits.com/en/events.html#anfrage-kleckerkasten', qr_label='Scan to enquire',
@@ -331,7 +341,7 @@ SHEETS = {
         exp_title='Experience',
         exp='<b>Experience:</b> booked for January 2027 by <b>Sportsfreund Berlin</b>, plus company parties at <b>cinnamon</b> and <b>GELB Architekten</b> and live art at large events with over 1,500 guests.',
         cta='Right for your team? Write to me.', cta_sub='To start: a short call of about 10 minutes, no obligation – I’m happy to call you back.',
-        legal='Der Kleckerkasten is a creative team offer inspired by methods of art therapy and does not replace therapy. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of December 2026 · No VAT is charged under § 19 UStG (small business).'),
+        legal='Der Kleckerkasten is a creative team offer inspired by methods of art therapy and does not replace therapy. · SmileyFoxyPortraits · Aydan Lig\'on · Berlin · As of January 2027 · No VAT is charged under § 19 UStG (small business).'),
 }
 
 if __name__ == '__main__':

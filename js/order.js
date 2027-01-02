@@ -39,7 +39,7 @@
 		remove: 'Remove',
 		photoBusy: 'Preparing photo …',
 		base: 'Portrait', people: 'extra person/pet', peopleN: 'extra people/pets',
-		ship: 'Shipping', pickup: 'Pick-up in Berlin', digital: 'Digital only (scan)',
+		ship: 'Shipping', pickup: 'Pick-up in Berlin', ofPics: function (n) { return 'of ' + n + ' pictures'; }, howMany: 'How many', less: 'One less', more: 'One more', onRequest: 'by e-mail', digital: 'Digital only (scan)',
 		discount: 'Discount card', volume: 'Volume discount', gift: 'Gift voucher', total: 'Total', none: '–',
 		subject: 'New ORDER',
 		now: 'now', afterSketch: 'after the sketch', afterLines: 'after the linework', payNow: 'Due now',
@@ -51,7 +51,7 @@
 				(gift ? '\n\nYour gift voucher (' + gift + ') comes as a PDF by e-mail, usually within 48 hours of the first payment.\n\n' : '') +
 				'Questions? Just reply to this e-mail.\n\nAydan · SmileyFoxyPortraits';
 		},
-		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); }, amount: function (n) { return n < 0 ? T.money(-n) + ' off' : T.money(n); },
+		thanks: '/en/bestellt.html', money: function (n) { return '€' + group(n, ',', '.'); }, amount: function (n) { return typeof n === 'string' ? n : n < 0 ? T.money(-n) + ' off' : T.money(n); },
 	} : {
 		next: 'Weiter', back: 'Zurück', step: 'Schritt', of: 'von',
 		finishQ: 'Deine Bestellung wartet', finishText: 'deine Angaben bleiben gespeichert.', finishYes: 'Weiter bestellen', finishLater: 'Schließen',
@@ -63,7 +63,7 @@
 		remove: 'Entfernen',
 		photoBusy: 'Foto wird vorbereitet …',
 		base: 'Porträt', people: 'weitere Person/Tier', peopleN: 'weitere Personen/Tiere',
-		ship: 'Versand', pickup: 'Abholung in Berlin', digital: 'Nur digital (Scan)',
+		ship: 'Versand', pickup: 'Abholung in Berlin', ofPics: function (n) { return 'von ' + n + ' Bildern'; }, howMany: 'Wie viele', less: 'Einen weniger', more: 'Einen mehr', onRequest: 'per E-Mail', digital: 'Nur digital (Scan)',
 		discount: 'Rabattkarte', volume: 'Mengenrabatt', gift: 'Gutschein zum Verschenken', total: 'Gesamt', none: '–',
 		subject: 'Neue BESTELLUNG',
 		now: 'jetzt', afterSketch: 'nach der Skizze', afterLines: 'nach der Linework', payNow: 'Jetzt zu zahlen',
@@ -76,12 +76,46 @@
 				'Fragen? Antworte einfach auf diese E-Mail.\n\nAydan · SmileyFoxyPortraits';
 		},
 		thanks: '/bestellt.html',
-		money: function (n) { return group(n, '.', ',') + ' €'; }, amount: function (n) { return n < 0 ? T.money(-n) + ' Rabatt' : T.money(n); },
+		money: function (n) { return group(n, '.', ',') + ' €'; }, amount: function (n) { return typeof n === 'string' ? n : n < 0 ? T.money(-n) + ' Rabatt' : T.money(n); },
 	};
 
 	var $ = function (sel, root) { return (root || form).querySelector(sel); };
 	var $$ = function (sel, root) { return Array.prototype.slice.call((root || form).querySelectorAll(sel)); };
 	var num = function (v) { return parseFloat(v) || 0; };
+
+	/* ---------------- how many of each extra ----------------
+	   Several pictures: frame and extras count for all of them first, and every ticked one gets a small − 4 + to change that.
+	   counts[name] = the customer's own number; missing = as many as pictures. */
+	var counts = {};
+	function picCount() { var qf = $('[name="Anzahl Bilder"]'); return qf ? Math.min(num(qf.max) || 20, Math.max(1, parseInt(qf.value, 10) || 1)) : 1; }
+	function countOf(name, max) { return counts[name] ? Math.min(counts[name], max) : max; }
+	var steppers = [];
+	function stepper(name, parent, intro) {
+		var box = document.createElement('span');
+		box.className = 'o-count'; box.hidden = true;
+		box.innerHTML = (intro ? '<strong>' + intro + '</strong>' : '') + '<button type="button" data-d="-1" aria-label="' + T.less + '">−</button><input type="number" min="1" inputmode="numeric" disabled><button type="button" data-d="1" aria-label="' + T.more + '">+</button> <span></span>';
+		var st = { name: name, box: box, input: $('input', box), text: $('span', box) };
+		st.input.name = name + ': Anzahl';
+		st.set = function (v) { var max = num(st.input.max); v = Math.min(max, Math.max(1, v)); if (v === max) delete counts[name]; else counts[name] = v; };
+		box.addEventListener('click', function (e) {
+			e.preventDefault();   // inside a label: never tick the box itself
+			var b = e.target.closest('button');
+			if (b) { st.set(num(st.input.value) + num(b.getAttribute('data-d'))); render(); }
+		});
+		st.input.addEventListener('input', function () { var v = parseInt(st.input.value, 10); if (v >= 1) st.set(v); });
+		st.input.addEventListener('blur', function () { render(); });
+		parent.appendChild(box);
+		steppers.push(st);
+	}
+	$$('input[type="checkbox"][data-extra]:not([data-rush-fee])').forEach(function (c) { stepper(c.name, c.closest('label')); });
+	[['Rahmen', '.order-frames', EN ? 'Frame for' : 'Rahmen für'], ['Rundum-Behandlung', '.order-tiers', EN ? 'Package for' : 'Paket für'], ['Bildrechte Nutzung', '.order-rights', EN ? 'Rights for' : 'Rechte für']].forEach(function (g) {
+		var at = $(g[1]);
+		if (!at || !$('[name="' + g[0] + '"]')) return;
+		var row = document.createElement('div');
+		row.className = 'o-count-row';
+		if (at.tagName === 'DETAILS') at.appendChild(row); else at.parentNode.insertBefore(row, at.nextSibling);
+		stepper(g[0], row, g[2]);
+	});
 
 	/* ---------------- price ---------------- */
 	var GIFT_MIN = 35;
@@ -114,11 +148,14 @@
 			total += pp;
 		}
 
-		// several pictures of the same size and style: everything counts per picture, the volume discount comes off the portraits
-		var qf = $('[name="Anzahl Bilder"]'), qty = qf ? Math.min(num(qf.max) || 20, Math.max(1, parseInt(qf.value, 10) || 1)) : 1;
+		// several pictures of the same size and style: the portraits count per picture, the volume discount comes off them,
+		// frame and extras count as often as the customer wants (at first: once per picture)
+		var qf = $('[name="Anzahl Bilder"]'), qty = picCount();
+		function add(label, price, n) { lines.push([(qty > 1 ? n + ' × ' : '') + label, price * n]); total += price * n; }
 
 		// data-price-a4 = other price for A4; data-pct + data-min = percent of the portrait price (usage rights)
 		var art = total;
+		if (qty > 1) { lines = lines.map(function (l) { return [qty + ' × ' + l[0], l[1] * qty]; }); total *= qty; }
 		var priceOf = function (el) {
 			if (el.hasAttribute('data-pct')) return Math.max(num(el.getAttribute('data-min')), Math.round(art * num(el.getAttribute('data-pct'))) / 100);
 			return num(el.getAttribute('data-price-' + size) || el.getAttribute('data-price'));
@@ -126,34 +163,32 @@
 
 		var frame = $('[name="Rahmen"]:checked');
 		var framed = frame && num(frame.getAttribute('data-price')) > 0;
+		var frames = framed ? countOf('Rahmen', qty) : 0;
 		if (framed) {
 			var colour = frame.hasAttribute('data-frame-custom') ? null : $('[name="Rahmenfarbe"]:checked');
-			lines.push([frame.getAttribute('data-label') + (colour ? ' (' + colour.getAttribute('data-label') + ')' : ''), priceOf(frame)]);
-			total += priceOf(frame);
+			add(frame.getAttribute('data-label') + (colour ? ' (' + colour.getAttribute('data-label') + ')' : ''), priceOf(frame), frames);
 		}
 
 		// a service package can include extras (data-includes = names): those are not charged twice
 		var tierPick = $('[name="Rundum-Behandlung"]:checked');
-		var included = ((tierPick && tierPick.getAttribute('data-includes')) || '').split(',');
+		var included = ((tierPick && tierPick.getAttribute('data-includes')) || '').split(','), tiers = countOf('Rundum-Behandlung', qty);
 		$$('[data-extra]').forEach(function (box) {
 			if (!box.checked || box.disabled) return;
 			if (box.hasAttribute('data-needs-frame') && (!framed || frame.hasAttribute('data-frame-custom'))) return;   // museum glass needs a frame
-			if (included.indexOf(box.name) > -1) return;
-			lines.push([box.getAttribute('data-label'), priceOf(box)]);
-			total += priceOf(box);
+			var n = countOf(box.hasAttribute('data-rush-fee') ? 'Express' : box.name, box.hasAttribute('data-needs-frame') ? frames : qty);
+			if (included.indexOf(box.name) > -1) n -= tiers;   // that many are part of the package
+			if (n > 0) add(box.getAttribute('data-label'), priceOf(box), n);
 		});
 
-		if (qty > 1) {
-			lines = lines.map(function (l) { return [qty + ' × ' + l[0], l[1] * qty]; });
-			total *= qty;
-			var off = qty >= num(qf.getAttribute('data-off-from')) ? Math.round(art * qty * num(qf.getAttribute('data-off'))) / 100 : 0;
-			if (off) { lines.push([T.volume + ' ' + num(qf.getAttribute('data-off')) + (EN ? '%' : ' %'), -off]); total -= off; }
-		}
+		var off = qf && qty >= num(qf.getAttribute('data-off-from')) ? Math.round(art * qty * num(qf.getAttribute('data-off'))) / 100 : 0;
+		if (off) { lines.push([T.volume + ' ' + num(qf.getAttribute('data-off')) + (EN ? '%' : ' %'), -off]); total -= off; }
 
 		// delivery only counts once it is chosen (pick-up is free)
 		var del = $('[name="Lieferung"]');
 		var opt = del.selectedIndex > -1 ? del.options[del.selectedIndex] : null;
-		if (opt && opt.value) {
+		var askShip = !!(opt && opt.hasAttribute('data-address')) && qty > (num(del.getAttribute('data-ship-max')) || 99);   // too many for one parcel price
+		if (askShip) lines.push([opt.getAttribute('data-label'), T.onRequest]);
+		else if (opt && opt.value) {
 			var ship = num(opt.getAttribute('data-price-' + size + (framed ? '-framed' : '')) || (framed && opt.getAttribute('data-price-framed') ? opt.getAttribute('data-price-framed') : opt.getAttribute('data-price')));
 			lines.push([opt.getAttribute('data-label'), ship]);
 			total += ship;
@@ -167,7 +202,7 @@
 		// gift voucher for someone else: always paid with the first payment
 		var gift = giftSum();
 		if (gift) { lines.push([T.gift, gift]); total = Math.max(0, total) + gift; }
-		return { size: size, ready: true, lines: lines, total: Math.max(0, total), gift: gift, framed: framed, frame: frame,
+		return { size: size, ready: true, lines: lines, total: Math.max(0, total), gift: gift, framed: framed, frame: frame, qty: qty, frames: frames, askShip: askShip,
 			shipping: !!(opt && opt.hasAttribute('data-address')), scanOnly: !!(opt && /Scan/.test(opt.value)) };
 	}
 
@@ -217,6 +252,20 @@
 			if (!ok) box.checked = false;
 			box.closest('label').classList.toggle('is-off', !ok);
 		});
+		// − 4 + next to every ticked extra, only when there is more than one picture
+		steppers.forEach(function (st) {
+			var el = $('input[type="checkbox"][name="' + st.name + '"]') || $('[name="' + st.name + '"]:checked');
+			var max = el && el.hasAttribute('data-needs-frame') ? s.frames : s.qty;
+			var on = s.qty > 1 && max > 1 && el && el.checked && !el.disabled && num(el.getAttribute('data-price') || el.getAttribute('data-pct')) > 0;
+			st.box.hidden = !on; st.input.disabled = !on;
+			if (!on) return;
+			st.input.max = max;
+			if (document.activeElement !== st.input) st.input.value = countOf(st.name, max);
+			st.input.setAttribute('aria-label', T.howMany + ': ' + (el.getAttribute('data-label') || st.name));
+			st.text.textContent = T.ofPics(s.qty);
+		});
+		var ask = $('[data-ship-ask]');
+		if (ask) ask.hidden = !s.askShip;
 		// frame colour only with a frame
 		var colours = $('[data-frame-colours]');
 		var custom = !!(s.frame && s.frame.hasAttribute('data-frame-custom'));   // budget frame: a wish instead of a colour

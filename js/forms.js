@@ -292,20 +292,17 @@
 		});
 	});
 
-	// Express orders: show Aydan's phone number only when "Express" is ticked.
-	// The number is put together here (not written in the HTML) so simple spam bots don't find it.
-	// HTML: <p data-express-phone hidden></p> in the same form as the Express checkbox.
+	// Express orders: ask for a short message on Instagram as well, e-mails may wait for hours.
+	// No phone number anywhere on the website (Aydan, 2 January 2027).
+	// HTML: <p data-express-note hidden></p> in the same form as the Express checkbox.
 	document.addEventListener('DOMContentLoaded', function () {
-		document.querySelectorAll('[data-express-phone]').forEach(function (box) {
-			var express = box.form || box.closest('form');
-			express = express ? express.querySelector('input[name="Express"]') : null;
+		document.querySelectorAll('[data-express-note]').forEach(function (box) {
+			var express = box.closest('form').querySelector('input[name="Express"]');
 			if (!express) return;
-			var num = ['+49', '152', '24171137'];
-			var link = '<a href="tel:' + num.join('') + '">' + num.join(' ') + '</a>';
+			var link = '<a href="https://www.instagram.com/smileyfoxyportraits" target="_blank" rel="noopener">@smileyfoxyportraits</a>';
 			box.innerHTML = EN
-				? '<strong>Express:</strong> Please send the request and also give me a quick call or message: ' + link + '. I don’t see e-mails right away, so this way your express order won’t get lost.'
-				: '<strong>Express:</strong> Bitte schick die Anfrage ab und melde dich zusätzlich kurz per Anruf oder Nachricht: ' + link +
-				'. E-Mails sehe ich nicht sofort, so geht dein Express-Auftrag nicht unter.';
+				? '<strong>Express:</strong> Please send the request and also write me a short message on Instagram: ' + link + '. I don’t see e-mails right away, so this way your express order won’t get lost.'
+				: '<strong>Express:</strong> Bitte schick die Anfrage ab und schreib mir zusätzlich kurz auf Instagram: ' + link + '. E-Mails sehe ich nicht sofort, so geht dein Express-Auftrag nicht unter.';
 			function toggle() { box.hidden = !express.checked; }
 			express.addEventListener('change', toggle);
 			toggle();

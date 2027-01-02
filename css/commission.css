@@ -43,7 +43,7 @@
 .live-instead { margin: 0 0 1.2em; padding: 12px 14px; border-radius: 12px; background: var(--tint, #FFF1EA); border: 1px dashed var(--fox); font-size: 0.95rem; }
 
 /* ---------- Info "?" bubbles: short explanations and example pictures on hover / tap ---------- */
-.info { position: relative; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-left: 2px; vertical-align: 0.08em;
+.info { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; box-sizing: border-box; margin-left: 2px; vertical-align: -3px;
 	border-radius: 50%; border: 1.5px solid currentColor; color: var(--accent); font: 700 0.75rem/1 var(--font-body); cursor: help; }
 .info[data-tip]::after { content: attr(data-tip); position: absolute; z-index: 30; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
 	width: max-content; max-width: min(260px, 80vw); padding: 8px 10px; border-radius: 10px; background: var(--night); color: #F2EAE4;
@@ -185,6 +185,10 @@ html body [data-order-summary] li.hint{display:block}
 .ps-table thead th { padding: 0 10px 10px; font-size: 1.05rem; color: var(--ink); vertical-align: bottom; }
 .ps-table thead th small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
 .ps-table th:first-child { padding-left: 0; text-align: left; }
+.ps-table .ps-sizes th { padding-bottom: 4px; border-bottom: 0; }
+.ps-table .ps-sizes th + th { text-align: center; font-size: .9rem; color: var(--ink-soft); }
+.ps-table thead tr + tr th, .ps-table thead tr + tr th:first-child { text-align: right; padding-left: 0; }
+.ps-table thead .sheet { display: block; margin: 0 2px 5px auto; color: var(--ink-soft); }
 .ps-table tbody th { padding: 6px 10px 6px 0; font-weight: 400; color: var(--ink); }
 .ps-table td a { display: block; min-height: 44px; padding: 0 10px; border-radius: 10px; line-height: 44px; font-weight: 700; color: var(--ink); text-decoration: none; transition: background-color 0.15s, color 0.15s; }
 .ps-table td a:hover, .ps-table td a:focus-visible { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
@@ -197,7 +201,10 @@ html body [data-order-summary] li.hint{display:block}
 .ps-big .btn { margin-top: 0; }
 @media (max-width: 600px) {
 	.price-sheet { padding: 18px 14px; }
-	.ps-table thead th small { display: none; }
+	.ps-table thead th small { font-size: .7rem; line-height: 1.25; white-space: normal; }
+	.ps-table thead tr + tr th { vertical-align: top; }
+	.ps-table thead .sheet { margin-top: calc(36px - var(--h)); }
+	.ps-sizes span { display: none; }
 	.ps-table thead th, .ps-table td a { padding-left: 4px; padding-right: 4px; }
 	.ps-table td a { min-width: 44px; }   /* 44 px tap target even for the short "35" */
 	.ps-table tbody th { font-size: 0.95rem; }
