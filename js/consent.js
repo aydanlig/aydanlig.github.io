@@ -12,7 +12,7 @@
       generate_lead    a form really arrived (thank-you page)      form = event / hochzeit / kleckerkasten / bestellung …
       form_sent        other forms (review, job, consent, venue …): NOT a sale, so it never mixes with generate_lead
       cta_click        click on a button that leads to a form      label, target
-      offer_click      one of the four offers on the start page    offer
+      offer_click      an offer on the start page                   offer, place = slider (button under a main picture)
       package_click    "2 Std. anfragen" …                         package
       contact_click    e-mail / phone / Instagram                  method
       newsletter_click newsletter form sent off to Substack
@@ -61,6 +61,7 @@
 		if (/^tel:/i.test(href)) return track('contact_click', { method: 'phone' });
 		if (/instagram\.com/i.test(href)) return track('contact_click', { method: 'instagram' });
 		if (a.classList.contains('st-tile')) return track('offer_click', { offer: words(a.querySelector('strong') || a) });
+		if (a.classList.contains('st-order')) return track('offer_click', { offer: words(a.parentNode.querySelector('strong') || a), place: 'slider' });
 		if (a.hasAttribute('data-paket')) return track('package_click', { package: a.getAttribute('data-paket') });
 		if (/#(anfrage|bestellen|formular|terminanfrage)/.test(href)) track('cta_click', { label: words(a), target: href.replace(/^https?:\/\/[^/]+/, '').split('?')[0] });
 	}, true);
